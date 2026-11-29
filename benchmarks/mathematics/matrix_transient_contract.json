@@ -46,6 +46,7 @@
     "src/dexted_dsp/biquad.py",
     "src/dexted_dsp/cascade.py",
     "src/dexted_dsp/cli.py",
+    "src/dexted_dsp/compact.py",
     "src/dexted_dsp/demo.py",
     "src/dexted_dsp/envelope.py",
     "src/dexted_dsp/experimental/__init__.py",

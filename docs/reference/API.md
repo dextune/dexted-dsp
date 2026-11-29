@@ -176,6 +176,13 @@ open. Worker policy belongs to the caller and cannot be overridden by input JSON
 
 See [the detailed inspection contract](../product/inspection.md). New functions `inspect_biquad`, `inspect_sos`, `inspect_cascade`, `verify_inspection`, `bound_peak_gain`, `bound_sos_peak_gain` preserve existing `certify`/`verify_biquad`/v1 semantics. `GainBounds.lower_ratio` and `.upper_ratio` are proven rational enclosures; `frequency_region_hz` is currently null. New `dexted-dsp inspect ... --report report.md` and `demo hidden-peak` commands are available in source. Native `dexted_dsp_cascade_f32/f64` remain predicate-only; the separate `cascade_proof` ABI exports proofs.
 
+## Compact certificate transport
+
+For optional bounded binary transport of existing v1/v2 SOS proofs, see
+[compact certificate transport](compact.md). It preserves the original JSON
+bytes and still requires independent verification against caller inputs.
+Compression and a matching digest alone do not approve a filter.
+
 ## Experimental matrix certificates
 
 `dexted_dsp.experimental` contains exact represented real/complex matrix support

@@ -75,17 +75,21 @@ The caller must still bind an approved policy and the actual deployment bytes.
 ```bash
 dexted-dsp check examples/safe.json --isolated --timeout 5 --output proof.json
 dexted-dsp verify examples/safe.json proof.json
+dexted-dsp check examples/safe.json --engine hybrid --isolated --output hybrid-proof.json
 # Explicit wall-only supervision where RLIMIT_AS is unsupported:
 dexted-dsp check examples/safe.json --isolated --address-space-mib 0
 ```
 
 With `--isolated`, stdout contains the supervised result including diagnostics.
-`--output` writes the underlying legacy proof, so the existing `verify` command
-can read it. Exit 0 means a verified decision; 1 means a mathematical rejection;
+`--output` writes the underlying v1 or v2 proof selected by `--engine`, so the
+existing `verify` command can read it. `WorkerLimits(engine='hybrid')` selects
+the hybrid producer for Python callers; the default remains `legacy`.
+Exit 0 means a verified decision; 1 means a mathematical rejection;
 2 means invalid input, unsupported policy or execution/verification error; 3
 means unresolved mathematics, timeout, or a resource cap. Accept only exit 0.
 `--timeout` and `--address-space-mib` require `--isolated`. Existing synchronous
-`check` and `inspect` commands keep their previous proof schemas and exit codes.
+`check` and `inspect` commands keep their previous proof schemas. Synchronous
+`check` also requires independent serialized-proof verification before exit 0.
 
 ## Executed regression scope
 
