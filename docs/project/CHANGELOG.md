@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — repeatable validation profiles (2026-11-29)
+
+- Add [baseline and full validation profiles](../product/validation-runner.md) with pinned fixtures, resumable shards, per-case oracle/producer/verifier outcomes, and fresh comparative benchmark evidence.
+- Validate the actual Python producer against all 1,200 synthetic catalog cases. This is not an independent external replication or a production coefficient corpus.
+
 ## Unreleased — CLI and public reproducibility (2026-11-29)
 
 - Read each JSON file once so one coefficient/metadata snapshot determines an inspection. Enforce the existing 1 MiB limit during reads and reject duplicate keys and invalid section shapes explicitly.

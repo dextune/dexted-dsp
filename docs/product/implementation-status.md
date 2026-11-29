@@ -32,6 +32,11 @@ The 1,200-case reference-only calculation is NOT a measurement of shipped-code
 correctness. Any failure blocks CI; an 'unknown' is retained, not counted as
 certified. [External reviewer packet](../research/review/INDEPENDENT_REVIEW_PACKET.md).
 
+The [local validation runner](validation-runner.md) can additionally compare
+all 1,200 cases with the shipped Python producer and independently recheck
+all PASS certificates. This is a separate synthetic implementation check,
+not a new blind holdout, a field validation, or third-party replication.
+
 **Still not complete:** no field-collected or appropriately licensed production
 SOS exports; no independent third-party mathematical proof audit; no user
 interviews; no independent third-party benchmark reproduction or OpenAI theorem runtime implementation.
