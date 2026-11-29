@@ -174,3 +174,47 @@ because a request-wide admission cannot amortize across multiple entries.
 Use two original18 and two supplement36 comparisons; no R26 observation
 qualifies R30. Exact candidate sources and admission policies must be frozen
 and reviewed before timing.
+
+### R31: producer-only bulk norm squares
+
+Investigate request-local admission and direct rational square construction
+only inside the producer's 3x3/4x4 coefficient norm path. Scalar and 2x2
+dispatch, the common Q primitive, and every consumer function remain unchanged.
+Admit native immutable matrices and original Fraction/Q protocols once, then
+construct one exact Fraction per cell using a common real/imaginary denominator.
+Retain each cell's original bound, accumulation order, final Frobenius bound,
+all roots and the induced-product check even when the Frobenius bound wins.
+The independent consumer retains its original arithmetic. Use two original18
+and two supplement36 comparisons after correctness review.
+
+## R26 decision: rejected after four complete comparisons
+
+All 108 workload observations (18+18+36+36), source/proof equality checks and
+actual exit statuses pass. No original workload has a median paired reduction
+of at least 5% in both runs. Original zero/prepared128 median reductions are
+-2.56% and -5.20%; zero/prepared32 is -3.24% and -4.46%. These repeated losses
+prevent adoption. Four supplementary workloads do improve by more than 5%
+in both runs, including distinct-m2-d16/prepared32 at 7.27%/8.41%; those gains
+are retained and do not override the nonregression contract.
+
+Reject R26. The per-column admission is a measured overhead hypothesis for
+R30, which is a separate representation and experiment. The full candidate
+patch, 448-method regression receipt (427 pass, 21 skip), all measurements,
+lossless archives, validated manifests and all-case decision summary are in
+`validation/performance/recursive-v1/r26-*`.
+
+Native validation initially fails configuration because the host lacks Boost;
+the failure receipt and log are retained. With temporary Boost 1.74 headers
+and CMake 4.4.5, the unchanged native source builds under GCC 14.2 and all five
+CTest entries pass. This environment repair changes no library source or
+benchmark worker settings.
+
+## Pre-timing compatibility review correction
+
+Further adversarial review finds that an added `__getattr__` on a native class
+can observe a deleted slot during speculative preflight. R27 and R28 initially
+checked `__getattribute__` and descriptors but did not exclude this hook. Their
+initial review identities and suites remain in the archive as earlier
+versions. Add explicit missing-attribute-hook fallback and regression tests
+before any performance measurement of either candidate. No measured source is
+silently replaced and no timing run is attributed to those earlier identities.

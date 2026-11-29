@@ -2107,6 +2107,114 @@
         "candidate": 44336
       },
       "runtime_seconds": 54.30628379500001
+    },
+    {
+      "archive_bytes": 130444,
+      "archive_path": "validation/performance/recursive-v1/r26-dyadic-scaling.json.gz",
+      "archive_sha256": "e1f52a5659651202f81dec164ea716b8571eafe41dc2a92227618975386c2e6d",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Per-column admission does not yield repeatable original-workload gain and protected zero medians regress. Supplementary gains retained; request-wide structural alternative is separate.",
+          "recorded_at": "2026-11-29T22:59:27.624053+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r26-dyadic-scaling.manifest.json",
+      "manifest_sha256": "42bc5188270706b44917ec9a03bc5ab8cf20c840e15c343036ebf6eeb5211140",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7704043,
+      "raw_path": "validation/performance/recursive-v1/r26-dyadic-scaling.json",
+      "raw_sha256": "9ab2efe94202cf719016e8e5150247313dd7e261bb056bf928f5821fd7a7895e",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 32.44443993200002
+    },
+    {
+      "archive_bytes": 130312,
+      "archive_path": "validation/performance/recursive-v1/r26-matrix-confirm.json.gz",
+      "archive_sha256": "09fd2c30ed19b87f9d148daa0b6c53186676892dbf5759c3512615dd7c7fee9b",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Per-column admission does not yield repeatable original-workload gain and protected zero medians regress. Supplementary gains retained; request-wide structural alternative is separate.",
+          "recorded_at": "2026-11-29T22:59:28.038340+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r26-matrix-confirm.manifest.json",
+      "manifest_sha256": "f257ce44d15c2b144c7ae21177bbc638897cdc96ac220e7d700ea8ad12a265b6",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7704214,
+      "raw_path": "validation/performance/recursive-v1/r26-matrix-confirm.json",
+      "raw_sha256": "034e5c0081c06cfb1412fcbb632bb28037c0eff5c362956ce7c69c099b6312e4",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 31.732663201999912
+    },
+    {
+      "archive_bytes": 284165,
+      "archive_path": "validation/performance/recursive-v1/r26-distinct-supplement.json.gz",
+      "archive_sha256": "6cf09daabcea062b1ac495bb1e4905ae8c8bba300e8a999e6d213710414e8bff",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Per-column admission does not yield repeatable original-workload gain and protected zero medians regress. Supplementary gains retained; request-wide structural alternative is separate.",
+          "recorded_at": "2026-11-29T22:59:28.580226+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r26-distinct-supplement.manifest.json",
+      "manifest_sha256": "a68ed2c5d144e3b09b9fbe74e4f19aaa549fde08b42f42df5ee0504e89723e33",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15395271,
+      "raw_path": "validation/performance/recursive-v1/r26-distinct-supplement.json",
+      "raw_sha256": "ae031df45d7333dd56bed84a9b17d9cedc7baa6d0c45cee6b0cd07e19de777a2",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 157.11717898099994
+    },
+    {
+      "archive_bytes": 284516,
+      "archive_path": "validation/performance/recursive-v1/r26-supplement-confirm.json.gz",
+      "archive_sha256": "dfcba5dd702dfc2ed012573b66e5aa9fa91344d47c2d9e308a91c2c2795fd38c",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Per-column admission does not yield repeatable original-workload gain and protected zero medians regress. Supplementary gains retained; request-wide structural alternative is separate.",
+          "recorded_at": "2026-11-29T22:59:29.182063+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r26-supplement-confirm.manifest.json",
+      "manifest_sha256": "369511b6eb95179d7e8e685b685e35f73fbc9657d5b0a5d20cd0f57ec8975727",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15395266,
+      "raw_path": "validation/performance/recursive-v1/r26-supplement-confirm.json",
+      "raw_sha256": "cb942dded604a7a720a97c501396d779135d24eb75faa45f9d6bf117b578d6b1",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 159.07474536100005
     }
   ]
 }

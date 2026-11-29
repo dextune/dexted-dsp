@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/workspace/scratch/784914aa7981/build-deps/cmake/data/bin/cmake",
+    "-S",
+    ".",
+    "-B",
+    "/workspace/scratch/784914aa7981/native-build",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DBoost_NO_BOOST_CMAKE=ON",
+    "-DBOOST_ROOT=/workspace/scratch/784914aa7981/build-deps/boost/usr"
+  ],
+  "completed_at": "2026-11-29T22:59:49.733492+00:00",
+  "cwd": "/workspace/scratch/784914aa7981/dexted-dsp",
+  "exit_status": 0,
+  "launcher_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "log_sha256": "9863a34a04f30e8045ab99828e132bd4e6bb2ec693081aacd355b3de547b6d5d",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-29T22:59:49.691208+00:00",
+  "status": "finished",
+  "wrapper": "/workspace/scratch/784914aa7981/dexted-dsp/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

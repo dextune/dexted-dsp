@@ -1,0 +1,430 @@
+diff --git a/src/dexted_dsp/experimental/matrix_quotient.py b/src/dexted_dsp/experimental/matrix_quotient.py
+index 15390ea..ae96dd8 100644
+--- a/src/dexted_dsp/experimental/matrix_quotient.py
++++ b/src/dexted_dsp/experimental/matrix_quotient.py
+@@ -45,6 +45,9 @@ def _scale(a,b):
+     return _mul(a[0],b),_mul(a[1],b)
+ 
+ 
++_RATIO_SCALING_HELPERS = (_int, _mul, _scale, lcm)
++
++
+ def _integral(x,scale):
+     return (_mul(x.real.numerator,scale//x.real.denominator),
+             _mul(x.imag.numerator,scale//x.imag.denominator))
+@@ -213,12 +216,62 @@ def _quotient_coefficients(coefficients,center,scale,c,q,prepared=None):
+     return tuple(tuple(tuple(row) for row in b) for b in out)
+ 
+ 
++def _dyadic_scaled_inputs(parts,indices,powers,degree):
++    """Compile one input column after proving every old scale check succeeds.
++
++    Positive dyadic denominators have LCM equal to their maximum D. If N is
++    the largest input-numerator bit length and P bounds the scale-power bit
++    lengths, each integral input has at most N+bits(D)-1 bits. The sufficient
++    bound N+bits(D)-1+P <= limit covers every original denominator prefix,
++    both scalar-product estimates/results, and D*powers[degree]. No arithmetic
++    refusal is caught or retried; unsupported or guarded-out values use the
++    literal checked setup below. Validate private receipts too, since their
++    dataclass type alone does not prove the ratios are dyadic built-ins.
++    """
++    limit=_disk_arithmetic.MAX_BITS
++    if (type(limit) is not int or limit<1 or type(degree) is not int or
++            not 1<=degree<=16 or type(indices) is not range or
++            len(indices)!=degree+1 or type(powers) is not tuple or
++            len(powers)<degree+1 or type(parts) is not tuple or len(parts)!=4):
++        return None
++    if (_int is not _RATIO_SCALING_HELPERS[0] or
++            _disk_arithmetic._int is not _RATIO_SCALING_HELPERS[0] or
++            _mul is not _RATIO_SCALING_HELPERS[1] or
++            _disk_arithmetic._mul is not _RATIO_SCALING_HELPERS[1] or
++            _scale is not _RATIO_SCALING_HELPERS[2] or
++            lcm is not _RATIO_SCALING_HELPERS[3]):
++        return None
++    if any(type(column) is not tuple for column in parts):return None
++    size=len(parts[0])
++    if not 1<=size<=272 or any(len(column)!=size for column in parts):return None
++    if min(indices)<0 or max(indices)>=size:return None
++    power_bits=0
++    for power in powers[:degree+1]:
++        if type(power) is not int or power<=0:return None
++        power_bits=max(power_bits,power.bit_length())
++    real_num,real_den,imag_num,imag_den=parts
++    denominator=1;numerator_bits=0
++    for index in indices:
++        rn,rd,imn,imd=real_num[index],real_den[index],imag_num[index],imag_den[index]
++        if (type(rn) is not int or type(rd) is not int or
++                type(imn) is not int or type(imd) is not int):return None
++        if rd<=0 or imd<=0 or rd&(rd-1) or imd&(imd-1):return None
++        denominator=max(denominator,rd,imd)
++        numerator_bits=max(numerator_bits,rn.bit_length(),imn.bit_length())
++    denominator_bits=denominator.bit_length()
++    if numerator_bits+denominator_bits-1+power_bits>limit:return None
++    inputs=[((real_num[index]<<(denominator_bits-real_den[index].bit_length()))*powers[degree-k],
++             (imag_num[index]<<(denominator_bits-imag_den[index].bit_length()))*powers[degree-k])
++            for k,index in enumerate(indices)]
++    return inputs,denominator*powers[degree]
++
++
+ def _quotient_coefficients_ratios(coefficients,scale,c,q,prepared):
+     """Producer-owned scaling of already validated binary64 input ratios.
+ 
+-    Keep every original denominator _int and scalar _mul check. This input
+-    representation does not supply or certify the consumer's independent
+-    weights, scales, or prefix bounds.
++    Guarded dyadic scaling removes repeated LCM and checked multiplications;
++    the literal original setup remains the fallback. This representation
++    does not supply or certify the consumer's independent scales or bounds.
+     """
+     n=len(q)-1;d=coefficients._count-1;m=coefficients._dimension
+     real_num,real_den,imag_num,imag_den=coefficients._parts
+@@ -228,12 +281,19 @@ def _quotient_coefficients_ratios(coefficients,scale,c,q,prepared):
+     for i in range(m):
+         for j in range(m):
+             indices=range(i*m+j,coefficients._count*m*m,m*m)
+-            den=1
+-            for index in indices:den=_int(lcm(den,real_den[index],imag_den[index]))
+-            inputs=[_scale((_mul(real_num[index],den//real_den[index]),
+-                            _mul(imag_num[index],den//imag_den[index])),powers[d-k])
+-                    for k,index in enumerate(indices)]
+-            final_den=_mul(den,powers[d])
++            try:
++                scaled=_dyadic_scaled_inputs(coefficients._parts,indices,powers,d)
++            except MemoryError:
++                scaled=None
++            if scaled is None:
++                den=1
++                for index in indices:den=_int(lcm(den,real_den[index],imag_den[index]))
++                inputs=[_scale((_mul(real_num[index],den//real_den[index]),
++                                _mul(imag_num[index],den//imag_den[index])),powers[d-k])
++                        for k,index in enumerate(indices)]
++                final_den=_mul(den,powers[d])
++            else:
++                inputs,final_den=scaled
+             if columns is not None:
+                 input_bits=max(abs(x).bit_length() for entry in inputs for x in entry)
+                 room=_disk_arithmetic.MAX_BITS-input_bits-growth
+diff --git a/src/dexted_dsp/experimental/matrix_quotient_verify.py b/src/dexted_dsp/experimental/matrix_quotient_verify.py
+index d6f5f70..8a44e2f 100644
+--- a/src/dexted_dsp/experimental/matrix_quotient_verify.py
++++ b/src/dexted_dsp/experimental/matrix_quotient_verify.py
+@@ -18,6 +18,7 @@ from .matrix_tail_verify import _norm_valid
+ 
+ _SCHEMA='dexted-dsp/experimental/matrix-polynomial-quotient/v1'
+ _UNPREPARED=object()
++_RATIO_GCD=gcd
+ 
+ 
+ def _times(a,b):
+@@ -311,7 +312,7 @@ def _integer_reduce_vectors(inputs,m,count,columns,limit):
+     return tuple(out)
+ 
+ 
+-def _integer_ratio_vector(parts,indices):
++def _integer_ratio_vector_checked(parts,indices):
+     """Consumer-owned common scale, independent of producer input scaling."""
+     real_num,real_den,imag_num,imag_den=parts
+     limit=_exact.MAX_BITS
+@@ -337,6 +338,50 @@ def _integer_ratio_vector(parts,indices):
+     return denominator,tuple(entries),largest
+ 
+ 
++def _dyadic_ratio_vector(parts,indices):
++    """Independently compile a dyadic vector with a proved sufficient cap.
++
++    For positive powers of two the old denominator update is their maximum,
++    including its gcd/product estimate. With common denominator D and input
++    numerator bit bound N, every scaled numerator has at most N+bits(D)-1
++    bits. These two bounds prove the old checks before any shifts; a guard
++    miss delegates to the literal compiler, preserving cancellation and
++    tight-cap admission. This does not use producer metadata or arithmetic.
++    """
++    limit=_exact.MAX_BITS
++    if (type(limit) is not int or limit<1 or gcd is not _RATIO_GCD or
++            type(parts) is not tuple or len(parts)!=4 or
++            type(indices) is not range or not 1<=len(indices)<=17):return None
++    if any(type(column) is not tuple for column in parts):return None
++    size=len(parts[0])
++    if not 1<=size<=272 or any(len(column)!=size for column in parts):return None
++    if min(indices)<0 or max(indices)>=size:return None
++    real_num,real_den,imag_num,imag_den=parts
++    denominator=1;numerator_bits=0
++    for index in indices:
++        rn,rd,imn,imd=real_num[index],real_den[index],imag_num[index],imag_den[index]
++        if (type(rn) is not int or type(rd) is not int or
++                type(imn) is not int or type(imd) is not int):return None
++        if rd<=0 or imd<=0 or rd&(rd-1) or imd&(imd-1):return None
++        denominator=max(denominator,rd,imd)
++        numerator_bits=max(numerator_bits,rn.bit_length(),imn.bit_length())
++    denominator_bits=denominator.bit_length()
++    if denominator_bits>limit or numerator_bits+denominator_bits-1>limit:return None
++    entries=tuple((real_num[index]<<(denominator_bits-real_den[index].bit_length()),
++                   imag_num[index]<<(denominator_bits-imag_den[index].bit_length()))
++                  for index in indices)
++    largest=max(value.bit_length() for entry in entries for value in entry)
++    return denominator,entries,largest
++
++
++def _integer_ratio_vector(parts,indices):
++    try:
++        vector=_dyadic_ratio_vector(parts,indices)
++    except MemoryError:
++        vector=None
++    return _integer_ratio_vector_checked(parts,indices) if vector is None else vector
++
++
+ def _integer_reduce_ratios(coefficients,columns):
+     if columns is None:return None
+     m=coefficients._dimension;count=coefficients._count;limit=_exact.MAX_BITS
+diff --git a/tests/test_matrix_quotient_dyadic_scaling.py b/tests/test_matrix_quotient_dyadic_scaling.py
+new file mode 100644
+index 0000000..5146af5
+--- /dev/null
++++ b/tests/test_matrix_quotient_dyadic_scaling.py
+@@ -0,0 +1,246 @@
++"""Dyadic scale compilation preserves independent exact and refusal semantics."""
++import copy
++from fractions import Fraction as F
++import json
++import math
++import random
++import unittest
++from unittest.mock import patch
++
++from dexted_dsp.experimental import (
++    bound_quotient_matrix_polynomial, prepare_quotient_matrix,
++    prepare_quotient_verifier, verify_quotient_matrix_certificate,
++)
++from dexted_dsp.experimental import _matrix_exact as exact
++from dexted_dsp.experimental import matrix_disk as disk
++from dexted_dsp.experimental import matrix_quotient as producer
++from dexted_dsp.experimental import matrix_quotient_verify as consumer
++from dexted_dsp.experimental._matrix_exact import Q, ZERO, ONE
++
++
++def outcome(function, *args):
++    try:
++        return 'value', function(*args)
++    except (ArithmeticError, ValueError, TypeError, IndexError) as error:
++        return 'error', type(error), str(error)
++
++
++def parsed_pair(coefficients):
++    parsed, _ = exact.coefficient_input(coefficients)
++    raw, _ = exact._quotient_coefficient_input(coefficients)
++    if type(raw) is not exact._CoefficientRatios:
++        raise AssertionError('test requires an admitted raw snapshot')
++    return parsed, raw
++
++
++def plan(matrix, degree):
++    a, _ = exact.matrix_input(matrix)
++    center, _ = disk._disk(a)
++    scale, c, q = producer._characteristic(a, center)
++    weights = producer._quotient_weights(scale, c, q, degree)
++    rational_q = tuple(Q(F(re, scale**(len(q)-1-k)),
++                         F(im, scale**(len(q)-1-k)))
++                       for k, (re, im) in enumerate(q))
++    return center, scale, c, q, weights, rational_q
++
++
++class DyadicScalingTests(unittest.TestCase):
++    def test_producer_matches_fraction_input_and_independent_binomial_reduction(self):
++        rng = random.Random(2026113026)
++        for n in (1, 2, 3, 4):
++            matrix = [[complex(rng.randint(-3, 3)/8, rng.randint(-3, 3)/8)
++                       for _ in range(n)] for _ in range(n)]
++            for m, degree in ((1, 1), (2, 8), (3, 4), (4, 16)):
++                coefficients = [[[complex(rng.randint(-8, 8)/16,
++                                           rng.randint(-8, 8)/32)
++                                  for _ in range(m)] for _ in range(m)]
++                                for _ in range(degree+1)]
++                parsed, raw = parsed_pair(coefficients)
++                center, scale, c, q, prepared, rational_q = plan(matrix, degree)
++                expected = producer._quotient_coefficients(parsed, center, scale, c, q, prepared)
++                independent = consumer._fraction_reduce(
++                    parsed, consumer._binomial_weights_fraction(center, rational_q, degree))
++                self.assertEqual(expected, independent)
++                self.assertEqual(producer._quotient_coefficients(
++                    raw, center, scale, c, q, prepared), expected)
++                # An admitted vector must actually exercise the new producer route.
++                self.assertIsNotNone(producer._dyadic_scaled_inputs(
++                    raw._parts, range(0, (degree+1)*m*m, m*m), prepared[0], degree))
++
++    def test_consumer_vectors_match_original_fraction_compiler_at_cap_edges(self):
++        rng = random.Random(2026113027)
++        cases = [
++            [[[complex(0., -0.)]], [[complex(-0., 0.)]]],
++            [[[math.ldexp(1., -1074)]], [[float.fromhex('0x1.fffffffffffffp+1023')]]],
++            [[[complex(math.ldexp(1., -1022), math.ldexp(1., -1074))]], [[-0.5j]]],
++        ]
++        for degree in (1, 4, 16):
++            cases.append([[[complex(rng.randint(-100, 100)/128,
++                                    rng.randint(-100, 100)/1024)]]
++                          for _ in range(degree+1)])
++        for coefficients in cases:
++            parsed, raw = parsed_pair(coefficients)
++            values = tuple(matrix[0][0] for matrix in parsed)
++            indices = range(len(values))
++            for cap in (0, 1, 2, 4, 8, 10, 11, 12, 64, 1024, 1074, 1075,
++                        2097, 2098, 2099, 32768):
++                with patch.object(exact, 'MAX_BITS', cap):
++                    self.assertEqual(consumer._integer_ratio_vector(raw._parts, indices),
++                                     consumer._integer_vector(values), (cap, coefficients))
++
++    def test_producer_caps_preserve_literal_result_and_first_refusal(self):
++        coefficients = [[[.5, -.25j], [0., .125]], [[-.25, .5j], [.125, 0.]],
++                        [[.75, .125], [.25j, -.5]]]
++        parsed, raw = parsed_pair(coefficients)
++        # Dimension three deliberately gives a non-dyadic center denominator.
++        center, scale, c, q, prepared, _ = plan([[.5, .125, 0.], [0., .75, .25],
++                                               [0., 0., .125]], 2)
++        self.assertEqual(scale % 3, 0)
++        for module in (disk, exact):
++            for cap in (0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 24, 32,
++                        48, 64, 128, 32768):
++                with patch.object(module, 'MAX_BITS', cap):
++                    self.assertEqual(outcome(producer._quotient_coefficients,
++                                             raw, center, scale, c, q, prepared),
++                                     outcome(producer._quotient_coefficients,
++                                             parsed, center, scale, c, q, prepared),
++                                     (module.__name__, cap))
++
++    def test_forged_and_nondyadic_parts_decline_without_reinterpreting_them(self):
++        _, raw = parsed_pair([[[.5]], [[.25j]]])
++        class Integer(int):
++            pass
++        invalid = [
++            tuple(list(column) for column in raw._parts),
++            ((1, 1), (3, 5), (0, 0), (1, 1)),
++            ((True, 1), (1, 1), (0, 0), (1, 1)),
++            ((Integer(1), 1), (1, 1), (0, 0), (1, 1)),
++            ((1, 1), (0, 1), (0, 0), (1, 1)),
++            ((1, 1), (-2, 1), (0, 0), (1, 1)),
++            ((1,), (1, 1), (0, 0), (1, 1)),
++        ]
++        for parts in invalid:
++            self.assertIsNone(producer._dyadic_scaled_inputs(parts, range(2), (1, 3), 1))
++            self.assertIsNone(consumer._dyadic_ratio_vector(parts, range(2)))
++            self.assertEqual(outcome(consumer._integer_ratio_vector, parts, range(2)),
++                             outcome(consumer._integer_ratio_vector_checked, parts, range(2)))
++        for indices in ((), iter(range(2)), range(-1, 1), range(1, 3)):
++            self.assertIsNone(producer._dyadic_scaled_inputs(raw._parts, indices, (1, 3), 1))
++            self.assertIsNone(consumer._dyadic_ratio_vector(raw._parts, indices))
++        forged = exact._CoefficientRatios(2, 1, invalid[1], F, Q, F.__new__)
++        with self.assertRaises(ValueError):
++            bound_quotient_matrix_polynomial([[.5]], forged)
++
++    def test_non_normalized_dyadic_private_values_remain_exact(self):
++        # The helper must validate the algebra, rather than assume parser provenance.
++        parts = ((12, -20, 0), (8, 32, 2), (2, 0, -4), (16, 64, 8))
++        values = tuple(Q(F(rn, rd), F(imn, imd))
++                       for rn, rd, imn, imd in zip(*parts))
++        for cap in range(1, 15):
++            with patch.object(exact, 'MAX_BITS', cap):
++                # The old raw compiler preserves raw denominators, unlike the
++                # Fraction compiler which first normalizes this forged input.
++                self.assertEqual(consumer._integer_ratio_vector(parts, range(3)),
++                                 consumer._integer_ratio_vector_checked(parts, range(3)))
++        vector = consumer._integer_ratio_vector(parts, range(3))
++        self.assertEqual(tuple(Q(F(re, vector[0]), F(im, vector[0]))
++                               for re, im in vector[1]), values)
++
++    def test_instrumented_scaling_helpers_keep_original_call_order(self):
++        coefficients = [[[.5, -.25j], [0., .125]], [[-.25, .5j], [.125, 0.]]]
++        parsed, raw = parsed_pair(coefficients)
++        center, scale, c, q, prepared, _ = plan([[.5, .125], [0., .75]], 1)
++        for module, name in ((producer, '_int'), (producer, '_mul'),
++                             (producer, '_scale'), (producer, 'lcm'),
++                             (disk, '_int'), (disk, '_mul')):
++            original = getattr(module, name)
++            with patch.object(module, name, wraps=original) as instrument:
++                self.assertIsNone(producer._dyadic_scaled_inputs(raw._parts, range(0, 8, 4),
++                                                                  prepared[0], 1))
++                expected = producer._quotient_coefficients(parsed, center, scale, c, q, prepared)
++                calls = instrument.call_args_list[:]
++                instrument.reset_mock()
++                self.assertEqual(producer._quotient_coefficients(raw, center, scale, c, q, prepared),
++                                 expected)
++                self.assertEqual(instrument.call_args_list, calls, (module.__name__, name))
++        with patch.object(consumer, 'gcd', wraps=consumer.gcd) as instrument:
++            self.assertIsNone(consumer._dyadic_ratio_vector(raw._parts, range(0, 8, 4)))
++            expected = consumer._integer_ratio_vector_checked(raw._parts, range(0, 8, 4))
++            calls = instrument.call_args_list[:]
++            instrument.reset_mock()
++            self.assertEqual(consumer._integer_ratio_vector(raw._parts, range(0, 8, 4)), expected)
++            self.assertEqual(instrument.call_args_list, calls)
++
++    def test_optional_allocation_failures_fall_back_but_mandatory_errors_do_not(self):
++        matrix, coefficients = [[.5, .125], [0., .75]], [
++            [[.5, -.25j], [0., .125]], [[-.25, .5j], [.125, 0.]]]
++        expected = bound_quotient_matrix_polynomial(matrix, coefficients)
++        with patch.object(producer, '_dyadic_scaled_inputs', side_effect=MemoryError):
++            self.assertEqual(bound_quotient_matrix_polynomial(matrix, coefficients), expected)
++        with patch.object(consumer, '_dyadic_ratio_vector', side_effect=MemoryError):
++            self.assertTrue(verify_quotient_matrix_certificate(expected, matrix, coefficients))
++        context = prepare_quotient_matrix(matrix, 1)
++        with patch.object(producer, '_mul', side_effect=exact.MatrixBudgetError('mandatory refusal')):
++            result = context.bound(coefficients)
++            self.assertEqual(result['status'], 'unknown')
++
++    def test_report_hook_cap_changes_and_owned_snapshot_match_checked_scaling(self):
++        matrix = [[.5, .125], [0., .75]]
++        coefficients = [[[.5, -.25j], [0., .125]], [[-.25, .5j], [.125, 0.]]]
++        context = prepare_quotient_matrix(matrix, 1)
++        report = producer._report
++        for cap in (0, 1, 4, 8, 16, 64, 32768):
++            outputs = []
++            for optimized in (False, True):
++                owned = copy.deepcopy(coefficients)
++                def hook(binding, bb):
++                    owned[0][0][0] = 999.0
++                    disk.MAX_BITS = cap
++                    exact.MAX_BITS = cap
++                    return report(binding, bb)
++                with patch.object(disk, 'MAX_BITS', 32768), patch.object(exact, 'MAX_BITS', 32768):
++                    with patch.object(producer, '_report', side_effect=hook):
++                        if optimized:
++                            outputs.append(outcome(context.bound, owned))
++                        else:
++                            with patch.object(producer, '_dyadic_scaled_inputs', return_value=None):
++                                outputs.append(outcome(context.bound, owned))
++            self.assertEqual(outputs[0], outputs[1], cap)
++
++    def test_late_output_hook_preserves_dynamic_cap_and_error_order(self):
++        parsed, raw = parsed_pair([[[.5, -.25j], [0., .125]], [[-.25, .5j], [.125, 0.]]])
++        center, scale, c, q, prepared, _ = plan([[.5, .125], [0., .75]], 1)
++        original_q = producer.Q
++        for cap in (1, 5, 16):
++            outputs = []
++            for coefficients in (parsed, raw):
++                calls = []
++                def hook(real=F(0), imag=F(0)):
++                    value = original_q(real, imag)
++                    calls.append((real, imag))
++                    disk.MAX_BITS = cap
++                    return value
++                with patch.object(disk, 'MAX_BITS', 32768), patch.object(producer, 'Q', side_effect=hook):
++                    outputs.append((outcome(producer._quotient_coefficients,
++                                            coefficients, center, scale, c, q, prepared), calls))
++            self.assertEqual(outputs[0], outputs[1], cap)
++
++    def test_public_proof_bytes_prepared_roundtrip_and_signed_zero_binding(self):
++        matrix = [[.5, .125j], [-.125j, .75]]
++        coefficients = [[[complex(-0., 0.), .125j], [0., .25]],
++                        [[.5, complex(0., -0.)], [-.125j, -.25]]]
++        with patch.object(producer, '_dyadic_scaled_inputs', return_value=None):
++            expected = bound_quotient_matrix_polynomial(matrix, coefficients)
++        actual = bound_quotient_matrix_polynomial(matrix, coefficients)
++        self.assertEqual(json.dumps(actual, sort_keys=True), json.dumps(expected, sort_keys=True))
++        self.assertEqual(actual, prepare_quotient_matrix(matrix, 1).bound(coefficients))
++        self.assertTrue(verify_quotient_matrix_certificate(actual, matrix, coefficients))
++        verifier = prepare_quotient_verifier(matrix, actual, 1)
++        self.assertTrue(verifier.verify(actual, coefficients))
++        altered = copy.deepcopy(coefficients)
++        altered[0][0][0] = 0j
++        self.assertFalse(verifier.verify(actual, altered))
++
++
++if __name__ == '__main__':
++    unittest.main()
