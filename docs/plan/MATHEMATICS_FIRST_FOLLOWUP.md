@@ -63,7 +63,8 @@ qualification score remains unassigned. No gate is removed.
 | ID | State | Evidence |
 |---|---|---|
 | F01 | EXECUTED (internal pilot) | [Raw 47-case CI measurements](../../validation/factorized_checker/20261129-a0e0e9b.json); 15 factorized cases all faster, median case p50 speedup 1.4106x |
-| F02–F07 | PLANNED | Starting source and above criteria |
+| F02 | IMPLEMENTED, measurement pending | Caller-owned independent prepared factor verifier; narrow factorized-only API and same-proof threshold pilot |
+| F03–F07 | PLANNED | Starting source and above criteria |
 
 F01 targets the factorized proof path, not general Bernstein/Sturm or native timing. F03 remains a research track, separate from
 product correctness. An externally qualified 9.5 score requires evidence beyond

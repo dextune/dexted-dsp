@@ -7,6 +7,7 @@ This is implementation diversity inside the project, not an external audit.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 from fractions import Fraction as F
 from hashlib import sha256
 import json
@@ -131,16 +132,21 @@ def _quadratic_extreme(p, budget, *, upper):
     return extreme
 
 
-def _factorized_bound(rows, gamma, budget):
+def _factorized_upper(rows, budget):
     upper = F(1)
     for row in rows:
         b0, b1, b2, a1, a2 = [budget.check(F(value)) for value in row.coefficients]
         n_hi = _quadratic_extreme(_square(b0, b1, b2, budget), budget, upper=True)
         d_lo = _quadratic_extreme(_square(F(1), a1, a2, budget), budget, upper=False)
         if d_lo <= 0:
-            return False
+            return None
         upper = budget.multiply(upper, budget.divide(n_hi, d_lo))
-    return upper < budget.multiply(F(gamma), F(gamma))
+    return upper
+
+
+def _factorized_bound(rows, gamma, budget):
+    upper = _factorized_upper(rows, budget)
+    return upper is not None and upper < budget.multiply(F(gamma), F(gamma))
 
 
 def _sign(x):
@@ -294,6 +300,30 @@ def _sturm(p, budget):
             'roots_open_interval': vm-vp, 'sign_at_zero': _sign(p[0])}
 
 
+def _claim_metadata_matches(report, sections_hex, digest, gamma, precision):
+    fields = {'schema', 'method', 'status', 'certified', 'strict', 'denominator_stable',
+              'precision', 'max_gain_hex', 'sections_hex', 'input_digest', 'degree',
+              'proof', 'resources', 'reason', 'scope'}
+    if type(report) is not dict or set(report) != fields:
+        return False
+    if (report['schema'] != 'dexted-dsp/cascade/v2' or report['method'] != 'prepared-integer-hybrid'
+            or report['strict'] is not True or report['precision'] != precision
+            or report['sections_hex'] != sections_hex
+            or report['max_gain_hex'] != gamma.hex() or report['input_digest'] != digest
+            or report['scope'] != 'fixed real LTI cascade; all section denominators stable; no runtime-roundoff guarantee'
+            or report['status'] not in ('certified', 'condition_failed', 'denominator_not_schur')
+            or report['certified'] is not (report['status'] == 'certified')
+            or type(report['reason']) is not str or len(report['reason']) > 256):
+        return False
+    resources = report['resources']
+    limits = {'bernstein_nodes': 100_000, 'bernstein_max_depth': 128,
+              'sturm_steps': 1_000_000, 'peak_integer_bits': 262_144}
+    if (type(resources) is not dict or set(resources) != set(limits)
+            or any(type(resources[key]) is not int or not 0 <= resources[key] <= cap for key, cap in limits.items())):
+        return False
+    return type(report['proof']) is dict
+
+
 def _verify(report, expected_sections, max_gain, precision, max_integer_bits,
             max_sturm_steps, max_nodes):
     rows = bounded_take(expected_sections, 32, 'SOS sections')
@@ -310,33 +340,14 @@ def _verify(report, expected_sections, max_gain, precision, max_integer_bits,
     # Construction and cover checking have a checker-owned work budget.
     budget = _Budget(max_integer_bits, 1_000_000)
     sturm_budget = _Budget(max_integer_bits, max_sturm_steps)
-    fields = {'schema', 'method', 'status', 'certified', 'strict', 'denominator_stable',
-              'precision', 'max_gain_hex', 'sections_hex', 'input_digest', 'degree',
-              'proof', 'resources', 'reason', 'scope'}
-    if type(report) is not dict or set(report) != fields:
-        return False
     gamma = positive_gamma(max_gain)
-    original = {'precision': precision, 'sections_hex': [row.hex_coefficients() for row in rows],
+    sections_hex = [row.hex_coefficients() for row in rows]
+    original = {'precision': precision, 'sections_hex': sections_hex,
                 'model': 'fixed-real-lti-sos'}
     digest = sha256(json.dumps(original, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    if (report['schema'] != 'dexted-dsp/cascade/v2' or report['method'] != 'prepared-integer-hybrid'
-            or report['strict'] is not True or report['precision'] != precision
-            or report['sections_hex'] != original['sections_hex']
-            or report['max_gain_hex'] != gamma.hex() or report['input_digest'] != digest
-            or report['scope'] != 'fixed real LTI cascade; all section denominators stable; no runtime-roundoff guarantee'
-            or report['status'] not in ('certified', 'condition_failed', 'denominator_not_schur')
-            or report['certified'] is not (report['status'] == 'certified')
-            or type(report['reason']) is not str or len(report['reason']) > 256):
-        return False
-    resources = report['resources']
-    limits = {'bernstein_nodes': 100_000, 'bernstein_max_depth': 128,
-              'sturm_steps': 1_000_000, 'peak_integer_bits': 262_144}
-    if (type(resources) is not dict or set(resources) != set(limits)
-            or any(type(resources[key]) is not int or not 0 <= resources[key] <= cap for key, cap in limits.items())):
+    if not _claim_metadata_matches(report, sections_hex, digest, gamma, precision):
         return False
     proof = report['proof']
-    if type(proof) is not dict:
-        return False
     # Original denominators are checked even when their factors cancel.
     jury = []
     for row in rows:
@@ -416,3 +427,77 @@ def verify_hybrid_rejection(report, expected_sections, max_gain=1.0, *, precisio
                             max_integer_bits, max_sturm_steps, max_nodes))
     except (TypeError, ValueError, KeyError, OverflowError, ArithmeticError, MemoryError):
         return False
+
+@dataclass(frozen=True, slots=True, init=False)
+class PreparedFactorVerifier:
+    """Caller-owned reusable independent checker for v2 factorized PASS only.
+
+    Construction validates a bounded immutable coefficient snapshot, original
+    Jury stability and the exact rational factor upper bound. No producer
+    proof or prepared producer state is trusted. Arithmetic exhaustion raises
+    ArithmeticError at preparation; a failed verify never approves. This is
+    an in-process value, not an untrusted serialized cache or sandbox.
+    """
+
+    precision: str
+    max_integer_bits: int
+    _sections_hex: tuple[tuple[str, ...], ...]
+    _input_digest: str
+    _upper: F
+    _remaining_steps: int
+
+    def __init__(self, expected_sections, *, precision='float64', max_integer_bits=262_144):
+        if type(precision) is not str or precision not in ('float32', 'float64'):
+            raise ValueError('unsupported precision')
+        original = bounded_take(expected_sections, 32, 'SOS sections')
+        if not original or any(type(row) is not Biquad for row in original):
+            raise ValueError('one to 32 Biquad values required')
+        # Reconstruct base values before computing identity or arithmetic.
+        rows = tuple(Biquad.from_coefficients(row.coefficients) for row in original)
+        sections_hex = [row.hex_coefficients() for row in rows]
+        if precision == 'float32' and any(
+                Biquad.from_coefficients(row.coefficients, precision='float32').hex_coefficients()
+                != hex_row for row, hex_row in zip(rows, sections_hex)):
+            raise ValueError('float32 coefficient representation mismatch')
+        for row in rows:
+            a1, a2 = F(row.a[1]), F(row.a[2])
+            if min(1-abs(a2), 1+a1+a2, 1-a1+a2) <= 0:
+                raise ValueError('original denominator not Schur stable')
+        budget = _Budget(max_integer_bits, 1_000_000)
+        upper = _factorized_upper(rows, budget)
+        if upper is None:
+            raise ArithmeticError('no positive denominator lower bound')
+        identity = {'precision': precision, 'sections_hex': sections_hex,
+                    'model': 'fixed-real-lti-sos'}
+        digest = sha256(json.dumps(identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        object.__setattr__(self, 'precision', precision)
+        object.__setattr__(self, 'max_integer_bits', max_integer_bits)
+        object.__setattr__(self, '_sections_hex', tuple(tuple(row) for row in sections_hex))
+        object.__setattr__(self, '_input_digest', digest)
+        object.__setattr__(self, '_upper', upper)
+        object.__setattr__(self, '_remaining_steps', budget.remaining)
+
+    def verify(self, report, max_gain=1.0):
+        """Verify one factorized certificate against this snapshot and caller gamma."""
+        try:
+            if type(report) is not dict or report.get('status') != 'certified':
+                return False
+            gamma = positive_gamma(max_gain)
+            if not _claim_metadata_matches(report, [list(row) for row in self._sections_hex],
+                                           self._input_digest, gamma, self.precision):
+                return False
+            if (report['denominator_stable'] is not True or report['degree'] is not None
+                    or not _same(report['proof'], {'kind': 'factorized'})):
+                return False
+            # Debit the exact work already performed at preparation from each
+            # hypothetical unprepared call's budget. No caller cap is relaxed.
+            budget = _Budget(self.max_integer_bits, self._remaining_steps)
+            return self._upper < budget.multiply(F(gamma), F(gamma))
+        except (TypeError, ValueError, KeyError, OverflowError, ArithmeticError, MemoryError):
+            return False
+
+
+def prepare_factor_verifier(expected_sections, *, precision='float64', max_integer_bits=262_144):
+    """Prepare an independent reusable checker, not a certificate producer."""
+    return PreparedFactorVerifier(expected_sections, precision=precision,
+                                  max_integer_bits=max_integer_bits)

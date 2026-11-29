@@ -10,7 +10,8 @@ from .gate import CheckResult, check_sos, check_biquad, check_hybrid_sos
 from .envelope import parse_certificate_json, verify_serialized_certificate
 from .prepared import PreparedCascade, prepare_cascade
 from .hybrid import certify_hybrid_cascade
-from .verify_hybrid import verify_hybrid_cascade, verify_hybrid_rejection
+from .verify_hybrid import (verify_hybrid_cascade, verify_hybrid_rejection,
+                            PreparedFactorVerifier, prepare_factor_verifier)
 from .request import FilterRequest, parse_filter_request
 from .worker import WorkerLimits, IsolatedResult, run_isolated
 from .artifact import (ArtifactPolicy, ArtifactResult, PublicationResult,
@@ -26,6 +27,7 @@ __all__ = ['Biquad','BiquadCertificate','certify','from_sos','certify_cascade','
            'parse_certificate_json','verify_serialized_certificate',
            'PreparedCascade','prepare_cascade','certify_hybrid_cascade',
            'verify_hybrid_cascade','verify_hybrid_rejection',
+           'PreparedFactorVerifier','prepare_factor_verifier',
            'FilterRequest','parse_filter_request','WorkerLimits','IsolatedResult','run_isolated',
            'ArtifactPolicy','ArtifactResult','PublicationResult',
            'decode_coefficient_artifact','approve_artifact','approve_artifact_file',

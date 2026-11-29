@@ -275,3 +275,36 @@ reported arithmetic counts are diagnostics, not a formal time/RSS guarantee.
 Still open: externally reviewed proof obligations; adaptive factor intervals;
 subresultant performance comparison; root isolation certificates; native
 producer/checker parity; licensed field corpus; independent host reproduction.
+
+## F02: independent reusable factor proof verification
+
+The optional `prepare_factor_verifier` factory owns a bounded coefficient
+snapshot and computes the rational whole-interval factor bound independently
+of the producer. For an unchanged snapshot, gamma is not needed to compute
+that bound. Every call to `verify(report, gamma)` checks the original schema,
+scope, strict flag, precision, signed-zero-preserving coefficient hex,
+digest, threshold, resource metadata, stable flag, status and the exact
+factorized witness shape. It compares the cached rational upper bound with
+the freshly checked exact square of caller gamma. The original Jury stability
+check is completed during preparation; it is valid for every threshold for
+this immutable snapshot. The preparation's consumed arithmetic steps are
+debited before each threshold check, preserving the unprepared checker
+work cap. The bit cap is also unchanged.
+
+This object accepts only factorized PASS witnesses; use the general
+independent verifier for other proof kinds. It is a trusted in-process
+caller-owned context, not an externally supplied certificate, a global cache
+or a hard RSS/wall-clock boundary. Construction can raise ValueError for
+invalid inputs or unstable sections, and ArithmeticError on exact resource
+exhaustion; `verify` fails closed. The coefficient snapshot must be replaced
+when any deployed coefficient changes. No producer state is consumed.
+
+```python
+from dexted_dsp import Biquad, prepare_factor_verifier, certify_hybrid_cascade
+
+rows = [Biquad.from_coefficients([.5, 0., 0., 0., 0.])]*8
+checker = prepare_factor_verifier(rows)
+for gamma in (1., 1.25):
+    proof = certify_hybrid_cascade(rows, gamma)
+    assert checker.verify(proof, gamma)
+```
