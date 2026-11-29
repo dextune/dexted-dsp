@@ -130,3 +130,46 @@ witnesses and digests, wrong schema/precision, proof-cap bypass attempts,
 missing/malformed second receipts, crashes, timeout cleanup and quota
 installation failure. Valid legacy/hybrid requests are rechecked and
 post-fault recovery is tested.
+
+## F06b optional Linux cgroup-v2 charged-memory policy
+
+`run_isolated(..., cgroup_policy=CgroupMemoryPolicy(parent, max_memory_bytes))`
+can additionally place both disposable workers into one fresh caller-delegated
+Linux cgroup-v2 leaf. The parent path is an explicit non-root cgroup-v2
+directory whose memory and pids controllers are already delegated.
+The library never changes ancestor controls or silently enables them.
+It installs and reads back `memory.max`, `memory.swap.max=0`,
+`memory.oom.group=1` and `pids.max`, and requires memory.peak/events and
+cgroup.kill. A tiny isolated Python launcher joins the leaf before loading
+the package or untrusted request, then execs the normal worker. The second
+proof checker joins the same leaf. A fresh leaf is used per request; the
+caller process is outside the charge boundary.
+
+Before returning approval, the supervisor kills any residual group processes,
+checks the policy and memory/pids event receipts, and removes the leaf.
+A residual process or policy change blocks approval even if cleanup succeeds.
+OOM/pids-limit events or peak charge above the requested cap block approval.
+A missing kernel interface, delegation failure or unavailable OS returns
+unsupported; there is no unlimited fallback. The same request deadline covers
+creation, both worker stages and cleanup. The cleanup time is an operational
+target rather than a real-time guarantee. The optional typed
+`cgroup_receipt` reports the charged-memory peak and counters; the old
+result schema omits this field when the policy is unused.
+
+```python
+from dexted_dsp import CgroupMemoryPolicy, WorkerLimits, run_isolated
+policy = CgroupMemoryPolicy("/sys/fs/cgroup/my-delegated-dsp", 256 * 1024**2)
+result = run_isolated(b'{"type":"biquad","coefficients":[0.25,0,0,-0.5,0]}',
+                      WorkerLimits(address_space_bytes=None), cgroup_policy=policy)
+assert result.verified  # on an authorized, configured Linux host only
+```
+
+Important scope: memory.max is a kernel cgroup *charged-memory* limit,
+which includes more than process RSS and may transiently overshoot.
+Charges before launcher migration and the outside parent are not included.
+It is not an exact per-process or aggregate RSS limit. The existing
+max_rss_bytes strict request remains unsupported and never aliases this
+policy. The cgroup is not a sandbox against malicious same-UID code or a
+privileged actor that can move processes/change controller settings.
+The explicit delegation and launcher requirements must be checked on each
+supported host. Actual long-duration tests and external review remain open.

@@ -7,7 +7,7 @@ fails closed. This is a resource supervisor, not a filesystem/network sandbox.
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 import json
 import math
@@ -22,6 +22,7 @@ import time
 from .envelope import MAX_INPUT_BYTES, MAX_PROOF_BYTES, parse_json_object, read_bounded_file
 from .gate import CheckResult, check_biquad, check_sos
 from .request import parse_filter_request
+from .worker_cgroup import CgroupMemoryPolicy, CgroupReceipt, _CgroupSession
 
 _SCHEMA = 'dexted-dsp/isolated-result/v1'
 
@@ -76,6 +77,7 @@ class IsolatedResult:
     worker_pid: int | None
     memory_enforcement: str
     address_space_bytes: int | None
+    cgroup_receipt: CgroupReceipt | None = None
 
     @property
     def verified(self) -> bool:
@@ -101,6 +103,8 @@ class IsolatedResult:
 
     def as_dict(self) -> dict:
         result = asdict(self)
+        if self.cgroup_receipt is None:
+            result.pop('cgroup_receipt')
         result.update(schema=_SCHEMA, verified=self.verified,
                       math_status=self.math_status, proof_status=self.proof_status,
                       deployment_allowed=False)
@@ -164,7 +168,7 @@ def _verification_command(request_path: Path, proof_path: Path, receipt_path: Pa
 
 
 def _recheck_pass(payload: bytes, decision: CheckResult, limits: WorkerLimits,
-                  deadline: float) -> tuple[str, str]:
+                  deadline: float, group=None) -> tuple[str, str]:
     """Fresh process, independent proof check, original bytes and shared deadline.
 
     The producer's claimed proof status is not an approval receipt. This is
@@ -187,8 +191,11 @@ def _recheck_pass(payload: bytes, decision: CheckResult, limits: WorkerLimits,
             policy_path.write_bytes(policy)
             if time.monotonic() >= deadline:
                 return 'timeout', 'whole-request deadline exhausted before second verifier'
+            command = _verification_command(request_path, proof_path, receipt_path, policy_path)
+            if group is not None:
+                command = group.wrap(command)
             process = subprocess.Popen(
-                _verification_command(request_path, proof_path, receipt_path, policy_path),
+                command,
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 close_fds=True, start_new_session=(os.name == 'posix'))
             try:
@@ -227,7 +234,8 @@ def _recheck_pass(payload: bytes, decision: CheckResult, limits: WorkerLimits,
             _stop(process)
 
 
-def run_isolated(payload: bytes, limits: WorkerLimits | None = None) -> IsolatedResult:
+def _run_isolated(payload: bytes, limits: WorkerLimits | None = None, *,
+                  start_time=None, group=None) -> IsolatedResult:
     """Run one JSON filter request in a disposable, supervised child.
 
     No arbitrary Python objects, iterators, or callables cross this boundary.
@@ -243,7 +251,7 @@ def run_isolated(payload: bytes, limits: WorkerLimits | None = None) -> Isolated
         limits = WorkerLimits()
     if type(limits) is not WorkerLimits:
         raise TypeError('limits must be a WorkerLimits instance')
-    start = time.monotonic()
+    start = time.monotonic() if start_time is None else start_time
     deadline = start + limits.wall_seconds
     # Do not hash an arbitrarily large byte object before the O(1) length cap.
     digest = ''
@@ -270,7 +278,10 @@ def run_isolated(payload: bytes, limits: WorkerLimits | None = None) -> Isolated
             policy_path.write_text(json.dumps(asdict(limits)), encoding='utf-8')
             if time.monotonic() >= deadline:
                 return finish('timeout', 'deadline exhausted during request preparation')
-            process = subprocess.Popen(_command(request_path, response_path, policy_path),
+            command = _command(request_path, response_path, policy_path)
+            if group is not None:
+                command = group.wrap(command)
+            process = subprocess.Popen(command,
                                        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                        stderr=subprocess.DEVNULL, close_fds=True,
                                        start_new_session=(os.name == 'posix'))
@@ -324,7 +335,7 @@ def run_isolated(payload: bytes, limits: WorkerLimits | None = None) -> Isolated
             if time.monotonic() >= deadline:
                 return finish('timeout', 'deadline exhausted while reading worker result')
             if decision is not None and decision.verified:
-                checked_status, checked_reason = _recheck_pass(payload, decision, limits, deadline)
+                checked_status, checked_reason = _recheck_pass(payload, decision, limits, deadline, group)
                 if checked_status != 'completed':
                     return finish(checked_status, checked_reason)
             if time.monotonic() >= deadline:
@@ -335,6 +346,64 @@ def run_isolated(payload: bytes, limits: WorkerLimits | None = None) -> Isolated
     finally:
         if process is not None and process.poll() is None:
             _stop(process)
+
+
+def run_isolated(payload: bytes, limits: WorkerLimits | None = None, *,
+                 cgroup_policy: CgroupMemoryPolicy | None = None) -> IsolatedResult:
+    """Run the bounded byte-request worker, optionally in a dedicated cgroup.
+
+    The optional Linux policy caps cgroup-v2 charged memory and process
+    count for both children, not the caller's RSS. No silent fallback.
+    The default call and result serialization remain backwards compatible.
+    """
+    if cgroup_policy is None:
+        return _run_isolated(payload, limits)
+    if type(payload) is not bytes:
+        raise TypeError('isolated requests must be bytes')
+    if type(cgroup_policy) is not CgroupMemoryPolicy:
+        raise TypeError('cgroup_policy must be a CgroupMemoryPolicy')
+    limits = WorkerLimits() if limits is None else limits
+    if type(limits) is not WorkerLimits:
+        raise TypeError('limits must be a WorkerLimits instance')
+    start = time.monotonic()
+    if len(payload) > limits.max_input_bytes or _unsupported_reason(limits):
+        return _run_isolated(payload, limits, start_time=start)
+    digest = hashlib.sha256(payload).hexdigest()
+
+    def failure(status, reason):
+        return IsolatedResult(status, reason, digest, None, time.monotonic()-start,
+                              None, None, 'none', None)
+
+    try:
+        group = _CgroupSession(cgroup_policy)
+    except (OSError, ValueError, KeyError, MemoryError):
+        return failure('unsupported', 'requested cgroup-v2 memory policy could not be installed')
+    try:
+        result = _run_isolated(payload, limits, start_time=start, group=group)
+        try:
+            receipt = group.finish()
+        except (OSError, ValueError, KeyError, MemoryError):
+            return failure('internal_error', 'cgroup policy receipt or cleanup failed')
+        elapsed = time.monotonic()-start
+        result = replace(result, elapsed_seconds=elapsed, cgroup_receipt=receipt)
+        if not receipt.policy_intact or receipt.residual_processes:
+            return replace(result, execution_status='internal_error', decision=None,
+                           reason='cgroup policy changed or residual processes required cleanup')
+        if (receipt.oom_events or receipt.oom_kills or receipt.pids_limit_events
+                or receipt.memory_peak_bytes > receipt.memory_limit_bytes):
+            return replace(result, execution_status='resource_limited', decision=None,
+                           reason='cgroup resource limit was exceeded')
+        if elapsed >= limits.wall_seconds and result.execution_status == 'completed':
+            return replace(result, execution_status='timeout', decision=None,
+                           reason='deadline exhausted during cgroup cleanup')
+        return result
+    finally:
+        if not group.closed:
+            try:
+                group.close()
+            except (OSError, ValueError, KeyError):
+                # No successful result is returned when finish/cleanup failed.
+                pass
 
 
 def _install_address_limit(limits: WorkerLimits) -> str:

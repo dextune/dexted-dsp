@@ -14,6 +14,7 @@ from .verify_hybrid import (verify_hybrid_cascade, verify_hybrid_rejection,
                             PreparedFactorVerifier, prepare_factor_verifier)
 from .request import FilterRequest, parse_filter_request
 from .worker import WorkerLimits, IsolatedResult, run_isolated
+from .worker_cgroup import CgroupMemoryPolicy, CgroupReceipt
 from .artifact import (ArtifactPolicy, ArtifactResult, PublicationResult,
                        decode_coefficient_artifact, approve_artifact,
                        approve_artifact_file, verify_artifact_bundle,
@@ -29,6 +30,7 @@ __all__ = ['Biquad','BiquadCertificate','certify','from_sos','certify_cascade','
            'verify_hybrid_cascade','verify_hybrid_rejection',
            'PreparedFactorVerifier','prepare_factor_verifier',
            'FilterRequest','parse_filter_request','WorkerLimits','IsolatedResult','run_isolated',
+           'CgroupMemoryPolicy','CgroupReceipt',
            'ArtifactPolicy','ArtifactResult','PublicationResult',
            'decode_coefficient_artifact','approve_artifact','approve_artifact_file',
            'verify_artifact_bundle','read_artifact_bundle','publish_artifact_bundle']

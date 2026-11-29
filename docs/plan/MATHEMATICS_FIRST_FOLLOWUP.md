@@ -498,3 +498,16 @@ This is synthetic coverage, not a population failure-rate estimate;
 larger mixed cases use an analytically unity all-pass extension of a
 small exact core. It does not replace general high-degree independent
 oracle coverage, sanitizer campaigns or external mathematical review.
+
+## F06b charged-memory preflight
+
+Add an opt-in Linux cgroup-v2 policy for both disposable worker stages
+with caller-delegated memory/pids controllers, no swap, OOM-group kill,
+per-request cleanup and typed measured peak/event receipts. Preserve
+unsupported strict RSS semantics rather than renaming charged memory.
+Verify unsupported/no-launch and actual kernel OOM, residual descendant,
+normal PASS and recovery where a private delegated leaf is available.
+Do not mutate root/ancestor controller policy or run OOM injection on
+an unspecified user host. The hosted CI test creates its own ephemeral
+subtree; unavailable kernel delegation must be printed as unsupported,
+not as passed kernel testing.
