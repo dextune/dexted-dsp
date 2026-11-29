@@ -74,7 +74,8 @@ def generator(precision,n,family,index,rng):
         values=[allpass(rng,precision) for _ in range(n)]
         pos=rng.randrange(n)
         # H cancels algebraically but original denominator is marginal.
-        values[pos]=[1.,0.,1.,0.,1.]
+        a1=math.ldexp(rng.randrange(-32768,32768),-16)
+        values[pos]=[1.,a1,1.,a1,1.]
         return tuple(Biquad.from_coefficients(v,precision=precision) for v in values),2.,'denominator_not_schur','original-section-jury'
     for _ in range(n):
         g=gain(rng);peak*=F(g)
