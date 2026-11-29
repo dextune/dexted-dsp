@@ -472,3 +472,29 @@ v1 node/depth/degree metadata; never accept a modified claim.
 All 576 generated cells plus six scale controls are retained; no
 post-measurement filtering. Also harden legacy proof canonical types and
 resource metadata without changing the v1 schema or process digit policy.
+
+## F04 results, 2026-11-29
+
+Measured source `c0779355389ff93fbb36babdaefd6bb6c1dd62fe`, [preflight CI](https://github.com/dextune/dexted-dsp/actions/runs/46261160110),
+native Linux job 141340938113. [Complete per-input ledger and summary](../../validation/extended_sos_transport/20261129-c077935.json).
+All 582 request digests were distinct. The independent exact aligned-peak
+oracle and mixed-core SymPy root counting produced 154 strict approvals,
+332 gain-limit failures and 96 original-denominator stability failures.
+Both hybrid v2 and native v1 matched every definitive verdict (1,164
+solver outcomes; no UNKNOWN in this pilot). All positive hybrid reports
+were checked through the independent checker, serialized JSON and compact
+transport; all positive native reports through the native and Python
+consumers. All 36 separate full-symbolic small-order crosschecks agreed.
+None of 2,772 mutation verification attempts approved an altered claim.
+The ledger counts attempts per consumer, not unique tampered packets.
+The first preflight generator used an invariant canceled one-section row;
+the corrected seed-driven marginal section varies its exact a1 before
+the executed campaign to ensure distinct cases. No result was discarded
+after the corrected run. Native and Python v1 proof receipts now enforce
+the full-binary-tree node and maximum-depth identities, and biquad witness
+serialization is invariant to the caller's CPython digit policy.
+
+This is synthetic coverage, not a population failure-rate estimate;
+larger mixed cases use an analytically unity all-pass extension of a
+small exact core. It does not replace general high-degree independent
+oracle coverage, sanitizer campaigns or external mathematical review.
