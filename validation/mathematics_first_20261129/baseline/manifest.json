@@ -1,0 +1,60 @@
+{
+  "schema": "dexted-dsp/engineering-baseline/v1",
+  "source_commit": "712ec90dbb44acfda116c9c209e784963b21adbc",
+  "source_sha256": {
+    "src/dexted_dsp/__init__.py": "a43de9bf3696cf3b9f87f34c0272465d0986e379a7d8fdf9dd75fe45d70a94f5",
+    "src/dexted_dsp/__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+    "src/dexted_dsp/biquad.py": "9f675cb2fd75cd1c8bffccdb65b1e84ca238c3b3686ca87ff15f36d8bb6a34d7",
+    "src/dexted_dsp/cascade.py": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490",
+    "src/dexted_dsp/cli.py": "e61b294cfc8bdd7ebd0a0432d365f787a82c0476cc2f60a604615f2e21719d4d",
+    "src/dexted_dsp/demo.py": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c",
+    "src/dexted_dsp/envelope.py": "90e015b9378d7a8a826181c6ca425126b7032216c6b2ea738f6ca177da1378b7",
+    "src/dexted_dsp/gate.py": "f280ab783984472ceb0314c1bc0d8f6322267704d3d78ed2d7bc3da56997f4c0",
+    "src/dexted_dsp/inspection.py": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b",
+    "src/dexted_dsp/model.py": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5",
+    "src/dexted_dsp/native.py": "3f4d1b64c83f39d2b3ccf5beee57afff9954b19ebfdbdce61f769e4e5ba1e0c6",
+    "src/dexted_dsp/peak.py": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e",
+    "src/dexted_dsp/peak_region.py": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff",
+    "src/dexted_dsp/reference.py": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1",
+    "src/dexted_dsp/request.py": "3b8b534e1c3504b613d5402ce6d76101b2a2d86aaed65894d389653cf0c5baad",
+    "src/dexted_dsp/verify.py": "f8941727b67414a408a0c77a1a67de84bc1808884632a1a6859c6c4fe0739645",
+    "cpp/include/dexted_dsp/biquad.hpp": "e5ef7031e331840b389bf36285c95c7616fda1b21304511b42afcf529c4297e1",
+    "cpp/include/dexted_dsp/c_api.h": "907f670060375f9f4960bba75aa17a41d4d004ec4032a22ede28ebc792485b7c",
+    "cpp/include/dexted_dsp/cascade.hpp": "8e5afa3c6ebfaa9c9d3f5f66c906e6e20b29273ae04621f2f2f7b5d8320d5f2c",
+    "cpp/src/c_api.cpp": "d0bfbe972cca207f0c1a7e6e6f24c70aa65ed63b88049f03f6508df2dec088fe",
+    "benchmarks/suites/fixtures/designed_sos_pilot_v1.json": "ddf123b7bcd6176629b29fd1ce287656de9dcad9662b4ccd3527b8b9d9b7a8a3",
+    "validation/oracle/reference_holdout_64.json": "ecf0d7b092e8fa3cebf87289cbf6fd156f814b53aaca255dd7ba01c150e96a1d",
+    "benchmarks/suites/eq_catalog.py": "174199cd358511fba8b519debc1c1c81a4c9117c09f47633a05f324c3725d5a2"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "sympy": "1.14.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "shared_virtual_host": true
+  },
+  "executed": [
+    {
+      "command": "PYTHONPATH=src python -m unittest discover -s tests -v",
+      "tests": 104,
+      "result": "passed",
+      "log": "python_tests.log"
+    },
+    {
+      "command": "PYTHONPATH=src python tools/sympy_oracle_audit.py --count 64 --split holdout --check-reference validation/oracle/reference_holdout_64.json --output validation/mathematics_first_20261129/baseline/oracle_holdout64.json",
+      "cases": 64,
+      "verified_passes": 25,
+      "gain_failures": 39,
+      "unknown": 0,
+      "mismatches": 0,
+      "result": "passed"
+    }
+  ],
+  "output_sha256": {
+    "python_tests.log": "819d1682534487a3b9a106df0bfe3e5534379829e431cfc0608de07a208db1eb",
+    "oracle_holdout64.json": "f138aed96b3b9a2d0f28912f5342e10f4c900338499ad87d5019201d9e1edc79"
+  },
+  "interpretation": "Regression and finite synthetic oracle agreement only; no external audit, performance claim, or achieved score."
+}
