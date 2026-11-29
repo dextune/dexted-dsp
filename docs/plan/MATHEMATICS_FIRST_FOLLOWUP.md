@@ -62,8 +62,9 @@ qualification score remains unassigned. No gate is removed.
 
 | ID | State | Evidence |
 |---|---|---|
-| F01–F07 | PLANNED | Starting source and above criteria |
+| F01 | IMPLEMENTED, measurement pending | Exact endpoint/required-vertex rational extrema, independent consumer; tests and same-proof benchmark driver |
+| F02–F07 | PLANNED | Starting source and above criteria |
 
-The next concrete change is F01. F03 remains a research track, separate from
+F01 targets the factorized proof path, not general Bernstein/Sturm or native timing. F03 remains a research track, separate from
 product correctness. An externally qualified 9.5 score requires evidence beyond
 this session and cannot be guaranteed by code edits alone.

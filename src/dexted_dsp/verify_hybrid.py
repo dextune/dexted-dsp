@@ -112,21 +112,31 @@ def _evaluate(p, x, budget):
     return value
 
 
+def _quadratic_extreme(p, budget, *, upper):
+    """Exact max or min on [-1,1], without irrelevant vertex evaluation."""
+    c, b, a = p
+    center = budget.add(a, c)
+    endpoints = (budget.add(center, -b), budget.add(center, b))
+    extreme = max(endpoints) if upper else min(endpoints)
+    # A concave quadratic can only improve its maximum at an interior vertex;
+    # a convex quadratic can only improve its minimum there. Endpoints handle
+    # affine/constant cases and vertices exactly on the boundary.
+    if (a < 0 if upper else a > 0):
+        twice_a = budget.multiply(F(2), a)
+        if abs(b) < abs(twice_a):
+            # q(-b/(2a)) = c - b*b/(4a). Every operation is budget checked.
+            vertex = budget.add(c, -budget.divide(budget.multiply(b, b),
+                                                 budget.multiply(F(2), twice_a)))
+            extreme = max(extreme, vertex) if upper else min(extreme, vertex)
+    return extreme
+
+
 def _factorized_bound(rows, gamma, budget):
-    def extrema(p):
-        c, b, a = p
-        points = [F(-1), F(1)]
-        if a:
-            vertex = budget.divide(-b, budget.multiply(F(2), a))
-            if -1 < vertex < 1:
-                points.append(vertex)
-        values = [_evaluate(p, point, budget) for point in points]
-        return min(values), max(values)
     upper = F(1)
     for row in rows:
         b0, b1, b2, a1, a2 = [budget.check(F(value)) for value in row.coefficients]
-        _, n_hi = extrema(_square(b0, b1, b2, budget))
-        d_lo, _ = extrema(_square(F(1), a1, a2, budget))
+        n_hi = _quadratic_extreme(_square(b0, b1, b2, budget), budget, upper=True)
+        d_lo = _quadratic_extreme(_square(F(1), a1, a2, budget), budget, upper=False)
         if d_lo <= 0:
             return False
         upper = budget.multiply(upper, budget.divide(n_hi, d_lo))

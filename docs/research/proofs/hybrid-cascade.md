@@ -63,6 +63,19 @@ subintervals remain unimplemented and are not counted as completed A02 work.
 The independent consumer recomputes the extrema from Fraction-valued original
 coefficients; it does not trust or consume the producer's cached upper bound.
 
+F01 replaces redundant endpoint and vertex evaluations in that consumer.
+For q(x)=a*x^2+b*x+c, its endpoint values are a+c-b and a+c+b.
+If a<0, the only possible interior maximum is at -b/(2a); if a>0, the
+only possible interior minimum is there. The strict interior condition is
+abs(b)<abs(2a); equality is covered by the endpoints. At that point,
+q=c-b^2/(4a), by completing the square. Affine and constant polynomials
+need only endpoints. Thus calculating the required numerator maximum and
+denominator minimum this way yields the same mathematical factor bound.
+All rational additions, multiplications and divisions use the existing
+checker-owned arithmetic budget. Resource-limit outcomes can differ as the
+arithmetic intermediates change; no cap is bypassed. Strict gamma comparison,
+input binding, stability check and proof schema are unchanged.
+
 ## A04: direct single-section quadratic, then normalized Bernstein
 
 A one-section input goes directly to the exact quadratic gap, before factor

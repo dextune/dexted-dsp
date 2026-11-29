@@ -33,6 +33,16 @@ jobs:
       - run: python tools/check_links.py
       - run: python -m build
       - run: python -m twine check dist/*
+      - name: Same-proof factorized checker pilot
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        run: python tools/benchmark_factorized_checker.py --output validation/factorized_checker_ci.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        with:
+          name: factorized-checker-pilot
+          path: validation/factorized_checker_ci.json
+          if-no-files-found: error
+          retention-days: 14
   native:
     runs-on: ubuntu-latest
     steps:
