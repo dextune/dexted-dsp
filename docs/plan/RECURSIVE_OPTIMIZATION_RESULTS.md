@@ -696,3 +696,50 @@ Both declared full37 diagnostic runs complete with passed equality/provenance an
 **Reject standalone R22** under the same all-case source-following rule despite repeated19–23% tangent gains. No more identical attempts are planned, and no R22 source is on main. R19 remains accepted. Preserve every new isolated reversed tail as well: butter4/.3+12.178%, butter12/.3+11.838%, cheby4/.2+15.328%, iirpeak .49/100+6.799%, hidden-peak+50.193%, attenuation01+8.324%, attenuation16+14.066%. The identical-source null also has adverse tails, including iirpeak .49/10000+36.649%, attenuation32+10.356% and exact-unity+10.523%; these do not match the remaining attenuation02 source effect. No cause or population-tail guarantee is inferred.
 
 The complete first R22 report with unavailable launcher exit remains diagnostic only, and both required recorded-exit reports retain their changed pending-to-rejected history. Future residual analysis may use their profiles as experimental evidence, but a new substantive strategy must qualify independently against the actual accepted baseline.
+
+
+## Independent-host cumulative hybrid checkpoint of adopted R19
+
+The separate Intel N100/Python3.12.3 host compared original4ecbace with adopted R19 source using the unchanged full37 hybrid protocol. All37 cases pass exact proof/decision and old-consumer first checks, stable driver/fixture/source hashes, and durable observed child exit0. Runtime45.3828s;10,064 recorded roundtrips per lane. All38 source hashes per lane exactly match the local original and R19 snapshots. Downloaded gzip/raw SHA256, launcher command/CWD, stdout hash and archive receipt were verified. This is a separately labeled host checkpoint, not pooled with local data and not attributed to later candidates; no local v2 bounded-runner manifest is claimed.
+
+Thirty-six of37 median paired reductions are positive,13.47–73.21%. The unchanged unstable-canceled case is−0.853% (slower), with p95+0.397%; this is retained explicitly. Every other sampled p95 improves. Representative cumulative reductions: repeated attenuation32 73.21%, compensating04 49.43%, compensating-two40.59%, tangent controls19.55–22.15%. These compare actual complete roundtrips to the original source, not products of per-stage percentages. They do not constitute a universal tail/nonregression or public-comparator superiority claim.
+
+| Case | Cumulative median paired reduction | Sample p95 change |
+|---|---:|---:|
+| hybrid/designed/butter-lowpass-2-0.02 | +22.04% | -22.73% |
+| hybrid/designed/butter-lowpass-2-0.12 | +23.66% | -21.48% |
+| hybrid/designed/butter-lowpass-2-0.3 | +22.59% | -20.75% |
+| hybrid/designed/butter-lowpass-4-0.02 | +35.21% | -33.96% |
+| hybrid/designed/butter-lowpass-4-0.12 | +35.62% | -35.65% |
+| hybrid/designed/butter-lowpass-4-0.3 | +35.40% | -35.04% |
+| hybrid/designed/butter-lowpass-8-0.02 | +50.60% | -50.12% |
+| hybrid/designed/butter-lowpass-8-0.12 | +44.05% | -42.99% |
+| hybrid/designed/butter-lowpass-8-0.3 | +40.19% | -39.83% |
+| hybrid/designed/butter-lowpass-12-0.02 | +58.66% | -60.08% |
+| hybrid/designed/butter-lowpass-12-0.12 | +50.79% | -51.99% |
+| hybrid/designed/butter-lowpass-12-0.3 | +45.74% | -45.56% |
+| hybrid/designed/cheby1-lowpass-4-0.05 | +41.74% | -41.89% |
+| hybrid/designed/cheby1-lowpass-4-0.2 | +40.55% | -37.87% |
+| hybrid/designed/cheby1-lowpass-8-0.05 | +55.32% | -47.55% |
+| hybrid/designed/cheby1-lowpass-8-0.2 | +54.12% | -53.38% |
+| hybrid/designed/ellip-lowpass-4 | +39.80% | -24.57% |
+| hybrid/designed/ellip-lowpass-8 | +56.90% | -53.78% |
+| hybrid/designed/iirpeak-0.01-100 | +21.50% | -20.97% |
+| hybrid/designed/iirpeak-0.49-100 | +22.11% | -22.28% |
+| hybrid/designed/iirpeak-0.01-10000 | +23.14% | -23.36% |
+| hybrid/designed/iirpeak-0.49-10000 | +23.49% | -22.37% |
+| hybrid/designed/hidden-peak-adversarial | +18.97% | -18.52% |
+| hybrid/designed/compensating-two-sections | +40.59% | -42.67% |
+| hybrid/designed/strict-unity-boundary | +13.47% | -18.08% |
+| hybrid/attenuation-01 | +19.00% | -19.93% |
+| hybrid/attenuation-02 | +23.70% | -22.07% |
+| hybrid/attenuation-04 | +44.75% | -55.00% |
+| hybrid/attenuation-08 | +59.38% | -58.52% |
+| hybrid/attenuation-16 | +66.83% | -69.80% |
+| hybrid/attenuation-32 | +73.21% | -72.93% |
+| hybrid/compensating-04 | +49.43% | -47.56% |
+| hybrid/tangent-equality | +22.15% | -20.84% |
+| hybrid/tangent-one-ulp-above | +19.55% | -20.27% |
+| hybrid/tangent-one-ulp-below | +20.33% | -22.56% |
+| hybrid/exact-unity | +17.49% | -17.64% |
+| hybrid/unstable-canceled | -0.85% | +0.40% |

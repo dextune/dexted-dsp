@@ -1574,6 +1574,25 @@
         "candidate": 10064
       },
       "runtime_seconds": 14.70680540399917
+    },
+    {
+      "archive_bytes": 132323,
+      "archive_path": "validation/performance/recursive-v1/technobot-r19-hybrid.json.gz",
+      "archive_receipt": "validation/performance/recursive-v1/technobot-r19-hybrid.archive.json",
+      "archive_sha256": "2880bc7d739b9d928a9594955f4fa0f9d5c006b408bcb636bb86f7eb1af5a908",
+      "canonical_roundtrips_per_lane": 10064,
+      "host": "Technobot Intel N100, Python3.12.3",
+      "launcher_receipt": "validation/performance/recursive-v1/technobot-r19-hybrid.launcher.json",
+      "manifest_path": null,
+      "observed_launcher_exit_status": 0,
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "provenance_note": "Durable observed child exit0, command/CWD/log and archive hashes checked; all38 source hashes/lane match exact local baseline and R19 snapshots before/after. No local v2 bounded-runner manifest is invented.",
+      "raw_bytes": 3176937,
+      "raw_path": "validation/performance/recursive-v1/technobot-r19-hybrid.json",
+      "raw_sha256": "d905551adf855eeb1eb6321e4702c6a1516f384e06b132d486fd81caf209ecd6",
+      "runtime_seconds": 45.38281848607585,
+      "scope": "Independent-host cumulative checkpoint original4ecbace versus accepted R19 source; not later candidates; no cross-host pooling."
     }
   ]
 }
