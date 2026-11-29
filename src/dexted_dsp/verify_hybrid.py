@@ -348,6 +348,7 @@ def _verify(report, expected_sections, max_gain, precision, max_integer_bits,
     if not _claim_metadata_matches(report, sections_hex, digest, gamma, precision):
         return False
     proof = report['proof']
+    resources = report['resources']
     # Original denominators are checked even when their factors cancel.
     jury = []
     for row in rows:
