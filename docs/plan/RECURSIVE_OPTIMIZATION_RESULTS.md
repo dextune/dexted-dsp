@@ -680,3 +680,10 @@ R19 main CI completed successfully, including native/platform jobs: [CI](https:/
 The complete first37-case raw report passes equality/provenance checks and shows tangent-equality/above/below median reductions19.520/23.529/21.940%. However, the execution service returned `Unknown process id 83561` when the launcher was polled, so its actual exit status is unknown. Preserve this report losslessly as diagnostic only, with no invented exit0 or v2 manifest. This is an execution-recording failure, not discarded unfavorable timing.
 
 Before further timing, the protocol declares the originally planned confirmation plus exactly one additional recorded-exit recovery run. A passive launcher now persists the actual child returncode without changing the benchmark driver/inputs/timing/resource settings. Its focused bookkeeping checks verify child0, child3 and refusal to overwrite existing receipts/logs; the validation log is retained. Require both new full37 reports and observed exits for adoption, keeping the first report and all later adverse results.
+
+
+### R22 recorded-exit comparisons: target gains repeat, tail diagnosis pending
+
+The planned confirmation and single declared recovery run both complete all37 cases with exact proof/decision agreement, stable source/driver maps, actual child exit0 in durable receipts and tool-observed exit0. Receipt argv/CWD, wrapper-before/after hashes and stdout hashes were checked before archival. Tangent-equality/above/below medians improve20.649/20.798/23.486% then19.221/19.900/19.071% against R19.
+
+Keep R22 pending: butter8/.12 p95+11.942/+10.609% repeats with medians+0.160/+0.011%; attenuation08 has+5.543/+12.972% with medians+0.260/−0.449%. The full37 null/reversal is predeclared before execution. All isolated tails remain too: confirmation strict-unity+7.760%, attenuation02+13.693%, exact-unity+5.045%; recovery butter2/.12+10.928%, butter4/.02+8.450%, ellip4+5.707%. The unknown-exit first report remains diagnostic and is not substituted for either required recorded-exit comparison.

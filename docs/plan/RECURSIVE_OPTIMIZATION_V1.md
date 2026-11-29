@@ -242,3 +242,20 @@ new receipt/log. It does not modify environment, affinity, resources or timers.
 The receipt preserves status if the tool session later becomes unavailable.
 Require both new complete runs for adoption; preserve all original observations
 and all adverse results. No additional identical favorable-seeking run is planned.
+
+
+## R22 finite unchanged-path tail diagnosis
+
+Both required recorded-exit comparisons complete with passed=true and observed
+child exit0, preserving the original first report as diagnostic. Tangent gains
+repeat19–23%, but butter8/.12 has p95+11.942/+10.609% with medians+0.160/+0.011%,
+and attenuation08 has+5.543/+12.972% with medians+0.260/−0.449%. Keep pending.
+
+Declare before execution exactly one complete37-case R19/R19 null and one
+complete37-case R22/R19 lane reversal, with durable receipts and the unchanged
+frozen driver, inputs, CPU, limits, warmups and30pairs. Normalize reversed
+paired effects by source before the median and inspect every case under the
+existing source-following adverse-tail/comparable-null rule. Preserve all data,
+including the earlier unknown-exit diagnostic. Close the decision afterward;
+no more identical favorable-seeking comparison is planned. No GC/scheduler
+mechanism or universal tail safety is asserted.

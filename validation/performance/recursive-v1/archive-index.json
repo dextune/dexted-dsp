@@ -1456,6 +1456,60 @@
       "raw_path": "validation/performance/recursive-v1/r22-integer-sturm-helpers.json",
       "raw_sha256": "28899d948c07b7d94a1bff4311ab51badd0beb9977dd388dbbd5cdba9e8b0122",
       "runtime_seconds": 14.52152281599956
+    },
+    {
+      "archive_bytes": 122315,
+      "archive_path": "validation/performance/recursive-v1/r22-confirm.json.gz",
+      "archive_sha256": "febe61892455ed99c02d176c6fbe235859ae974e64cb2852a611ef6534e42106",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "Durable actual exit0 observed; repeated unchanged-path protected tails require the finite predeclared null/reversal diagnostic.",
+          "recorded_at": "2026-11-29T18:00:27.571683+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r22-confirm.manifest.json",
+      "manifest_sha256": "d81ffa6f41a9ec8c5e8efb9af48ff9d99e29226d8d2b657617cba5fbd50b0227",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "pending",
+      "raw_bytes": 3176933,
+      "raw_path": "validation/performance/recursive-v1/r22-confirm.json",
+      "raw_sha256": "03ed908e5563a3af164df74c5f019d70325f8caa255767ad8a54f11be58d5221",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 14.319650694000302
+    },
+    {
+      "archive_bytes": 123507,
+      "archive_path": "validation/performance/recursive-v1/r22-recorded-exit.json.gz",
+      "archive_sha256": "2fcdec434b89b0e8a3ffbb77a8a629d885e0ba727e89cc06f36da6128e6ea08c",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "Durable actual exit0 observed; repeated unchanged-path protected tails require the finite predeclared null/reversal diagnostic.",
+          "recorded_at": "2026-11-29T18:00:27.760814+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r22-recorded-exit.manifest.json",
+      "manifest_sha256": "70b822a1e03c087f3ad6465432cdab951a33aeed1331301c8766d1d33b27afe7",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "pending",
+      "raw_bytes": 3176996,
+      "raw_path": "validation/performance/recursive-v1/r22-recorded-exit.json",
+      "raw_sha256": "85336fbdde022844b4341e37ae056124775a7691249384a7f98f63519220604e",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 14.469346201998633
     }
   ]
 }
