@@ -66,7 +66,7 @@ qualification score remains unassigned. No gate is removed.
 | F02 | EXECUTED (internal warm-path pilot, factorized only) | [Raw 15-case threshold sweep](../../validation/prepared_factor_checker/20261129-1052016.json); median per-case warm p50 speedup 60.72x |
 | F03a | EXECUTED (internal pilot) | [Raw 11-case measurements](../../validation/matrix_support/20261129-089a047.json); 9/9 small-matrix cases faster; median 1.3027x |
 | F03b | EXECUTED (internal pilot; adverse for Crouzeix) | [Raw 17-case comparison](../../validation/matrix_decay_tail/20261129-0255de7.json); range 10/17, direct 13/17; direct faster on all joint approvals |
-| F03c | IMPLEMENTED, measurement pending | Exact Horner shift and independent binomial checker; frozen radial/centered/FLINT comparison |
+| F03c | EXECUTED (internal pilot; improved bound quality, adverse direct performance) | [Raw 9-case comparison](../../validation/matrix_centered/20261129-1bbc3e9.json); centered tighter than radial in 6/9, 27/27 exact Gram checks passed; FLINT faster in all nine |
 | F04–F07 | PLANNED | Starting source and above criteria |
 
 F01 targets the factorized proof path, not general Bernstein/Sturm or native timing. F03 remains a research track, separate from
@@ -266,3 +266,57 @@ separately; a smaller upper bound is not a speedup. Thirty retained warm
 trials per method and case, first call and five warmups separate. Preserve
 UNKNOWN, resource failures and negative comparisons. External mathematical
 review remains required even if internal comparisons are favorable.
+
+## F03c result, 2026-11-29
+
+Measured source `1bbc3e9ba2b4535840a4dcc501cad8ab3705e283`;
+[corrected preflight CI](https://github.com/dextune/dexted-dsp/actions/runs/46254443642),
+Ubuntu/Python 3.13 job 141319756444. The initial workflow
+[46254386350](https://github.com/dextune/dexted-dsp/actions/runs/46254386350)
+failed YAML validation before any test job started; the installation
+command was corrected on the preflight branch, not on main.
+
+The nine preregistered cases were executed on python-flint 0.9.0,
+FLINT 3.6.0. Thirty warm calls per method per case = 810 retained timings;
+27 first invocations and five warmups per lane were separated. All 27
+case/method certificates were accepted by their matching consumers and
+passed the additional exact Gram PSD check on the independently evaluated
+tensor polynomial. Exact FLINT Horner and base-power sums matched on
+all nine cases; all repeated canonical proof bytes were deterministic.
+These are finite synthetic cases, not universal implementation proof.
+
+| Case | Radial upper | Centered upper | FLINT direct upper |
+|---|---:|---:|---:|
+| Scalar point, degree 8 | 61.873653 | 0 | 0 |
+| Diagonal, degree 8 | 85.770095 | 5.621029e-10 | 2.328306e-10 |
+| Complex matrix, degree 6 | 4.588493 | 2.076070e-6 | 6.635191e-7 |
+| Dense 16x16 tensor, degree 16 | 3156.625127 | 9.054339e-15 | 1.765333e-22 |
+
+These are decimal display approximations; the archive contains exact
+rational encodings. A lower valid upper is tighter, not a speedup.
+Centered vs radial: 6 strictly tighter, 3 equal, 0 looser.
+Centered vs direct: 0 strictly tighter, 2 equal, 7 looser.
+
+| Case | Radial p50 ms | Centered p50 ms | FLINT direct p50 ms |
+|---|---:|---:|---:|
+| Diagonal, degree 8 | 20.160573 | 21.074254 | 0.734458 |
+| Complex matrix, degree 6 | 19.942093 | 22.308432 | 1.753159 |
+| Dense 16x16 tensor, degree 16 | 99.226136 | 167.325437 | 39.346611 |
+
+The centered pipeline was slower than radial in all nine (median
+centered/radial p50 ratio 1.0453x). FLINT direct was faster than
+centered in all nine (median centered/direct ratio 24.3929x,
+range 4.2526x–46.3916x). The timing boundary is producer,
+canonical JSON serialization, parse and independent consumer. The direct
+method uses exact public FLINT tensor evaluation; the Gram cross-check
+was outside timing for all lanes. The norm inequalities are not an
+optimal spectral norm algorithm for arbitrary dimensions. Results use
+one shared CI runner and no external reproduction or RSS comparison.
+
+Disposition: exact translation fixes a real bound-quality weakness of
+the previous radial proof but has **not** established practical superiority
+over FLINT. Keep centered symbols experimental. The original finite-power
+and F03b adverse evidence is retained. F03 next research candidate is
+verified range reuse across many coefficient polynomials, with both cold
+and warm direct FLINT comparisons and no selective removal of cases.
+M4 remains not approved; no numeric qualification score is assigned.
