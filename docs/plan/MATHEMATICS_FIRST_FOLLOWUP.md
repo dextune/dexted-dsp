@@ -64,7 +64,7 @@ qualification score remains unassigned. No gate is removed.
 |---|---|---|
 | F01 | EXECUTED (internal pilot) | [Raw 47-case CI measurements](../../validation/factorized_checker/20261129-a0e0e9b.json); 15 factorized cases all faster, median case p50 speedup 1.4106x |
 | F02 | EXECUTED (internal warm-path pilot, factorized only) | [Raw 15-case threshold sweep](../../validation/prepared_factor_checker/20261129-1052016.json); median per-case warm p50 speedup 60.72x |
-| F03a | IMPLEMENTED, measurements pending | Exact 1x1/2x2 support predicate; byte-identity regression and complete pipeline pilot |
+| F03a | EXECUTED (internal pilot) | [Raw 11-case measurements](../../validation/matrix_support/20261129-089a047.json); 9/9 small-matrix cases faster; median 1.3027x |
 | F03b | PLANNED | All-future fixed-matrix decay and exact block contraction comparator |
 | F04–F07 | PLANNED | Starting source and above criteria |
 
@@ -164,3 +164,32 @@ Use frozen deterministic fixtures, separate cold and warm measurements,
 >=30 timed observations/case/method, complete raw logs and explicit proof
 scope. A successful speedup in support construction is not by itself
 evidence of a matrix-engine advantage over external baselines.
+
+## F03a result, 2026-11-29
+
+Measured source `089a0474da5351dd2148447be4702a463330deb4`;
+[preflight CI](https://github.com/dextune/dexted-dsp/actions/runs/46253013813),
+Ubuntu/Python 3.13 job 141315295301. Old four matrices plus seven frozen
+controls, 30 timed calls per case and method, 660 retained warm
+observations; 22 first calls and five warmups per lane were separate.
+All canonical numerical-range proof bytes matched the baseline, including
+the final LDL* factors, polygon and radius. Both independent consumers
+accepted matching certificates. The tests also compare 50 matrices x
+five refinement counts x sixteen directions (4,000 support witnesses);
+these are not 4,000 distinct matrices.
+
+| Case | Old pipeline p50 (ms) | F03a p50 (ms) |
+|---|---:|---:|
+| Jordan 0.9 | 20.742688 | 15.984482 |
+| Jordan 4 | 17.971398 | 13.581334 |
+| Normal diagonal | 19.851198 | 14.762911 |
+| Dense 3x3 control | 35.728864 | 35.791623 |
+| Dense 4x4 control | 64.016615 | 63.995949 |
+
+All nine dimension <=2 cases improved, with median per-case speedup
+1.3027118x (about 23.2% less time); dimensions 3/4 are unchanged controls
+and their fluctuations are not claimed as gains. Timings include range
+production, canonical JSON serialization, parsing and the same independent
+consumer. This is a one-host internal measurement, not a comparison
+against external libraries or a reversal of the earlier finite-power
+counterevidence. The matrix performance and external review gates remain open.
