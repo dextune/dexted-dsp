@@ -82,3 +82,61 @@ The constant remainder is exactly B0. After independent weight construction, exp
 | matrix/zero/prepared/128 | 44.4006 | 38.1038 | +14.57% |
 
 Next baseline is this accepted source. Remaining profiles motivate producer integer contraction, independent binomial transform, and SOS leaf reuse; they are separate subsequent experiments.
+
+## R02: SOS leaf reuse and exact duplicate sections
+
+**R02 and R02b rejected; R02c adopted.** Original R02 eliminated duplicate fallback preparation, but attenuation32 sample p95 regressed19.29% and11.21% in its confirmation (median approximately−0.78%). R02b additionally reused repeated sections, but source review found that accepted Biquad subclasses can override accessors. R02c routes every such input through the full original factor-bound/preparation sequence. All intermediate candidates, source patches and measurements are retained.
+
+For exact Biquad rows, independently checked call-local leaf receipts retain normalized numerator/denominator, factor bound and exact steps/products/peak. Duplicates recreate correct node indices and replay original charges before the original sequential factor product. The fallback replays the same leaves into the original balanced tree under a fresh budget, with a separate fresh gap budget. Signedzero hex identities stay distinct. There is no global cache.
+
+R02c local suite:285 run,264 passed,21 optional environment skips. Eight focused tests cover complete proof equality, partial prefixes, exact budgets, repeated sections, subclasses, signedzero and concurrency. Every measured proof matches the frozen old producer and passes its independent consumer. Source maps confirm the comparator is exactly adopted R01c, despite its local detached/dirty provenance.
+
+All changed multi-section workloads have positive median reductions and sample p95 regression below5% in the initial, confirmed and lane-reversed R02c runs. Repeated sections improve8.51–24.82% in the initial R02c run. General fallback cases improve3.47–19.20%; the strongest compensation case is19.20%.
+
+### Unchanged single-section variation (retained, not claimed as gains)
+
+Single-section arithmetic was unchanged, but the first two R02c runs showed p95+14.84/+12.24% for butter2/0.3. A full same-source null comparison and full reversed-lane comparison were retained under the same protocol. The null run alone has8of37 apparent p95 regressions above5%; butter2/0.3 reverses to−8.75% by candidate source, with identical15386 profiled calls in both lanes. This supports sampling/lane variation rather than a persistent source-linked effect. High-Q0.01/10000 remains mixed:−17.53,+12.45,+9.09% across source comparisons, while its null value is+9.87%. No universal tail-equivalence claim is made. The original adverse results remain prominent here and in the archives.
+
+Reversed-lane paired reductions below are recomputed trial-by-trial as1−R02/R01 before taking the median. The two central ratios are not inverted after taking an even-sample median.
+
+| Workload | R02c paired reduction | Confirmation | Reversed lanes, by source |
+|---|---:|---:|---:|
+| hybrid/designed/butter-lowpass-2-0.02 | -0.89% | +0.41% | +0.29% |
+| hybrid/designed/butter-lowpass-2-0.12 | +0.71% | +1.47% | -0.92% |
+| hybrid/designed/butter-lowpass-2-0.3 | -2.47% | +0.53% | -1.59% |
+| hybrid/designed/butter-lowpass-4-0.02 | +12.98% | +13.47% | +12.73% |
+| hybrid/designed/butter-lowpass-4-0.12 | +12.77% | +12.68% | +14.51% |
+| hybrid/designed/butter-lowpass-4-0.3 | +13.15% | +10.91% | +11.39% |
+| hybrid/designed/butter-lowpass-8-0.02 | +4.53% | +4.60% | +5.35% |
+| hybrid/designed/butter-lowpass-8-0.12 | +7.39% | +7.22% | +9.28% |
+| hybrid/designed/butter-lowpass-8-0.3 | +8.08% | +8.48% | +10.67% |
+| hybrid/designed/butter-lowpass-12-0.02 | +5.55% | +4.01% | +5.05% |
+| hybrid/designed/butter-lowpass-12-0.12 | +4.20% | +5.13% | +4.22% |
+| hybrid/designed/butter-lowpass-12-0.3 | +5.98% | +6.05% | +6.50% |
+| hybrid/designed/cheby1-lowpass-4-0.05 | +7.78% | +6.71% | +7.96% |
+| hybrid/designed/cheby1-lowpass-4-0.2 | +10.56% | +10.95% | +12.05% |
+| hybrid/designed/cheby1-lowpass-8-0.05 | +3.47% | +5.41% | +6.52% |
+| hybrid/designed/cheby1-lowpass-8-0.2 | +7.27% | +6.87% | +7.32% |
+| hybrid/designed/ellip-lowpass-4 | +10.07% | +8.04% | +9.74% |
+| hybrid/designed/ellip-lowpass-8 | +6.98% | +6.98% | +7.51% |
+| hybrid/designed/iirpeak-0.01-100 | +0.29% | -0.04% | +4.21% |
+| hybrid/designed/iirpeak-0.49-100 | -0.74% | +2.04% | +1.14% |
+| hybrid/designed/iirpeak-0.01-10000 | +0.27% | -3.91% | -0.13% |
+| hybrid/designed/iirpeak-0.49-10000 | +0.39% | -2.22% | -2.37% |
+| hybrid/designed/hidden-peak-adversarial | -1.15% | -0.64% | -2.05% |
+| hybrid/designed/compensating-two-sections | +19.20% | +20.17% | +17.89% |
+| hybrid/designed/strict-unity-boundary | -2.61% | +0.52% | -1.86% |
+| hybrid/attenuation-01 | -2.49% | +0.53% | -1.09% |
+| hybrid/attenuation-02 | +8.51% | +9.68% | +8.13% |
+| hybrid/attenuation-04 | +18.13% | +16.21% | +15.57% |
+| hybrid/attenuation-08 | +21.08% | +19.60% | +20.49% |
+| hybrid/attenuation-16 | +23.85% | +23.49% | +25.08% |
+| hybrid/attenuation-32 | +24.82% | +24.23% | +25.29% |
+| hybrid/compensating-04 | +18.68% | +18.83% | +19.58% |
+| hybrid/tangent-equality | +9.43% | +8.81% | +4.11% |
+| hybrid/tangent-one-ulp-above | +10.09% | +7.35% | +10.47% |
+| hybrid/tangent-one-ulp-below | +7.56% | +4.52% | +8.94% |
+| hybrid/exact-unity | +0.80% | -6.55% | +5.00% |
+| hybrid/unstable-canceled | +2.43% | -3.22% | -0.14% |
+
+The adopted source becomes the next baseline. R03/R04 test different producer/consumer arithmetic costs; they are not bundled into this adoption.

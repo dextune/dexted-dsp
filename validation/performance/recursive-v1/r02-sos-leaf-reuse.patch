@@ -1,0 +1,109 @@
+diff --git a/src/dexted_dsp/hybrid.py b/src/dexted_dsp/hybrid.py
+index 8692db7..891d961 100644
+--- a/src/dexted_dsp/hybrid.py
++++ b/src/dexted_dsp/hybrid.py
+@@ -10,7 +10,8 @@ from .cascade import (ResourceLimitError, to_bernstein_scaled, split_scaled,
+ from .model import positive_gamma
+ from .biquad import integer_coefficients
+ from .prepared import (PreparedCascade, prepare_cascade, input_digest,
+-                       _validate_precision, _jury, factorized_upper, _square, _gap)
++                       _validate_precision, _jury, factorized_upper, _square, _gap,
++                       _factorized_upper_with_leaves, _gap_from_leaves)
+ from ._exact_poly import (MAX_INTEGER_BITS, WorkBudget, primitive, sign,
+                           evaluate, sturm_summary, joint_primitive)
+ 
+@@ -181,7 +182,8 @@ def certify_hybrid_cascade(sections, max_gain=1.0, *, precision=None,
+                 result, degree = _single_section(rows[0], gamma, prepared, max_integer_bits)
+             else:
+                 if prepared is None:
+-                    upper, factor_budget = factorized_upper(rows, max_integer_bits=max_integer_bits)
++                    upper, factor_budget, leaves = _factorized_upper_with_leaves(
++                        rows, max_integer_bits=max_integer_bits)
+                 else:
+                     upper = prepared.squared_gain_upper
+                     factor_budget = WorkBudget(max_integer_bits)
+@@ -197,9 +199,11 @@ def certify_hybrid_cascade(sections, max_gain=1.0, *, precision=None,
+                                             'sturm_steps': 0, 'peak_integer_bits': factor_budget.peak_bits},
+                               'reason': 'exact whole-interval factor upper bound'}
+                 else:
+-                    prepared = prepared or prepare_cascade(rows, precision=precision,
+-                                                           max_integer_bits=max_integer_bits)
+-                    p = prepared.gap_polynomial(gamma, max_integer_bits=max_integer_bits)
++                    if prepared is None:
++                        p = _gap_from_leaves(rows, gamma, leaves,
++                                             max_integer_bits=max_integer_bits)
++                    else:
++                        p = prepared.gap_polynomial(gamma, max_integer_bits=max_integer_bits)
+                     degree = len(p)-1
+                     result = prove_positive_hybrid(p, max_depth=max_depth, max_nodes=max_nodes,
+                                                     max_sturm_steps=max_sturm_steps,
+diff --git a/src/dexted_dsp/prepared.py b/src/dexted_dsp/prepared.py
+index a421ca5..53ee3e8 100644
+--- a/src/dexted_dsp/prepared.py
++++ b/src/dexted_dsp/prepared.py
+@@ -101,17 +101,62 @@ def factorized_upper(rows, *, max_integer_bits=MAX_INTEGER_BITS):
+     return upper, budget
+ 
+ 
+-def _build(rows, start, stop, budget):
++def _factorized_upper_with_leaves(rows, *, max_integer_bits=MAX_INTEGER_BITS):
++    """Retain call-local leaves for the hybrid path's possible fallback.
++
++    The sequential bound and its budget are the same as ``factorized_upper``.
++    Each receipt records only the leaf work, excluding the sequential bound
++    products. These charges are replayed into the fallback's fresh budget.
++    This is internal state, never an input supplied by a certificate caller.
++    """
++    budget = WorkBudget(max_integer_bits)
++    upper, leaves = F(1), []
++    for index, section in enumerate(rows):
++        steps, products, peak = budget.steps, budget.products, budget.peak_bits
++        budget.peak_bits = 0
++        try:
++            node, reductions = _leaf(section, index, budget)
++            leaf_peak = budget.peak_bits
++        finally:
++            budget.peak_bits = max(peak, budget.peak_bits)
++        leaves.append((node, reductions, budget.steps-steps,
++                       budget.products-products, leaf_peak))
++        if node.squared_gain_upper is None:
++            return None, budget, tuple(leaves)
++        upper = _fraction_product(upper, node.squared_gain_upper, budget)
++    return upper, budget, tuple(leaves)
++
++
++def _build(rows, start, stop, budget, leaves=()):
+     if stop-start == 1:
++        if start < len(leaves):
++            node, reductions, steps, products, peak = leaves[start]
++            # The leaf was evaluated under the same bit cap in this call.
++            # Replay its exact work so caching cannot bypass the build cap.
++            budget.charge(steps)
++            budget.products += products
++            budget.peak_bits = max(budget.peak_bits, peak)
++            return node, 1, reductions
+         node, reductions = _leaf(rows[start], start, budget)
+         return node, 1, reductions
+     middle = (start+stop)//2
+-    left, ln, lr = _build(rows, start, middle, budget)
+-    right, rn, rr = _build(rows, middle, stop, budget)
++    left, ln, lr = _build(rows, start, middle, budget, leaves)
++    right, rn, rr = _build(rows, middle, stop, budget, leaves)
+     node, reduced = _join(left, right, budget)
+     return node, 1+ln+rn, lr+rr+reduced
+ 
+ 
++def _gap_from_leaves(rows, gamma, leaves, *, max_integer_bits=MAX_INTEGER_BITS):
++    """Build the usual balanced product from trusted leaves, then its gap.
++
++    The two budgets reproduce ``prepare_cascade(...).gap_polynomial(...)``.
++    Rows and precision have already been validated by the hybrid entry point;
++    no new unchecked public prepared-object constructor is introduced.
++    """
++    root, _, _ = _build(rows, 0, len(rows), WorkBudget(max_integer_bits), leaves)
++    return _gap(root.numerator, root.denominator, gamma, WorkBudget(max_integer_bits))
++
++
+ def _replace(node, index, section, budget):
+     if node.stop-node.start == 1:
+         replacement, reductions = _leaf(section, index, budget)

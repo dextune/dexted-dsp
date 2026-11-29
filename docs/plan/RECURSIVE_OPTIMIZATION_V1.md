@@ -97,3 +97,42 @@ control has only81 possible inputs and contains7/28/66 unique requests in its
 first8/32/128 elements; zero deliberately repeats. Every observation is retained.
 See [the evidence ledger](RECURSIVE_OPTIMIZATION_RESULTS.md) for all failed and
 accepted cycles. No workload, timer, repetition or adoption rule is changed.
+
+## Supplement v1: distinct components and larger coefficient matrices
+
+Declared before supplementary timing. The original matrix/SOS populations,
+driver, repetitions, timers and adoption rules remain unchanged. A separate
+wrapper will use the same roundtrip/timing machinery on these8 new cases
+(base dimension, coefficient dimension, degree): (2,1,0), (2,1,1), (2,2,8),
+(2,2,16), (2,3,4), (2,3,8), (2,4,4), (2,4,8).
+
+Use `random.Random(20261130)` for row-major base dyadics as before. Coefficient
+components are `(rng.random()-0.5)/2`, with a set rejecting any component
+previously used in the entire supplementary corpus. Create128 polynomials
+per case outside timing. Preserve the same first8/32/128 workloads, firstcall,
+3warmups,30pairedAB/BA trials and all setup/JSON/independentconsumers. This
+protects against cache results that only benefit the original low-alphabet
+dyadic corpus, and measures the dimension3/4 norm path previously absent.
+No original workload is replaced, dropped or reweighted.
+
+### Supplement probe transitions
+
+Also include4 prospective dispatch controls: (2,2,16) and (2,4,8), each
+with (a) its first coefficient matrix replaced by the repeated complex value
+0.125-0.125j, or (b) all subsequent coefficient matrices replaced by that
+value. Generate all unique components first, then replace; retain RNG draws
+and the used-component set. Together with the original repeated-dyadic corpus
+and the distinct supplement, these expose misleading-prefix cache decisions.
+The proposed initial cache allowance is4misses, with each hit funding1more
+miss; exhaust it and continue the ordinary parser without restarting input.
+This rule is declared before timing, not tuned to results.
+
+### R02 unchanged-path timing diagnosis
+
+After repeated single-section p95 spikes despite unchanged direct arithmetic,
+run a full identical-source null comparison and a full lane-reversed R02c
+comparison, retaining all37cases and30pairs. Normalize lane-reversed effects
+by source afterward. An adverse unchanged-path effect is classed as lane/noise
+only if comparable null bias occurs and it does not follow candidate source
+when lanes reverse. If it follows candidate source over5%, keep R02 unadopted
+until resolved. No threshold, observation, workload or timer is changed.

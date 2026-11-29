@@ -101,15 +101,82 @@ def factorized_upper(rows, *, max_integer_bits=MAX_INTEGER_BITS):
     return upper, budget
 
 
-def _build(rows, start, stop, budget):
+def _factorized_upper_with_leaves(rows, *, max_integer_bits=MAX_INTEGER_BITS):
+    """Retain call-local leaves for the hybrid path's possible fallback.
+
+    The sequential bound and its budget are the same as ``factorized_upper``.
+    Each receipt records only the leaf work, excluding the sequential bound
+    products. These charges are replayed into the fallback's fresh budget.
+    This is internal state, never an input supplied by a certificate caller.
+    """
+    # Public validation accepts Biquad subclasses. They may override accessors
+    # with caller-controlled state; retain the original evaluation sequence.
+    if any(type(section) is not Biquad for section in rows):
+        upper, budget = factorized_upper(rows, max_integer_bits=max_integer_bits)
+        return upper, budget, None
+    budget = WorkBudget(max_integer_bits)
+    upper, leaves, seen = F(1), [], {}
+    for index, section in enumerate(rows):
+        # Exact wire identity keeps signed zeros distinct. This bounded,
+        # call-local cache contains only leaves checked under this bit cap.
+        key = tuple(section.hex_coefficients())
+        receipt = seen.get(key)
+        if receipt is None:
+            steps, products, peak = budget.steps, budget.products, budget.peak_bits
+            budget.peak_bits = 0
+            try:
+                node, reductions = _leaf(section, index, budget)
+                leaf_peak = budget.peak_bits
+            finally:
+                budget.peak_bits = max(peak, budget.peak_bits)
+            receipt = (node, reductions, budget.steps-steps,
+                       budget.products-products, leaf_peak)
+            seen[key] = receipt
+        else:
+            previous, reductions, steps, products, peak = receipt
+            # Replay arithmetic work before using the value; duplicates must
+            # not bypass the original total-work refusal boundary.
+            budget.charge(steps)
+            budget.products += products
+            budget.peak_bits = max(budget.peak_bits, peak)
+            node = _ProductNode(index, index+1, previous.numerator,
+                                previous.denominator, previous.squared_gain_upper)
+            receipt = (node, reductions, steps, products, peak)
+        leaves.append(receipt)
+        if node.squared_gain_upper is None:
+            return None, budget, tuple(leaves)
+        upper = _fraction_product(upper, node.squared_gain_upper, budget)
+    return upper, budget, tuple(leaves)
+
+
+def _build(rows, start, stop, budget, leaves=()):
     if stop-start == 1:
+        if start < len(leaves):
+            node, reductions, steps, products, peak = leaves[start]
+            # The leaf was evaluated under the same bit cap in this call.
+            # Replay its exact work so caching cannot bypass the build cap.
+            budget.charge(steps)
+            budget.products += products
+            budget.peak_bits = max(budget.peak_bits, peak)
+            return node, 1, reductions
         node, reductions = _leaf(rows[start], start, budget)
         return node, 1, reductions
     middle = (start+stop)//2
-    left, ln, lr = _build(rows, start, middle, budget)
-    right, rn, rr = _build(rows, middle, stop, budget)
+    left, ln, lr = _build(rows, start, middle, budget, leaves)
+    right, rn, rr = _build(rows, middle, stop, budget, leaves)
     node, reduced = _join(left, right, budget)
     return node, 1+ln+rn, lr+rr+reduced
+
+
+def _gap_from_leaves(rows, gamma, leaves, *, max_integer_bits=MAX_INTEGER_BITS):
+    """Build the usual balanced product from trusted leaves, then its gap.
+
+    The two budgets reproduce ``prepare_cascade(...).gap_polynomial(...)``.
+    Rows and precision have already been validated by the hybrid entry point;
+    no new unchecked public prepared-object constructor is introduced.
+    """
+    root, _, _ = _build(rows, 0, len(rows), WorkBudget(max_integer_bits), leaves)
+    return _gap(root.numerator, root.denominator, gamma, WorkBudget(max_integer_bits))
 
 
 def _replace(node, index, section, budget):

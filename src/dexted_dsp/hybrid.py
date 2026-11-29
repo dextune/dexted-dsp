@@ -10,7 +10,8 @@ from .cascade import (ResourceLimitError, to_bernstein_scaled, split_scaled,
 from .model import positive_gamma
 from .biquad import integer_coefficients
 from .prepared import (PreparedCascade, prepare_cascade, input_digest,
-                       _validate_precision, _jury, factorized_upper, _square, _gap)
+                       _validate_precision, _jury, factorized_upper, _square, _gap,
+                       _factorized_upper_with_leaves, _gap_from_leaves)
 from ._exact_poly import (MAX_INTEGER_BITS, WorkBudget, primitive, sign,
                           evaluate, sturm_summary, joint_primitive)
 
@@ -181,7 +182,8 @@ def certify_hybrid_cascade(sections, max_gain=1.0, *, precision=None,
                 result, degree = _single_section(rows[0], gamma, prepared, max_integer_bits)
             else:
                 if prepared is None:
-                    upper, factor_budget = factorized_upper(rows, max_integer_bits=max_integer_bits)
+                    upper, factor_budget, leaves = _factorized_upper_with_leaves(
+                        rows, max_integer_bits=max_integer_bits)
                 else:
                     upper = prepared.squared_gain_upper
                     factor_budget = WorkBudget(max_integer_bits)
@@ -197,9 +199,16 @@ def certify_hybrid_cascade(sections, max_gain=1.0, *, precision=None,
                                             'sturm_steps': 0, 'peak_integer_bits': factor_budget.peak_bits},
                               'reason': 'exact whole-interval factor upper bound'}
                 else:
-                    prepared = prepared or prepare_cascade(rows, precision=precision,
-                                                           max_integer_bits=max_integer_bits)
-                    p = prepared.gap_polynomial(gamma, max_integer_bits=max_integer_bits)
+                    if prepared is None:
+                        if leaves is None:
+                            prepared = prepare_cascade(rows, precision=precision,
+                                                       max_integer_bits=max_integer_bits)
+                            p = prepared.gap_polynomial(gamma, max_integer_bits=max_integer_bits)
+                        else:
+                            p = _gap_from_leaves(rows, gamma, leaves,
+                                                 max_integer_bits=max_integer_bits)
+                    else:
+                        p = prepared.gap_polynomial(gamma, max_integer_bits=max_integer_bits)
                     degree = len(p)-1
                     result = prove_positive_hybrid(p, max_depth=max_depth, max_nodes=max_nodes,
                                                     max_sturm_steps=max_sturm_steps,
