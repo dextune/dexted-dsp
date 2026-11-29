@@ -594,3 +594,82 @@ Both declared full37 diagnostic runs complete with equality/provenance checks pa
 | hybrid/unstable-canceled | -0.24% | -0.84% | +5.55% | +2.46% | +0.17% | -20.07% |
 
 Before the as-yet unmeasured R20b matrix ablation, integrate the exact newly adopted R19 hybrid source/test into a new candidate snapshot, preserving the original R18b-based prototype and401-test log. Repeat the integrated suite. Its actual comparator will be R19, with unchanged matrix source relative to the earlier R18b comparator; only the same three reviewed matrix files and their tests differ. The predeclared two original18/two supplement36 workloads, timers and acceptance rule remain unchanged.
+
+
+## R20b: restore original input parser — standalone ablation rejected
+
+The runtime snapshot inherits adopted R19 exactly and changes only the three reviewed matrix modules plus five new tests and the strengthened existing guard test. Final integrated suite409 run,388 pass,21 optional skips, observed exit0. The earlier R18b-based prototype401-test result remains separate and preserved. All four planned comparisons complete with exact proof/decision agreement, stable source/driver inputs and observed exit0.
+
+The original constant/prepared128 problem does not repeat: medians−0.131/+0.622%, p95+1.739/−6.570%. Dense original median reductions remain18.35–27.04%. This supports continuing without the input factory; it does not isolate the cause of every earlier timing event or assign its speed cost across different runs.
+
+**Reject the standalone ablation** because two protected supplementary tails repeat: repeat-tail-m2-d16/prepared32 p95+9.737/+31.848% despite medians+14.914/+16.273%, and repeat-tail-m4-d8/one-shot p95+8.643/+5.415% despite medians+5.985/+6.425%. No additional identical runs are planned. Original zero/prepared32+11.418% and confirmation scalar/prepared128+5.595% are isolated, with no repeated/near-threshold original cases; all observations remain. The supplementary degree1 initial tails resolve in confirmation, but resolving one control is insufficient for adoption.
+
+| Original workload | Initial paired reduction | Confirmation | Initial p95 change | Confirmation p95 change |
+|---|---:|---:|---:|---:|
+| matrix/scalar/one-shot/8 | +12.30% | +14.25% | -13.19% | -16.70% |
+| matrix/scalar/prepared/32 | +1.37% | +0.41% | -1.09% | -6.33% |
+| matrix/scalar/prepared/128 | +1.73% | -0.88% | -3.33% | +5.60% |
+| matrix/dense2/one-shot/8 | +19.26% | +19.67% | -15.46% | -38.57% |
+| matrix/dense2/prepared/32 | +20.02% | +19.36% | -21.00% | -22.07% |
+| matrix/dense2/prepared/128 | +19.83% | +19.25% | -17.87% | -25.26% |
+| matrix/dense3/one-shot/8 | +20.29% | +18.35% | -20.47% | -19.85% |
+| matrix/dense3/prepared/32 | +26.09% | +24.81% | -25.07% | -21.25% |
+| matrix/dense3/prepared/128 | +27.04% | +26.10% | -21.82% | -25.51% |
+| matrix/dense4/one-shot/8 | +23.06% | +21.86% | -28.78% | -17.76% |
+| matrix/dense4/prepared/32 | +24.19% | +21.93% | -23.86% | -19.67% |
+| matrix/dense4/prepared/128 | +24.41% | +23.16% | -23.82% | -24.63% |
+| matrix/constant/one-shot/8 | +4.84% | +3.43% | -4.78% | -1.84% |
+| matrix/constant/prepared/32 | +0.90% | +0.50% | -0.33% | -1.83% |
+| matrix/constant/prepared/128 | -0.13% | +0.62% | +1.74% | -6.57% |
+| matrix/zero/one-shot/8 | +14.78% | +16.32% | -14.78% | -18.16% |
+| matrix/zero/prepared/32 | +12.00% | +10.80% | +11.42% | -12.13% |
+| matrix/zero/prepared/128 | +11.19% | +10.33% | -12.72% | -12.42% |
+
+| Supplement workload | Initial paired reduction | Confirmation | Initial p95 change | Confirmation p95 change |
+|---|---:|---:|---:|---:|
+| matrix/distinct-m1-d0/one-shot/8 | +2.89% | +2.87% | -6.87% | +7.44% |
+| matrix/distinct-m1-d0/prepared/32 | -0.69% | +0.61% | -0.44% | +6.44% |
+| matrix/distinct-m1-d0/prepared/128 | +0.27% | +0.05% | -0.83% | -0.90% |
+| matrix/distinct-m1-d1/one-shot/8 | +3.17% | +1.73% | -6.66% | +4.45% |
+| matrix/distinct-m1-d1/prepared/32 | -0.41% | -0.53% | +5.29% | -1.16% |
+| matrix/distinct-m1-d1/prepared/128 | +0.02% | -0.05% | +20.51% | +0.60% |
+| matrix/distinct-m2-d8/one-shot/8 | +22.60% | +22.29% | -17.80% | -28.08% |
+| matrix/distinct-m2-d8/prepared/32 | +25.05% | +24.19% | -25.48% | -24.79% |
+| matrix/distinct-m2-d8/prepared/128 | +25.56% | +24.60% | -22.29% | -28.66% |
+| matrix/distinct-m2-d16/one-shot/8 | +21.38% | +22.08% | -22.49% | -20.92% |
+| matrix/distinct-m2-d16/prepared/32 | +18.49% | +18.58% | -20.60% | -18.68% |
+| matrix/distinct-m2-d16/prepared/128 | +19.61% | +18.90% | -18.15% | -20.02% |
+| matrix/distinct-m3-d4/one-shot/8 | +7.09% | +5.27% | -11.88% | -3.57% |
+| matrix/distinct-m3-d4/prepared/32 | +6.00% | +6.56% | +1.74% | -2.78% |
+| matrix/distinct-m3-d4/prepared/128 | +4.32% | +4.64% | +0.54% | -5.49% |
+| matrix/distinct-m3-d8/one-shot/8 | +7.68% | +7.92% | -7.93% | -6.90% |
+| matrix/distinct-m3-d8/prepared/32 | +3.80% | +4.71% | -3.55% | -8.44% |
+| matrix/distinct-m3-d8/prepared/128 | +4.75% | +4.18% | -4.27% | -4.41% |
+| matrix/distinct-m4-d4/one-shot/8 | +6.64% | +4.97% | -4.66% | -11.46% |
+| matrix/distinct-m4-d4/prepared/32 | +3.83% | +4.05% | +0.91% | -5.31% |
+| matrix/distinct-m4-d4/prepared/128 | +3.20% | +3.51% | -0.24% | -6.59% |
+| matrix/distinct-m4-d8/one-shot/8 | +7.32% | +5.94% | -4.71% | -6.50% |
+| matrix/distinct-m4-d8/prepared/32 | +3.36% | +3.16% | -5.73% | -2.38% |
+| matrix/distinct-m4-d8/prepared/128 | +3.26% | +2.93% | -3.25% | -3.09% |
+| matrix/repeat-first-m2-d16/one-shot/8 | +21.47% | +21.26% | -24.84% | -18.54% |
+| matrix/repeat-first-m2-d16/prepared/32 | +20.11% | +18.73% | -29.40% | -18.19% |
+| matrix/repeat-first-m2-d16/prepared/128 | +19.35% | +18.84% | -20.08% | -15.97% |
+| matrix/repeat-tail-m2-d16/one-shot/8 | +18.88% | +18.59% | -18.15% | -17.21% |
+| matrix/repeat-tail-m2-d16/prepared/32 | +14.91% | +16.27% | +9.74% | +31.85% |
+| matrix/repeat-tail-m2-d16/prepared/128 | +15.34% | +15.18% | -15.90% | -13.45% |
+| matrix/repeat-first-m4-d8/one-shot/8 | +6.93% | +6.88% | -3.81% | -6.05% |
+| matrix/repeat-first-m4-d8/prepared/32 | +2.91% | +3.68% | -1.47% | -3.19% |
+| matrix/repeat-first-m4-d8/prepared/128 | +3.20% | +3.39% | -6.18% | -2.13% |
+| matrix/repeat-tail-m4-d8/one-shot/8 | +5.99% | +6.42% | +8.64% | +5.41% |
+| matrix/repeat-tail-m4-d8/prepared/32 | +2.54% | +3.79% | -0.84% | -1.99% |
+| matrix/repeat-tail-m4-d8/prepared/128 | +3.18% | +3.00% | -3.37% | -4.48% |
+
+## R22 endpoint and remainder bundle: declared before timing
+
+R19 profiles retain material tangent-control costs in remainder construction (approximately14–20% of profiled roundtrip time) and endpoint evaluation (approximately18–20%). R22 changes only these independent consumer helpers. Exact Fraction endpoints x=±1 use one bounded common denominator and checked-prefix bounds, charging exactly2n original operations. Unit-leading-divisor remainders use positive-denominator integer elimination, rescaling untouched coefficients and preserving degree drops, zero terms, normalization sign and exact logical work. The whole `_sturm` function is unchanged. Both literal old Fraction helpers remain for unsupported inputs, conservative bound/work misses and optional allocation failures; final debits are outside optional exception handling.
+
+Independent proof/source/test audit approved source `f1838c03a8f8e52d8727c9c1ceb2b16004f8c9db3cf8f1f6bc5628b4928ce153` and test `c2c28a3e4e0c386cc43b535a80f905afdf7b015d4aaf17b7b203bcf8581d13b8`. Full integrated suite377 run,356 pass,21 optional skips, observed exit0, including12 new tests for exact oracles, signs, cap/work boundaries, pre-cancellation refusal, normalized output, allocation faults and all37 frozen proofs. Run exactly two complete original37 comparisons against actual adopted R19 under the unchanged gate and report only bundle gains.
+
+R21 remains a separate prospective matrix composite: reviewed R20b arithmetic plus a new owned raw-coefficient route, compared against the actual adopted source. Its generic/constant-degree route is the exact original parser, without R13. Before timing, validate its final source and integration; run two original18 and two supplement36 comparisons, preserve old-consumer first checks and all outcomes. Failed R20/R20b records remain rejected; a successful future composite will not retroactively qualify them.
+
+R19 main CI completed successfully, including native/platform jobs: [CI](https://github.com/dextune/dexted-dsp/actions/runs/46289766246), [engineering audit](https://github.com/dextune/dexted-dsp/actions/runs/46289766195), [competitive reproducibility](https://github.com/dextune/dexted-dsp/actions/runs/46289766210). The separate N100 clone was updated by fast-forward after its existing checkpoint files were preserved and their restored hashes verified; no remote benchmark data was overwritten.

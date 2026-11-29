@@ -1326,6 +1326,114 @@
         "candidate": 10064
       },
       "runtime_seconds": 16.408913389999725
+    },
+    {
+      "archive_bytes": 131258,
+      "archive_path": "validation/performance/recursive-v1/r20b-matrix-ablation.json.gz",
+      "archive_sha256": "102c5913284b1e9077f3ccea07c1164d4d25427f22f018ed429e8abcc7be0c94",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Repeated supplemental tails in repeat-tail m2 degree16 prepared32 and m4 degree8 one-shot; original constant issue resolves but full gate still fails.",
+          "recorded_at": "2026-11-29T17:42:41.085120+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r20b-matrix-ablation.manifest.json",
+      "manifest_sha256": "6b45b76dc2fbb05eb4865d2fcf005df563f97fcb328f8f6bf90912ce982f06f9",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7701875,
+      "raw_path": "validation/performance/recursive-v1/r20b-matrix-ablation.json",
+      "raw_sha256": "be227cafc1f5f9f3c144e8c569e148efffac68dd56fb18efdcc98e9ffda2f728",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 33.719338869999774
+    },
+    {
+      "archive_bytes": 131479,
+      "archive_path": "validation/performance/recursive-v1/r20b-matrix-confirm.json.gz",
+      "archive_sha256": "131bfe8309e8ec532cea9e0fed5066ca3e6b9a99d883561223b779c658a7d41d",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Repeated supplemental tails in repeat-tail m2 degree16 prepared32 and m4 degree8 one-shot; original constant issue resolves but full gate still fails.",
+          "recorded_at": "2026-11-29T17:42:41.350985+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r20b-matrix-confirm.manifest.json",
+      "manifest_sha256": "8c489471e0fac5712526b345d1714ca64391e637b1bfc3d785b5d84a70e70b5e",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7701996,
+      "raw_path": "validation/performance/recursive-v1/r20b-matrix-confirm.json",
+      "raw_sha256": "eada264a6a931a73534b5e92806641fe3b64125c9c72eb1300ae583c3e535fff",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 33.662249529999826
+    },
+    {
+      "archive_bytes": 285312,
+      "archive_path": "validation/performance/recursive-v1/r20b-distinct-supplement.json.gz",
+      "archive_sha256": "9f4417f8939db250aeeb443129e31d03f68ac02cbc22ba5f2f7e675f97e7af0a",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Repeated supplemental tails in repeat-tail m2 degree16 prepared32 and m4 degree8 one-shot; original constant issue resolves but full gate still fails.",
+          "recorded_at": "2026-11-29T17:42:41.697579+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r20b-distinct-supplement.manifest.json",
+      "manifest_sha256": "3dd6bb6ddad5d01aa5ede0db0dc0d2aeabacf9f2c94f2244926f86c649d63343",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15388535,
+      "raw_path": "validation/performance/recursive-v1/r20b-distinct-supplement.json",
+      "raw_sha256": "b5e6822409b54f0f0f1ada4ad21a450b00060bbe769f8fd449ca1f963f7e2108",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 156.90833513899997
+    },
+    {
+      "archive_bytes": 285031,
+      "archive_path": "validation/performance/recursive-v1/r20b-supplement-confirm.json.gz",
+      "archive_sha256": "eeedb8f87882a70fd6c2c0e44bcc6a36fa59bf97fb5fd303fd3ca37a104866ca",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Repeated supplemental tails in repeat-tail m2 degree16 prepared32 and m4 degree8 one-shot; original constant issue resolves but full gate still fails.",
+          "recorded_at": "2026-11-29T17:42:42.037128+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r20b-supplement-confirm.manifest.json",
+      "manifest_sha256": "4d2b64dda527440addad39b37d23f9f4707b5a5b3b86847dace037c6b4433b66",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15388557,
+      "raw_path": "validation/performance/recursive-v1/r20b-supplement-confirm.json",
+      "raw_sha256": "5fd8049df34d58d4eca833a41b8f54fcd47e83df47bf2a1bc0525c2db5990fd5",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 155.71042830999977
     }
   ]
 }
