@@ -754,3 +754,81 @@ The revised test isolates each of three invasive constructor-hook cases in its o
 R21 is a new composite against actual adopted R19: reviewed R20b norm/binomial arithmetic plus owned bounded built-in raw coefficient ratios, avoiding intermediate Fraction/Q input objects. Producer and consumer retain independent integer scaling. Generic/custom inputs and degree0 retain the original parser, with added dispatch overhead explicitly included. Fallback materialization uses the owned input snapshot and captured original constructors without reapplying a later input cap; subsequent arithmetic still applies current caps. Constructor instrumentation, cap boundaries, allocation faults, caller mutation, signed zero, binary64 extremes, forgery and independent wire proof equality are covered.
 
 Final12 changed source/test paths and hashes are in `r21-integrated-changes.json`; the exact complete diff is `r21-owned-raw-input.patch`. Before any performance execution, freeze exactly two full original18 comparisons (`r21-owned-raw-input`, `r21-matrix-confirm`) and two full supplement36 comparisons (`r21-distinct-supplement`, `r21-supplement-confirm`). Both lanes inherit identical accepted R19 hybrid source. Preserve the original driver, corpus, limits,30pairs, first-call/warmups, old-consumer checks and all observations, with durable actual-exit receipts. Apply the unchanged full-population adoption gate; report only composite gains, and keep standalone R20/R20b rejected.
+
+
+### R21 complete full-population comparison: standalone rejected
+
+All four declared reports complete with exact proof/decision agreement, stable source/driver inputs and durable observed child exit0. The supplement wrapper retains its original behavior of appending `--family matrix`; this exact argument transformation, receipt CWD, wrapper hashes and stdout hashes were verified. All18 original and36 supplementary rows, profiles, first calls, warmups and30pairs remain.
+
+Original scalar/dense/zero median reductions repeat approximately20–48%, and the m2..m4 supplement approximately17–43%. Neither supplementary run has a sampled p95 increase above5%. Nevertheless **reject standalone R21**: original constant one-shot p95 increases5.437% and25.515% in the two runs, with CPU p95+5.455/+25.518%. Largest excess positions differ; this proves CPU-backed adverse observations, not their cause. Confirmation also has isolated scalar/prepared32 p95+16.476% and constant/prepared128+20.483%, the latter with median−3.886%. Initial constant/prepared128 median−0.772% is also retained.
+
+The constant route is not wholly unchanged: extra input/receipt dispatch exists and earlier binomial setup changes remain. Fewer total one-shot profile calls do not excuse the tails. The independent reviewer recommends closing this candidate as rejected and investigating a substantive producer constant-reducer identity, avoiding favorable-seeking identical reruns. R25 will be a separately frozen composite qualified against the actual accepted source. R19 remains adopted; no R21 production source is on main.
+
+| Original workload | Initial median paired reduction | Confirmation | Initial p95 change | Confirmation p95 change |
+|---|---:|---:|---:|---:|
+| matrix/scalar/one-shot/8 | +19.75% | +22.18% | -20.03% | -23.86% |
+| matrix/scalar/prepared/32 | +20.77% | +21.10% | -23.77% | +16.48% |
+| matrix/scalar/prepared/128 | +21.70% | +21.57% | -21.40% | -28.05% |
+| matrix/dense2/one-shot/8 | +31.93% | +31.42% | -28.91% | -34.65% |
+| matrix/dense2/prepared/32 | +40.18% | +40.95% | -37.43% | -41.29% |
+| matrix/dense2/prepared/128 | +42.28% | +42.85% | -44.65% | -38.86% |
+| matrix/dense3/one-shot/8 | +27.23% | +27.15% | -21.59% | -28.65% |
+| matrix/dense3/prepared/32 | +40.82% | +40.48% | -37.48% | -37.23% |
+| matrix/dense3/prepared/128 | +41.80% | +42.02% | -42.04% | -39.33% |
+| matrix/dense4/one-shot/8 | +30.46% | +30.81% | -29.79% | -35.04% |
+| matrix/dense4/prepared/32 | +42.09% | +41.80% | -34.77% | -33.36% |
+| matrix/dense4/prepared/128 | +43.11% | +43.66% | -44.16% | -42.75% |
+| matrix/constant/one-shot/8 | +1.31% | +0.70% | +5.44% | +25.51% |
+| matrix/constant/prepared/32 | +0.65% | +0.65% | +1.00% | -12.93% |
+| matrix/constant/prepared/128 | -0.77% | -3.89% | -3.98% | +20.48% |
+| matrix/zero/one-shot/8 | +26.32% | +25.44% | -25.98% | -30.90% |
+| matrix/zero/prepared/32 | +44.56% | +45.38% | -45.48% | -49.30% |
+| matrix/zero/prepared/128 | +46.64% | +48.08% | -47.30% | -47.94% |
+
+| Supplement workload | Initial median paired reduction | Confirmation | Initial p95 change | Confirmation p95 change |
+|---|---:|---:|---:|---:|
+| matrix/distinct-m1-d0/one-shot/8 | +3.37% | +3.18% | +1.42% | -16.64% |
+| matrix/distinct-m1-d0/prepared/32 | -0.22% | +1.13% | -1.85% | -0.12% |
+| matrix/distinct-m1-d0/prepared/128 | +0.47% | +1.50% | -10.38% | -3.03% |
+| matrix/distinct-m1-d1/one-shot/8 | +3.01% | +1.37% | -3.08% | +2.28% |
+| matrix/distinct-m1-d1/prepared/32 | -0.07% | +1.34% | -0.54% | -2.44% |
+| matrix/distinct-m1-d1/prepared/128 | +0.84% | +1.30% | -1.31% | -0.82% |
+| matrix/distinct-m2-d8/one-shot/8 | +32.61% | +33.41% | -31.51% | -31.91% |
+| matrix/distinct-m2-d8/prepared/32 | +43.08% | +41.52% | -38.37% | -37.94% |
+| matrix/distinct-m2-d8/prepared/128 | +42.43% | +42.10% | -45.73% | -49.94% |
+| matrix/distinct-m2-d16/one-shot/8 | +34.75% | +33.95% | -33.57% | -39.11% |
+| matrix/distinct-m2-d16/prepared/32 | +41.56% | +41.32% | -29.63% | +1.76% |
+| matrix/distinct-m2-d16/prepared/128 | +42.29% | +43.11% | -35.27% | -46.98% |
+| matrix/distinct-m3-d4/one-shot/8 | +18.27% | +17.45% | -10.55% | -9.53% |
+| matrix/distinct-m3-d4/prepared/32 | +20.26% | +20.78% | -30.54% | -17.27% |
+| matrix/distinct-m3-d4/prepared/128 | +19.57% | +19.58% | -21.12% | -20.78% |
+| matrix/distinct-m3-d8/one-shot/8 | +22.16% | +22.68% | -21.60% | -22.20% |
+| matrix/distinct-m3-d8/prepared/32 | +25.06% | +25.82% | -26.35% | -27.35% |
+| matrix/distinct-m3-d8/prepared/128 | +25.97% | +25.79% | -28.37% | -24.01% |
+| matrix/distinct-m4-d4/one-shot/8 | +19.20% | +20.30% | -15.99% | -25.39% |
+| matrix/distinct-m4-d4/prepared/32 | +22.80% | +19.52% | -26.32% | -0.14% |
+| matrix/distinct-m4-d4/prepared/128 | +22.69% | +22.61% | -24.15% | -19.25% |
+| matrix/distinct-m4-d8/one-shot/8 | +24.82% | +26.34% | -38.07% | -37.83% |
+| matrix/distinct-m4-d8/prepared/32 | +27.32% | +27.23% | -35.13% | -26.86% |
+| matrix/distinct-m4-d8/prepared/128 | +28.21% | +27.40% | -26.79% | -28.20% |
+| matrix/repeat-first-m2-d16/one-shot/8 | +33.35% | +33.53% | -38.64% | -32.05% |
+| matrix/repeat-first-m2-d16/prepared/32 | +40.82% | +40.32% | -46.88% | -43.42% |
+| matrix/repeat-first-m2-d16/prepared/128 | +41.19% | +40.68% | -37.93% | -39.05% |
+| matrix/repeat-tail-m2-d16/one-shot/8 | +30.15% | +31.40% | -23.50% | -30.70% |
+| matrix/repeat-tail-m2-d16/prepared/32 | +40.25% | +41.15% | -38.06% | -38.79% |
+| matrix/repeat-tail-m2-d16/prepared/128 | +41.18% | +41.38% | -38.80% | -42.60% |
+| matrix/repeat-first-m4-d8/one-shot/8 | +26.39% | +25.44% | -38.41% | -39.66% |
+| matrix/repeat-first-m4-d8/prepared/32 | +27.38% | +27.14% | -33.07% | -27.31% |
+| matrix/repeat-first-m4-d8/prepared/128 | +28.04% | +28.97% | -30.43% | -30.14% |
+| matrix/repeat-tail-m4-d8/one-shot/8 | +28.87% | +27.58% | -44.84% | -40.57% |
+| matrix/repeat-tail-m4-d8/prepared/32 | +30.60% | +31.15% | -39.38% | -28.16% |
+| matrix/repeat-tail-m4-d8/prepared/128 | +32.38% | +30.83% | -35.74% | -30.16% |
+
+
+## R23 integer Bernstein composite: frozen before timing
+
+R23 adds an independently guarded integer Bernstein basis transform to the previously rejected R22 endpoint/remainder bundle, compared afresh against adopted R19. Existing profiles identify Bernstein conversion as approximately30–35% of broad-case profiled time; that scope is not a predicted speedup. Two integer basis triangles with bounded common denominators reconstruct exactly the old normalized Fractions. Every old operand, factor, product/sum denominator estimate, zero term and checked prefix is conservatively covered; logical work remains `2(n+1)(n+2)`. Unsupported types, insufficient quota, conservative guard misses and optional allocation failures fall back to the literal old function with untouched budget. The final debit is outside optional retry handling.
+
+Independent static audit confirms every other R22 definition/import/docstring is unchanged, with source SHA256 `4ed7b466cafbaf8801229f737bcdcce033c1375f6ec43a6e1b016a665406b5a5` and new8-method test SHA256 `1ef4eeb082b1bb1cc9f208b95f06e8d16012abe6c78d6e91943c46c4bc88b56a`. Integrated source differs from accepted R19 only in verify_hybrid and the R22/R23 focused tests; map and full diff are retained. Full suite385 run,364 pass,21 optional skips, observed child exit0 in a durable receipt. Tests include zero factors too large for budget, exact second-stage product and sum refusal boundaries, actual262144-bit guard misses, original quota/state semantics, allocation faults, forged proofs, all37 frozen cases and concurrent ownership.
+
+Before timing, declare exactly two complete original37 comparisons, `r23-integer-bernstein` and `r23-confirm`, using actual R19 as baseline and immutable R23 as candidate, unchanged frozen driver/corpus/limits/30pairs and durable receipts. Apply the same all-case median/tail/equality gate and retain every adverse result. Any gain belongs to the new composite only; R22 stays rejected.

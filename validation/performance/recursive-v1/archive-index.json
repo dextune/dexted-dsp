@@ -1593,6 +1593,129 @@
       "raw_sha256": "d905551adf855eeb1eb6321e4702c6a1516f384e06b132d486fd81caf209ecd6",
       "runtime_seconds": 45.38281848607585,
       "scope": "Independent-host cumulative checkpoint original4ecbace versus accepted R19 source; not later candidates; no cross-host pooling."
+    },
+    {
+      "archive_bytes": 132772,
+      "archive_path": "validation/performance/recursive-v1/r21-owned-raw-input.json.gz",
+      "archive_sha256": "07ad623ecbf731fb01652241f247a0357f9688560c765202478388230fe884c8",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "First predeclared full18 comparison complete; require original confirmation and both supplementary runs.",
+          "recorded_at": "2026-11-29T18:35:31.223509+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Reject standalone R21: original constant one-shot p95 increases5.437% and25.515% repeat with CPU backing. Complete original18 and supplementary36 pairs retained; fresh substantive R25 may qualify separately.",
+          "recorded_at": "2026-11-29T18:42:02.010937+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r21-owned-raw-input.manifest.json",
+      "manifest_sha256": "1cf82d5c8727a1cec49d32aa9045c7410a4470248a64a8c6ab8a7f143c3ae286",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7702965,
+      "raw_path": "validation/performance/recursive-v1/r21-owned-raw-input.json",
+      "raw_sha256": "6b06ab9e2b9ba1ab9c636be28f9b57efe0cb6ef359ec11d02fae2d7e11563ea4",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 29.965284453002823
+    },
+    {
+      "archive_bytes": 133169,
+      "archive_path": "validation/performance/recursive-v1/r21-matrix-confirm.json.gz",
+      "archive_sha256": "227080edb19bb6f57144e71ce72a6f3ec572d71e767ceb357db60687b236c0d9",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "Both original18 comparisons complete; require both predeclared full supplementary comparisons.",
+          "recorded_at": "2026-11-29T18:36:20.799233+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Reject standalone R21: original constant one-shot p95 increases5.437% and25.515% repeat with CPU backing. Complete original18 and supplementary36 pairs retained; fresh substantive R25 may qualify separately.",
+          "recorded_at": "2026-11-29T18:42:02.228008+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r21-matrix-confirm.manifest.json",
+      "manifest_sha256": "b32cffafe2487f7226ddd3ec226afde961e84566039e6db3dcf8406e08640e25",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7702917,
+      "raw_path": "validation/performance/recursive-v1/r21-matrix-confirm.json",
+      "raw_sha256": "18fd7e4340f3dfd6405b45e3cffd536f605c5a76d44ab1749f8ccee60033cc7e",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 30.166060049999942
+    },
+    {
+      "archive_bytes": 288462,
+      "archive_path": "validation/performance/recursive-v1/r21-distinct-supplement.json.gz",
+      "archive_sha256": "2f973385b94be7a7eaedb11213ac1438bba9fdd8deaab50b3713cda8940bdede",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "First supplementary36 comparison passes equality; awaiting confirmation and unresolved original constant tail decision. Unchanged supplement wrapper appends --family matrix to recorded raw argv.",
+          "recorded_at": "2026-11-29T18:39:19.503445+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Reject standalone R21: original constant one-shot p95 increases5.437% and25.515% repeat with CPU backing. Complete original18 and supplementary36 pairs retained; fresh substantive R25 may qualify separately.",
+          "recorded_at": "2026-11-29T18:42:02.473925+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r21-distinct-supplement.manifest.json",
+      "manifest_sha256": "adac4b571edd251151220a9797deae825cb7f2c6f62c4b083d6853d3cf2c15f5",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15390828,
+      "raw_path": "validation/performance/recursive-v1/r21-distinct-supplement.json",
+      "raw_sha256": "102e9cb67fc056f742d2b7db2a877328d42696b36fb8e76b8804ce4cf7a344bf",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 138.4672803909998
+    },
+    {
+      "archive_bytes": 288622,
+      "archive_path": "validation/performance/recursive-v1/r21-supplement-confirm.json.gz",
+      "archive_sha256": "9d042247db6ad699edb933c6d6255afa9a827a17de83fbe52d0c4532c390af0d",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject standalone R21: original constant one-shot p95 increases5.437% and25.515% repeat with CPU backing. Complete original18 and supplementary36 pairs retained; fresh substantive R25 may qualify separately.",
+          "recorded_at": "2026-11-29T18:42:02.877641+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r21-supplement-confirm.manifest.json",
+      "manifest_sha256": "4ef9151fc4dc2f2e47583d18252840d99104217d58b3fc0a3d42ed3a8089dd7c",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15390954,
+      "raw_path": "validation/performance/recursive-v1/r21-supplement-confirm.json",
+      "raw_sha256": "2c715d543e0a1d6776cae38c93cd83d512756ae01d11ab2b4572786a1519fd56",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 141.03847808199862
     }
   ]
 }

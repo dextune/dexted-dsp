@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "python3",
+    "tools/benchmark_recursive_optimization.py",
+    "--baseline",
+    "/workspace/scratch/e7f98dce2926/dexted-r19",
+    "--candidate",
+    "/workspace/scratch/e7f98dce2926/dexted-r21-integrated",
+    "--family",
+    "matrix",
+    "--output",
+    "validation/performance/recursive-v1/r21-matrix-confirm.json"
+  ],
+  "completed_at": "2026-11-29T18:36:09.960139+00:00",
+  "cwd": "/workspace/scratch/e7f98dce2926/dexted-dsp",
+  "exit_status": 0,
+  "launcher_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "log_sha256": "96fed17cb17e3ac0cd55ab04f322ce25e0bbf820018253f4f277cd855f5eb593",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-29T18:35:39.682175+00:00",
+  "status": "finished",
+  "wrapper": "/workspace/scratch/e7f98dce2926/dexted-dsp/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}
