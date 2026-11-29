@@ -51,7 +51,7 @@ class CgroupPolicyTests(unittest.TestCase):
     def test_receipt_faults_block_actual_valid_worker_result(self):
         # The mock injects receipt faults only: real disposable workers
         # still produce and independently verify the safe proof.
-        policy=CgroupMemoryPolicy('/mock-delegated',64*1024**2,8)
+        policy=CgroupMemoryPolicy(str(Path(tempfile.gettempdir()).resolve()/'mock-delegated'),64*1024**2,8)
         good=CgroupReceipt(64*1024**2,12*1024**2,0,0,0,0,8,0,True,False)
         cases=[
             (good,'completed'),
