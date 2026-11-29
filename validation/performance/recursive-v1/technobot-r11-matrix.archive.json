@@ -1,0 +1,10 @@
+{
+  "raw_sha256": "b82d77de34b0100d77132221a08326108871f40186fb193d917a625d9ecf2dfe",
+  "archive_sha256": "664b40eb000a5958d4ba65f23fbd66bdc1673f807a34fce28a4a9dc0dd173c23",
+  "raw_bytes": 7699521,
+  "archive_bytes": 135043,
+  "archived_at": "2026-11-29T15:58:41.145591+00:00",
+  "kind": "lossless post-run gzip replica; not a bounded-runner manifest",
+  "checkpoint": "original 4ecbace vs adopted R11 source at c591fd1",
+  "observed_launcher_exit_status": 0
+}

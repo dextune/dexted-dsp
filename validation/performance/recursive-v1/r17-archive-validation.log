@@ -1,0 +1,24 @@
+r14-integer-subdivision
+valid evidence record (run status: completed); mathematical interpretation requires review
+{"archive_sha256": "2ab3b0e4914a4f668a6b7db191c74c8d23dcb1f6c6474bc7013256b7d3df5d99", "decision": "rejected", "manifest": "/workspace/scratch/e7f98dce2926/dexted-dsp/validation/performance/recursive-v1/r14-integer-subdivision.manifest.json", "raw_sha256": "355825bbd28865da79945966aeec8f5d1f9ddf5936a0d6bc6e893c0f265db969", "run_status": "completed"}
+r14-confirm
+valid evidence record (run status: completed); mathematical interpretation requires review
+{"archive_sha256": "47f3c2b9d7c2c18ff62dd0fdd28798370d9c23917f581a43f494145f76af2610", "decision": "rejected", "manifest": "/workspace/scratch/e7f98dce2926/dexted-dsp/validation/performance/recursive-v1/r14-confirm.manifest.json", "raw_sha256": "c6c5e6c29e2a9e3cf35454b1f907866e779d39f18c1e8277402936c9730fadec", "run_status": "completed"}
+r14-null-identical-source
+valid evidence record (run status: completed); mathematical interpretation requires review
+{"archive_sha256": "4b8b03af4ac8e0e2efa6d982374271aad2e9780af75c21051bcf9b09a6372767", "decision": "diagnostic", "manifest": "/workspace/scratch/e7f98dce2926/dexted-dsp/validation/performance/recursive-v1/r14-null-identical-source.manifest.json", "raw_sha256": "59c5a84fdd13d235852846db7c820592d425c8998cd6daa75c74ee4b4ebb5a90", "run_status": "completed"}
+r14-reversed-lanes
+valid evidence record (run status: completed); mathematical interpretation requires review
+{"archive_sha256": "5bc2b30bc4bb43f5a8ea0dc825830ddb505bc989dd346ac8c50f126d1751b06d", "decision": "diagnostic", "manifest": "/workspace/scratch/e7f98dce2926/dexted-dsp/validation/performance/recursive-v1/r14-reversed-lanes.manifest.json", "raw_sha256": "be9aa907ed2f23ddc16bdbd1b963cdff45498e3ea6bfef10598b8fd8baa1f844", "run_status": "completed"}
+r17-split-and-factor-reuse
+valid evidence record (run status: completed); mathematical interpretation requires review
+{"archive_sha256": "a493c09776a5727a9ffec40430bf652b7dc32ba6f044498091e09e1c22a695d7", "decision": "rejected", "manifest": "/workspace/scratch/e7f98dce2926/dexted-dsp/validation/performance/recursive-v1/r17-split-and-factor-reuse.manifest.json", "raw_sha256": "c16275b75700ecfd7e6303e983d618487f9dd6a9e6493216a3afdf505789d0bc", "run_status": "completed"}
+r17-confirm
+valid evidence record (run status: completed); mathematical interpretation requires review
+{"archive_sha256": "2e8d7cc299b02b4374d84d185735e392f2b7c91d9e717ff86e9f71553ef0f20a", "decision": "rejected", "manifest": "/workspace/scratch/e7f98dce2926/dexted-dsp/validation/performance/recursive-v1/r17-confirm.manifest.json", "raw_sha256": "d9dd0ad9660d682f1aaa09c25599f22279bc71c4db172a2d8d7598383e77fe3b", "run_status": "completed"}
+r17-null-identical-source
+valid evidence record (run status: completed); mathematical interpretation requires review
+{"archive_sha256": "9f6cbd7997b13e416cb12dcbcded65f7f1a9d18935fdfa9ae9e8bdbb240b9239", "decision": "diagnostic", "manifest": "/workspace/scratch/e7f98dce2926/dexted-dsp/validation/performance/recursive-v1/r17-null-identical-source.manifest.json", "raw_sha256": "42aff9996d669bb4e6037e1f2b70b5f9fd5ede2cf87c6d8fe9add526547a3f7a", "run_status": "completed"}
+r17-reversed-lanes
+valid evidence record (run status: completed); mathematical interpretation requires review
+{"archive_sha256": "70a76b61057ef0e056b401f9fa568c27c4dc46c42f3c0101c0cb787d514091df", "decision": "diagnostic", "manifest": "/workspace/scratch/e7f98dce2926/dexted-dsp/validation/performance/recursive-v1/r17-reversed-lanes.manifest.json", "raw_sha256": "88e3ebb30d2bd1d39afe099c316cda0b0886f7bb6d26f63b9972dd3fe67a7357", "run_status": "completed"}

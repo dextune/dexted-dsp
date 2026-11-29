@@ -333,3 +333,68 @@ R10a isolates the reviewed integer Gram helper and2×2 norm branch from the earl
 Two complete original18-case runs pass exact proof/consumer comparisons, source/driver stability and observed exit0. Dense prepared median reductions are9.05–15.30% then9.04–12.58%. All confirmation p95 changes are below5%; initial scalar one-shot+36.75% and dense2/prepared32+11.53% reverse to−3.37/−11.37%. Small adverse controls remain: confirmation scalar prepared128−0.49%, constant one-shot−1.14%. No every-case or tail guarantee is asserted. Eight focused tests and full339-test suite passed (318pass,21optional skips).
 
 **Not yet adopted:** the earlier prospective scope also promised the distinct-component/norm supplement. A draft archive-index decision was marked adopted before this outstanding scope was noticed; it was corrected to pending before publication, with history retained, and no R10a source was pushed. The already declared full36-workload supplement is now required before completion. Its result will be added without replacing these initial observations.
+
+
+### R10a supplementary gate completed: standalone rejected
+
+The two predeclared 36-workload supplement runs (`r10a-distinct-supplement`, `r10a-supplement-confirm`) both complete with exit0, exact proof/decision agreement and stable pinned inputs. Distinct m2 prepared reductions are9.70–14.23% initially and11.35–13.11% in confirmation; repeated m2 prepared reductions are6.23–10.47%. However, the unchanged distinct-m4-d8/prepared32 path has p95+9.0879/+10.3704% and paired medians+1.4807/−1.6370%. Reject standalone R10a under the protected-case criterion; no source was adopted. The original two runs and both supplement runs now carry the rejected decision, retaining the earlier pending/draft decision history.
+
+R09's separately reviewed square reuse removes repeated norm-square work on m3/m4. It remains unmeasured by itself. A prospective bundle may combine it with the integer m2 norm and other independently reviewed exact transformations; any result will be attributed to that bundle, not used to reclassify R10a as successful.
+
+## R14: independent integer Bernstein subdivision — standalone rejected
+
+The consumer represents the midpoint de Casteljau triangle with common scaled integers, then creates the same exact Fraction edges. Conservative bounds cover every old checked numerator, denominator and product, including prefixes before cancellation; failed admission uses the literal old splitter with untouched logical budget. Successful arithmetic charges the original n(n+1) work once after complete edge construction. Degree0/1 retain their old route. No producer receipt or producer arithmetic is trusted.
+
+Eight focused tests, including all37 frozen public proofs, passed; full suite339 run,318 pass,21 optional skips. The two full37-case performance runs pass equality/provenance and observed exit0. Representative Bernstein paired reductions initially/confirmation: butter8/.02 33.59/32.94%, butter12/.02 43.89/42.58%, cheby8/.05 43.18/42.49%, ellip8 41.59/41.04%.
+
+The attenuation04 p95 excess straddled5% (+4.967/+5.136%, CPU-backed95.64/95.85µs). The finite null+reversal was declared at bcaca643 before timing. That original case resolves (reversed+3.58%, null+4.60%), but other cases retain adverse source-following tails. All four runs and every observation are preserved. Reject the standalone candidate; no more identical attempts.
+
+| Protected case, p95 change | Initial | Confirmation | Reversed by source | Null |
+|---|---:|---:|---:|---:|
+| iirpeak .49/10000 | +12.59% | +1.03% | +8.78% | −5.34% |
+| unstable-canceled | −6.34% | +6.90% | +9.06% | −8.76% |
+
+## R17: subdivision plus duplicate-only factor reuse — standalone composite rejected
+
+This is a separately pinned combination of the reviewed R14 splitter and R07b consumer duplicate receipts, on adopted R11. Only the consumer hybrid verifier and two associated tests differ. Both components preserve independent reconstruction and original logical charges. The integrated suite349 run,328 pass,21 optional skips passed. Two new full37-case comparisons and the later declared null/reversal all complete exit0 with identical canonical proofs, consumer decisions and stable source/driver hashes.
+
+Repeated attenuation2/4/8/16/32 median reductions are18.63/40.37/50.21/60.44/64.35% initially and19.52/37.58/51.37/60.04/65.88% in confirmation; Bernstein targets improve7–43%. No case exceeds5% p95 in both initial runs. Nevertheless compensating04 is+4.457/+5.216% with CPU-backed225.06/246.37µs excess; the finite diagnostic was predeclared at b9dd593 before execution instead of relying on threshold rounding. It resolves that case (reversed−16.228%, null+0.783%) but exposes other source-following adverse cases below. Reject this composite under the same full-case gate, despite large useful gains. This is not evidence for a specific GC/scheduler cause or a universal tail guarantee.
+
+| Protected case, p95 change | Initial | Confirmation | Reversed by source | Null |
+|---|---:|---:|---:|---:|
+| hybrid/designed/butter-lowpass-2-0.3 | -0.126% | +8.146% | +12.111% | -1.485% |
+| hybrid/designed/iirpeak-0.01-10000 | +8.345% | -1.286% | +11.684% | -6.447% |
+| hybrid/tangent-one-ulp-below | +6.777% | +0.297% | +5.185% | -0.047% |
+
+All isolated adverse samples are retained too: initial butter2/.12+7.98%, butter8/.3+9.05%, compensating-two+27.66%, strict-unity+8.42%, attenuation01+6.40%, tangent-above+7.50%; confirmation hidden-peak+10.67%; reversed attenuation02+17.83%. High-Q .49/10000 p95+4.35/+4.28% and near-neutral medians are disclosed, not called gains. The next direct-quadratic integer hypothesis addresses butter2 and iirpeak. Tangent-below has two sections and follows polynomial/Sturm arithmetic; it is not directly optimized by that hypothesis.
+
+## Independent-host checkpoint of adopted R11
+
+A separate Intel N100 host with Python3.12.3 ran the unchanged full18 matrix protocol against original4ecbace and adopted R11 source atc591fd1. All18 cases pass exact proof/consumer comparisons, source-map equality with the local snapshots and observed launcher exit0; runtime129.901s. The raw driver report, lossless archive, exact launcher argv/CWD/executable/timestamps/returncode and archive hash receipt are retained. This remote run was not launched by the local v2 bounded runner; no such manifest is invented. It is a checkpoint of R11, not later candidates. Do not pool different hosts' timing samples.
+
+| Workload | Median paired reduction | Sample p95 change |
+|---|---:|---:|
+| matrix/scalar/one-shot/8 | +27.69% | -23.89% |
+| matrix/scalar/prepared/32 | +25.84% | -17.33% |
+| matrix/scalar/prepared/128 | +26.03% | -22.50% |
+| matrix/dense2/one-shot/8 | +39.35% | -38.28% |
+| matrix/dense2/prepared/32 | +34.92% | -33.50% |
+| matrix/dense2/prepared/128 | +35.19% | -32.54% |
+| matrix/dense3/one-shot/8 | +43.41% | -42.81% |
+| matrix/dense3/prepared/32 | +36.59% | -37.67% |
+| matrix/dense3/prepared/128 | +35.92% | -30.41% |
+| matrix/dense4/one-shot/8 | +63.44% | -58.43% |
+| matrix/dense4/prepared/32 | +52.22% | -51.43% |
+| matrix/dense4/prepared/128 | +51.48% | -52.21% |
+| matrix/constant/one-shot/8 | +21.45% | -21.58% |
+| matrix/constant/prepared/32 | +31.15% | -31.50% |
+| matrix/constant/prepared/128 | +33.62% | -33.99% |
+| matrix/zero/one-shot/8 | +47.67% | -48.14% |
+| matrix/zero/prepared/32 | +26.72% | -29.18% |
+| matrix/zero/prepared/128 | +25.31% | -23.95% |
+
+## Next declared composites (before their timing)
+
+R18b combines R17's reviewed split/factor changes with R18's independently scaled direct quadratic. Its comparator remains actual adopted R11. Run the integrated suite and two complete original37-case comparisons, retain every outcome and apply the unchanged gate. Only report composite performance. The direct helper keeps the original64-work debit and literal Fraction fallback for excluded types; it does not alter Jury or multi-section polynomial arithmetic.
+
+R20 combines R09/R10 producer norm work, R13 input Q factory, R15 independent norm checking, and R12/R16 binomial setup. Build from the actual R11 source map with exactly four matrix source files changed, merging only the R12 constant wrapper into R16's helper version and preserving R11 Horner. Run the integrated focused/full suite (including cap0, subnormals, caps1074/1075, rational recurrence and original arithmetic oracles), then two full original18 and two full supplement36 runs. Preserve cohorts separately and all first-proof checks with the old consumer. Gains belong to the bundle; failed R10a/R08 observations stay rejected. Any failure-driven ablation is a new source-pinned experiment. The frozen workload, timers, repeats and acceptance rule are unchanged.

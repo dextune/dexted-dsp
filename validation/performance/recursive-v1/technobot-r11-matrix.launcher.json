@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "python3",
+    "tools/benchmark_recursive_optimization.py",
+    "--baseline",
+    "/home/dextune/project/dexted-dsp-recursive-baseline",
+    "--candidate",
+    "/home/dextune/project/dexted-dsp-recursive",
+    "--family",
+    "matrix",
+    "--output",
+    "validation/performance/recursive-v1/technobot-r11-matrix.json"
+  ],
+  "cwd": "/home/dextune/project/dexted-dsp-recursive",
+  "launcher_executable": "/usr/bin/python3",
+  "started_epoch": 1795967282.0276997,
+  "completed_epoch": 1795967415.3750486,
+  "exit_status": 0
+}
