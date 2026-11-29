@@ -1,0 +1,11 @@
+{
+  "baseline": "d7013e0e28a69d31ab535c82272d9486ade2c860",
+  "source_sha256": "270bad6cdeded0cbdfead76dd31185613c1bf6dcfa059929b53ed626215e4284",
+  "test_sha256": "27ae4252063a2ae4d00a32c9b2656b116aa6dffe5d0bc0e5b4fc2ddca63da60c",
+  "initial_focused_tests": {
+    "count": 12,
+    "observed_exit": 0,
+    "reported_duration_seconds": 0.123
+  },
+  "status": "pre-timing draft; missing-slot __getattr__ counterexample discovered; not qualified"
+}

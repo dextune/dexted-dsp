@@ -2215,6 +2215,60 @@
         "candidate": 68544
       },
       "runtime_seconds": 159.07474536100005
+    },
+    {
+      "archive_bytes": 126545,
+      "archive_path": "validation/performance/recursive-v1/r27-integer-jury.json.gz",
+      "archive_sha256": "912553a95d5ce7e4c70e99a242f6a0688d58d94cf2dbf486035a6915f16c06f7",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "adopted",
+          "reason": "Material repeated target gains, all proof bytes equal, no repeated adverse median or >5% p95; retain isolated tails and subthreshold increases.",
+          "recorded_at": "2026-11-29T23:13:02.002032+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-integer-jury.manifest.json",
+      "manifest_sha256": "6771237e5a2944c993f2b2528e209f692fb7d4e5cd580a89268139b5b572e0f2",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "adopted",
+      "raw_bytes": 3176393,
+      "raw_path": "validation/performance/recursive-v1/r27-integer-jury.json",
+      "raw_sha256": "30a8f46d1f4dc28c3ebe0418640f1617142aa35b684577fb0501db36bb65d948",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 20.14519560099984
+    },
+    {
+      "archive_bytes": 126139,
+      "archive_path": "validation/performance/recursive-v1/r27-hybrid-confirm.json.gz",
+      "archive_sha256": "840bc5ec7c798115d4d4301e84968d67d8427fb947d9024db19e3533a61f0088",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "adopted",
+          "reason": "Material repeated target gains, all proof bytes equal, no repeated adverse median or >5% p95; retain isolated tails and subthreshold increases.",
+          "recorded_at": "2026-11-29T23:13:02.295752+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-hybrid-confirm.manifest.json",
+      "manifest_sha256": "3bd0d664c7a5ebc1c88c0c98ab653a5054b61843a6e24859eaf02c61b99db817",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "adopted",
+      "raw_bytes": 3176177,
+      "raw_path": "validation/performance/recursive-v1/r27-hybrid-confirm.json",
+      "raw_sha256": "52b09968c7bd00645053c3a7ba22aa0b7a4824ccdc5467238ce0d44a67c9aaaa",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 20.07688679099988
     }
   ]
 }

@@ -25,6 +25,17 @@ _DIRECT_QUADRATIC_WORK = 64
 _BINARY64_FLOATS = (float_info.radix, float_info.mant_dig,
                     float_info.max_exp, float_info.min_exp) == (2, 53, 1024, -1021)
 
+# The Jury fast path is only for the ordinary immutable input and Fraction
+# protocols. Keep constructor/accessor/arithmetic instrumentation on the
+# literal original path, including its evaluation order.
+_JURY_BIQUAD = Biquad
+_JURY_A_DESCRIPTOR = Biquad.a
+_JURY_FRACTION = F
+_JURY_FRACTION_PROTOCOL = (F.__new__, F.__init__, F.__abs__, F.__radd__,
+                         F.__add__, F.__rsub__, F.__gt__, F.__lt__, F.__le__)
+_JURY_ABS = abs
+_JURY_ISFINITE = isfinite
+
 
 class _Limit(ArithmeticError):
     pass
@@ -554,6 +565,74 @@ def _claim_metadata_matches(report, sections_hex, digest, gamma, precision):
     return type(report['proof']) is dict
 
 
+def _jury_fraction(row):
+    """Original independent Jury arithmetic, with unchanged accessor order."""
+    a1, a2 = F(row.a[1]), F(row.a[2])
+    return (1-abs(a2), 1+a1+a2, 1-a1+a2)
+
+
+def _jury_integer(denominator):
+    """Three sign-equivalent Jury quantities under a positive dyadic scale.
+
+    Only the two denominator coefficients are read. No producer helper,
+    polynomial, witness or cached preparation is used. Each binary64 ratio
+    has a power-of-two denominator, so their maximum is a common multiple.
+    """
+    n1, d1 = denominator[1].as_integer_ratio()
+    n2, d2 = denominator[2].as_integer_ratio()
+    scale = d1 if d1 >= d2 else d2
+    a1, a2 = n1*(scale//d1), n2*(scale//d2)
+    return (scale-abs(a2), scale+a1+a2, scale-a1+a2)
+
+
+def _denominator_jury(rows):
+    """Check every original denominator before the caller tests any signs.
+
+    Jury reconstruction has never charged the polynomial/checker budgets.
+    Its private results are used only for strict signs and the first failed
+    condition, so multiplying all three by one positive scale preserves the
+    consumer's decision and rejection witness. All rows are retained, even
+    when an earlier row is unstable.
+    """
+    native = (
+        type(rows) in (list, tuple) and _BINARY64_FLOATS and Biquad is _JURY_BIQUAD
+        and Biquad.__getattribute__ is object.__getattribute__
+        and '__getattr__' not in Biquad.__dict__
+        and Biquad.a is _JURY_A_DESCRIPTOR
+        and F is _JURY_FRACTION
+        and F.__getattribute__ is object.__getattribute__
+        and '__getattr__' not in F.__dict__
+        and all(current is original for current, original in zip(
+            (F.__new__, F.__init__, F.__abs__, F.__radd__, F.__add__,
+             F.__rsub__, F.__gt__, F.__lt__, F.__le__), _JURY_FRACTION_PROTOCOL))
+        and abs is _JURY_ABS and isfinite is _JURY_ISFINITE)
+    if native:
+        # Inspect only side-effect-free built-in slots and values. A single
+        # unsupported row sends the whole request through the literal path:
+        # its accessors may change a protocol used by a subsequent row.
+        try:
+            denominators = []
+            for row in rows:
+                if type(row) is not Biquad:
+                    native = False
+                    break
+                denominator = row.a
+                if (type(denominator) is not tuple or len(denominator) != 3
+                        or type(denominator[1]) is not float
+                        or type(denominator[2]) is not float
+                        or not isfinite(denominator[1]) or not isfinite(denominator[2])):
+                    native = False
+                    break
+                denominators.append(denominator)
+            if native:
+                return [_jury_integer(denominator) for denominator in denominators]
+        except (AttributeError, MemoryError):
+            # Optional compilation has no budget debit or caller effects.
+            # Preserve the original allocation/accessor/error sequence.
+            pass
+    return [_jury_fraction(row) for row in rows]
+
+
 def _verify(report, expected_sections, max_gain, precision, max_integer_bits,
             max_sturm_steps, max_nodes):
     rows = bounded_take(expected_sections, 32, 'SOS sections')
@@ -580,10 +659,7 @@ def _verify(report, expected_sections, max_gain, precision, max_integer_bits,
     proof = report['proof']
     resources = report['resources']
     # Original denominators are checked even when their factors cancel.
-    jury = []
-    for row in rows:
-        a1, a2 = F(row.a[1]), F(row.a[2])
-        jury.append((1-abs(a2), 1+a1+a2, 1-a1+a2))
+    jury = _denominator_jury(rows)
     stable = all(value > 0 for row in jury for value in row)
     if report['denominator_stable'] is not stable:
         return False

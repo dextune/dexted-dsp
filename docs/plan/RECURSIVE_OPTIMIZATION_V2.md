@@ -218,3 +218,28 @@ initial review identities and suites remain in the archive as earlier
 versions. Add explicit missing-attribute-hook fallback and regression tests
 before any performance measurement of either candidate. No measured source is
 silently replaced and no timing run is attributed to those earlier identities.
+
+## R27 decision: independent integer Jury adopted
+
+Two complete37-case comparisons pass all proof-byte, old-consumer, source and
+actual-exit checks. No case has a negative paired median in both runs; no
+case has p95 above5% in both runs. Attenuation08/16/32 confirmation reductions
+are13.28/19.15/22.21%; strict unity boundary7.09%, exact unity12.84%, and the
+unstable canceled case21.78%. Smaller polynomial-heavy improvements are also
+reported, including one confirmation median -0.052%.
+
+Retain every isolated adverse tail: initial butter2/.12+5.93%, cheby4/.2
++17.71%, cheby8/.05+5.57%, attenuation04+13.01%; confirmation butter12/.3
++10.39%, hidden-peak+8.22%, attenuation01+31.09%, attenuation08+13.37%,
+tangent equality+7.31%. Butter12/.3 is+3.50/+10.39%; butter8/.12 is
++3.80/+3.72%. These are finite observations, not a guarantee about population
+p95 or an asserted scheduler/GC cause. Under the unchanged finite gate there
+is material target gain and no repeated >5% adverse tail. Adopt the exact
+reviewed v3 source3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca.
+
+The final native-enabled suite runs451 methods:448pass,3explicit delegated
+cgroup skips, observedexit0. Earlier review versions and the actual deleted-slot
+failure remain recorded. Each performance run checks10,064 canonical roundtrips
+per lane (including first/warmups), plus untimed independent audits/profiles.
+Full rows are in `r27-decision.json` and lossless original reports. R27 becomes
+the baseline for subsequent candidates.
