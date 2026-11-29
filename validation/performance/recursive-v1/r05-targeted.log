@@ -1,0 +1,14 @@
+test_cache_owns_only_immutable_canonical_values (test_matrix_quotient_canonical_witness.CanonicalWitnessTests.test_cache_owns_only_immutable_canonical_values) ... ok
+test_distinct_valid_nondyadic_annihilator_remains_bound_to_its_context (test_matrix_quotient_canonical_witness.CanonicalWitnessTests.test_distinct_valid_nondyadic_annihilator_remains_bound_to_its_context) ... ok
+test_dynamic_caps_match_the_original_canonical_parser (test_matrix_quotient_canonical_witness.CanonicalWitnessTests.test_dynamic_caps_match_the_original_canonical_parser) ... ok
+test_equivalent_noncanonical_rationals_and_oversized_strings_are_rejected (test_matrix_quotient_canonical_witness.CanonicalWitnessTests.test_equivalent_noncanonical_rationals_and_oversized_strings_are_rejected) ... ok
+test_every_wire_node_rejects_subclasses_and_equality_impostors (test_matrix_quotient_canonical_witness.CanonicalWitnessTests.test_every_wire_node_rejects_subclasses_and_equality_impostors) ... ok
+test_optional_cache_allocation_failure_uses_original_parser (test_matrix_quotient_canonical_witness.CanonicalWitnessTests.test_optional_cache_allocation_failure_uses_original_parser) ... ok
+test_prepared_cache_avoids_base_reparsing (test_matrix_quotient_canonical_witness.CanonicalWitnessTests.test_prepared_cache_avoids_base_reparsing) ... ok
+test_prepared_dynamic_caps_match_uncached_verification (test_matrix_quotient_canonical_witness.CanonicalWitnessTests.test_prepared_dynamic_caps_match_uncached_verification) ... ok
+test_setup_report_mutation_does_not_change_cached_checked_values (test_matrix_quotient_canonical_witness.CanonicalWitnessTests.test_setup_report_mutation_does_not_change_cached_checked_values) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.022s
+
+OK

@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from fractions import Fraction as F
 from math import lcm
 from . import matrix_disk as _disk_arithmetic
+from . import _matrix_exact as _exact
 from ._matrix_exact import (Q, ZERO, ONE, THEOREM, MAX_DEGREE, MatrixBudgetError, bounded,
                            matrix_input, coefficient_input, pack, pack_q, sqrt_upper)
 from .matrix_disk import _disk, _int, _mul
@@ -162,17 +163,42 @@ def _report(binding,bb):
             'theorem':THEOREM,'symbol_method':'characteristic-quotient-disk'}
 
 
-def _certify(report,b,center,radius,scale,c,q,weights=None):
+def _prepared_witness(center,radius,scale,q):
+    """Cache only checked, owned immutable wire fields for this fixed base."""
+    limits=(_disk_arithmetic.MAX_BITS,_exact.MAX_BITS)
     scales=_powers(scale,len(q)-1)
     annihilator=[Q(F(x[0],scales[len(q)-1-j]),F(x[1],scales[len(q)-1-j]))
                  for j,x in enumerate(q)]
+    center_wire=tuple(tuple(part) for part in pack_q(center))
+    radius_wire=tuple(pack(radius))
+    annihilator_wire=tuple(tuple(tuple(part) for part in pack_q(x)) for x in annihilator)
+    if limits!=(_disk_arithmetic.MAX_BITS,_exact.MAX_BITS):return None
+    return limits,center_wire,radius_wire,annihilator_wire
+
+
+def _certify(report,b,center,radius,scale,c,q,weights=None,witness=None):
+    if witness is not None and witness[0]!=(_disk_arithmetic.MAX_BITS,_exact.MAX_BITS):
+        witness=None
+    if witness is None:
+        scales=_powers(scale,len(q)-1)
+        annihilator=[Q(F(x[0],scales[len(q)-1-j]),F(x[1],scales[len(q)-1-j]))
+                     for j,x in enumerate(q)]
     reduced=_quotient_coefficients(b,center,scale,c,q,weights)
     bounds=[_norm_upper(x) for x in reduced]
     symbol=F(0)
     for x in reversed(bounds):symbol=bounded(symbol*radius+x)
     factor=F(1) if len(reduced)==1 else bounded(1+sqrt_upper(F(2)))
-    return {**report,'status':'certified','center':pack_q(center),
-            'radius_upper':pack(radius),'annihilator':[pack_q(x) for x in annihilator],
+    if witness is None:
+        center_wire=pack_q(center)
+        radius_wire=pack(radius)
+        annihilator_wire=[pack_q(x) for x in annihilator]
+    else:
+        # Reports own every mutable list, including the nested rational pairs.
+        center_wire=[list(part) for part in witness[1]]
+        radius_wire=list(witness[2])
+        annihilator_wire=[[list(part) for part in x] for x in witness[3]]
+    return {**report,'status':'certified','center':center_wire,
+            'radius_upper':radius_wire,'annihilator':annihilator_wire,
             'reduced_degree':len(reduced)-1,'coefficient_norm_uppers':[pack(x) for x in bounds],
             'constant_upper':pack(factor),'symbol_upper':pack(symbol),
             'norm_upper':pack(bounded(factor*symbol))}
@@ -209,6 +235,7 @@ class _PreparedQuotient:
     _c: tuple
     _q: tuple
     _weights: tuple
+    _witness: tuple | None = None
 
     def bound(self,coefficients):
         b,bb=coefficient_input(coefficients)
@@ -218,7 +245,7 @@ class _PreparedQuotient:
         report=_report(binding,bb)
         try:
             return _certify(report,b,self._center,self._radius,self._scale,
-                            self._c,self._q,self._weights)
+                            self._c,self._q,self._weights,self._witness)
         except (ArithmeticError,MemoryError):
             return {**report,'status':'unknown','reason':'exact quotient or norm resource budget exhausted'}
 
@@ -235,5 +262,11 @@ def prepare_quotient_matrix(matrix,degree):
     center,radius=_disk(a)
     scale,c,q=_characteristic(a,center)
     weights=_quotient_weights(scale,c,q,degree)
+    try:
+        witness=_prepared_witness(center,radius,scale,q)
+    except (ArithmeticError,MemoryError):
+        # Preparation formerly deferred these checks; preserve that behavior
+        # if the optional witness cannot be computed within the same limits.
+        witness=None
     return _PreparedQuotient(tuple(tuple(tuple(cell) for cell in row) for row in binding),
-                             degree,center,radius,scale,c,q,weights)
+                             degree,center,radius,scale,c,q,weights,witness)

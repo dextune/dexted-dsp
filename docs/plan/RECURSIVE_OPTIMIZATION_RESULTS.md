@@ -171,3 +171,42 @@ Both runs have34,272 timed roundtrips per lane, no proof/decision differences or
 | matrix/zero/prepared/128 | +1.33% | +0.97% |
 
 Candidate profile after adoption remains dominated by coefficient parsing(0.180/0.551s), producer contraction(0.093s), producer norms(0.068s) and independent norm checks(0.056s). These diagnostic times motivate the next candidates; they are not wall-time speedup measurements.
+
+## R04–R06: integer binomial weights and immutable prepared witnesses
+
+R03 is the fixed comparator. R04 independently derives binomial weights using checked rational powers and conservatively bounded integer contractions. Original Fraction arithmetic remains the fallback for any guard miss, including valid high-denominator cases. R05 caches canonical strings regenerated from the consumer's validated immutable numeric witness; exact built-in types, dimensions, and current numeric/string budgets are checked on each request. R06 caches the producer's fixed prepared witness as immutable strings, returns fresh mutable report containers, and falls back to the original construction if either arithmetic cap changes. Independent consumer arithmetic never imports producer contraction helpers.
+
+**R04 alone rejected:** large one-shot gains (13.65–38.34% on dense cases across two runs) coexist with dense2/prepared128 p95+10.36% and+5.24%. **R04+R05 rejected:** dense2/prepared128 p95+17.87% and dense3/prepared32+6.18% require a correction. No intermediate candidate was adopted despite exact proof equality. Raw observations, profiles, source hashes and incremental patches for these failures remain available.
+
+**Combined R04+R05+R06 adopted.** The first run and two separately named confirmations retain all18 original cases. All protected p95 differences are below5%; dense2/prepared128 improves its p95 by9.49/5.31/9.58%. Dense one-shot median paired reductions are12.46–38.71%, and dense prepared reductions are3.77–10.86%. These are gains of the combined source against R03, not an attribution of all gains to R06 alone. Constant prepared32/128 improves22.54–25.24%. Constant one-shot has small negative median reductions (−0.94/−1.76/−2.76%), with p95+1.22/+3.63/−14.85%; this adverse result is retained and no universal nonregression or tail guarantee is asserted. Sample p99 outliers also remain in the raw records.
+
+The original r06-confirm report is complete and passed, but its terminal session result became unavailable at a context transition. Its launcher exit status is recorded as unknown, not inferred. A third run, r06-confirm-recorded-exit, was named and launched solely to recover independently observed exit-status provenance before inspecting its results; it completed exit0. No report was replaced. Both accepted exit0 runs have validated v2 post-run provenance manifests. All three contain34,272 timed first/warmup/measured roundtrips per lane with zero proof/decision differences, zero old-consumer rejections, and stable source/driver hashes.
+
+Full local suites: R04 301run/280pass/21skip; R05 310run/289pass/21skip; R06 318run/297pass/21skip. Optional native/cgroup facilities account for the skips. The25 new R04/R05/R06 tests cover rational and complex cancellation, old intermediate overflow, conservative fallback success, mutable/tampered reports, numeric and string cap changes, optional allocation failure, and concurrent reuse. R03 main CI and both engineering/reproducibility workflows completed successfully; [CI](https://github.com/dextune/dexted-dsp/actions/runs/46273295558), [engineering audit](https://github.com/dextune/dexted-dsp/actions/runs/46273295625), [competitive reproducibility](https://github.com/dextune/dexted-dsp/actions/runs/46273295607).
+
+| Workload | R04 initial | R04 confirmation | R04+R05 | R06 bundle initial | Confirmation | Recorded-exit confirmation |
+|---|---:|---:|---:|---:|---:|---:|
+| matrix/scalar/one-shot/8 | +26.81% | +27.61% | +27.77% | +26.52% | +27.47% | +29.02% |
+| matrix/scalar/prepared/32 | +4.59% | +2.34% | +10.80% | +13.73% | +12.04% | +13.03% |
+| matrix/scalar/prepared/128 | +0.19% | +0.19% | +8.39% | +11.37% | +10.96% | +12.48% |
+| matrix/dense2/one-shot/8 | +22.48% | +22.87% | +20.77% | +21.96% | +21.67% | +22.14% |
+| matrix/dense2/prepared/32 | +0.77% | +1.81% | +5.71% | +6.15% | +4.46% | +5.44% |
+| matrix/dense2/prepared/128 | -0.38% | +1.13% | +3.38% | +5.07% | +4.23% | +5.48% |
+| matrix/dense3/one-shot/8 | +15.48% | +13.65% | +13.19% | +12.46% | +14.56% | +15.97% |
+| matrix/dense3/prepared/32 | +1.70% | +1.32% | +2.66% | +5.81% | +5.49% | +7.12% |
+| matrix/dense3/prepared/128 | +2.17% | -0.45% | +3.89% | +4.45% | +3.77% | +6.94% |
+| matrix/dense4/one-shot/8 | +38.34% | +37.35% | +37.93% | +38.32% | +37.95% | +38.71% |
+| matrix/dense4/prepared/32 | +7.19% | +7.30% | +7.37% | +8.54% | +9.07% | +10.86% |
+| matrix/dense4/prepared/128 | +4.02% | +3.34% | +3.79% | +6.62% | +5.39% | +7.51% |
+| matrix/constant/one-shot/8 | +0.32% | +0.16% | -0.67% | -0.94% | -1.76% | -2.76% |
+| matrix/constant/prepared/32 | +1.29% | -1.29% | +15.16% | +24.20% | +23.75% | +22.54% |
+| matrix/constant/prepared/128 | +1.67% | -1.85% | +16.03% | +25.24% | +23.15% | +23.66% |
+| matrix/zero/one-shot/8 | +26.21% | +24.20% | +23.67% | +24.08% | +23.91% | +26.84% |
+| matrix/zero/prepared/32 | +4.36% | +4.22% | +11.69% | +12.49% | +13.45% | +13.56% |
+| matrix/zero/prepared/128 | +1.25% | +2.19% | +6.77% | +10.62% | +9.52% | +13.09% |
+
+### Provenance adapter and prospective supplement
+
+`tools/archive_recursive_evidence.py` is a manual post-run adapter. It pins actual captured source/driver hashes, requires explicit observed launcher/CWD/status, preserves raw bytes in deterministic gzip, validates the v2 manifest before updating the archive index, and records adoption separately from the raw equality/completion flag. It is not retroactive bounded-runner telemetry. Manifests use the enclosing experiment workspace containing the named clones; decompress archived JSON and reconstruct those snapshots before local manifest verification. The earlier runner-generated R01b manifest remains unchanged. The separately retained unknown-exit R06 diagnostic has no fabricated v2 execution manifest.
+
+`tools/benchmark_recursive_supplement.py` implements the already declared distinct-component and dimension3/4 cases plus four prefix-transition controls. It pins the unchanged original driver and shares its timing/worker framework. Its population digest is a pre-run expected fixture digest, not a claim of separately observed per-worker telemetry. No supplementary timing has yet been used for this adoption. Subsequent input-cache and norm candidates will be evaluated on this separate population as well as relevant original controls.

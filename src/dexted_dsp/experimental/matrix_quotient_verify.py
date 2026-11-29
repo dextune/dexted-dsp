@@ -42,7 +42,7 @@ def _annihilates(a,center,q):
     return all(x==ZERO for row in v for x in row)
 
 
-def _binomial_weights(center,q,degree):
+def _binomial_weights_fraction(center,q,degree):
     n=len(q)-1
     # w^k modulo q, independent of the producer's scaled (c+w)^k recurrence.
     v=(ONE,)+(ZERO,)*(n-1);wp=[v]
@@ -57,6 +57,62 @@ def _binomial_weights(center,q,degree):
         weights.append(tuple(_sum(_times(terms[l],wp[l][j]) for l in range(k+1))
                              for j in range(n)))
     return tuple(weights)
+
+
+def _integer_binomial_weights(center,q,degree):
+    """Independent modular powers, followed by a guarded integer transform.
+
+    The modular recurrence and center powers retain their original Q checks.
+    Only the quadratic binomial transform changes representation; it does not
+    use the producer's scaled (c+w) recurrence.
+    """
+    n=len(q)-1
+    v=(ONE,)+(ZERO,)*(n-1);wp=[v];cp=[ONE]
+    for _ in range(degree):
+        lead=v[-1]
+        v=tuple((v[j-1] if j else ZERO)-_times(lead,q[j]) for j in range(n))
+        wp.append(v);cp.append(_times(cp[-1],center))
+    centers=_integer_vector(cp)
+    columns=_integer_columns(wp)
+    if centers is None or columns is None:return None
+    center_den,center_values,center_bits=centers
+    limit=_exact.MAX_BITS
+    # The old transform bounds each scaled center term, each complex product
+    # and each partial sum as a Q. A component of any such partial sum has at
+    # most 2*(degree+1) products; comb(k,l) is at most comb(degree,degree//2).
+    # The bound also covers the individual terms/products, including terms
+    # later multiplied by zero. Normalization only reduces these sizes.
+    growth=(2*(degree+1)-1).bit_length()
+    choose_bits=comb(degree,degree//2).bit_length()
+    if center_bits+max(w[2] for w in columns)+choose_bits+growth>limit:return None
+    if center_den.bit_length()+max(w[0].bit_length() for w in columns)>limit:
+        return None
+    scaled_columns=tuple((center_den*den,values) for den,values,_ in columns)
+    result=[]
+    for k in range(degree+1):
+        terms=[]
+        for l in range(k+1):
+            real,imag=center_values[k-l];choose=comb(k,l)
+            terms.append((real*choose,imag*choose))
+        row=[]
+        for denominator,values in scaled_columns:
+            real=imag=0
+            for (tr,ti),(wr,wi) in zip(terms,values):
+                real+=tr*wr-ti*wi
+                imag+=tr*wi+ti*wr
+            row.append(Q(F(real,denominator),F(imag,denominator)))
+        result.append(tuple(row))
+    return tuple(result)
+
+
+def _binomial_weights(center,q,degree):
+    # These paths have no costly dense binomial transform to amortize scaling.
+    if degree==0 or center==ZERO:return _binomial_weights_fraction(center,q,degree)
+    try:
+        result=_integer_binomial_weights(center,q,degree)
+    except (ArithmeticError,MemoryError):
+        result=None
+    return _binomial_weights_fraction(center,q,degree) if result is None else result
 
 
 def _fraction_reduce(coefficients,weights):
@@ -232,6 +288,46 @@ def verify_quotient_matrix_certificate(report,expected_matrix,expected_coefficie
         return False
 
 
+def _canonical_witness(center,radius,q):
+    """Own the unique wire strings of an independently checked base witness.
+
+    Regenerate these from the parsed values, not from the mutable report.
+    Keep both parser budgets so a prepared context follows later cap changes.
+    """
+    values=(center.real,center.imag,radius)+tuple(
+        part for value in q for part in (value.real,value.imag))
+    encoded=tuple((hex(value.numerator),hex(value.denominator)) for value in values)
+    bits=max(max(abs(value.numerator).bit_length(),value.denominator.bit_length())
+             for value in values)
+    chars=max(len(part) for pair in encoded for part in pair)
+    return encoded[:2],encoded[2],tuple(zip(encoded[3::2],encoded[4::2])),bits,chars
+
+
+def _wire_fraction_matches(value,expected):
+    # Do not use nested container equality: it admits subclasses and calls
+    # attacker-controlled __eq__ methods that the strict parser rejects.
+    return (type(value) is list and len(value)==2 and
+            type(value[0]) is str and type(value[1]) is str and
+            value[0]==expected[0] and value[1]==expected[1])
+
+
+def _wire_complex_matches(value,expected):
+    return (type(value) is list and len(value)==2 and
+            _wire_fraction_matches(value[0],expected[0]) and
+            _wire_fraction_matches(value[1],expected[1]))
+
+
+def _canonical_witness_matches(report,witness):
+    center,radius,q,bits,chars=witness
+    limit=_exact.MAX_BITS
+    if bits>limit or chars>limit//4+4:return False
+    if (not _wire_complex_matches(report['center'],center) or
+            not _wire_fraction_matches(report['radius_upper'],radius)):return False
+    wire_q=report['annihilator']
+    return (type(wire_q) is list and len(wire_q)==len(q) and
+            all(_wire_complex_matches(value,expected) for value,expected in zip(wire_q,q)))
+
+
 @dataclass(frozen=True,slots=True)
 class _PreparedQuotientVerifier:
     _binding: tuple
@@ -241,6 +337,7 @@ class _PreparedQuotientVerifier:
     _q: tuple
     _weights: tuple
     _integer_columns: tuple | None
+    _canonical_witness: tuple | None
 
     def verify(self,report,expected_coefficients):
         try:
@@ -248,12 +345,14 @@ class _PreparedQuotientVerifier:
             if len(b)!=self._degree+1:return False
             binding=[[list(cell) for cell in row] for row in self._binding]
             if not _header_valid(report,binding,bb):return False
-            # Parse and compare canonical values, not an untrusted cache token.
-            if (unpack_q(report['center'])!=self._center or
-                    unpack(report['radius_upper'])!=self._radius):return False
-            wire_q=report['annihilator']
-            if type(wire_q) is not list or len(wire_q)!=len(self._q):return False
-            if tuple(unpack_q(x) for x in wire_q)!=self._q:return False
+            if self._canonical_witness is None:
+                # Optional cache allocation can fail without changing validity.
+                if (unpack_q(report['center'])!=self._center or
+                        unpack(report['radius_upper'])!=self._radius):return False
+                wire_q=report['annihilator']
+                if type(wire_q) is not list or len(wire_q)!=len(self._q):return False
+                if tuple(unpack_q(x) for x in wire_q)!=self._q:return False
+            elif not _canonical_witness_matches(report,self._canonical_witness):return False
             reduced=_reduce(b,self._center,self._q,self._weights,self._integer_columns)
             return _check_norms(report,reduced,self._radius)
         except (ArithmeticError,ValueError,TypeError,KeyError,OverflowError,MemoryError):
@@ -279,5 +378,7 @@ def prepare_quotient_verifier(expected_matrix,base_report,degree):
     center,radius,q=_base_witness(base_report,a)
     weights=_binomial_weights(center,q,degree)
     columns=_integer_columns(weights) if degree else None
+    try:witness=_canonical_witness(center,radius,q)
+    except MemoryError:witness=None
     return _PreparedQuotientVerifier(tuple(tuple(tuple(cell) for cell in row) for row in binding),
-                                     degree,center,radius,q,weights,columns)
+                                     degree,center,radius,q,weights,columns,witness)
