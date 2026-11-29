@@ -1,0 +1,91 @@
+# Recursive optimization experiment v1
+
+Date: 2026-11-29. Starting source: `4ecbace4d9d986bf664c6bc15c35bdf2ba615bf0`.
+This protocol is frozen before collecting candidate performance results.
+The user authorizes implementation, retained evidence, and validated main commits.
+
+## Contract
+
+Preserve exact represented-input semantics, proof schemas, canonical proof bytes,
+independent producer/consumer derivations, bounded rejection/UNKNOWN behavior,
+immutable caller identity, and existing regression tests. No new theorem or
+unverified Crouzeix constant. This is an internal matched-Python ablation, not
+external-library superiority, an engineering score, or release qualification.
+
+Initial hypotheses, in order:
+
+1. Replace repeated Fraction arithmetic in independent quotient reduction with
+   exact integer dot products. Independently derived binomial weights remain;
+   a conservative prefix-size guard and unchanged Fraction fallback preserve
+   the old arithmetic-budget refusal boundary.
+2. Reuse call-local exact SOS leaves after a failed factor-bound shortcut.
+   Preserve balanced product-tree ordering, fresh fallback budget accounting,
+   and the existing early-success/unsupported/exception behavior.
+3. Reprofile the adopted implementation. Investigate independently compiled
+   weight setup, repeated immutable witness parsing, input binding overhead,
+   and alternative reductions only if measurements identify remaining cost.
+
+Every adopted source becomes the comparator for the next cycle. Rejected or
+inconclusive experiments remain in the ledger. No claim that all algorithms
+are exhausted follows from a finite search or a timing plateau.
+
+## Frozen measurements
+
+Driver: `tools/benchmark_recursive_optimization.py`.
+Use separate persistent baseline/candidate processes, with only one processing
+a request at a time. Pin both to the same available logical CPU when supported;
+record the affinity, OS, interpreter, processor, source hashes before/after,
+Git revisions/dirty state, driver and fixture hashes, and host load. Set common
+BLAS/OpenMP thread counts to one. Import and corpus creation are outside timing.
+Each timed request includes producer, canonical JSON encode/decode, and independent
+consumer; matrix prepared batches include fresh producer AND consumer preparation.
+The first call and three warmups are separate; retain 30 paired trials in
+alternating AB/BA order, all failures, p50/p95/p99, CPU time, process peak RSS,
+proof bytes and canonical hashes. RSS includes interpreter and validation.
+Cross-check candidate proof bytes with the frozen baseline and have the old
+consumer check every distinct candidate proof outside timing. No trimming.
+
+Matrix corpus: `random.Random(20261130)`, row-major complex dyadics with each
+component `randint(-4,4)/8`. For each following case generate the base first,
+then 128 distinct coefficient-polynomial requests (the zero case deliberately
+repeats the zero polynomial). Configurations (base dimension, coefficient
+dimension, degree): scalar (1,1,8), dense2 (2,2,8), dense3 (3,2,6), dense4
+(4,2,16), constant (2,1,0), zero (3,2,8). For zero, generate the same shapes
+and RNG draws then replace coefficients by zero. One-shot batches use the
+first 8 polynomials; prepared workloads use the first N=32 and N=128, with
+all setup included. Constant and zero are protected controls.
+
+SOS corpus: all 37 cases in the existing frozen
+`benchmarks/suites/fixtures/hybrid_pilot_v1.json`, SHA-256
+`500d2e106af784e28b777ce896d4d8d50ab8309d688235dabf2936cd516cf5a3`.
+Preserve their thresholds, precision, limits and expected outcomes. Time eight
+complete independent roundtrips per case per trial to reduce clock noise.
+Record per-case data, including easy factorized, direct quadratic, unstable,
+strict equality and fallback cases. No post-hoc case removal.
+
+Adoption: zero proof/decision differences and regressions in required tests;
+target-workload median paired time reduction at least 5%; inspect every p95
+regression over 5% on protected cases. A noisy result triggers a separately
+named identical rerun, never replacement of an unfavorable run. A repeatable
+regression prevents adoption until fixed. Report unaffected-path timing noise
+separately from structural work changes. Public 9.3 rubric gates are unchanged.
+
+## Correctness and boundedness
+
+Compare old/new proof bytes and consumers; independently check integer reduction
+against Fraction formula including complex cancellation, non-dyadic weights,
+extreme represented values, budget guard fallback, zero and maximum degree.
+Exercise tampering, stale witness/base/degree, signed zero, caller mutation,
+concurrent prepared reuse, strict equality, small SOS arithmetic caps, and
+bounded iterators. Run the complete Python suite, CMake/CTest, repository layout,
+documentation and link checks. Preserve skips and environment failures explicitly.
+Use GitHub preflight CI before moving tested source to main when platform
+coverage is needed. Never overwrite concurrent main changes or force-push.
+
+## Scope of a stop decision
+
+A completed cycle is evidence only for its frozen workloads and hardware.
+Document remaining measured bottlenecks and each materially different explored
+strategy, including overhead and rejected paths. Claim practical exhaustion
+only for a clearly bounded candidate set with retained negative experiments;
+do not claim global or mathematical optimality.
