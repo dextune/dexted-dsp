@@ -1,0 +1,1397 @@
+{
+  "cases": [
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-2-0.02",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.ef4a640000000p-11",
+          "0x1.ef4a640000000p-10",
+          "0x1.ef4a640000000p-11",
+          "-0x1.e944360000000p+0",
+          "0x1.d477b60000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-2-0.12",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.c874540000000p-6",
+          "0x1.c874540000000p-5",
+          "0x1.c874540000000p-6",
+          "-0x1.79b9160000000p+0",
+          "0x1.2c80b60000000p-1"
+        ]
+      ],
+      "split": "holdout"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-2-0.3",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0c81880000000p-3",
+          "0x1.0c81880000000p-2",
+          "0x1.0c81880000000p-3",
+          "-0x1.7ede3a0000000p-1",
+          "0x1.16bf840000000p-2"
+        ]
+      ],
+      "split": "holdout"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-4-0.02",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.e25efe0000000p-21",
+          "0x1.e25efe0000000p-20",
+          "0x1.e25efe0000000p-21",
+          "-0x1.e2f8d80000000p+0",
+          "0x1.c7da9c0000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.f2ffd20000000p+0",
+          "0x1.e7f8c60000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-4-0.12",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.a6c3ca0000000p-11",
+          "0x1.a6c3ca0000000p-10",
+          "0x1.a6c3ca0000000p-11",
+          "-0x1.633b0c0000000p+0",
+          "0x1.f83db40000000p-2"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.a143740000000p+0",
+          "0x1.818e7c0000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-4-0.3",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.3022e80000000p-6",
+          "0x1.3022e80000000p-5",
+          "0x1.3022e80000000p-6",
+          "-0x1.5871800000000p-1",
+          "0x1.2802120000000p-3"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.cb99d20000000p-1",
+          "0x1.0deb720000000p-1"
+        ]
+      ],
+      "split": "holdout"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-8-0.02",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.c7e43a0000000p-41",
+          "0x1.c7e43a0000000p-40",
+          "0x1.c7e43a0000000p-41",
+          "-0x1.e158b00000000p+0",
+          "0x1.c498a60000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.e5a2ac0000000p+0",
+          "0x1.cd30f40000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.edc3d20000000p+0",
+          "0x1.dd7b7c0000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.f8ce500000000p+0",
+          "0x1.f39ba40000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-8-0.12",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.638ca40000000p-21",
+          "0x1.638ca40000000p-20",
+          "0x1.638ca40000000p-21",
+          "-0x1.5dc3600000000p+0",
+          "0x1.e0b8280000000p-2"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.6c7ba60000000p+0",
+          "0x1.1005da0000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.8b37600000000p+0",
+          "0x1.5221c00000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.bc25e00000000p+0",
+          "0x1.bb62f20000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-8-0.3",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.77d9b80000000p-12",
+          "0x1.77d9b80000000p-11",
+          "0x1.77d9b80000000p-12",
+          "-0x1.4f9a040000000p-1",
+          "0x1.d7ad3a0000000p-4"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.67d6a60000000p-1",
+          "0x1.90c6680000000p-3"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.9f40420000000p-1",
+          "0x1.84ef340000000p-2"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.03ec140000000p+0",
+          "0x1.74697a0000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-12-0.02",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.ae8ece0000000p-61",
+          "0x1.ae8ece0000000p-60",
+          "0x1.ae8ece0000000p-61",
+          "-0x1.e10b0c0000000p+0",
+          "0x1.c3fd0e0000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.e2f8d80000000p+0",
+          "0x1.c7da9c0000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.e6be1a0000000p+0",
+          "0x1.cf68ee0000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.ec2d300000000p+0",
+          "0x1.da4c9c0000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.f2ffd20000000p+0",
+          "0x1.e7f8c60000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.fad5f40000000p+0",
+          "0x1.f7acfc0000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-12-0.12",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.29c95c0000000p-31",
+          "0x1.29c95c0000000p-30",
+          "0x1.29c95c0000000p-31",
+          "-0x1.5cc1f60000000p+0",
+          "0x1.dc64c00000000p-2"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.633b0c0000000p+0",
+          "0x1.f83db40000000p-2"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.7070f60000000p+0",
+          "0x1.1889880000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.84e4f20000000p+0",
+          "0x1.44886e0000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.a143740000000p+0",
+          "0x1.818e7c0000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.c638660000000p+0",
+          "0x1.d10d7e0000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-butter",
+      "id": "designed/butter-lowpass-12-0.3",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.cc73840000000p-18",
+          "0x1.cc73840000000p-17",
+          "0x1.cc73840000000p-18",
+          "-0x1.4dfee20000000p-1",
+          "0x1.c1d1840000000p-4"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.5871800000000p-1",
+          "0x1.2802120000000p-3"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.6e98ce0000000p-1",
+          "0x1.bec47e0000000p-3"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.93473a0000000p-1",
+          "0x1.5c32220000000p-2"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.cb99d20000000p-1",
+          "0x1.0deb720000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.1033bc0000000p+0",
+          "0x1.9e32180000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-cheby1",
+      "id": "designed/cheby1-lowpass-4-0.05",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.a0beac0000000p-17",
+          "0x1.a0beac0000000p-16",
+          "0x1.a0beac0000000p-17",
+          "-0x1.ddf71c0000000p+0",
+          "0x1.c029180000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.ebd0180000000p+0",
+          "0x1.e4abb60000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-cheby1",
+      "id": "designed/cheby1-lowpass-4-0.2",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.44c2d20000000p-9",
+          "0x1.44c2d20000000p-8",
+          "0x1.44c2d20000000p-9",
+          "-0x1.7759e20000000p+0",
+          "0x1.2967b00000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.72a8bc0000000p+0",
+          "0x1.a0d76e0000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-cheby1",
+      "id": "designed/cheby1-lowpass-8-0.05",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0562f00000000p-35",
+          "0x1.0562f00000000p-34",
+          "0x1.0562f00000000p-35",
+          "-0x1.ee62dc0000000p+0",
+          "0x1.ddd9fa0000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.ef45020000000p+0",
+          "0x1.e2f3280000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.f1a24a0000000p+0",
+          "0x1.ec73400000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.f631f40000000p+0",
+          "0x1.f90f780000000p-1"
+        ]
+      ],
+      "split": "holdout"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-cheby1",
+      "id": "designed/cheby1-lowpass-8-0.2",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.a8c2a20000000p-20",
+          "0x1.a8c2a20000000p-19",
+          "0x1.a8c2a20000000p-20",
+          "-0x1.b863920000000p+0",
+          "0x1.814e8e0000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.a927320000000p+0",
+          "0x1.953b580000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.9730ba0000000p+0",
+          "0x1.b8add80000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.92d87e0000000p+0",
+          "0x1.e66e1e0000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-ellip",
+      "id": "designed/ellip-lowpass-4",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.6faa180000000p-8",
+          "-0x1.20b81c0000000p-12",
+          "0x1.6faa180000000p-8",
+          "-0x1.aa67b20000000p+0",
+          "0x1.6e64520000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.6466d80000000p+0",
+          "0x1.0000000000000p+0",
+          "-0x1.c0c2fa0000000p+0",
+          "0x1.c9bb2e0000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-ellip",
+      "id": "designed/ellip-lowpass-8",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.053f440000000p-8",
+          "-0x1.87d3f60000000p-9",
+          "0x1.053f440000000p-8",
+          "-0x1.bfc3ec0000000p+0",
+          "0x1.8e22180000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.b829540000000p+0",
+          "0x1.0000000000000p+0",
+          "-0x1.cc31600000000p+0",
+          "0x1.c45bf20000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.d188fc0000000p+0",
+          "0x1.0000000000000p+0",
+          "-0x1.d525340000000p+0",
+          "0x1.eaae400000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.d6cd220000000p+0",
+          "0x1.0000000000000p+0",
+          "-0x1.d999540000000p+0",
+          "0x1.fb1c000000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-high-q",
+      "id": "designed/iirpeak-0.01-100",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.495e3e0000000p-13",
+          "0x0.0p+0",
+          "-0x1.495e3e0000000p-13",
+          "-0x1.ffaac00000000p+0",
+          "0x1.ffd6d40000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-high-q",
+      "id": "designed/iirpeak-0.49-100",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.f494c40000000p-8",
+          "0x0.0p+0",
+          "-0x1.f494c40000000p-8",
+          "-0x1.feb3f60000000p-5",
+          "0x1.f82dac0000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-high-q",
+      "id": "designed/iirpeak-0.01-10000",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.a5a8220000000p-20",
+          "0x0.0p+0",
+          "-0x1.a5a8220000000p-20",
+          "-0x1.ffbf1e0000000p+0",
+          "0x1.ffff960000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "designed-high-q",
+      "id": "designed/iirpeak-0.49-10000",
+      "max_gain_hex": "0x1.028f5c28f5c29p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.42ce7e0000000p-14",
+          "0x0.0p+0",
+          "-0x1.42ce7e0000000p-14",
+          "-0x1.014c120000000p-4",
+          "0x1.ffebd40000000p-1"
+        ]
+      ],
+      "split": "holdout"
+    },
+    {
+      "expected": "condition_failed",
+      "family": "constructed-adversarial",
+      "id": "designed/hidden-peak-adversarial",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-14",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-14",
+          "0x0.0p+0",
+          "0x1.fff8000000000p-1"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "constructed-adversarial",
+      "id": "designed/compensating-two-sections",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-3",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.8000000000000p-1",
+          "-0x1.8000000000000p-4",
+          "0x0.0p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "condition_failed",
+      "family": "constructed-adversarial",
+      "id": "designed/strict-unity-boundary",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "complete-existing-designed-sos-pilot-v1",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "hybrid-mechanism-control",
+      "id": "attenuation-01",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "hybrid-mechanism-control",
+      "id": "attenuation-02",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "hybrid-mechanism-control",
+      "id": "attenuation-04",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "hybrid-mechanism-control",
+      "id": "attenuation-08",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "hybrid-mechanism-control",
+      "id": "attenuation-16",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "hybrid-mechanism-control",
+      "id": "attenuation-32",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-2",
+          "0x0.0p+0"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "hybrid-mechanism-control",
+      "id": "compensating-04",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-3",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.8000000000000p-1",
+          "-0x1.8000000000000p-4",
+          "0x0.0p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-3",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.8000000000000p-1",
+          "-0x1.8000000000000p-4",
+          "0x0.0p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "condition_failed",
+      "family": "hybrid-mechanism-control",
+      "id": "tangent-equality",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.4000000000000p-1",
+          "0x0.0p+0",
+          "0x1.4000000000000p-1",
+          "-0x1.4000000000000p-1",
+          "-0x1.0000000000000p-2"
+        ],
+        [
+          "0x1.0000000000000p-3",
+          "0x1.0000000000000p-2",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p-2",
+          "0x1.0000000000000p-3"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "certified",
+      "family": "hybrid-mechanism-control",
+      "id": "tangent-one-ulp-above",
+      "max_gain_hex": "0x1.0000000000001p+0",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.4000000000000p-1",
+          "0x0.0p+0",
+          "0x1.4000000000000p-1",
+          "-0x1.4000000000000p-1",
+          "-0x1.0000000000000p-2"
+        ],
+        [
+          "0x1.0000000000000p-3",
+          "0x1.0000000000000p-2",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p-2",
+          "0x1.0000000000000p-3"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "condition_failed",
+      "family": "hybrid-mechanism-control",
+      "id": "tangent-one-ulp-below",
+      "max_gain_hex": "0x1.fffffffffffffp-1",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.4000000000000p-1",
+          "0x0.0p+0",
+          "0x1.4000000000000p-1",
+          "-0x1.4000000000000p-1",
+          "-0x1.0000000000000p-2"
+        ],
+        [
+          "0x1.0000000000000p-3",
+          "0x1.0000000000000p-2",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p-2",
+          "0x1.0000000000000p-3"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "condition_failed",
+      "family": "hybrid-mechanism-control",
+      "id": "exact-unity",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "split": "development"
+    },
+    {
+      "expected": "denominator_not_schur",
+      "family": "hybrid-mechanism-control",
+      "id": "unstable-canceled",
+      "max_gain_hex": "0x1.0000000000000p+0",
+      "origin": "supplemental-synthetic-control",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ]
+      ],
+      "split": "development"
+    }
+  ],
+  "description": "All 25 existing designed SOS cases plus 12 predeclared mechanism controls; no field data",
+  "oracle": "SymPy exact rational polynomial real-root count; all cases independently evaluated before timing",
+  "oracle_source_sha256": "ff1bf9d371de7ad7941421c31e36ce328d35501e6850de6c3ede2459febf00a3",
+  "original_fixture_sha256": "ddf123b7bcd6176629b29fd1ce287656de9dcad9662b4ccd3527b8b9d9b7a8a3",
+  "producer_used_for_expected_verdict": false,
+  "schema": "dexted-dsp/hybrid-fixtures/v1"
+}

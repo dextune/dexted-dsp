@@ -101,3 +101,43 @@ def check_biquad(section: Biquad, max_gain=1.0, *,
         return CheckResult(result['status'], 'completed', 'not_run', digest,
                            result, result.get('reason', result['status']))
     return _verify_result(result, section, gamma, digest, max_proof_bytes, verify_biquad)
+
+
+def check_hybrid_sos(sections, max_gain=1.0, *, precision=None,
+                      max_depth=12, max_nodes=255, max_sturm_steps=100_000,
+                      max_integer_bits=262_144, max_proof_bytes=4_194_304) -> CheckResult:
+    """Prepared/factorized/Sturm producer and an independent v2 PASS checker.
+
+    This opt-in interface preserves the legacy v1 facade. Checker work is
+    independently capped at its default 100,000 Sturm steps and 100,000 tree
+    nodes; a producer result that cannot be checked is never verified.
+    """
+    from .prepared import PreparedCascade
+    from .hybrid import certify_hybrid_cascade
+    from .verify_hybrid import verify_hybrid_cascade
+    if type(max_proof_bytes) is not int or not 1 <= max_proof_bytes <= 4_194_304:
+        raise ValueError('max_proof_bytes must be 1..4194304')
+    if isinstance(sections, PreparedCascade):
+        rows = sections.sections
+        precision = sections.precision if precision is None else precision
+        source = sections
+    else:
+        rows = validate_sections(sections)
+        precision = 'float64' if precision is None else precision
+        source = rows
+    gamma = positive_gamma(max_gain)
+    raw = json.dumps({'sections_hex': [s.hex_coefficients() for s in rows],
+                      'gamma_hex': gamma.hex(), 'precision': precision},
+                     sort_keys=True, separators=(',', ':')).encode()
+    digest = hashlib.sha256(raw).hexdigest()
+    result = certify_hybrid_cascade(source, gamma, precision=precision,
+                                   max_depth=max_depth, max_nodes=max_nodes,
+                                   max_sturm_steps=max_sturm_steps,
+                                   max_integer_bits=max_integer_bits)
+    if result['status'] != 'certified':
+        return CheckResult(result['status'], 'completed', 'not_run', digest,
+                           result, result.get('reason', result['status']))
+    def checker(proof, expected, threshold):
+        return verify_hybrid_cascade(proof, expected, threshold, precision=precision,
+                                      max_integer_bits=max_integer_bits)
+    return _verify_result(result, rows, gamma, digest, max_proof_bytes, checker)

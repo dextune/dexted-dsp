@@ -41,9 +41,9 @@ A canceled unstable original section is still rejected.
 | -3 | Cascade depth/node/integer budget exhausted; UNKNOWN |
 
 Only `code == 1` is an acceptance. Negative integers are truthy in C/C++.
-Header calls may throw allocation errors. The native predicates do not emit
-portable proof objects; a predicate result alone is not an independently
-verified proof pipeline.
+Header calls may throw allocation errors. The predicate entry points do not emit
+proof objects. Use the separate export functions below, then an independent
+consumer, to obtain a verified proof pipeline.
 
 ## Arithmetic and resource contract
 
@@ -84,6 +84,99 @@ would require implicit rounding. Binary64 uses a `double*` ABI without a
 binary32 intermediate. Library paths must be explicit, existing and absolute;
 no binary is downloaded automatically.
 
+## Native portable proof export
+
+The additive `dexted_dsp_cascade_proof_f32/f64` C functions run the bounded
+integer producer and export a complete dyadic cover into caller-owned memory.
+The C++ `certify_cascade_proof_f32/f64` header functions return `CascadeProof`.
+The original predicate entry points and their depth-first budget policy remain
+unchanged.
+
+For C, initialize `dexted_dsp_proof_info.struct_size` to its `sizeof` and
+`abi_version` to 1. Pass nonoverlapping input, metadata and leaf buffers. A
+`capacity=0, leaves=NULL` call is a sizing query. If a proof is found but the
+capacity is insufficient, the return is `DEXTED_DSP_PROOF_BUFFER_REQUIRED`
+(-4), `required_leaves` gives its exact size, and **no leaf is written**.
+The maximum capacity is 50,000 leaves. The metadata includes mathematical
+status, degree, node count, deepest visited node and separate flags for
+established denominator stability, known degree and complete proof export.
+A query's `math_status=1` is not a completed export. Only return 1 with the
+`DEXTED_DSP_PROOF_COMPLETE` flag constitutes a complete output.
+
+Every call recomputes from its current immutable input; the implementation
+retains no cached proof or caller pointer. Caller input must remain immutable
+through each call. If the caller changes input between query and fill, the
+second call computes a new proof and may require a different buffer size.
+The Python wrapper instead takes one owning represented-coefficient snapshot
+and reuses the same native bytes for both calls. It validates sizing metadata
+before allocating and rejects an inconsistent result. UNKNOWN, mathematical
+rejection, invalid input and exceptions never export a partial cover.
+
+```python
+from dexted_dsp import parse_certificate_json, verify_cascade
+from dexted_dsp.native import NativeCascade, NativeCascadeVerifier
+
+producer = NativeCascade(library, precision='float64')
+payload = producer.certify_bytes([section], 1.0)
+proof = parse_certificate_json(payload)
+assert NativeCascadeVerifier(library).verify(proof, [section], 1.0)
+assert verify_cascade(proof, [section], 1.0)  # independent Python Fraction check
+```
+
+`NativeCascade.certify()` returns a legacy `dexted-dsp/cascade/v1` dictionary.
+`.certify_bytes()` adds deterministic UTF-8 JSON with sorted keys, compact
+separators and finite values, capped by caller `max_proof_bytes` (maximum
+4 MiB). This project encoding does not claim RFC canonicalization. It binds
+the ordered coefficient hex values, signed zeros and binary64 threshold from
+the snapshot, and includes the fixed-real-LTI scope. Byte budget exhaustion
+raises `ValueError`; callers must not treat an exception as acceptance.
+
+Only PASS carries a mathematical cover certificate. A returned `unknown`,
+`condition_failed` or `denominator_not_schur` report has no `cover`. Those
+legacy rejection reports are not independent algebraic rejection certificates.
+The native v1 producer does not use the newer Sturm/hybrid solver or support
+its schema. Native proof production plus serialization, parsing and independent
+consumption should all be included in any verified-pipeline timing.
+
+## Independent native certificate consumer
+
+`dexted_dsp/verify.hpp` supplies `verify_cascade_cover_f32/f64`, with matching
+`dexted_dsp_verify_cascade_cover_f32/f64` C functions. A leaf contains a 128-bit
+unsigned index split into two 64-bit words, a depth up to 128, and a reserved
+field that must be zero. Covers may be unordered; the checker verifies exact
+coverage of `[0,1]` without overlaps or gaps before checking leaf positivity.
+The caller also supplies the expected polynomial degree. Inputs are read-only.
+
+The checker independently imports IEEE values into rational arithmetic,
+reconstructs the original-section Jury conditions and the cascade polynomial,
+then performs a direct rational affine/Bernstein transformation. Its header
+neither includes nor calls producer decoding, polynomial or subdivision helpers.
+It does share Boost arbitrary-precision arithmetic, so this implementation
+separation is not an external mathematical audit or an independent arithmetic
+trust base.
+
+```python
+from dexted_dsp import certify_cascade
+from dexted_dsp.native import NativeCascadeVerifier
+
+proof = certify_cascade([section])
+assert NativeCascadeVerifier(library, precision='float64').verify(proof, [section])
+```
+
+The Python wrapper supports only `dexted-dsp/cascade/v1`. It checks method,
+strictness, metadata, coefficient hex identity, signed zeros and the threshold
+against caller inputs before invoking native arithmetic. The scope must be the
+canonical fixed-real-LTI statement. A future schema is rejected. Both Python
+and native portable v1 producers can feed this independent consumer.
+
+The C verification result is 1 for valid, 0 for an invalid proof, -1 for invalid
+caller input/budgets, -2 for an exception, and -3 for an arithmetic/operation
+budget. The Python `.verify()` method returns true only for 1. Its default
+`max_operations=2_000_000` is caller controlled, with an absolute maximum of
+20,000,000. It enforces 50,000 cover leaves and the 262,144-bit rational component
+limit. Conservative budget rejection may leave a mathematically valid proof
+unverified. Process supervision is still required for a wall-clock/RSS boundary.
+
 ## Validation and installed consumers
 
 `tools/native_precision_audit.py LIBRARY` compares both precisions with an
@@ -91,7 +184,13 @@ independently expressed SymPy rational root-count decision and scalar Fraction
 reference. It reports UNKNOWN separately. This is a finite generated/analytic
 corpus, not field data or an external mathematical audit. With a built library,
 set `DEXTED_DSP_NATIVE_LIBRARY` when running Python unit tests to enable ABI
-regressions in `tests/test_native_precision.py`.
+regressions in `tests/test_native_precision.py` and `tests/test_native_verifier.py`.
+`tools/native_certificate_audit.py LIBRARY` rechecks generated Python proofs
+with both independent consumers and tests missing intervals, duplicates,
+wrong degree, threshold and scope mutations. Select `--producer native` to
+exercise native export, canonical serialization, parsing and both independent
+consumers. Audit output paths must be new files; existing evidence is never
+overwritten. Source/binary changes during an audit abort the run.
 
 The exported `DextedDSPConfig.cmake` resolves `Boost::headers` via
 `find_dependency(Boost 1.74)`. Run

@@ -42,8 +42,12 @@ class WorkerLimits:
     max_proof_bytes: int = MAX_PROOF_BYTES
     max_depth: int = 48
     max_nodes: int = 20_000
+    engine: str = 'legacy'
+    max_sturm_steps: int = 100_000
 
     def __post_init__(self):
+        if self.engine not in ('legacy', 'hybrid'):
+            raise ValueError('worker engine must be legacy or hybrid')
         if (type(self.wall_seconds) not in (int, float)
                 or not math.isfinite(self.wall_seconds)
                 or not 0 < self.wall_seconds <= 30):
@@ -54,7 +58,8 @@ class WorkerLimits:
                 raise ValueError(f'{name} must be None or 32 MiB..1 GiB')
         for name, lo, hi in [('max_input_bytes', 1, MAX_INPUT_BYTES),
                              ('max_proof_bytes', 1, MAX_PROOF_BYTES),
-                             ('max_depth', 0, 128), ('max_nodes', 1, 100_000)]:
+                             ('max_depth', 0, 128), ('max_nodes', 1, 100_000),
+                             ('max_sturm_steps', 0, 1_000_000)]:
             value = getattr(self, name)
             if type(value) is not int or not lo <= value <= hi:
                 raise ValueError(f'{name} must be an integer in [{lo},{hi}]')
@@ -272,6 +277,12 @@ def _install_address_limit(limits: WorkerLimits) -> str:
 
 def _execute(payload: bytes, limits: WorkerLimits) -> CheckResult:
     request = parse_filter_request(payload, max_bytes=limits.max_input_bytes)
+    if limits.engine == 'hybrid':
+        from .gate import check_hybrid_sos
+        return check_hybrid_sos(request.sections, request.max_gain, precision=request.precision,
+                                max_depth=limits.max_depth, max_nodes=limits.max_nodes,
+                                max_sturm_steps=limits.max_sturm_steps,
+                                max_proof_bytes=limits.max_proof_bytes)
     if request.kind == 'biquad':
         return check_biquad(request.sections[0], request.max_gain,
                             max_proof_bytes=limits.max_proof_bytes)

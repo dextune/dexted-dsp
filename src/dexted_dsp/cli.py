@@ -38,6 +38,8 @@ def main(argv=None):
     check.add_argument('--output',type=Path)
     check.add_argument('--max-depth',type=int,default=48)
     check.add_argument('--max-nodes',type=int,default=20000)
+    check.add_argument('--engine',choices=['legacy','hybrid'],default='legacy',
+                       help='hybrid uses v2 proofs and an independent checker; legacy preserves v1 output')
     check.add_argument('--isolated',action='store_true',help='produce and independently verify in a supervised child')
     check.add_argument('--timeout',type=float,help='whole isolated-request deadline in seconds (default 5)')
     check.add_argument('--address-space-mib',type=int,
@@ -70,7 +72,7 @@ def main(argv=None):
             address_mib=256 if args.address_space_mib is None else args.address_space_mib
             policy=WorkerLimits(wall_seconds=5.0 if args.timeout is None else args.timeout,
                                 address_space_bytes=None if address_mib==0 else address_mib*1024*1024,
-                                max_depth=args.max_depth,max_nodes=args.max_nodes)
+                                max_depth=args.max_depth,max_nodes=args.max_nodes,engine=args.engine)
             result=run_isolated(read_bounded_file(args.input),policy)
             if args.output is not None and result.decision is not None and result.decision.proof is not None:
                 args.output.write_text(json.dumps(result.decision.proof,indent=2,allow_nan=False)+'\n',encoding='utf-8')
@@ -89,7 +91,10 @@ def main(argv=None):
         precision=request.precision
         if args.command=='verify':
             certificate=parse_certificate_json(read_bounded_file(args.certificate, max_bytes=MAX_PROOF_BYTES))
-            if certificate.get('schema') in ('dexted-dsp/inspection/v1','dexted-dsp/inspection/v2'):
+            if certificate.get('schema') == 'dexted-dsp/cascade/v2':
+                from .verify_hybrid import verify_hybrid_cascade
+                ok=verify_hybrid_cascade(certificate,rows,gamma,precision=precision)
+            elif certificate.get('schema') in ('dexted-dsp/inspection/v1','dexted-dsp/inspection/v2'):
                 from .inspection import verify_inspection
                 ok=verify_inspection(certificate,rows[0] if kind=='biquad' else rows,
                                      precision=precision,max_gain=gamma,
@@ -117,6 +122,18 @@ def main(argv=None):
             if args.report:args.report.write_text(report.markdown(),encoding='utf-8')
             print(text,end='')
             return 0 if report.certified else 3 if report.status=='unknown' else 1
+        if args.engine=='hybrid':
+            from .gate import check_hybrid_sos
+            result=check_hybrid_sos(rows,gamma,precision=precision,
+                                    max_depth=args.max_depth,max_nodes=args.max_nodes)
+            report=result.proof or {'status':result.math_status,'reason':result.reason,
+                                    'certified':False,'proof_status':result.proof_status}
+            text=json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+'\n'
+            if args.output:args.output.write_text(text,encoding='utf-8')
+            print(text,end='')
+            if result.verified:return 0
+            if result.math_status=='unknown' or result.execution_status=='resource_limited':return 3
+            return 2 if result.math_status=='certified' else 1
         report=(certify(rows[0],gamma).as_dict() if kind=='biquad' else
                 certify_cascade(rows,gamma,max_depth=args.max_depth,max_nodes=args.max_nodes))
         text=json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+'\n'

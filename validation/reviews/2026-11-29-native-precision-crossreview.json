@@ -1,0 +1,4645 @@
+{
+  "schema": "dexted-dsp/native-precision-audit/v1",
+  "status": "passed",
+  "cases": 156,
+  "mismatches": 0,
+  "unknown": 0,
+  "seed": 31415926,
+  "generated_cases_per_precision": 64,
+  "fixture_sha256": "c0d61e5eff1421a15f712efa8b5bc3d2d048efd848530c47e3bd555f5950ae6a",
+  "library_sha256": "6c9158c75b648b58640a1a1528c9a1c4cbb9876fe51fec938fa661f5e6e25a7a",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "sympy": "1.14.0",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "scope": "finite generated and analytic cases; predicate only; no external independent audit",
+  "results": [
+    {
+      "case_id": "strict-equality",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "ulp-above-equality",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000001p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "ulp-below-equality",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.fffffffffffffp-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "signed-zero",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-1",
+          "-0x0.0p+0",
+          "0x0.0p+0",
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "pole-cancellation-unstable",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.0000000000000p+1",
+          "0x1.0000000000000p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "compensating",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-3",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.8000000000000p-1",
+          "-0x1.8000000000000p-4",
+          "0x0.0p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "compensating-reversed",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.8000000000000p-1",
+          "-0x1.8000000000000p-4",
+          "0x0.0p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-3",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "high-q",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.c000000000000p-16",
+          "0x0.0p+0",
+          "-0x1.c000000000000p-16",
+          "0x0.0p+0",
+          "0x1.fff8000000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "32-section-scale",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "subnormal-equality",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-149",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-149",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "subnormal-acceptance",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-149",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-148",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "zero-tiny-threshold",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x0.0000000000001p-1022",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "maximum-equality",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.fffffe0000000p+127",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.fffffe0000000p+127",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "opposed-extreme-scales",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-149",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.fffffe0000000p+127",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000000",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.fb4b200000000p-3",
+          "-0x1.e86ac80000000p-2",
+          "-0x1.83ad8a0000000p-4",
+          "-0x1.247d5a0000000p-1",
+          "0x1.4b5a060000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000001",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.f720b40000000p-6",
+          "-0x1.916c7e0000000p-2",
+          "0x1.c86cf20000000p-2",
+          "-0x1.d679680000000p-1",
+          "0x1.c151f40000000p-1"
+        ],
+        [
+          "0x1.0fdb160000000p-5",
+          "-0x1.575d8a0000000p-2",
+          "-0x1.4b77740000000p-2",
+          "-0x1.6836a80000000p+0",
+          "0x1.265b0c0000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000002",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.85e9380000000p-7",
+          "-0x1.5ff9500000000p-3",
+          "-0x1.d8ecfa0000000p-4",
+          "-0x1.5d6d8e0000000p-1",
+          "0x1.dff9be0000000p-2"
+        ],
+        [
+          "-0x1.51c84a0000000p-2",
+          "-0x1.7bdca40000000p-2",
+          "0x1.b2bc280000000p-2",
+          "-0x1.a4d7520000000p+0",
+          "0x1.68a4a00000000p-1"
+        ],
+        [
+          "-0x1.f636080000000p-2",
+          "-0x1.619e9a0000000p-2",
+          "0x1.60772a0000000p-3",
+          "-0x1.72b4440000000p-1",
+          "0x1.1bb1740000000p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000003",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.7feeda0000000p-2",
+          "-0x1.b5f40e0000000p-2",
+          "-0x1.9843ee0000000p-5",
+          "0x1.f935140000000p-2",
+          "0x1.af65cc0000000p-4"
+        ],
+        [
+          "-0x1.bb19580000000p-3",
+          "0x1.a479800000000p-3",
+          "-0x1.57c1d60000000p-2",
+          "0x1.5e56320000000p-6",
+          "0x1.dae0f60000000p-13"
+        ],
+        [
+          "0x1.a780040000000p-3",
+          "0x1.0c99300000000p-2",
+          "-0x1.53e3e00000000p-3",
+          "0x1.0f83280000000p+0",
+          "0x1.0943de0000000p-1"
+        ],
+        [
+          "-0x1.e720160000000p-2",
+          "-0x1.a1dafc0000000p-4",
+          "0x1.0d58500000000p-3",
+          "0x1.6977ac0000000p-2",
+          "0x1.39f3980000000p-5"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000004",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.8963180000000p-2",
+          "0x1.a3563e0000000p-2",
+          "0x1.64a16e0000000p-3",
+          "0x1.0a62000000000p-4",
+          "0x1.0c1ad60000000p-9"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000005",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.6f12820000000p-2",
+          "-0x1.4e03680000000p-6",
+          "-0x1.21e2940000000p-3",
+          "0x1.15a0760000000p-2",
+          "0x1.170a280000000p-5"
+        ],
+        [
+          "-0x1.28acd00000000p-2",
+          "-0x1.7f06360000000p-2",
+          "-0x1.5814d00000000p-2",
+          "-0x1.1d56460000000p-2",
+          "0x1.e71fa20000000p-6"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000006",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.d266b00000000p-2",
+          "0x1.32a5b00000000p-5",
+          "-0x1.06bb7c0000000p-2",
+          "-0x1.aed9c80000000p-2",
+          "0x1.4d91e80000000p-1"
+        ],
+        [
+          "-0x1.cb85e40000000p-3",
+          "-0x1.6b7da40000000p-5",
+          "-0x1.4a10340000000p-5",
+          "-0x1.5b422a0000000p-1",
+          "0x1.13e9760000000p-2"
+        ],
+        [
+          "-0x1.7e70a00000000p-3",
+          "-0x1.3ac0d40000000p-6",
+          "-0x1.b6fd4a0000000p-2",
+          "-0x1.8d44b80000000p+0",
+          "0x1.8e23d80000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000007",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.7630ba0000000p-2",
+          "-0x1.3924120000000p-3",
+          "-0x1.b132480000000p-4",
+          "0x1.c89bb80000000p-1",
+          "0x1.7f73040000000p-2"
+        ],
+        [
+          "-0x1.47aba20000000p-3",
+          "-0x1.22c4d20000000p-3",
+          "-0x1.7052aa0000000p-2",
+          "0x1.59465a0000000p-2",
+          "0x1.06aff60000000p-3"
+        ],
+        [
+          "-0x1.9d633e0000000p-9",
+          "-0x1.3be2120000000p-2",
+          "-0x1.3a087e0000000p-2",
+          "-0x1.23a0500000000p+0",
+          "0x1.518e660000000p-2"
+        ],
+        [
+          "0x1.c62d9a0000000p-2",
+          "0x1.5510ba0000000p-2",
+          "0x1.ed37500000000p-3",
+          "0x1.9c5f8a0000000p-4",
+          "0x1.51e4160000000p-9"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000008",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.d514ac0000000p-4",
+          "0x1.95f2960000000p-6",
+          "0x1.2c54ba0000000p-2",
+          "0x1.0147fc0000000p+0",
+          "0x1.04d9e80000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000009",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.b4d0580000000p-3",
+          "-0x1.06f0460000000p-2",
+          "0x1.c4b11c0000000p-3",
+          "-0x1.8399d20000000p-6",
+          "0x1.8371320000000p-6"
+        ],
+        [
+          "-0x1.7b932c0000000p-2",
+          "-0x1.cbb00a0000000p-5",
+          "0x1.6889140000000p-4",
+          "-0x1.112b940000000p-2",
+          "0x1.5d868e0000000p-6"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000010",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.f45eac0000000p-3",
+          "-0x1.0ccb940000000p-2",
+          "-0x1.4e6df60000000p-2",
+          "-0x1.1552ba0000000p-1",
+          "0x1.f113f60000000p-1"
+        ],
+        [
+          "0x1.9426960000000p-2",
+          "-0x1.9761600000000p-3",
+          "0x1.8afc680000000p-2",
+          "-0x1.cf6c3c0000000p-2",
+          "0x1.7284940000000p-4"
+        ],
+        [
+          "-0x1.2fa8040000000p-3",
+          "0x1.efdd000000000p-3",
+          "-0x1.21e8a00000000p-6",
+          "-0x1.594f1e0000000p-2",
+          "0x1.e0e8d20000000p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000011",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.a82a8a0000000p-2",
+          "-0x1.b81e5c0000000p-2",
+          "-0x1.c358a00000000p-3",
+          "0x1.a217860000000p-3",
+          "0x1.c8f7ae0000000p-3"
+        ],
+        [
+          "-0x1.912c0a0000000p-4",
+          "-0x1.8071dc0000000p-2",
+          "0x1.15b1f00000000p-3",
+          "-0x1.1e155e0000000p-2",
+          "0x1.f966ee0000000p-3"
+        ],
+        [
+          "-0x1.d27b700000000p-3",
+          "-0x1.41a98e0000000p-4",
+          "0x1.9a77be0000000p-2",
+          "-0x1.f201840000000p-4",
+          "0x1.37a5200000000p-6"
+        ],
+        [
+          "-0x1.0f25660000000p-2",
+          "0x1.2f13680000000p-7",
+          "-0x1.550aaa0000000p-4",
+          "-0x1.4ad6b20000000p-2",
+          "0x1.cb273c0000000p-6"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000012",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.2087dc0000000p-3",
+          "0x1.4fb71a0000000p-4",
+          "-0x1.95f9100000000p-2",
+          "-0x1.67b8520000000p-1",
+          "0x1.287fe80000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000013",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.1abb260000000p-2",
+          "0x1.0925520000000p-2",
+          "0x1.df0c9c0000000p-2",
+          "0x1.d018020000000p+0",
+          "0x1.a7d4500000000p-1"
+        ],
+        [
+          "-0x1.e4e1740000000p-2",
+          "0x1.db2c080000000p-2",
+          "-0x1.65a4580000000p-3",
+          "-0x1.9a39e80000000p-3",
+          "0x1.52b9400000000p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000014",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.cdc9d20000000p-3",
+          "-0x1.9f31fe0000000p-3",
+          "-0x1.cfbab60000000p-3",
+          "0x1.4496bc0000000p-5",
+          "0x1.4b24320000000p-5"
+        ],
+        [
+          "0x1.267d600000000p-4",
+          "0x1.5beb2e0000000p-2",
+          "-0x1.b748ba0000000p-2",
+          "0x1.5194ae0000000p-1",
+          "0x1.c9b92e0000000p-4"
+        ],
+        [
+          "-0x1.fb51100000000p-3",
+          "-0x1.0fd5300000000p-3",
+          "0x1.67850c0000000p-7",
+          "0x1.cc2bc60000000p-5",
+          "0x1.4a515c0000000p-9"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000015",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.6bf2180000000p-2",
+          "0x1.670d5c0000000p-2",
+          "0x1.5e59460000000p-3",
+          "-0x1.06ed440000000p+0",
+          "0x1.b7ed340000000p-1"
+        ],
+        [
+          "0x1.c8fe3e0000000p-2",
+          "0x1.9dbda20000000p-2",
+          "-0x1.3b16120000000p-2",
+          "-0x1.6256f80000000p+0",
+          "0x1.eebdb00000000p-2"
+        ],
+        [
+          "-0x1.c8d2020000000p-2",
+          "-0x1.a5ec300000000p-5",
+          "0x1.c21d080000000p-2",
+          "-0x1.e72f720000000p-1",
+          "0x1.174c500000000p-2"
+        ],
+        [
+          "-0x1.f4c4000000000p-5",
+          "-0x1.158a700000000p-2",
+          "0x1.f9b4e40000000p-2",
+          "0x1.5e84d20000000p+0",
+          "0x1.11890a0000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000016",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.318ac60000000p-3",
+          "0x1.66a43a0000000p-3",
+          "0x1.4d54f20000000p-2",
+          "0x1.a256f40000000p-6",
+          "0x1.66611a0000000p-10"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000017",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.a56b320000000p-5",
+          "0x1.8e48380000000p-2",
+          "0x1.be837c0000000p-2",
+          "0x1.14144a0000000p-1",
+          "0x1.2b2a1c0000000p-4"
+        ],
+        [
+          "0x1.926a280000000p-6",
+          "0x1.d987800000000p-2",
+          "-0x1.cd989e0000000p-7",
+          "-0x1.147c080000000p+0",
+          "0x1.f7e1940000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000018",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.d705bc0000000p-2",
+          "-0x1.d4d2160000000p-5",
+          "-0x1.a8a0040000000p-3",
+          "0x1.940c2e0000000p-3",
+          "0x1.621baa0000000p-6"
+        ],
+        [
+          "0x1.0165660000000p-2",
+          "0x1.a9df1e0000000p-3",
+          "-0x1.434cae0000000p-2",
+          "-0x1.f154860000000p-3",
+          "0x1.d8bcce0000000p-6"
+        ],
+        [
+          "-0x1.2321820000000p-2",
+          "-0x1.b5f6600000000p-3",
+          "0x1.1d33880000000p-4",
+          "0x1.fba8e20000000p-1",
+          "0x1.3313800000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000019",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.10c6540000000p-2",
+          "0x1.3251280000000p-2",
+          "-0x1.a9cd240000000p-3",
+          "-0x1.5bda540000000p+0",
+          "0x1.4bede00000000p-1"
+        ],
+        [
+          "-0x1.7faf4c0000000p-2",
+          "-0x1.99dd8e0000000p-4",
+          "-0x1.82843c0000000p-4",
+          "0x1.57dbe40000000p-3",
+          "0x1.81f92c0000000p-5"
+        ],
+        [
+          "0x1.d692be0000000p-2",
+          "-0x1.d0b1b60000000p-2",
+          "0x1.41fec20000000p-2",
+          "-0x1.1dab660000000p-4",
+          "0x1.e49ace0000000p-2"
+        ],
+        [
+          "-0x1.5a9c940000000p-2",
+          "0x1.fa53280000000p-4",
+          "-0x1.9c29da0000000p-3",
+          "0x1.3054500000000p-1",
+          "0x1.8b117c0000000p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000020",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.64e80c0000000p-2",
+          "0x1.b3359a0000000p-3",
+          "-0x1.25bfb80000000p-7",
+          "0x1.bf18f20000000p-1",
+          "0x1.bdee460000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000021",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.c836940000000p-6",
+          "-0x1.34bd6a0000000p-3",
+          "-0x1.45059a0000000p-3",
+          "0x1.04351c0000000p-3",
+          "0x1.672a800000000p-2"
+        ],
+        [
+          "0x1.f071e60000000p-3",
+          "0x1.4b22340000000p-4",
+          "0x1.0c8fe40000000p-3",
+          "-0x1.4e51f40000000p-1",
+          "0x1.7cef680000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000022",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.6191000000000p-2",
+          "-0x1.704d480000000p-2",
+          "-0x1.d9a27a0000000p-5",
+          "-0x1.8686ce0000000p-1",
+          "0x1.26c8ac0000000p-2"
+        ],
+        [
+          "-0x1.639e480000000p-3",
+          "0x1.611cfe0000000p-4",
+          "-0x1.6a7d300000000p-2",
+          "-0x1.dd4dce0000000p-2",
+          "0x1.c769760000000p-2"
+        ],
+        [
+          "-0x1.db9d800000000p-2",
+          "0x1.60f7420000000p-2",
+          "-0x1.d7d3b00000000p-2",
+          "-0x1.a2c0b80000000p-1",
+          "0x1.279d360000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000023",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.8e84f40000000p-3",
+          "-0x1.66adf00000000p-3",
+          "-0x1.7f33320000000p-2",
+          "-0x1.4c4e840000000p+0",
+          "0x1.d1887e0000000p-2"
+        ],
+        [
+          "0x1.c601200000000p-2",
+          "0x1.265f460000000p-2",
+          "0x1.afec180000000p-2",
+          "0x1.2eeb6e0000000p-1",
+          "0x1.faa9b00000000p-2"
+        ],
+        [
+          "-0x1.05b82e0000000p-2",
+          "-0x1.3290f40000000p-8",
+          "0x1.8de5f80000000p-2",
+          "-0x1.3a42720000000p+0",
+          "0x1.f597840000000p-2"
+        ],
+        [
+          "0x1.7af06e0000000p-2",
+          "0x1.f801600000000p-4",
+          "0x1.1938f80000000p-4",
+          "-0x1.7e08540000000p-1",
+          "0x1.76cb660000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000024",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.da166e0000000p-4",
+          "0x1.3b753a0000000p-2",
+          "-0x1.447b0a0000000p-2",
+          "0x1.925d720000000p+0",
+          "0x1.d5e91a0000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000025",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.a4c43c0000000p-3",
+          "-0x1.803f0c0000000p-4",
+          "-0x1.e675960000000p-4",
+          "-0x1.c8edd40000000p-1",
+          "0x1.f29a820000000p-3"
+        ],
+        [
+          "0x1.87cc300000000p-2",
+          "-0x1.b31f1e0000000p-5",
+          "-0x1.d9cc600000000p-3",
+          "-0x1.73c5240000000p+0",
+          "0x1.57c7d20000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000026",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.c3ab1c0000000p-2",
+          "-0x1.6176100000000p-4",
+          "0x1.c1a5be0000000p-3",
+          "0x1.aa63e60000000p-4",
+          "0x1.4a86e80000000p-5"
+        ],
+        [
+          "-0x1.a2ba0e0000000p-6",
+          "-0x1.f84aa00000000p-3",
+          "-0x1.894e680000000p-2",
+          "0x1.1295560000000p+0",
+          "0x1.6261a00000000p-1"
+        ],
+        [
+          "-0x1.027c260000000p-2",
+          "-0x1.a5655e0000000p-2",
+          "0x1.f2c70e0000000p-2",
+          "0x1.9aecc60000000p-2",
+          "0x1.097b100000000p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000027",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.2510b80000000p-2",
+          "0x1.192caa0000000p-3",
+          "-0x1.774bb40000000p-2",
+          "0x1.9537000000000p+0",
+          "0x1.5e6a440000000p-1"
+        ],
+        [
+          "0x1.50692e0000000p-2",
+          "0x1.6b49e40000000p-4",
+          "0x1.affe2e0000000p-5",
+          "0x1.e120c80000000p-7",
+          "0x1.2b19e80000000p-3"
+        ],
+        [
+          "0x1.8b3b860000000p-2",
+          "-0x1.c5638e0000000p-2",
+          "0x1.a491080000000p-3",
+          "-0x1.cea0760000000p-1",
+          "0x1.795aca0000000p-2"
+        ],
+        [
+          "0x1.99e4da0000000p-3",
+          "-0x1.1c83fa0000000p-4",
+          "-0x1.ef23e80000000p-5",
+          "-0x1.6594b40000000p+0",
+          "0x1.f3810e0000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000028",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.7871ce0000000p-2",
+          "-0x1.386d180000000p-7",
+          "-0x1.cddbe00000000p-5",
+          "-0x1.473c920000000p-2",
+          "0x1.090ea20000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000029",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.e4fb420000000p-3",
+          "0x1.b0b9c80000000p-3",
+          "0x1.5d10680000000p-2",
+          "0x1.cd78d00000000p-1",
+          "0x1.edb8ce0000000p-3"
+        ],
+        [
+          "0x1.fdd98a0000000p-2",
+          "-0x1.7f52620000000p-5",
+          "0x1.a085d60000000p-3",
+          "-0x1.a99b960000000p+0",
+          "0x1.bd53280000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000030",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.b778520000000p-2",
+          "-0x1.02aef20000000p-2",
+          "-0x1.538c460000000p-4",
+          "-0x1.b7a21e0000000p-5",
+          "0x1.378a740000000p-9"
+        ],
+        [
+          "-0x1.966d520000000p-2",
+          "-0x1.def0500000000p-6",
+          "0x1.1be7d60000000p-3",
+          "0x1.6930720000000p+0",
+          "0x1.a222820000000p-1"
+        ],
+        [
+          "0x1.7f5e920000000p-2",
+          "-0x1.32ab160000000p-3",
+          "-0x1.48402a0000000p-5",
+          "-0x1.370f660000000p+0",
+          "0x1.04aca80000000p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000031",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.0872000000000p-2",
+          "-0x1.a53f8a0000000p-2",
+          "-0x1.05251e0000000p-4",
+          "-0x1.71a9ee0000000p+0",
+          "0x1.661ad60000000p-1"
+        ],
+        [
+          "0x1.ed214a0000000p-5",
+          "0x1.1a12620000000p-4",
+          "-0x1.17d8260000000p-2",
+          "-0x1.104f2c0000000p-3",
+          "0x1.c043de0000000p-4"
+        ],
+        [
+          "-0x1.30f3620000000p-4",
+          "-0x1.6328740000000p-5",
+          "-0x1.c747a80000000p-2",
+          "0x1.573b980000000p-3",
+          "0x1.0fc75a0000000p-6"
+        ],
+        [
+          "-0x1.c0e2c00000000p-6",
+          "0x1.4630d40000000p-2",
+          "-0x1.5faafa0000000p-2",
+          "0x1.321da40000000p+0",
+          "0x1.044efc0000000p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000032",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.f451fc0000000p-2",
+          "-0x1.d6f4240000000p-2",
+          "0x1.c9423e0000000p-2",
+          "0x1.c5722e0000000p+0",
+          "0x1.c923400000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000033",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.b231200000000p-2",
+          "0x1.792a620000000p-2",
+          "0x1.a7875e0000000p-2",
+          "-0x1.3bdda60000000p+0",
+          "0x1.a12b3e0000000p-1"
+        ],
+        [
+          "0x1.05c6160000000p-2",
+          "0x1.0fa3060000000p-2",
+          "-0x1.8683b60000000p-5",
+          "0x1.7f65760000000p-4",
+          "0x1.1fc0e00000000p-9"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000034",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.521c740000000p-2",
+          "-0x1.bf24480000000p-2",
+          "-0x1.7467140000000p-2",
+          "-0x1.d249ac0000000p-2",
+          "0x1.dcef880000000p-4"
+        ],
+        [
+          "0x1.62d3d00000000p-2",
+          "-0x1.8ec6840000000p-2",
+          "-0x1.7ff7400000000p-4",
+          "-0x1.0ac1200000000p+0",
+          "0x1.28cb2a0000000p-2"
+        ],
+        [
+          "0x1.89a9340000000p-3",
+          "-0x1.76baee0000000p-2",
+          "0x1.2b45dc0000000p-3",
+          "0x1.09ac4e0000000p+0",
+          "0x1.4fa0900000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000035",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.50a5080000000p-3",
+          "-0x1.cb19e80000000p-2",
+          "-0x1.0ab3ee0000000p-3",
+          "0x1.b6872e0000000p-3",
+          "0x1.3609880000000p-3"
+        ],
+        [
+          "0x1.b384140000000p-4",
+          "0x1.2b73300000000p-8",
+          "-0x1.3963760000000p-3",
+          "-0x1.44fae00000000p+0",
+          "0x1.17267a0000000p-1"
+        ],
+        [
+          "-0x1.57e25c0000000p-3",
+          "-0x1.60bbb20000000p-2",
+          "0x1.2efa8e0000000p-2",
+          "0x1.1565d20000000p+0",
+          "0x1.7016f40000000p-2"
+        ],
+        [
+          "0x1.baa2b80000000p-3",
+          "0x1.cd82c00000000p-3",
+          "-0x1.5017f60000000p-3",
+          "0x1.75cbe40000000p-2",
+          "0x1.57d97a0000000p-5"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000036",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.83f85e0000000p-2",
+          "0x1.16412a0000000p-2",
+          "-0x1.d0ca460000000p-5",
+          "-0x1.8c471e0000000p-2",
+          "0x1.ed2e220000000p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000037",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.34a2c60000000p-2",
+          "-0x1.152e080000000p-3",
+          "0x1.9515aa0000000p-3",
+          "0x1.3d977e0000000p+0",
+          "0x1.b87a040000000p-2"
+        ],
+        [
+          "0x1.272b0c0000000p-2",
+          "0x1.7361cc0000000p-2",
+          "0x1.4d19fc0000000p-3",
+          "0x1.4869480000000p+0",
+          "0x1.bb905c0000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000038",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.e7acfc0000000p-2",
+          "0x1.3609000000000p-3",
+          "0x1.2914820000000p-2",
+          "-0x1.9b04860000000p-1",
+          "0x1.7371ce0000000p-3"
+        ],
+        [
+          "-0x1.e73e6c0000000p-2",
+          "-0x1.7a63460000000p-2",
+          "-0x1.afb63e0000000p-3",
+          "-0x1.51a24a0000000p-1",
+          "0x1.d31b260000000p-4"
+        ],
+        [
+          "0x1.0513000000000p-3",
+          "0x1.ebfb840000000p-3",
+          "0x1.ef8ffa0000000p-3",
+          "0x1.c464360000000p-2",
+          "0x1.1a14660000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000039",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.4f390a0000000p-3",
+          "0x1.6e50260000000p-3",
+          "0x1.feddb60000000p-2",
+          "-0x1.0c6a180000000p-2",
+          "0x1.a8c09a0000000p-1"
+        ],
+        [
+          "-0x1.707f4a0000000p-4",
+          "0x1.91eb420000000p-11",
+          "-0x1.98a91c0000000p-2",
+          "0x1.b8b9e40000000p-4",
+          "0x1.821b9e0000000p-4"
+        ],
+        [
+          "-0x1.b92a1e0000000p-2",
+          "0x1.952ce40000000p-2",
+          "0x1.0642a00000000p-2",
+          "0x1.ef69780000000p-9",
+          "0x1.c3c2560000000p-7"
+        ],
+        [
+          "-0x1.ba45140000000p-2",
+          "-0x1.bad0100000000p-2",
+          "0x1.5088a00000000p-4",
+          "-0x1.892fac0000000p-1",
+          "0x1.4c8a280000000p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000040",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.9330720000000p-2",
+          "0x1.93e2840000000p-4",
+          "-0x1.2d9e9e0000000p-4",
+          "-0x1.afeea40000000p-3",
+          "0x1.4e1f440000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000041",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.3599060000000p-2",
+          "0x1.dbcd0a0000000p-2",
+          "-0x1.c0b0560000000p-9",
+          "-0x1.03b3b40000000p-1",
+          "0x1.dbf8260000000p-2"
+        ],
+        [
+          "-0x1.aae4440000000p-3",
+          "-0x1.4332540000000p-4",
+          "0x1.c5b11c0000000p-3",
+          "-0x1.a6fb3c0000000p+0",
+          "0x1.0151980000000p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000042",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.3bcc4c0000000p-2",
+          "-0x1.2341320000000p-3",
+          "-0x1.9f68e40000000p-5",
+          "0x1.be254e0000000p-4",
+          "0x1.6f06920000000p-8"
+        ],
+        [
+          "-0x1.9bbe3e0000000p-2",
+          "0x1.7cb8a80000000p-2",
+          "-0x1.58c4460000000p-3",
+          "0x1.1eac6e0000000p-7",
+          "0x1.b2b16a0000000p-12"
+        ],
+        [
+          "-0x1.6ed4520000000p-2",
+          "-0x1.4700f20000000p-3",
+          "0x1.023a560000000p-5",
+          "0x1.3adb340000000p+0",
+          "0x1.90af2e0000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000043",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.2bc1de0000000p-2",
+          "-0x1.6c581a0000000p-2",
+          "-0x1.ad34180000000p-2",
+          "0x1.76c3100000000p+0",
+          "0x1.e6d0da0000000p-1"
+        ],
+        [
+          "-0x1.9f5cf80000000p-2",
+          "-0x1.46d1a00000000p-7",
+          "-0x1.9bc71a0000000p-8",
+          "-0x1.435fdc0000000p+0",
+          "0x1.a2eda00000000p-1"
+        ],
+        [
+          "-0x1.cf1f320000000p-2",
+          "-0x1.c6d3b80000000p-2",
+          "0x1.edf6b20000000p-2",
+          "-0x1.5256ae0000000p-1",
+          "0x1.c1469e0000000p-4"
+        ],
+        [
+          "0x1.e5d1080000000p-2",
+          "0x1.e84a1e0000000p-2",
+          "-0x1.398c900000000p-6",
+          "-0x1.6efdc20000000p-1",
+          "0x1.7b2ad80000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000044",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.0c22c60000000p-5",
+          "-0x1.b484de0000000p-2",
+          "-0x1.2aacf00000000p-2",
+          "-0x1.3a31700000000p-1",
+          "0x1.dc26ce0000000p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000045",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.44c5280000000p-2",
+          "-0x1.44fc8e0000000p-5",
+          "-0x1.b8039c0000000p-3",
+          "-0x1.8e437a0000000p-2",
+          "0x1.3975c60000000p-5"
+        ],
+        [
+          "0x1.a2cc960000000p-4",
+          "-0x1.8b23360000000p-2",
+          "-0x1.87c79a0000000p-3",
+          "0x1.1ef9460000000p-1",
+          "0x1.6c11e20000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000046",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.4e74720000000p-3",
+          "-0x1.e180a60000000p-2",
+          "-0x1.c932120000000p-4",
+          "-0x1.9835660000000p-5",
+          "0x1.57e8c00000000p-11"
+        ],
+        [
+          "-0x1.89cff40000000p-2",
+          "0x1.a9a36c0000000p-3",
+          "-0x1.1873b20000000p-3",
+          "0x1.4ddb6c0000000p-1",
+          "0x1.9a86cc0000000p-2"
+        ],
+        [
+          "-0x1.93487a0000000p-2",
+          "0x1.79a7a80000000p-3",
+          "-0x1.9fd1da0000000p-3",
+          "-0x1.61288c0000000p-1",
+          "0x1.b664700000000p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000047",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.b0ad4e0000000p-2",
+          "-0x1.6dc3000000000p-2",
+          "-0x1.3322740000000p-2",
+          "-0x1.f6fb2a0000000p-4",
+          "0x1.d9ae740000000p-2"
+        ],
+        [
+          "0x1.3e893a0000000p-2",
+          "0x1.f3fac80000000p-4",
+          "0x1.65a6d80000000p-2",
+          "-0x1.286e000000000p-5",
+          "0x1.37895c0000000p-10"
+        ],
+        [
+          "-0x1.1ccf4c0000000p-2",
+          "0x1.bec3760000000p-3",
+          "-0x1.f9d7260000000p-3",
+          "0x1.5fe5d80000000p+0",
+          "0x1.0e24a80000000p-1"
+        ],
+        [
+          "-0x1.364fd20000000p-4",
+          "-0x1.396d960000000p-2",
+          "-0x1.ff05220000000p-3",
+          "0x1.d5879c0000000p-8",
+          "0x1.bb53c60000000p-17"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000048",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.1a6b0c0000000p-2",
+          "0x1.4bcb4c0000000p-2",
+          "-0x1.72824e0000000p-3",
+          "0x1.13424a0000000p-1",
+          "0x1.5804140000000p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000049",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.e429880000000p-3",
+          "0x1.d63f100000000p-4",
+          "-0x1.560f3c0000000p-3",
+          "0x1.112b720000000p-1",
+          "0x1.a8cc6c0000000p-3"
+        ],
+        [
+          "0x1.5f43940000000p-2",
+          "0x1.e033cc0000000p-5",
+          "0x1.4ea7400000000p-7",
+          "0x1.4f5ebc0000000p-1",
+          "0x1.abc9580000000p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000050",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.9914ce0000000p-2",
+          "0x1.4ff3dc0000000p-2",
+          "-0x1.c5f7080000000p-3",
+          "-0x1.5b8b940000000p-1",
+          "0x1.082e9c0000000p-2"
+        ],
+        [
+          "0x1.27bc820000000p-2",
+          "-0x1.3b10b40000000p-3",
+          "-0x1.38587c0000000p-2",
+          "-0x1.39d1080000000p-2",
+          "0x1.1ec4880000000p-2"
+        ],
+        [
+          "0x1.596bf80000000p-2",
+          "0x1.c141bc0000000p-2",
+          "-0x1.a595960000000p-3",
+          "0x1.e157c40000000p-3",
+          "0x1.3e66880000000p-6"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000051",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.754d5c0000000p-4",
+          "0x1.c44c660000000p-2",
+          "-0x1.16293c0000000p-2",
+          "0x1.83cd9e0000000p+0",
+          "0x1.12f84e0000000p+0"
+        ],
+        [
+          "-0x1.d5b4220000000p-2",
+          "0x1.1d34620000000p-5",
+          "-0x1.4bbe6a0000000p-2",
+          "-0x1.6b7b020000000p-4",
+          "0x1.51ae2e0000000p-1"
+        ],
+        [
+          "-0x1.8b4ec60000000p-5",
+          "-0x1.a9e0c40000000p-2",
+          "0x1.1cc0ae0000000p-4",
+          "0x1.cba1a40000000p-1",
+          "0x1.859eec0000000p-2"
+        ],
+        [
+          "-0x1.8429c20000000p-2",
+          "0x1.e23a6e0000000p-2",
+          "0x1.44f8660000000p-4",
+          "0x1.fc75240000000p-3",
+          "0x1.32e4c80000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000052",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.8bfae60000000p-2",
+          "-0x1.4220800000000p-3",
+          "-0x1.4fa8da0000000p-6",
+          "-0x1.0fac040000000p-1",
+          "0x1.af787e0000000p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000053",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.468c0c0000000p-2",
+          "-0x1.9f95560000000p-2",
+          "0x1.ef96660000000p-2",
+          "0x1.0809a60000000p+0",
+          "0x1.106a440000000p-2"
+        ],
+        [
+          "0x1.7295cc0000000p-3",
+          "0x1.2bcc0c0000000p-2",
+          "0x1.0b3ea80000000p-3",
+          "0x1.9615ae0000000p-1",
+          "0x1.a7fa3c0000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000054",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.95714c0000000p-4",
+          "-0x1.4da7ee0000000p-4",
+          "0x1.72924e0000000p-2",
+          "-0x1.b32ec20000000p+0",
+          "0x1.753c400000000p-1"
+        ],
+        [
+          "0x1.52a2ec0000000p-2",
+          "0x1.f822340000000p-2",
+          "-0x1.c1ebde0000000p-2",
+          "0x1.527e4e0000000p-1",
+          "0x1.34927c0000000p-3"
+        ],
+        [
+          "-0x1.6f8dc40000000p-3",
+          "-0x1.f9f8320000000p-4",
+          "-0x1.927bf80000000p-2",
+          "-0x1.bef4ee0000000p-4",
+          "0x1.b97c2a0000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000055",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.9b971e0000000p-2",
+          "0x1.3ccbd80000000p-2",
+          "-0x1.14a4340000000p-3",
+          "0x1.346a260000000p-1",
+          "0x1.8561100000000p-4"
+        ],
+        [
+          "-0x1.4afed20000000p-2",
+          "0x1.ccbb120000000p-2",
+          "-0x1.d4484a0000000p-4",
+          "-0x1.a4464c0000000p-4",
+          "0x1.258bac0000000p-8"
+        ],
+        [
+          "0x1.3bbd260000000p-3",
+          "-0x1.0f2c940000000p-2",
+          "-0x1.2af40e0000000p-3",
+          "0x1.dc63940000000p-2",
+          "0x1.146a780000000p-1"
+        ],
+        [
+          "0x1.c539620000000p-3",
+          "0x1.33aaf20000000p-2",
+          "-0x1.fbe76c0000000p-5",
+          "0x1.5de4780000000p-3",
+          "0x1.829f200000000p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000056",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.f01c1c0000000p-2",
+          "0x1.3d20900000000p-3",
+          "0x1.28bf420000000p-2",
+          "0x1.364a780000000p-1",
+          "0x1.d678d60000000p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000057",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.c38c840000000p-2",
+          "-0x1.328d740000000p-2",
+          "-0x1.0f46020000000p-5",
+          "0x1.66d3f00000000p+0",
+          "0x1.a3fd120000000p-1"
+        ],
+        [
+          "-0x1.f181400000000p-2",
+          "-0x1.16e4a20000000p-2",
+          "-0x1.34e1da0000000p-2",
+          "0x1.ae7fd60000000p+0",
+          "0x1.ad302c0000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000058",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.d4515a0000000p-3",
+          "0x1.1e38e20000000p-3",
+          "-0x1.03369e0000000p-2",
+          "-0x1.7ee3580000000p+0",
+          "0x1.59fac20000000p-1"
+        ],
+        [
+          "-0x1.a8d6280000000p-3",
+          "-0x1.367cdc0000000p-3",
+          "0x1.44fc5a0000000p-2",
+          "0x1.540d6e0000000p-7",
+          "0x1.3aface0000000p-15"
+        ],
+        [
+          "0x1.5bda500000000p-2",
+          "0x1.8a09300000000p-2",
+          "0x1.c8713e0000000p-4",
+          "0x1.52390a0000000p-3",
+          "0x1.51ef320000000p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000059",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.31efea0000000p-2",
+          "-0x1.2f76ba0000000p-2",
+          "0x1.082be20000000p-4",
+          "0x1.119bf80000000p-2",
+          "0x1.459f620000000p-1"
+        ],
+        [
+          "0x1.886e120000000p-2",
+          "-0x1.cbec4a0000000p-3",
+          "0x1.e538320000000p-2",
+          "-0x1.7fed940000000p-1",
+          "0x1.a2311e0000000p-3"
+        ],
+        [
+          "-0x1.6704f00000000p-5",
+          "0x1.9c00c80000000p-3",
+          "0x1.6137400000000p-3",
+          "-0x1.3a537e0000000p+0",
+          "0x1.0e2bda0000000p+0"
+        ],
+        [
+          "0x1.f24d4e0000000p-2",
+          "0x1.80ef440000000p-2",
+          "-0x1.5187c80000000p-2",
+          "-0x1.4d2b520000000p-5",
+          "0x1.0cbe5c0000000p-7"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000060",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.abf4fc0000000p-3",
+          "-0x1.e01b0a0000000p-3",
+          "-0x1.42cb5a0000000p-7",
+          "-0x1.c1a0980000000p-1",
+          "0x1.f38ebe0000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000061",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "-0x1.f50c640000000p-3",
+          "-0x1.1077280000000p-2",
+          "0x1.f387680000000p-2",
+          "0x1.1417ec0000000p-1",
+          "0x1.347f0c0000000p-1"
+        ],
+        [
+          "-0x1.3ac0fe0000000p-2",
+          "-0x1.ba29300000000p-3",
+          "-0x1.96ca9a0000000p-2",
+          "-0x1.c6130e0000000p-3",
+          "0x1.22badc0000000p-5"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000062",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.b02bae0000000p-2",
+          "0x1.45ac5c0000000p-2",
+          "0x1.29a2040000000p-2",
+          "-0x1.ef75200000000p-2",
+          "0x1.3d64260000000p-4"
+        ],
+        [
+          "-0x1.da4e1c0000000p-2",
+          "-0x1.c4ef200000000p-6",
+          "-0x1.47d2560000000p-4",
+          "-0x1.0dd0780000000p-2",
+          "0x1.b3cbe20000000p-1"
+        ],
+        [
+          "0x1.d6a7d80000000p-3",
+          "0x1.4569c60000000p-2",
+          "0x1.6e58380000000p-3",
+          "-0x1.3026040000000p-1",
+          "0x1.e250920000000p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000063",
+      "precision": "float32",
+      "sections_hex": [
+        [
+          "0x1.06d4a00000000p-2",
+          "0x1.2d8ab40000000p-2",
+          "0x1.dabe0e0000000p-2",
+          "-0x1.72e97a0000000p+0",
+          "0x1.0f66780000000p-1"
+        ],
+        [
+          "-0x1.cadd600000000p-2",
+          "0x1.293d4c0000000p-4",
+          "0x1.5e397c0000000p-2",
+          "0x1.7dd68c0000000p-5",
+          "0x1.d7128a0000000p-9"
+        ],
+        [
+          "0x1.f3417e0000000p-2",
+          "-0x1.b1d1180000000p-2",
+          "-0x1.21946c0000000p-2",
+          "-0x1.ae5a3c0000000p-2",
+          "0x1.0cf4be0000000p-3"
+        ],
+        [
+          "0x1.0dd4240000000p-3",
+          "-0x1.52e61a0000000p-4",
+          "-0x1.07dc0e0000000p-3",
+          "-0x1.6da6bc0000000p-5",
+          "0x1.1b77ea0000000p-10"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "strict-equality",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "ulp-above-equality",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000001p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "ulp-below-equality",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.fffffffffffffp-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "signed-zero",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-1",
+          "-0x0.0p+0",
+          "0x0.0p+0",
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "pole-cancellation-unstable",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.0000000000000p+1",
+          "0x1.0000000000000p+0",
+          "-0x1.0000000000000p+1",
+          "0x1.0000000000000p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "compensating",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-3",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.8000000000000p-1",
+          "-0x1.8000000000000p-4",
+          "0x0.0p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "compensating-reversed",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.8000000000000p-1",
+          "-0x1.8000000000000p-4",
+          "0x0.0p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "-0x1.8000000000000p-1",
+          "0x0.0p+0",
+          "-0x1.0000000000000p-3",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "high-q",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.c000000000000p-16",
+          "0x0.0p+0",
+          "-0x1.c000000000000p-16",
+          "0x0.0p+0",
+          "0x1.fff8000000000p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "32-section-scale",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "subnormal-equality",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x0.0000000000001p-1022",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x0.0000000000001p-1022",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "subnormal-acceptance",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x0.0000000000001p-1022",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x0.0000000000002p-1022",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "zero-tiny-threshold",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x0.0000000000001p-1022",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "maximum-equality",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.fffffffffffffp+1023",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.fffffffffffffp+1023",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "opposed-extreme-scales",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x0.0000000000001p-1022",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.fffffffffffffp+1023",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000000",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.fb4b1f8c7c1b4p-3",
+          "-0x1.e86ac761b78dep-2",
+          "-0x1.83ad89d8ffd10p-4",
+          "-0x1.247d59870a601p-1",
+          "0x1.4b5a064316eabp-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000001",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.f720b4c642680p-6",
+          "-0x1.916c7e52b3624p-2",
+          "0x1.c86cf264fbb02p-2",
+          "-0x1.d67967348d2e2p-1",
+          "0x1.c151f3a8d52fbp-1"
+        ],
+        [
+          "0x1.0fdb1517e3a40p-5",
+          "-0x1.575d8ad46af48p-2",
+          "-0x1.4b7774e3fa854p-2",
+          "-0x1.6836a7bd17dd4p+0",
+          "0x1.265b0c11a9b5ap-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000002",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.85e938b665300p-7",
+          "-0x1.5ff950df51fc8p-3",
+          "-0x1.d8ecfa352b4a8p-4",
+          "-0x1.5d6d8e16a454cp-1",
+          "0x1.dff9bd0a6b3bap-2"
+        ],
+        [
+          "-0x1.51c84ae196decp-2",
+          "-0x1.7bdca3a17f3f0p-2",
+          "0x1.b2bc2871f6362p-2",
+          "-0x1.a4d751fc12f94p+0",
+          "0x1.68a4a00d23030p-1"
+        ],
+        [
+          "-0x1.f636081b0e436p-2",
+          "-0x1.619e99cd78820p-2",
+          "0x1.607729212a9ecp-3",
+          "-0x1.72b443a384cf7p-1",
+          "0x1.1bb1742298d16p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000003",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.7feed94f1342cp-2",
+          "-0x1.b5f40daa9fe48p-2",
+          "-0x1.9843edf8366b0p-5",
+          "0x1.f93513713259dp-2",
+          "0x1.af65cbfc87a14p-4"
+        ],
+        [
+          "-0x1.bb1958afdf168p-3",
+          "0x1.a4797fb45b9f4p-3",
+          "-0x1.57c1d67e1fdd6p-2",
+          "0x1.5e563275dc273p-6",
+          "0x1.dae0f6a11f82bp-13"
+        ],
+        [
+          "0x1.a7800358ca2acp-3",
+          "0x1.0c992fcb41914p-2",
+          "-0x1.53e3dfe0e0afcp-3",
+          "0x1.0f832856ee5bep+0",
+          "0x1.0943dd0a64104p-1"
+        ],
+        [
+          "-0x1.e72016e7971ecp-2",
+          "-0x1.a1dafc0898658p-4",
+          "0x1.0d584ff046004p-3",
+          "0x1.6977ac59eabb4p-2",
+          "0x1.39f3978028d8fp-5"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000004",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.8963177b7124ep-2",
+          "0x1.a3563ee550976p-2",
+          "0x1.64a16eba2b4c0p-3",
+          "0x1.0a6200a2d0421p-4",
+          "0x1.0c1ad5c34b007p-9"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000005",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.6f1282db14958p-2",
+          "-0x1.4e0368617e080p-6",
+          "-0x1.21e293d46b160p-3",
+          "0x1.15a075016cc92p-2",
+          "0x1.170a279b34d2bp-5"
+        ],
+        [
+          "-0x1.28accf3b64b1ap-2",
+          "-0x1.7f0636db7df3ap-2",
+          "-0x1.5814cf7d9eb76p-2",
+          "-0x1.1d56462e10c86p-2",
+          "0x1.e71fa2a3711c6p-6"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000006",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.d266b062bb0c6p-2",
+          "0x1.32a5b0f8b1f90p-5",
+          "-0x1.06bb7b31bb782p-2",
+          "-0x1.aed9c75954a5ap-2",
+          "0x1.4d91e849509f5p-1"
+        ],
+        [
+          "-0x1.cb85e49242b28p-3",
+          "-0x1.6b7da38987850p-5",
+          "-0x1.4a1033aff6000p-5",
+          "-0x1.5b422a1fdccfbp-1",
+          "0x1.13e975dfb20e1p-2"
+        ],
+        [
+          "-0x1.7e709ff183ad0p-3",
+          "-0x1.3ac0d46a63340p-6",
+          "-0x1.b6fd49fae07cap-2",
+          "-0x1.8d44b87cfc80ap+0",
+          "0x1.8e23d77356240p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000007",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.7630ba8ed15f0p-2",
+          "-0x1.39241226032e0p-3",
+          "-0x1.b13248a687738p-4",
+          "0x1.c89bb7286cfadp-1",
+          "0x1.7f7303c3b3fa9p-2"
+        ],
+        [
+          "-0x1.47aba1d8f1cd4p-3",
+          "-0x1.22c4d220b2ba0p-3",
+          "-0x1.7052aa5f69f50p-2",
+          "0x1.59465a3f346d0p-2",
+          "0x1.06aff5b3d382fp-3"
+        ],
+        [
+          "-0x1.9d633e345e200p-9",
+          "-0x1.3be211d0571c6p-2",
+          "-0x1.3a087d16aedf6p-2",
+          "-0x1.23a050be20a07p+0",
+          "0x1.518e657ca0238p-2"
+        ],
+        [
+          "0x1.c62d9994d0e7cp-2",
+          "0x1.5510b91d40b1cp-2",
+          "0x1.ed3750986bb40p-3",
+          "0x1.9c5f896850efbp-4",
+          "0x1.51e415d6059bcp-9"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000008",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.d514ac838d530p-4",
+          "0x1.95f296f8bdf00p-6",
+          "0x1.2c54b98612834p-2",
+          "0x1.0147fbed144b0p+0",
+          "0x1.04d9e89e3776bp-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000009",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.b4d058e4ac5c4p-3",
+          "-0x1.06f046075dd38p-2",
+          "0x1.c4b11c2c2ca10p-3",
+          "-0x1.8399d26038cb3p-6",
+          "0x1.837132d33467cp-6"
+        ],
+        [
+          "-0x1.7b932b7506ca4p-2",
+          "-0x1.cbb009c5dd960p-5",
+          "0x1.68891334a2390p-4",
+          "-0x1.112b949ae20a1p-2",
+          "0x1.5d868e4477444p-6"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000010",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.f45eab5dcbd24p-3",
+          "-0x1.0ccb938ae2708p-2",
+          "-0x1.4e6df5ef9669cp-2",
+          "-0x1.1552b955f7581p-1",
+          "0x1.f113f589ba428p-1"
+        ],
+        [
+          "0x1.94269557a1c5ep-2",
+          "-0x1.97615f8f5de04p-3",
+          "0x1.8afc68e1ae68ap-2",
+          "-0x1.cf6c3cb64ce8ep-2",
+          "0x1.728493b0b2afbp-4"
+        ],
+        [
+          "-0x1.2fa80469b61acp-3",
+          "0x1.efdcffb990464p-3",
+          "-0x1.21e8a047ed720p-6",
+          "-0x1.594f1e665346ep-2",
+          "0x1.e0e8d2b87b8c9p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000011",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.a82a8a6219e6cp-2",
+          "-0x1.b81e5b6f84e02p-2",
+          "-0x1.c358a0bbe0f0cp-3",
+          "0x1.a217867a0d4cfp-3",
+          "0x1.c8f7ade19c469p-3"
+        ],
+        [
+          "-0x1.912c0a60915e8p-4",
+          "-0x1.8071db41b33fcp-2",
+          "0x1.15b1ef24ddc6cp-3",
+          "-0x1.1e155d4e4a6edp-2",
+          "0x1.f966eda502a51p-3"
+        ],
+        [
+          "-0x1.d27b6f1b79d9cp-3",
+          "-0x1.41a98ebda4a10p-4",
+          "0x1.9a77be7b32d0ep-2",
+          "-0x1.f201840e4a7eap-4",
+          "0x1.37a51fb43af8dp-6"
+        ],
+        [
+          "-0x1.0f2565599c216p-2",
+          "0x1.2f13674131f00p-7",
+          "-0x1.550aa9031d158p-4",
+          "-0x1.4ad6b1d98f3e5p-2",
+          "0x1.cb273bf944538p-6"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000012",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.2087db4623c80p-3",
+          "0x1.4fb71987dfcb0p-4",
+          "-0x1.95f910a744144p-2",
+          "-0x1.67b85259db142p-1",
+          "0x1.287fe8344dc75p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000013",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.1abb26a13809ep-2",
+          "0x1.092552a0c9d9ap-2",
+          "0x1.df0c9ca154950p-2",
+          "0x1.d018023d6c190p+0",
+          "0x1.a7d44f8afc271p-1"
+        ],
+        [
+          "-0x1.e4e174c267ed2p-2",
+          "0x1.db2c07f4ef2bap-2",
+          "-0x1.65a457b91dd64p-3",
+          "-0x1.9a39e8283331cp-3",
+          "0x1.52b93fb32656bp-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000014",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.cdc9d276eb994p-3",
+          "-0x1.9f31fdb02eba4p-3",
+          "-0x1.cfbab5b5bf5b0p-3",
+          "0x1.4496bb7d313b0p-5",
+          "0x1.4b2432dbff84ep-5"
+        ],
+        [
+          "0x1.267d5f2be5310p-4",
+          "0x1.5beb2d65a8c8ap-2",
+          "-0x1.b748bae0e5c0cp-2",
+          "0x1.5194ad1ebc20ep-1",
+          "0x1.c9b92e859da81p-4"
+        ],
+        [
+          "-0x1.fb51102ea60a4p-3",
+          "-0x1.0fd5302920a48p-3",
+          "0x1.67850ca738940p-7",
+          "0x1.cc2bc617ee7bcp-5",
+          "0x1.4a515c1d3c73ep-9"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000015",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.6bf2181e22fb6p-2",
+          "0x1.670d5c2d596dep-2",
+          "0x1.5e5945f79a26cp-3",
+          "-0x1.06ed43fac4918p+0",
+          "0x1.b7ed348b41329p-1"
+        ],
+        [
+          "0x1.c8fe3eca61520p-2",
+          "0x1.9dbda19cbcb56p-2",
+          "-0x1.3b16123d5c176p-2",
+          "-0x1.6256f833d9728p+0",
+          "0x1.eebdafa183c1ep-2"
+        ],
+        [
+          "-0x1.c8d20214f8944p-2",
+          "-0x1.a5ec30612f350p-5",
+          "0x1.c21d07aea6c08p-2",
+          "-0x1.e72f712c494eep-1",
+          "0x1.174c5092bf95ap-2"
+        ],
+        [
+          "-0x1.f4c3ff8351190p-5",
+          "-0x1.158a6f9fa4cb4p-2",
+          "0x1.f9b4e4f5e9e90p-2",
+          "0x1.5e84d2e0b7338p+0",
+          "0x1.118909c22ea60p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000016",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.318ac6cf26f64p-3",
+          "0x1.66a4396be3d08p-3",
+          "0x1.4d54f16c2f706p-2",
+          "0x1.a256f4ff4c26dp-6",
+          "0x1.66611a615edb4p-10"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000017",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.a56b31494cd00p-5",
+          "0x1.8e4837af6e97cp-2",
+          "0x1.be837c8faaad2p-2",
+          "0x1.1414491cee3a8p-1",
+          "0x1.2b2a1b70f1568p-4"
+        ],
+        [
+          "0x1.926a279a12840p-6",
+          "0x1.d9877fd95bf02p-2",
+          "-0x1.cd989e2b88540p-7",
+          "-0x1.147c07f6d82b7p+0",
+          "0x1.f7e19445655bbp-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000018",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.d705bb85d44d6p-2",
+          "-0x1.d4d21585408a0p-5",
+          "-0x1.a8a004ab2fda0p-3",
+          "0x1.940c2eaa66359p-3",
+          "0x1.621ba96acc4e6p-6"
+        ],
+        [
+          "0x1.016566aa1d69ap-2",
+          "0x1.a9df1e2e8c6dcp-3",
+          "-0x1.434cad89257b4p-2",
+          "-0x1.f15486a8d28bdp-3",
+          "0x1.d8bccdc839205p-6"
+        ],
+        [
+          "-0x1.232182cb052e0p-2",
+          "-0x1.b5f65f42a7e54p-3",
+          "0x1.1d33886a391d0p-4",
+          "0x1.fba8e1cee892cp-1",
+          "0x1.331380a418e92p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000019",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.10c654af4c00ep-2",
+          "0x1.3251271765b86p-2",
+          "-0x1.a9cd234c56f08p-3",
+          "-0x1.5bda5472d941cp+0",
+          "0x1.4bede0d9d5d55p-1"
+        ],
+        [
+          "-0x1.7faf4b3c62bb8p-2",
+          "-0x1.99dd8dc02cb28p-4",
+          "-0x1.82843c70d5268p-4",
+          "0x1.57dbe39cbe568p-3",
+          "0x1.81f92c0254155p-5"
+        ],
+        [
+          "0x1.d692bd5a3da36p-2",
+          "-0x1.d0b1b56dbd274p-2",
+          "0x1.41fec2241451ep-2",
+          "-0x1.1dab6523a1616p-4",
+          "0x1.e49ace3b560fep-2"
+        ],
+        [
+          "-0x1.5a9c9355b0402p-2",
+          "0x1.fa53278c360d0p-4",
+          "-0x1.9c29da60a79e0p-3",
+          "0x1.305450ef843d2p-1",
+          "0x1.8b117c8293f35p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000020",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.64e80b8a6e4cep-2",
+          "0x1.b3359a807619cp-3",
+          "-0x1.25bfb722170c0p-7",
+          "0x1.bf18f286d66d1p-1",
+          "0x1.bdee468411225p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000021",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.c83694ae1fa00p-6",
+          "-0x1.34bd696b3b3ccp-3",
+          "-0x1.450599d7b3250p-3",
+          "0x1.04351c36d902dp-3",
+          "0x1.672a7f2370dd4p-2"
+        ],
+        [
+          "0x1.f071e5ed2fc68p-3",
+          "0x1.4b223480f2468p-4",
+          "0x1.0c8fe4f32caccp-3",
+          "-0x1.4e51f47ec6e44p-1",
+          "0x1.7cef6767bda9ep-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000022",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.6190ff8e1c6f0p-2",
+          "-0x1.704d48985957cp-2",
+          "-0x1.d9a27a692cf20p-5",
+          "-0x1.8686cdb9b7996p-1",
+          "0x1.26c8ab4bdd8fbp-2"
+        ],
+        [
+          "-0x1.639e48e18f628p-3",
+          "0x1.611cfd124dc10p-4",
+          "-0x1.6a7d2fc2e4e70p-2",
+          "-0x1.dd4dcd1e408eap-2",
+          "0x1.c76975f955f7ep-2"
+        ],
+        [
+          "-0x1.db9d7fec449bcp-2",
+          "0x1.60f741872d31cp-2",
+          "-0x1.d7d3b0ca8bdc2p-2",
+          "-0x1.a2c0b75108b09p-1",
+          "0x1.279d367679fc8p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000023",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.8e84f3ffcc034p-3",
+          "-0x1.66adf0f40df1cp-3",
+          "-0x1.7f3332ebc8d88p-2",
+          "-0x1.4c4e84efe7a6ap+0",
+          "0x1.d1887e94b36cbp-2"
+        ],
+        [
+          "0x1.c6012009eb592p-2",
+          "0x1.265f45ec73420p-2",
+          "0x1.afec18dd2bb5cp-2",
+          "0x1.2eeb6da62df7dp-1",
+          "0x1.faa9aff73ddb8p-2"
+        ],
+        [
+          "-0x1.05b82e4113fc2p-2",
+          "-0x1.3290f4286e900p-8",
+          "0x1.8de5f89509946p-2",
+          "-0x1.3a42718e559a4p+0",
+          "0x1.f5978415bf153p-2"
+        ],
+        [
+          "0x1.7af06d855db04p-2",
+          "0x1.f8016054045c0p-4",
+          "0x1.1938f88907238p-4",
+          "-0x1.7e08530cbc100p-1",
+          "0x1.76cb6537593dfp-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000024",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.da166d0349e28p-4",
+          "0x1.3b753ac06b75ap-2",
+          "-0x1.447b0967eab30p-2",
+          "0x1.925d72d1cf609p+0",
+          "0x1.d5e9194f6c45fp-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000025",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.a4c43c80abb5cp-3",
+          "-0x1.803f0c9f9b5b0p-4",
+          "-0x1.e67595b025f90p-4",
+          "-0x1.c8edd3b997055p-1",
+          "0x1.f29a827986f67p-3"
+        ],
+        [
+          "0x1.87cc303081b16p-2",
+          "-0x1.b31f1ec929720p-5",
+          "-0x1.d9cc5f72ded38p-3",
+          "-0x1.73c5232d5a44ap+0",
+          "0x1.57c7d23b17d17p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000026",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.c3ab1b9a4e2e4p-2",
+          "-0x1.6176104c71338p-4",
+          "0x1.c1a5bd6f2be18p-3",
+          "0x1.aa63e58900cdbp-4",
+          "0x1.4a86e86c3736bp-5"
+        ],
+        [
+          "-0x1.a2ba0eec4b280p-6",
+          "-0x1.f84aa095a774cp-3",
+          "-0x1.894e68d852c8ap-2",
+          "0x1.129556d135665p+0",
+          "0x1.62619fe48cd02p-1"
+        ],
+        [
+          "-0x1.027c2578df81ap-2",
+          "-0x1.a5655e20fabdcp-2",
+          "0x1.f2c70e5c95aa2p-2",
+          "0x1.9aecc5beddcc7p-2",
+          "0x1.097b0ff98c03cp-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000027",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.2510b731cd492p-2",
+          "0x1.192ca91ebc430p-3",
+          "-0x1.774bb462d9fc2p-2",
+          "0x1.9536ff3c282a8p+0",
+          "0x1.5e6a43cbe30d1p-1"
+        ],
+        [
+          "0x1.50692ec399534p-2",
+          "0x1.6b49e47178b98p-4",
+          "0x1.affe2e7cbbe80p-5",
+          "0x1.e120c8aed5d72p-7",
+          "0x1.2b19e8aa53f4ap-3"
+        ],
+        [
+          "0x1.8b3b8534c7886p-2",
+          "-0x1.c5638d936f972p-2",
+          "0x1.a491087f003b0p-3",
+          "-0x1.cea076eea4263p-1",
+          "0x1.795ac9f92ae09p-2"
+        ],
+        [
+          "0x1.99e4da8a80f54p-3",
+          "-0x1.1c83faed416e0p-4",
+          "-0x1.ef23e81776fe0p-5",
+          "-0x1.6594b300db543p+0",
+          "0x1.f3810dd371345p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000028",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.7871cd32b91b6p-2",
+          "-0x1.386d17c827580p-7",
+          "-0x1.cddbe01b41ae0p-5",
+          "-0x1.473c92b148ff3p-2",
+          "0x1.090ea2517f340p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000029",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.e4fb420834c74p-3",
+          "0x1.b0b9c890f8464p-3",
+          "0x1.5d1067fe27ed8p-2",
+          "0x1.cd78d091bb514p-1",
+          "0x1.edb8ce066b186p-3"
+        ],
+        [
+          "0x1.fdd989f7137c4p-2",
+          "-0x1.7f52624737ce0p-5",
+          "0x1.a085d64fd7c20p-3",
+          "-0x1.a99b96aea9d0fp+0",
+          "0x1.bd5328f3afe9bp-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000030",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.b778513804634p-2",
+          "-0x1.02aef13d333fap-2",
+          "-0x1.538c46ac62df8p-4",
+          "-0x1.b7a21e9148584p-5",
+          "0x1.378a731cf1821p-9"
+        ],
+        [
+          "-0x1.966d5202afbf6p-2",
+          "-0x1.def05066720a0p-6",
+          "0x1.1be7d5cfe9f90p-3",
+          "0x1.69307215f0fd5p+0",
+          "0x1.a22281c576631p-1"
+        ],
+        [
+          "0x1.7f5e929193a5ap-2",
+          "-0x1.32ab15b92a9d4p-3",
+          "-0x1.48402af167e40p-5",
+          "-0x1.370f660486019p+0",
+          "0x1.04aca8f4b56d5p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000031",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.087200cf00e86p-2",
+          "-0x1.a53f8a764b86cp-2",
+          "-0x1.05251d7769b58p-4",
+          "-0x1.71a9eea2c1f1ap+0",
+          "0x1.661ad63a713b3p-1"
+        ],
+        [
+          "0x1.ed214a6e39940p-5",
+          "0x1.1a12614a40d28p-4",
+          "-0x1.17d825fdda966p-2",
+          "-0x1.104f2b4d5d995p-3",
+          "0x1.c043de00c0203p-4"
+        ],
+        [
+          "-0x1.30f36271c5950p-4",
+          "-0x1.632873daf7770p-5",
+          "-0x1.c747a84c93700p-2",
+          "0x1.573b975d5fdbbp-3",
+          "0x1.0fc75a9dffb25p-6"
+        ],
+        [
+          "-0x1.c0e2c0e9dd520p-6",
+          "0x1.4630d4f07c61ep-2",
+          "-0x1.5faaf919d87e0p-2",
+          "0x1.321da3cac0348p+0",
+          "0x1.044efcc9ff064p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000032",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.f451fc6857aa2p-2",
+          "-0x1.d6f4234121e58p-2",
+          "0x1.c9423e3b2ad64p-2",
+          "0x1.c5722d53aed99p+0",
+          "0x1.c92340c888579p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000033",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.b2311f12ddde2p-2",
+          "0x1.792a62bbd7afcp-2",
+          "0x1.a7875e648db7cp-2",
+          "-0x1.3bdda59e25eb7p+0",
+          "0x1.a12b3d821fca0p-1"
+        ],
+        [
+          "0x1.05c615652957cp-2",
+          "0x1.0fa305a00a1eep-2",
+          "-0x1.8683b6cd18840p-5",
+          "0x1.7f6576f5c6052p-4",
+          "0x1.1fc0e06b21b7bp-9"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000034",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.521c74e71e98ep-2",
+          "-0x1.bf24478d55748p-2",
+          "-0x1.7467140741a64p-2",
+          "-0x1.d249acc08f81cp-2",
+          "0x1.dcef87b94bbf0p-4"
+        ],
+        [
+          "0x1.62d3d026ddd0ap-2",
+          "-0x1.8ec68314d0a8cp-2",
+          "-0x1.7ff73f2280888p-4",
+          "-0x1.0ac1204296088p+0",
+          "0x1.28cb29eae1459p-2"
+        ],
+        [
+          "0x1.89a9346e004d0p-3",
+          "-0x1.76baedddc3ae8p-2",
+          "0x1.2b45dba83e3f8p-3",
+          "0x1.09ac4e5834908p+0",
+          "0x1.4fa090169c173p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000035",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.50a5078b5b2f0p-3",
+          "-0x1.cb19e82a6f754p-2",
+          "-0x1.0ab3edc381e2cp-3",
+          "0x1.b6872d2c1c416p-3",
+          "0x1.360988c980969p-3"
+        ],
+        [
+          "0x1.b38413e487d58p-4",
+          "0x1.2b732f531d080p-8",
+          "-0x1.396375e9fc2dcp-3",
+          "-0x1.44fae0268043ap+0",
+          "0x1.172679aaa9219p-1"
+        ],
+        [
+          "-0x1.57e25b29f2d98p-3",
+          "-0x1.60bbb250ce6ccp-2",
+          "0x1.2efa8d31dcbb6p-2",
+          "0x1.1565d1ad299eap+0",
+          "0x1.7016f44082088p-2"
+        ],
+        [
+          "0x1.baa2b7c20499cp-3",
+          "0x1.cd82c009a7924p-3",
+          "-0x1.5017f663df060p-3",
+          "0x1.75cbe38af94b5p-2",
+          "0x1.57d979abdcab0p-5"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000036",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.83f85e0ad32c4p-2",
+          "0x1.16412aac039b0p-2",
+          "-0x1.d0ca4667b8860p-5",
+          "-0x1.8c471ed9c7ec8p-2",
+          "0x1.ed2e222d54467p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000037",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.34a2c54728ae6p-2",
+          "-0x1.152e08418135cp-3",
+          "0x1.9515a98ff2438p-3",
+          "0x1.3d977ef1a76f7p+0",
+          "0x1.b87a034d5b4cfp-2"
+        ],
+        [
+          "0x1.272b0c3d7207cp-2",
+          "0x1.7361cbba7549ep-2",
+          "0x1.4d19fcabbf54cp-3",
+          "0x1.4869471b72396p+0",
+          "0x1.bb905cfdb099ep-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000038",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.e7acfb7886156p-2",
+          "0x1.3608ff5953548p-3",
+          "0x1.2914828e70536p-2",
+          "-0x1.9b0486ddaf8a3p-1",
+          "0x1.7371cdd7a0b5fp-3"
+        ],
+        [
+          "-0x1.e73e6c7733f0ap-2",
+          "-0x1.7a63459232b40p-2",
+          "-0x1.afb63dc9de8d8p-3",
+          "-0x1.51a249772524ep-1",
+          "0x1.d31b26a1c4ecdp-4"
+        ],
+        [
+          "0x1.0512ff0ef0e7cp-3",
+          "0x1.ebfb84eed58fcp-3",
+          "0x1.ef8ffa146f5bcp-3",
+          "0x1.c464353816858p-2",
+          "0x1.1a1465f416139p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000039",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.4f390ac02a408p-3",
+          "0x1.6e50250d44620p-3",
+          "0x1.feddb514fe59ap-2",
+          "-0x1.0c6a17f305462p-2",
+          "0x1.a8c09a7d9befcp-1"
+        ],
+        [
+          "-0x1.707f4987c80d0p-4",
+          "0x1.91eb413efa000p-11",
+          "-0x1.98a91bdd10956p-2",
+          "0x1.b8b9e3060390cp-4",
+          "0x1.821b9d2ddbf1ep-4"
+        ],
+        [
+          "-0x1.b92a1d720d9acp-2",
+          "0x1.952ce456887a0p-2",
+          "0x1.06429fa67056ap-2",
+          "0x1.ef69789102788p-9",
+          "0x1.c3c255295aabdp-7"
+        ],
+        [
+          "-0x1.ba45130f91066p-2",
+          "-0x1.bad010a06dc98p-2",
+          "0x1.50889f03e3640p-4",
+          "-0x1.892fab9cb8537p-1",
+          "0x1.4c8a27cbb582cp-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000040",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.933071e674be8p-2",
+          "0x1.93e2833877c68p-4",
+          "-0x1.2d9e9dca70d68p-4",
+          "-0x1.afeea4fede7a3p-3",
+          "0x1.4e1f43f8dd525p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000041",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.3599061261a6cp-2",
+          "0x1.dbcd099227572p-2",
+          "-0x1.c0b05603b5100p-9",
+          "-0x1.03b3b394bb0afp-1",
+          "0x1.dbf825339e194p-2"
+        ],
+        [
+          "-0x1.aae444f68e8bcp-3",
+          "-0x1.43325321f4560p-4",
+          "0x1.c5b11c4aecd6cp-3",
+          "-0x1.a6fb3b72a6aecp+0",
+          "0x1.01519842e88a2p+0"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000042",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.3bcc4bca6b158p-2",
+          "-0x1.23413199cb0ecp-3",
+          "-0x1.9f68e49b8c770p-5",
+          "0x1.be254d17d676cp-4",
+          "0x1.6f0691624e5ecp-8"
+        ],
+        [
+          "-0x1.9bbe3d9ca8952p-2",
+          "0x1.7cb8a84ddb6fep-2",
+          "-0x1.58c44592db04cp-3",
+          "0x1.1eac6d04a4286p-7",
+          "0x1.b2b16adf24a72p-12"
+        ],
+        [
+          "-0x1.6ed4518a4ea22p-2",
+          "-0x1.4700f289c4348p-3",
+          "0x1.023a55a858340p-5",
+          "0x1.3adb347273abdp+0",
+          "0x1.90af2da3af81bp-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000043",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.2bc1dd27d8630p-2",
+          "-0x1.6c581a1c28f2cp-2",
+          "-0x1.ad3418189202ep-2",
+          "0x1.76c30f1b24a21p+0",
+          "0x1.e6d0d9f99d0dep-1"
+        ],
+        [
+          "-0x1.9f5cf7a4703fap-2",
+          "-0x1.46d1a0c6da900p-7",
+          "-0x1.9bc7198ea4d00p-8",
+          "-0x1.435fdc956483fp+0",
+          "0x1.a2ed9f1480988p-1"
+        ],
+        [
+          "-0x1.cf1f32d1389f0p-2",
+          "-0x1.c6d3b8a018be0p-2",
+          "0x1.edf6b1f8eac18p-2",
+          "-0x1.5256ad041759bp-1",
+          "0x1.c1469e507f414p-4"
+        ],
+        [
+          "0x1.e5d108a484f56p-2",
+          "0x1.e84a1da0fdb96p-2",
+          "-0x1.398c9003ca300p-6",
+          "-0x1.6efdc1bbd9dadp-1",
+          "0x1.7b2ad7c8bc63fp-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000044",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.0c22c66c51bb0p-5",
+          "-0x1.b484dde6ccde0p-2",
+          "-0x1.2aacefe0b3b68p-2",
+          "-0x1.3a316ffbf1f27p-1",
+          "0x1.dc26cd08345ffp-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000045",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.44c5276d7f948p-2",
+          "-0x1.44fc8d017a760p-5",
+          "-0x1.b8039bd7bcbd4p-3",
+          "-0x1.8e43790b65fe5p-2",
+          "0x1.3975c60ab1f8bp-5"
+        ],
+        [
+          "0x1.a2cc96675c8b0p-4",
+          "-0x1.8b2335d0d8c96p-2",
+          "-0x1.87c79a18ba52cp-3",
+          "0x1.1ef946aaf177dp-1",
+          "0x1.6c11e2172b18ep-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000046",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.4e747161d3dc8p-3",
+          "-0x1.e180a6cb4e116p-2",
+          "-0x1.c93211e991458p-4",
+          "-0x1.9835668a44d79p-5",
+          "0x1.57e8c02b0deb7p-11"
+        ],
+        [
+          "-0x1.89cff40da06f8p-2",
+          "0x1.a9a36c41223d4p-3",
+          "-0x1.1873b2c7328f0p-3",
+          "0x1.4ddb6c8da19a1p-1",
+          "0x1.9a86cca668bdap-2"
+        ],
+        [
+          "-0x1.93487a6203f74p-2",
+          "0x1.79a7a8b2dd890p-3",
+          "-0x1.9fd1daaeb0198p-3",
+          "-0x1.61288b8642101p-1",
+          "0x1.b66470cf53672p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000047",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.b0ad4d3c1e1a2p-2",
+          "-0x1.6dc2ff64d9154p-2",
+          "-0x1.332273c359bcap-2",
+          "-0x1.f6fb2a345ee35p-4",
+          "0x1.d9ae74bb46919p-2"
+        ],
+        [
+          "0x1.3e893a7a1e2cep-2",
+          "0x1.f3fac74f60180p-4",
+          "0x1.65a6d831a4b1ap-2",
+          "-0x1.286e0050972c8p-5",
+          "0x1.37895b2bf3d83p-10"
+        ],
+        [
+          "-0x1.1ccf4c9fb0024p-2",
+          "0x1.bec3765ab0904p-3",
+          "-0x1.f9d72500e8dacp-3",
+          "0x1.5fe5d8ff3da4cp+0",
+          "0x1.0e24a78646c7dp-1"
+        ],
+        [
+          "-0x1.364fd10a5bb30p-4",
+          "-0x1.396d954fb996cp-2",
+          "-0x1.ff0522dfb8324p-3",
+          "0x1.d5879bbbe51f9p-8",
+          "0x1.bb53c5f32069cp-17"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000048",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.1a6b0b90df0bep-2",
+          "0x1.4bcb4ca69d992p-2",
+          "-0x1.72824e14048c0p-3",
+          "0x1.134249b1de560p-1",
+          "0x1.580413534f889p-2"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000049",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.e42988d269ff0p-3",
+          "0x1.d63f0f0006700p-4",
+          "-0x1.560f3b0ba7a1cp-3",
+          "0x1.112b719f77be6p-1",
+          "0x1.a8cc6b8caa6e1p-3"
+        ],
+        [
+          "0x1.5f4394cf554fcp-2",
+          "0x1.e033cce07e380p-5",
+          "0x1.4ea7409726580p-7",
+          "0x1.4f5ebbd277b0fp-1",
+          "0x1.abc9578792840p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000050",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.9914ceeb6d98ap-2",
+          "0x1.4ff3dcfcb9854p-2",
+          "-0x1.c5f707a85ed18p-3",
+          "-0x1.5b8b94e361ddcp-1",
+          "0x1.082e9c098761bp-2"
+        ],
+        [
+          "0x1.27bc812833340p-2",
+          "-0x1.3b10b4f6d18d4p-3",
+          "-0x1.38587be982a0ep-2",
+          "-0x1.39d10858a685bp-2",
+          "0x1.1ec4876bbafecp-2"
+        ],
+        [
+          "0x1.596bf761895b0p-2",
+          "0x1.c141bced09206p-2",
+          "-0x1.a595953b15afcp-3",
+          "0x1.e157c40ce52b9p-3",
+          "0x1.3e66889678eeep-6"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000051",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.754d5bebf2e90p-4",
+          "0x1.c44c66eb021b4p-2",
+          "-0x1.16293c2680338p-2",
+          "0x1.83cd9ee811c06p+0",
+          "0x1.12f84eb1c8f36p+0"
+        ],
+        [
+          "-0x1.d5b4220634398p-2",
+          "0x1.1d346218b06c0p-5",
+          "-0x1.4bbe6affd91c0p-2",
+          "-0x1.6b7b02633aebap-4",
+          "0x1.51ae2e7f4a09dp-1"
+        ],
+        [
+          "-0x1.8b4ec6b64cfd0p-5",
+          "-0x1.a9e0c441f9106p-2",
+          "0x1.1cc0ad8269128p-4",
+          "0x1.cba1a41b1334bp-1",
+          "0x1.859eece0a4d0cp-2"
+        ],
+        [
+          "-0x1.8429c2970657ep-2",
+          "0x1.e23a6e1666690p-2",
+          "0x1.44f866628f1e8p-4",
+          "0x1.fc7523af846a3p-3",
+          "0x1.32e4c81efbc79p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000052",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.8bfae65c3a708p-2",
+          "-0x1.422080057d3f0p-3",
+          "-0x1.4fa8d9df155e0p-6",
+          "-0x1.0fac041d4376cp-1",
+          "0x1.af787d3319d87p-3"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": true,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000053",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.468c0c0cf8b72p-2",
+          "-0x1.9f95562b6217ep-2",
+          "0x1.ef96658fb1fb2p-2",
+          "0x1.0809a6b553ab2p+0",
+          "0x1.106a442f1e7f7p-2"
+        ],
+        [
+          "0x1.7295cb7063d60p-3",
+          "0x1.2bcc0bb6863fcp-2",
+          "0x1.0b3ea8cd25ad4p-3",
+          "0x1.9615ad8445186p-1",
+          "0x1.a7fa3b61899aep-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000054",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.95714b63beca0p-4",
+          "-0x1.4da7ed713dbb8p-4",
+          "0x1.72924deb70204p-2",
+          "-0x1.b32ec19d7949fp+0",
+          "0x1.753c408e7c04ap-1"
+        ],
+        [
+          "0x1.52a2ecf09ad48p-2",
+          "0x1.f82233f002c2ep-2",
+          "-0x1.c1ebdd3c8ee5ap-2",
+          "0x1.527e4d65cb1a9p-1",
+          "0x1.34927c833b6a0p-3"
+        ],
+        [
+          "-0x1.6f8dc47cb2b04p-3",
+          "-0x1.f9f832cedae20p-4",
+          "-0x1.927bf85cbe270p-2",
+          "-0x1.bef4ee0cc0218p-4",
+          "0x1.b97c2a1a8f16fp-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000055",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.9b971e237be94p-2",
+          "0x1.3ccbd7de642b4p-2",
+          "-0x1.14a43410cf58cp-3",
+          "0x1.346a263f4ede9p-1",
+          "0x1.85610f7e050d5p-4"
+        ],
+        [
+          "-0x1.4afed10c7bef2p-2",
+          "0x1.ccbb11be4ea68p-2",
+          "-0x1.d4484a71f8a10p-4",
+          "-0x1.a4464bf8c4958p-4",
+          "0x1.258bac578d892p-8"
+        ],
+        [
+          "0x1.3bbd260630c20p-3",
+          "-0x1.0f2c93c944706p-2",
+          "-0x1.2af40d08b0848p-3",
+          "0x1.dc6394345cb83p-2",
+          "0x1.146a778b1501ep-1"
+        ],
+        [
+          "0x1.c53962868c220p-3",
+          "0x1.33aaf122a0d1ep-2",
+          "-0x1.fbe76cdcf0790p-5",
+          "0x1.5de478e534e41p-3",
+          "0x1.829f20d1dc701p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000056",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.f01c1bd9b3428p-2",
+          "0x1.3d209000088a8p-3",
+          "0x1.28bf4236010d8p-2",
+          "0x1.364a7838990a3p-1",
+          "0x1.d678d59488106p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000057",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.c38c833b6e132p-2",
+          "-0x1.328d730fc349cp-2",
+          "-0x1.0f460240171b0p-5",
+          "0x1.66d3f0757fb4ap+0",
+          "0x1.a3fd110af5eeep-1"
+        ],
+        [
+          "-0x1.f1813fdd08b56p-2",
+          "-0x1.16e4a29eeabeep-2",
+          "-0x1.34e1da2be58bep-2",
+          "0x1.ae7fd57ea0b0cp+0",
+          "0x1.ad302c341802dp-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000058",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.d4515a8c1ba7cp-3",
+          "0x1.1e38e1e2e433cp-3",
+          "-0x1.03369d8323306p-2",
+          "-0x1.7ee358660d473p+0",
+          "0x1.59fac2b0e8e9ap-1"
+        ],
+        [
+          "-0x1.a8d62704b90bcp-3",
+          "-0x1.367cdcfadeee8p-3",
+          "0x1.44fc5a22eef5ap-2",
+          "0x1.540d6e65857a7p-7",
+          "0x1.3afacd3991736p-15"
+        ],
+        [
+          "0x1.5bda5087434e6p-2",
+          "0x1.8a092f8e3f360p-2",
+          "0x1.c8713ed79c6d0p-4",
+          "0x1.5239094d88bf1p-3",
+          "0x1.51ef32b153350p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000059",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.31efea691c6d6p-2",
+          "-0x1.2f76baac84ae0p-2",
+          "0x1.082be25316050p-4",
+          "0x1.119bf7c2d2dd1p-2",
+          "0x1.459f61af13887p-1"
+        ],
+        [
+          "0x1.886e1253dcad2p-2",
+          "-0x1.cbec4aff4e9d8p-3",
+          "0x1.e53831ef8ddbap-2",
+          "-0x1.7fed949df3765p-1",
+          "0x1.a2311e0102006p-3"
+        ],
+        [
+          "-0x1.6704f0bdf7da0p-5",
+          "0x1.9c00c7a131b38p-3",
+          "0x1.61373fc787634p-3",
+          "-0x1.3a537d239ec13p+0",
+          "0x1.0e2bd984544d8p+0"
+        ],
+        [
+          "0x1.f24d4da7a42c8p-2",
+          "0x1.80ef432f69156p-2",
+          "-0x1.5187c74a15a66p-2",
+          "-0x1.4d2b52fec2909p-5",
+          "0x1.0cbe5c83ca09fp-7"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000060",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.abf4fcc563ad0p-3",
+          "-0x1.e01b09649d090p-3",
+          "-0x1.42cb597c6ef40p-7",
+          "-0x1.c1a0987d33731p-1",
+          "0x1.f38ebe4839140p-1"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-2",
+      "oracle_certified": false,
+      "native_cascade": "condition_failed",
+      "native_biquad": false,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000061",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "-0x1.f50c641a835b8p-3",
+          "-0x1.107728237414cp-2",
+          "0x1.f38768154139cp-2",
+          "0x1.1417eb092a365p-1",
+          "0x1.347f0b5201914p-1"
+        ],
+        [
+          "-0x1.3ac0fdb877616p-2",
+          "-0x1.ba2930dcfb3dcp-3",
+          "-0x1.96ca9ab180546p-2",
+          "-0x1.c6130ef903d37p-3",
+          "0x1.22badc19a61e8p-5"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p-1",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000062",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.b02bae35766f8p-2",
+          "0x1.45ac5bbac85eap-2",
+          "0x1.29a203d601ac0p-2",
+          "-0x1.ef751fe9f461bp-2",
+          "0x1.3d642616c668ep-4"
+        ],
+        [
+          "-0x1.da4e1bd1bf674p-2",
+          "-0x1.c4ef20b6bc2c0p-6",
+          "-0x1.47d2555f63a28p-4",
+          "-0x1.0dd078533b413p-2",
+          "0x1.b3cbe2c07963ep-1"
+        ],
+        [
+          "0x1.d6a7d79877300p-3",
+          "0x1.4569c602f0040p-2",
+          "0x1.6e5837c085014p-3",
+          "-0x1.30260467f319bp-1",
+          "0x1.e250917a66127p-4"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+2",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    },
+    {
+      "case_id": "random-000063",
+      "precision": "float64",
+      "sections_hex": [
+        [
+          "0x1.06d49fb473b16p-2",
+          "0x1.2d8ab45766e44p-2",
+          "0x1.dabe0e285bf02p-2",
+          "-0x1.72e97ad700361p+0",
+          "0x1.0f6677470314bp-1"
+        ],
+        [
+          "-0x1.cadd603fab71cp-2",
+          "0x1.293d4cf828598p-4",
+          "0x1.5e397c9f05146p-2",
+          "0x1.7dd68c62af2e7p-5",
+          "0x1.d712891cabae3p-9"
+        ],
+        [
+          "0x1.f3417ddfc3adep-2",
+          "-0x1.b1d11765ff664p-2",
+          "-0x1.21946b33276dcp-2",
+          "-0x1.ae5a3ca4668d8p-2",
+          "0x1.0cf4be04eb60cp-3"
+        ],
+        [
+          "0x1.0dd423516320cp-3",
+          "-0x1.52e6192511488p-4",
+          "-0x1.07dc0dcb09c88p-3",
+          "-0x1.6da6bb281d633p-5",
+          "0x1.1b77ead28e6fcp-10"
+        ]
+      ],
+      "gamma_hex": "0x1.0000000000000p+0",
+      "oracle_certified": true,
+      "native_cascade": "certified",
+      "native_biquad": null,
+      "mismatch": false
+    }
+  ]
+}

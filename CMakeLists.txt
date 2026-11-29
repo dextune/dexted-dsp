@@ -23,6 +23,12 @@ if(BUILD_TESTING)
     add_executable(dexted_dsp_precision_tests cpp/tests/test_native_precision.cpp)
     target_link_libraries(dexted_dsp_precision_tests PRIVATE dexted_dsp)
     add_test(NAME native_precision COMMAND dexted_dsp_precision_tests)
+    add_executable(dexted_dsp_verifier_tests cpp/tests/test_native_verifier.cpp)
+    target_link_libraries(dexted_dsp_verifier_tests PRIVATE dexted_dsp)
+    add_test(NAME native_verifier COMMAND dexted_dsp_verifier_tests)
+    add_executable(dexted_dsp_proof_tests cpp/tests/test_native_proof.cpp)
+    target_link_libraries(dexted_dsp_proof_tests PRIVATE dexted_dsp)
+    add_test(NAME native_proof_export COMMAND dexted_dsp_proof_tests)
 endif()
 install(TARGETS dexted_dsp EXPORT DextedDSPTargets
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}

@@ -2,6 +2,7 @@
 #ifndef DEXTED_DSP_C_API_H
 #define DEXTED_DSP_C_API_H
 #include <stddef.h>
+#include <stdint.h>
 #if defined(_WIN32)
 # if defined(DEXTED_DSP_BUILD)
 #  define DEXTED_DSP_API __declspec(dllexport)
@@ -31,6 +32,57 @@ DEXTED_DSP_API int dexted_dsp_cascade_f32(const float *rows, size_t count,
 DEXTED_DSP_API int dexted_dsp_cascade_f64(const double *rows, size_t count,
                                          double gamma, unsigned max_depth,
                                          size_t max_nodes);
+/* A dyadic t interval [index/2^depth, (index+1)/2^depth], c=2t-1.
+   index = (index_hi << 64) + index_lo; depth <= 128; reserved must be zero.
+   The independent rational consumer accepts unordered complete covers.
+   1=valid, 0=invalid proof, -1=invalid caller input/budget,
+   -2=exception/allocation error, -3=verification resource limit. */
+typedef struct dexted_dsp_dyadic_leaf {
+    uint64_t index_hi;
+    uint64_t index_lo;
+    uint32_t depth;
+    uint32_t reserved;
+} dexted_dsp_dyadic_leaf;
+enum {
+    DEXTED_DSP_PROOF_ABI_VERSION = 1,
+    DEXTED_DSP_PROOF_MAX_LEAVES = 50000,
+    DEXTED_DSP_PROOF_DENOMINATOR_STABLE = 1,
+    DEXTED_DSP_PROOF_DEGREE_KNOWN = 2,
+    DEXTED_DSP_PROOF_COMPLETE = 4,
+    DEXTED_DSP_PROOF_BUFFER_REQUIRED = -4
+};
+/* Set struct_size=sizeof(dexted_dsp_proof_info), abi_version=1 before calling.
+   Only return 1 together with PROOF_COMPLETE denotes an exported full proof.
+   On -4, required_leaves is a sizing hint and the leaf buffer is untouched.
+   Every call recomputes from its immutable input; no cached state is retained.
+   Inputs, info and leaf buffer must not overlap. */
+typedef struct dexted_dsp_proof_info {
+    uint32_t struct_size;
+    uint32_t abi_version;
+    int32_t math_status;
+    uint32_t flags;
+    uint32_t degree;
+    uint32_t nodes;
+    uint32_t max_depth;
+    uint32_t reserved;
+    uint64_t required_leaves;
+} dexted_dsp_proof_info;
+DEXTED_DSP_API int dexted_dsp_cascade_proof_f32(
+    const float *rows, size_t count, double gamma, unsigned max_depth,
+    size_t max_nodes, dexted_dsp_proof_info *info,
+    dexted_dsp_dyadic_leaf *leaves, size_t capacity);
+DEXTED_DSP_API int dexted_dsp_cascade_proof_f64(
+    const double *rows, size_t count, double gamma, unsigned max_depth,
+    size_t max_nodes, dexted_dsp_proof_info *info,
+    dexted_dsp_dyadic_leaf *leaves, size_t capacity);
+DEXTED_DSP_API int dexted_dsp_verify_cascade_cover_f32(
+    const float *rows, size_t count, double gamma,
+    const dexted_dsp_dyadic_leaf *leaves, size_t leaf_count,
+    unsigned degree, size_t max_operations);
+DEXTED_DSP_API int dexted_dsp_verify_cascade_cover_f64(
+    const double *rows, size_t count, double gamma,
+    const dexted_dsp_dyadic_leaf *leaves, size_t leaf_count,
+    unsigned degree, size_t max_operations);
 #ifdef __cplusplus
 }
 #endif

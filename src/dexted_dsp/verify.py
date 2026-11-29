@@ -39,6 +39,7 @@ def verify_cascade(report: dict, expected_sections, max_gain=1.0) -> bool:
             or report.get('status')!='certified'
             or report.get('certified') is not True or report.get('strict') is not True
             or report.get('denominator_stable') is not True
+            or report.get('scope') != 'fixed real LTI cascade; all section denominators stable; no runtime-roundoff guarantee'
             or report.get('sections_hex')!=[s.hex_coefficients() for s in rows]
             or report.get('max_gain_hex')!=positive_gamma(max_gain).hex()):
             return False

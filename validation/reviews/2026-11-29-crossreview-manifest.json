@@ -1,0 +1,43 @@
+{
+  "schema": "dexted-dsp/internal-crossreview-manifest/v1",
+  "review_date": "2026-11-29",
+  "review_provenance": "separate project assistant; internal project cross-review, not external human sign-off",
+  "components": {
+    "native_precision": {
+      "source_revision": "ec515095b6f1544a0d8c62820b79a3bc14d91367",
+      "source_sha256": {
+        "cpp/include/dexted_dsp/biquad.hpp": "dd1b2f05afa024a85c604e3ea633448096e18c48a9d7af588e226d7adefeb36f",
+        "cpp/include/dexted_dsp/cascade.hpp": "9caefbb4ef179bf1235b228097d2f6b1c98874240d5ccd5dc30bd23794c48526",
+        "cpp/include/dexted_dsp/c_api.h": "5cb4880e1a7fabf19b25f456e29ba159c60295d1f6586b3b2d7f87d2e0572d94",
+        "cpp/src/c_api.cpp": "39218836c9a311e0dc9b1239534c279046fc08ac87c7007ada00fc2434fc99fe",
+        "src/dexted_dsp/native.py": "59c81594ed467e2af9a5c8fe0d55d846c138688c2e1dd64d846eb5755d93bfee",
+        "docs/research/proofs/native-exact.md": "e8e6f979c9d6e7dcc8f40c0e61e984536eb3c53acf95c18bc3626de63b6039f9"
+      }
+    },
+    "matrix": {
+      "source_revision": "ce7cef258024f313566146a5447a9e9c0c4239bf",
+      "source_sha256": {
+        "src/dexted_dsp/experimental/_matrix_exact.py": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149",
+        "src/dexted_dsp/experimental/matrix.py": "3d7dd916c310f7366aa692ad4d99594681b740060670deaec8e373ddb822d93c",
+        "src/dexted_dsp/experimental/matrix_verify.py": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1",
+        "docs/research/proofs/matrix-enclosure.md": "559f11e05b9808902fd872ac353077822e0a9c28796a2c618a8ba307eaca6a5d"
+      }
+    },
+    "hybrid": {
+      "source_revision": "f1bc2f4f322df17a24e0679c647f8ed859f12a7d",
+      "source_sha256": {
+        "src/dexted_dsp/_exact_poly.py": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7",
+        "src/dexted_dsp/prepared.py": "aeb697030ef8928af97f8dfc6733478fc71cbac5eda51b4068913fa73bbac406",
+        "src/dexted_dsp/hybrid.py": "9e71d6de2a99ca71ab3d7f178f6d2f10f761153abfa937e771db1d3a9c352113",
+        "src/dexted_dsp/verify_hybrid.py": "0748051b249b608e0571e570223df004305e9d10e26017f357cd4daf8225723a",
+        "docs/research/proofs/hybrid-cascade.md": "55f63e251e2df0053ef438f5ff0eb26256d386c31c40f9ec25d51e82013a9cc1"
+      }
+    }
+  },
+  "native_libraries": {
+    "build-review": "6c9158c75b648b58640a1a1528c9a1c4cbb9876fe51fec938fa661f5e6e25a7a",
+    "build-no128": "40009daf185d0a402b6feddce7c6cdd5c03671cf51bd4d109cd13d7aee79a114"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "boost_version": "1.83.0"
+}

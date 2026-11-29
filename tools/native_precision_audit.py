@@ -7,7 +7,6 @@ UNKNOWN is recorded separately, never counted as agreement on a decision.
 from __future__ import annotations
 
 import argparse
-from fractions import Fraction
 import hashlib
 import json
 import math
@@ -113,10 +112,13 @@ def main():
     args = parser.parse_args()
     if not 0 <= args.count <= 100000:
         parser.error('--count must be 0..100000')
+    if args.output and args.output.exists():
+        parser.error('--output must name a new file; prior validation evidence is immutable')
     report = audit(args.library.resolve(), args.count, args.seed)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+        with args.output.open('x', encoding='utf-8') as stream:
+            stream.write(json.dumps(report, indent=2) + '\n')
     print(json.dumps({k: v for k, v in report.items() if k != 'results'}, indent=2))
     return int(report['status'] != 'passed')
 

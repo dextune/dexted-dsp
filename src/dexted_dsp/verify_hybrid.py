@@ -1,0 +1,359 @@
+"""Independent Fraction checker for v2 SOS claims.
+
+No producer polynomial, prepared product, Bernstein split or Sturm helper is
+imported. The checker expands the caller's rational coefficients, uses a
+shared rational subdivision tree, and uses Euclidean rational remainders.
+This is implementation diversity inside the project, not an external audit.
+"""
+from __future__ import annotations
+
+from fractions import Fraction as F
+from hashlib import sha256
+import json
+from math import comb
+
+from .model import Biquad, positive_gamma
+from .request import bounded_take
+
+
+class _Limit(ArithmeticError):
+    pass
+
+
+class _Budget:
+    def __init__(self, bits, steps):
+        if type(bits) is not int or not 1 <= bits <= 262_144:
+            raise ValueError('invalid checker bit budget')
+        if type(steps) is not int or not 0 <= steps <= 1_000_000:
+            raise ValueError('invalid checker work budget')
+        self.bits, self.remaining = bits, steps
+
+    def check(self, value):
+        if max(abs(value.numerator).bit_length(), value.denominator.bit_length()) > self.bits:
+            raise _Limit('checker integer bit budget exhausted')
+        return value
+
+    def charge(self):
+        if not self.remaining:
+            raise _Limit('checker arithmetic work budget exhausted')
+        self.remaining -= 1
+
+    def multiply(self, a, b):
+        self.charge()
+        self.check(a)
+        self.check(b)
+        if (abs(a.numerator).bit_length()+abs(b.numerator).bit_length() > self.bits+1
+                or a.denominator.bit_length()+b.denominator.bit_length() > self.bits+1):
+            raise _Limit('checker product estimate exceeds bit budget')
+        return self.check(a*b)
+
+    def add(self, a, b):
+        self.charge()
+        self.check(a)
+        self.check(b)
+        if a.denominator.bit_length()+b.denominator.bit_length() > self.bits+1:
+            raise _Limit('checker sum estimate exceeds bit budget')
+        return self.check(a+b)
+
+    def divide(self, a, b):
+        if not b:
+            raise ZeroDivisionError('zero polynomial divisor')
+        return self.multiply(a, F(b.denominator, b.numerator))
+
+
+def _trim(p):
+    while len(p) > 1 and not p[-1]:
+        p.pop()
+    return p
+
+
+def _multiply(a, b, budget):
+    out = [F(0)]*(len(a)+len(b)-1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i+j] = budget.add(out[i+j], budget.multiply(x, y))
+    return _trim(out)
+
+
+def _square(x, y, z, budget):
+    delta = budget.add(x, -z)
+    return [budget.add(budget.multiply(delta, delta), budget.multiply(y, y)),
+            budget.multiply(F(2), budget.multiply(y, budget.add(x, z))),
+            budget.multiply(F(4), budget.multiply(x, z))]
+
+
+def _polynomial(rows, gamma, budget):
+    num, den, jury = [F(1)], [F(1)], []
+    for section in rows:
+        b0, b1, b2, a1, a2 = [budget.check(F(value)) for value in section.coefficients]
+        jury.append((1-abs(a2), 1+a1+a2, 1-a1+a2))
+        num = _multiply(num, _square(b0, b1, b2, budget), budget)
+        den = _multiply(den, _square(F(1), a1, a2, budget), budget)
+    g2 = budget.multiply(F(gamma), F(gamma))
+    n = max(len(num), len(den))
+    gap = [budget.add(budget.multiply(g2, den[i] if i < len(den) else F(0)),
+                      -(num[i] if i < len(num) else F(0))) for i in range(n)]
+    return _trim(gap), jury
+
+
+def _evaluate(p, x, budget):
+    value = F(0)
+    for coefficient in reversed(p):
+        value = budget.add(budget.multiply(value, x), coefficient)
+    return value
+
+
+def _factorized_bound(rows, gamma, budget):
+    def extrema(p):
+        c, b, a = p
+        points = [F(-1), F(1)]
+        if a:
+            vertex = budget.divide(-b, budget.multiply(F(2), a))
+            if -1 < vertex < 1:
+                points.append(vertex)
+        values = [_evaluate(p, point, budget) for point in points]
+        return min(values), max(values)
+    upper = F(1)
+    for row in rows:
+        b0, b1, b2, a1, a2 = [budget.check(F(value)) for value in row.coefficients]
+        _, n_hi = extrema(_square(b0, b1, b2, budget))
+        d_lo, _ = extrema(_square(F(1), a1, a2, budget))
+        if d_lo <= 0:
+            return False
+        upper = budget.multiply(upper, budget.divide(n_hi, d_lo))
+    return upper < budget.multiply(F(gamma), F(gamma))
+
+
+def _sign(x):
+    return (x > 0)-(x < 0)
+
+
+def _same(value, expected):
+    """Do not accept JSON true where the schema requires integer 1."""
+    if type(value) is not type(expected):
+        return False
+    if type(expected) is dict:
+        return value.keys() == expected.keys() and all(_same(value[key], item) for key, item in expected.items())
+    if type(expected) is list:
+        return len(value) == len(expected) and all(_same(a, b) for a, b in zip(value, expected))
+    return value == expected
+
+
+def _bernstein(p, budget):
+    n = len(p)-1
+    power = []
+    for k in range(n+1):
+        value = F(0)
+        for j in range(k, n+1):
+            value = budget.add(value, budget.multiply(p[j], F(comb(j, k)*2**k*(-1)**(j-k))))
+        power.append(value)
+    result = []
+    for i in range(n+1):
+        value = F(0)
+        for k in range(i+1):
+            value = budget.add(value, budget.multiply(power[k], F(comb(i, k), comb(n, k))))
+        result.append(value)
+    return result
+
+
+def _split(coefficients, budget):
+    level = coefficients[:]
+    left, right = [level[0]], [level[-1]]
+    while len(level) > 1:
+        level = [budget.multiply(budget.add(a, b), F(1, 2)) for a, b in zip(level, level[1:])]
+        left.append(level[0])
+        right.append(level[-1])
+    return left, right[::-1]
+
+
+def _verify_cover(proof, p, resources, budget, max_nodes):
+    if type(proof) is not dict or set(proof) != {'kind', 'cover'}:
+        return False
+    cover = proof['cover']
+    if type(cover) is not list or not 1 <= len(cover) <= min(50_000, (max_nodes+1)//2):
+        return False
+    for item in cover:
+        if type(item) is not list or len(item) != 2:
+            return False
+        index, depth = item
+        if (type(index) is not int or type(depth) is not int or not 0 <= depth <= 128
+                or index < 0 or index.bit_length() > depth or index >= 1 << depth):
+            return False
+    stack = [(_bernstein(p, budget), 0, 0)]
+    position, visited, max_depth = 0, 0, 0
+    while stack:
+        if visited >= max_nodes or position >= len(cover):
+            return False
+        coefficients, index, depth = stack.pop()
+        visited += 1
+        max_depth = max(max_depth, depth)
+        target, target_depth = cover[position]
+        if target == index and target_depth == depth:
+            if min(coefficients) <= 0:
+                return False
+            position += 1
+            continue
+        if target_depth <= depth or target >> (target_depth-depth) != index:
+            return False
+        left, right = _split(coefficients, budget)
+        stack.append((right, 2*index+1, depth+1))
+        stack.append((left, 2*index, depth+1))
+    return (position == len(cover) and resources['bernstein_nodes'] == visited
+            and resources['bernstein_max_depth'] == max_depth)
+
+
+def _normalized(p, budget):
+    p = _trim(p)
+    if p == [F(0)]:
+        return p
+    scale = abs(p[-1])
+    return [budget.divide(v, scale) for v in p]
+
+
+def _remainder(a, b, budget):
+    r = list(a)
+    while r != [F(0)] and len(r) >= len(b):
+        shift = len(r)-len(b)
+        factor = budget.divide(r[-1], b[-1])
+        for j, value in enumerate(b):
+            r[j+shift] = budget.add(r[j+shift], -budget.multiply(factor, value))
+        _trim(r)
+    return _normalized([-v for v in r], budget)
+
+
+def _sturm(p, budget):
+    if p == [F(0)] or not _evaluate(p, F(-1), budget) or not _evaluate(p, F(1), budget):
+        return None
+    a = _normalized(list(p), budget)
+    b = _normalized([budget.multiply(F(i), a[i]) for i in range(1, len(a))], budget) if len(a) > 1 else [F(0)]
+    minus, plus = [], []
+    while True:
+        minus.append(_sign(_evaluate(a, F(-1), budget)))
+        plus.append(_sign(_evaluate(a, F(1), budget)))
+        if b == [F(0)]:
+            break
+        a, b = b, _remainder(a, b, budget)
+    def changes(values):
+        values = [value for value in values if value != 0]
+        return sum(values[i] != values[i-1] for i in range(1, len(values)))
+    vm, vp = changes(minus), changes(plus)
+    return {'kind': 'sturm', 'variations_minus': vm, 'variations_plus': vp,
+            'roots_open_interval': vm-vp, 'sign_at_zero': _sign(p[0])}
+
+
+def _verify(report, expected_sections, max_gain, precision, max_integer_bits,
+            max_sturm_steps, max_nodes):
+    rows = bounded_take(expected_sections, 32, 'SOS sections')
+    if not 1 <= len(rows) <= 32 or any(not isinstance(row, Biquad) for row in rows):
+        return False
+    if precision not in ('float32', 'float64'):
+        return False
+    if precision == 'float32' and any(
+            Biquad.from_coefficients(row.coefficients, precision='float32').hex_coefficients() != row.hex_coefficients()
+            for row in rows):
+        return False
+    if type(max_nodes) is not int or not 1 <= max_nodes <= 100_000:
+        return False
+    # Construction and cover checking have a checker-owned work budget.
+    budget = _Budget(max_integer_bits, 1_000_000)
+    sturm_budget = _Budget(max_integer_bits, max_sturm_steps)
+    fields = {'schema', 'method', 'status', 'certified', 'strict', 'denominator_stable',
+              'precision', 'max_gain_hex', 'sections_hex', 'input_digest', 'degree',
+              'proof', 'resources', 'reason', 'scope'}
+    if type(report) is not dict or set(report) != fields:
+        return False
+    gamma = positive_gamma(max_gain)
+    original = {'precision': precision, 'sections_hex': [row.hex_coefficients() for row in rows],
+                'model': 'fixed-real-lti-sos'}
+    digest = sha256(json.dumps(original, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    if (report['schema'] != 'dexted-dsp/cascade/v2' or report['method'] != 'prepared-integer-hybrid'
+            or report['strict'] is not True or report['precision'] != precision
+            or report['sections_hex'] != original['sections_hex']
+            or report['max_gain_hex'] != gamma.hex() or report['input_digest'] != digest
+            or report['scope'] != 'fixed real LTI cascade; all section denominators stable; no runtime-roundoff guarantee'
+            or report['status'] not in ('certified', 'condition_failed', 'denominator_not_schur')
+            or report['certified'] is not (report['status'] == 'certified')
+            or type(report['reason']) is not str or len(report['reason']) > 256):
+        return False
+    resources = report['resources']
+    limits = {'bernstein_nodes': 100_000, 'bernstein_max_depth': 128,
+              'sturm_steps': 1_000_000, 'peak_integer_bits': 262_144}
+    if (type(resources) is not dict or set(resources) != set(limits)
+            or any(type(resources[key]) is not int or not 0 <= resources[key] <= cap for key, cap in limits.items())):
+        return False
+    proof = report['proof']
+    if type(proof) is not dict:
+        return False
+    # Original denominators are checked even when their factors cancel.
+    jury = []
+    for row in rows:
+        a1, a2 = F(row.a[1]), F(row.a[2])
+        jury.append((1-abs(a2), 1+a1+a2, 1-a1+a2))
+    stable = all(value > 0 for row in jury for value in row)
+    if report['denominator_stable'] is not stable:
+        return False
+    if not stable:
+        i, j = next((i, j) for i, row in enumerate(jury) for j, value in enumerate(row) if value <= 0)
+        return (report['status'] == 'denominator_not_schur' and report['degree'] is None
+                and _same(proof, {'kind': 'jury', 'section_index': i, 'condition_index': j,
+                                 'sign': _sign(jury[i][j])}))
+    if proof.get('kind') == 'factorized':
+        return (report['status'] == 'certified' and report['degree'] is None
+                and _same(proof, {'kind': 'factorized'})
+                and _factorized_bound(rows, gamma, budget))
+    p, _ = _polynomial(rows, gamma, budget)
+    if type(report['degree']) is not int or report['degree'] != len(p)-1:
+        return False
+    kind = proof.get('kind')
+    if kind == 'quadratic':
+        if len(p) > 3:
+            return False
+        c, b, a = p+[F(0)]*(3-len(p))
+        minus, plus = a-b+c, a+b+c
+        interior = a > 0 and -2*a < b < 2*a
+        vg = _sign(budget.add(budget.multiply(F(4), budget.multiply(a, c)),
+                              -budget.multiply(b, b))) if interior else None
+        expected = {'kind': 'quadratic', 'endpoint_signs': [_sign(minus), _sign(plus)],
+                    'interior_required': interior, 'vertex_gap_sign': vg}
+        passed = minus > 0 and plus > 0 and (not interior or vg > 0)
+        return _same(proof, expected) and report['status'] == ('certified' if passed else 'condition_failed')
+    if kind == 'dyadic_point':
+        if set(proof) != {'kind', 'point_t'} or type(proof['point_t']) is not list or len(proof['point_t']) != 2:
+            return False
+        index, depth = proof['point_t']
+        if (type(index) is not int or type(depth) is not int or not 0 <= depth <= 128
+                or index < 0 or index.bit_length() > depth+1 or index > 1 << depth):
+            return False
+        value = _evaluate(p, F(2*index, 1 << depth)-1, budget)
+        return report['status'] == 'condition_failed' and value <= 0
+    if kind == 'bernstein':
+        return report['status'] == 'certified' and _verify_cover(proof, p, resources, budget, max_nodes)
+    if kind == 'sturm':
+        expected = _sturm(p, sturm_budget)
+        if expected is None or not _same(proof, expected):
+            return False
+        passed = expected['roots_open_interval'] == 0 and expected['sign_at_zero'] > 0
+        return report['status'] == ('certified' if passed else 'condition_failed')
+    return False
+
+
+def verify_hybrid_cascade(report, expected_sections, max_gain=1.0, *, precision='float64',
+                           max_integer_bits=262_144, max_sturm_steps=100_000, max_nodes=100_000):
+    """True only for a checked PASS; unknown/errors/rejections never approve."""
+    try:
+        return (type(report) is dict and report.get('status') == 'certified'
+                and _verify(report, expected_sections, max_gain, precision,
+                            max_integer_bits, max_sturm_steps, max_nodes))
+    except (TypeError, ValueError, KeyError, OverflowError, ArithmeticError, MemoryError):
+        return False
+
+
+def verify_hybrid_rejection(report, expected_sections, max_gain=1.0, *, precision='float64',
+                             max_integer_bits=262_144, max_sturm_steps=100_000, max_nodes=100_000):
+    """Validate a strict-gain/stability rejection; this does not approve DSP."""
+    try:
+        return (type(report) is dict and report.get('status') in ('condition_failed', 'denominator_not_schur')
+                and _verify(report, expected_sections, max_gain, precision,
+                            max_integer_bits, max_sturm_steps, max_nodes))
+    except (TypeError, ValueError, KeyError, OverflowError, ArithmeticError, MemoryError):
+        return False

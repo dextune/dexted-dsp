@@ -1,0 +1,618 @@
+{
+  "cases": [
+    {
+      "case_id": "designed/butter-lowpass-2-0.02",
+      "expected": "certified",
+      "family": "designed-butter",
+      "precision": "float32",
+      "section_count": 1,
+      "split": "development",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 355829.5,
+          "p95_ns": 499394.45,
+          "p99_ns": 574752.5800000001,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 278391.5,
+          "p95_ns": 443802.5999999999,
+          "p99_ns": 471927.93,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 182143.5,
+          "p95_ns": 253025.94999999995,
+          "p99_ns": 450184.32000000024,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 229136.0,
+          "p95_ns": 400581.89999999973,
+          "p99_ns": 510937.37000000005,
+          "status_counts": {
+            "certified": 30
+          }
+        }
+      }
+    },
+    {
+      "case_id": "designed/butter-lowpass-2-0.12",
+      "expected": "certified",
+      "family": "designed-butter",
+      "precision": "float32",
+      "section_count": 1,
+      "split": "holdout",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 354474.0,
+          "p95_ns": 567576.8999999999,
+          "p99_ns": 586395.54,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 270449.0,
+          "p95_ns": 486048.4999999998,
+          "p99_ns": 517446.95,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 188200.0,
+          "p95_ns": 296489.0,
+          "p99_ns": 317980.94,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 226570.0,
+          "p95_ns": 394589.2999999998,
+          "p99_ns": 475333.51000000007,
+          "status_counts": {
+            "certified": 30
+          }
+        }
+      }
+    },
+    {
+      "case_id": "designed/butter-lowpass-2-0.3",
+      "expected": "certified",
+      "family": "designed-butter",
+      "precision": "float32",
+      "section_count": 1,
+      "split": "holdout",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 501777.5,
+          "p95_ns": 1114682.3999999994,
+          "p99_ns": 1308775.1400000001,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 311038.0,
+          "p95_ns": 474297.55,
+          "p99_ns": 1130998.1700000009,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 178371.0,
+          "p95_ns": 261887.25,
+          "p99_ns": 286490.75,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 344410.5,
+          "p95_ns": 752569.7499999995,
+          "p99_ns": 1355955.8900000006,
+          "status_counts": {
+            "certified": 30
+          }
+        }
+      }
+    },
+    {
+      "case_id": "designed/iirpeak-0.01-100",
+      "expected": "certified",
+      "family": "designed-high-q",
+      "precision": "float32",
+      "section_count": 1,
+      "split": "development",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 520913.0,
+          "p95_ns": 659039.75,
+          "p99_ns": 664605.41,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 346708.5,
+          "p95_ns": 628456.8499999997,
+          "p99_ns": 698640.5700000001,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 205995.5,
+          "p95_ns": 354445.2499999999,
+          "p99_ns": 613301.2300000003,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 2083844.0,
+          "p95_ns": 2717659.15,
+          "p99_ns": 3031482.6100000003,
+          "status_counts": {
+            "certified": 30
+          }
+        }
+      }
+    },
+    {
+      "case_id": "designed/iirpeak-0.49-100",
+      "expected": "certified",
+      "family": "designed-high-q",
+      "precision": "float32",
+      "section_count": 1,
+      "split": "development",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 397563.0,
+          "p95_ns": 506219.14999999997,
+          "p99_ns": 580281.1200000001,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 285969.5,
+          "p95_ns": 369245.0999999999,
+          "p99_ns": 383578.52,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 185325.0,
+          "p95_ns": 291074.55,
+          "p99_ns": 337251.68000000005,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 991271.0,
+          "p95_ns": 1241681.25,
+          "p99_ns": 1328933.6500000001,
+          "status_counts": {
+            "certified": 30
+          }
+        }
+      }
+    },
+    {
+      "case_id": "designed/iirpeak-0.01-10000",
+      "expected": "certified",
+      "family": "designed-high-q",
+      "precision": "float32",
+      "section_count": 1,
+      "split": "development",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 551853.5,
+          "p95_ns": 785560.2499999997,
+          "p99_ns": 1049386.3800000004,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 347646.5,
+          "p95_ns": 507038.3,
+          "p99_ns": 533068.65,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 222388.0,
+          "p95_ns": 438294.5499999998,
+          "p99_ns": 549210.8800000001,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 2738845.5,
+          "p95_ns": 3202013.8499999996,
+          "p99_ns": 3774253.380000001,
+          "status_counts": {
+            "certified": 30
+          }
+        }
+      }
+    },
+    {
+      "case_id": "designed/iirpeak-0.49-10000",
+      "expected": "certified",
+      "family": "designed-high-q",
+      "precision": "float32",
+      "section_count": 1,
+      "split": "holdout",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 391196.0,
+          "p95_ns": 571381.8499999997,
+          "p99_ns": 822711.3800000002,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 294198.0,
+          "p95_ns": 593337.4499999995,
+          "p99_ns": 793498.8600000001,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 192960.5,
+          "p95_ns": 239988.8,
+          "p99_ns": 257488.21000000002,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 1752199.0,
+          "p95_ns": 2191417.5,
+          "p99_ns": 2328451.96,
+          "status_counts": {
+            "certified": 30
+          }
+        }
+      }
+    },
+    {
+      "case_id": "designed/hidden-peak-adversarial",
+      "expected": "condition_failed",
+      "family": "constructed-adversarial",
+      "precision": "float32",
+      "section_count": 1,
+      "split": "development",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 495945.0,
+          "p95_ns": 667055.95,
+          "p99_ns": 763389.0000000001,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 297817.0,
+          "p95_ns": 667733.4999999991,
+          "p99_ns": 985727.4800000002,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 44473.0,
+          "p95_ns": 159364.29999999996,
+          "p99_ns": 166672.11000000002,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 68780.5,
+          "p95_ns": 112206.24999999991,
+          "p99_ns": 146648.32000000004,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        }
+      }
+    },
+    {
+      "case_id": "designed/strict-unity-boundary",
+      "expected": "condition_failed",
+      "family": "constructed-adversarial",
+      "precision": "float32",
+      "section_count": 1,
+      "split": "development",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 318362.0,
+          "p95_ns": 766817.7,
+          "p99_ns": 817148.4,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 213002.5,
+          "p95_ns": 400722.5499999999,
+          "p99_ns": 482016.45000000007,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 35870.0,
+          "p95_ns": 87591.54999999997,
+          "p99_ns": 385967.44000000035,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 47770.0,
+          "p95_ns": 61960.74999999999,
+          "p99_ns": 72109.41,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        }
+      }
+    },
+    {
+      "case_id": "attenuation-01",
+      "expected": "certified",
+      "family": "hybrid-mechanism-control",
+      "precision": "float64",
+      "section_count": 1,
+      "split": "development",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 215106.5,
+          "p95_ns": 381223.2499999996,
+          "p99_ns": 497988.3400000001,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 154049.5,
+          "p95_ns": 274481.4999999999,
+          "p99_ns": 304195.33,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 103527.0,
+          "p95_ns": 195041.55,
+          "p99_ns": 356945.8900000002,
+          "status_counts": {
+            "certified": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 144836.0,
+          "p95_ns": 333496.8499999999,
+          "p99_ns": 397518.0200000001,
+          "status_counts": {
+            "certified": 30
+          }
+        }
+      }
+    },
+    {
+      "case_id": "exact-unity",
+      "expected": "condition_failed",
+      "family": "hybrid-mechanism-control",
+      "precision": "float64",
+      "section_count": 1,
+      "split": "development",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 225818.0,
+          "p95_ns": 283488.2499999999,
+          "p99_ns": 309355.99,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 139035.0,
+          "p95_ns": 157481.15,
+          "p99_ns": 162055.4,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 30808.5,
+          "p95_ns": 52101.39999999999,
+          "p99_ns": 58533.810000000005,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 42178.5,
+          "p95_ns": 47423.5,
+          "p99_ns": 56054.06000000001,
+          "status_counts": {
+            "condition_failed": 30
+          }
+        }
+      }
+    },
+    {
+      "case_id": "unstable-canceled",
+      "expected": "denominator_not_schur",
+      "family": "hybrid-mechanism-control",
+      "precision": "float64",
+      "section_count": 1,
+      "split": "development",
+      "summary": {
+        "hybrid-cold-verified": {
+          "completed": 30,
+          "p50_ns": 61289.0,
+          "p95_ns": 107767.34999999992,
+          "p99_ns": 126225.23000000001,
+          "status_counts": {
+            "denominator_not_schur": 30
+          }
+        },
+        "hybrid-prepared-warm-verified": {
+          "completed": 30,
+          "p50_ns": 57623.0,
+          "p95_ns": 117143.1499999998,
+          "p99_ns": 175750.58000000002,
+          "status_counts": {
+            "denominator_not_schur": 30
+          }
+        },
+        "legacy-biquad-verified": {
+          "completed": 30,
+          "p50_ns": 28397.5,
+          "p95_ns": 70356.79999999986,
+          "p99_ns": 114226.30000000002,
+          "status_counts": {
+            "denominator_not_schur": 30
+          }
+        },
+        "legacy-v1-verified": {
+          "completed": 30,
+          "p50_ns": 31375.0,
+          "p95_ns": 76201.29999999996,
+          "p99_ns": 144379.45000000007,
+          "status_counts": {
+            "denominator_not_schur": 30
+          }
+        }
+      }
+    }
+  ],
+  "compressed_sha256": "bfc3afea2b8328974093fe904984f71702254d2806aa04575ff2f02a67f9da8e",
+  "created_utc": "2026-11-29T07:43:53.683146+00:00",
+  "environment": {
+    "machine": "x86_64",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+  },
+  "errors": [],
+  "fixture_sha256": "500d2e106af784e28b777ce896d4d8d50ab8309d688235dabf2936cd516cf5a3",
+  "passed": true,
+  "protocol": {
+    "excludes": [
+      "process startup",
+      "CLI input parsing",
+      "I/O",
+      "supervisor",
+      "peak inspection"
+    ],
+    "includes": [
+      "producer",
+      "JSON serialization",
+      "JSON decode",
+      "independent verification"
+    ],
+    "legacy_rejection_contract": "legacy does not supply independently checked rejection proof",
+    "memory_measured": false,
+    "ordinary_section_counts": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "prepared_warm_exclusion": "producer preparation measured separately; checker reconstruction remains included",
+    "qualification": "one shared host, small synthetic pilot; no independent reproduction",
+    "release_gate_evidence": false,
+    "seed": 20261129,
+    "selection": "all-single-section-cases",
+    "trials_per_case_method": 30,
+    "unique_synthetic_cases": 12,
+    "warmup": 5
+  },
+  "raw_artifact": "20261129-strong-biquad-v1.json.gz",
+  "raw_json_sha256": "54da23274cbcdce84a2f4ca945f3e94865a7fac4fad9614dee5b40eeb4431aba",
+  "raw_observations": 1440,
+  "schema": "dexted-dsp/hybrid-pilot/v1",
+  "source_dirty": false,
+  "source_file_sha256": {
+    "benchmarks/suites/generate_hybrid_fixtures.py": "95ad2f5be1383d0a1de45e634a2c24d616e060f556d0d1bfa46675d5ca4491c9",
+    "benchmarks/suites/run_hybrid_v1.py": "4c32bd5815993a8d7247f8b1b4fc9bbfe7d2e06971eed9b0624d8c64789be6ba",
+    "src/dexted_dsp/_exact_poly.py": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7",
+    "src/dexted_dsp/biquad.py": "9f675cb2fd75cd1c8bffccdb65b1e84ca238c3b3686ca87ff15f36d8bb6a34d7",
+    "src/dexted_dsp/cascade.py": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490",
+    "src/dexted_dsp/hybrid.py": "9e71d6de2a99ca71ab3d7f178f6d2f10f761153abfa937e771db1d3a9c352113",
+    "src/dexted_dsp/model.py": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5",
+    "src/dexted_dsp/prepared.py": "aeb697030ef8928af97f8dfc6733478fc71cbac5eda51b4068913fa73bbac406",
+    "src/dexted_dsp/reference.py": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1",
+    "src/dexted_dsp/verify.py": "f8941727b67414a408a0c77a1a67de84bc1808884632a1a6859c6c4fe0739645",
+    "src/dexted_dsp/verify_hybrid.py": "0748051b249b608e0571e570223df004305e9d10e26017f357cd4daf8225723a"
+  },
+  "source_sha": "2e18368d55abe61595b2c40e0e6337bda1a29621"
+}
