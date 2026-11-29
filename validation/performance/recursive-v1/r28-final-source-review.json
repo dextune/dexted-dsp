@@ -1,0 +1,16 @@
+{
+  "candidate": "R28",
+  "baseline_commit": "69eabe9",
+  "context": "accepted R27 is included unchanged; only norm primitive and its new test differ",
+  "correctness": "root and independent agent review, including missing-attribute hooks and final bounded-check order",
+  "files": [
+    {
+      "path": "src/dexted_dsp/experimental/_matrix_exact.py",
+      "sha256": "977114edd0344b8862e66ec070734a0fc11e3e6fe1635195f257e62a6b5fe0d9"
+    },
+    {
+      "path": "tests/test_matrix_norm_shared_denominator.py",
+      "sha256": "79dd7ed1ba6fea452732c13b65d21799b277a74209004ff5bf176f7d6d8564b4"
+    }
+  ]
+}

@@ -2269,6 +2269,114 @@
         "candidate": 10064
       },
       "runtime_seconds": 20.07688679099988
+    },
+    {
+      "archive_bytes": 128873,
+      "archive_path": "validation/performance/recursive-v1/r28-common-denominator.json.gz",
+      "archive_sha256": "93a9d58761c7ec34d42fa62a03c2196f4ac61f4908b867c0dae39b64c15e3782",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "No workload has repeatable >=5% paired median improvement across either pair of full comparisons; repeated adverse zero/prepared128 and distinct-m1-d1/one-shot p95 also block adoption.",
+          "recorded_at": "2026-11-29T23:25:48.639050+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r28-common-denominator.manifest.json",
+      "manifest_sha256": "539f0f521f43023e9a81c0c1bdd8180ae6562a248ac27d6301783bd830fd6f2e",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7703330,
+      "raw_path": "validation/performance/recursive-v1/r28-common-denominator.json",
+      "raw_sha256": "31e824c939a9fab28fcdaec2d80320a3836acd883c59ccbbf8695f74ef989c18",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 31.997258095000234
+    },
+    {
+      "archive_bytes": 129283,
+      "archive_path": "validation/performance/recursive-v1/r28-matrix-confirm.json.gz",
+      "archive_sha256": "79eb42511fc0358ff284d071ab096978f1777f5dcc5bc08d3d00f9916c745d0b",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "No workload has repeatable >=5% paired median improvement across either pair of full comparisons; repeated adverse zero/prepared128 and distinct-m1-d1/one-shot p95 also block adoption.",
+          "recorded_at": "2026-11-29T23:25:48.950489+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r28-matrix-confirm.manifest.json",
+      "manifest_sha256": "5fc7d7768ba08a4e8e090fd2d9042853f2996c1f1895da2141120997abd11f2e",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7703452,
+      "raw_path": "validation/performance/recursive-v1/r28-matrix-confirm.json",
+      "raw_sha256": "257b4e8da6073cb23a3f020528aa32b50d37226b18fb43f3314cd166362e10f2",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 32.18778918299995
+    },
+    {
+      "archive_bytes": 280177,
+      "archive_path": "validation/performance/recursive-v1/r28-distinct-supplement.json.gz",
+      "archive_sha256": "9e9f48a86467dc92e6f2c5dc5be63e38d17a188e708831f3b8b02ae41e0cf783",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "No workload has repeatable >=5% paired median improvement across either pair of full comparisons; repeated adverse zero/prepared128 and distinct-m1-d1/one-shot p95 also block adoption.",
+          "recorded_at": "2026-11-29T23:25:49.421126+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r28-distinct-supplement.manifest.json",
+      "manifest_sha256": "ed1c679f2df768e4a054b94079842dca5d97ec5580d6d64fe89f64becbb17cfa",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15394044,
+      "raw_path": "validation/performance/recursive-v1/r28-distinct-supplement.json",
+      "raw_sha256": "3ea115db751e38f038462f1997013442cf98a9239db100711a9161ae565b4791",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 159.01695507199975
+    },
+    {
+      "archive_bytes": 281256,
+      "archive_path": "validation/performance/recursive-v1/r28-supplement-confirm.json.gz",
+      "archive_sha256": "7b8455cf62fdbaa422793ed95b805400b7afb487af25464bf149530a248b7558",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "No workload has repeatable >=5% paired median improvement across either pair of full comparisons; repeated adverse zero/prepared128 and distinct-m1-d1/one-shot p95 also block adoption.",
+          "recorded_at": "2026-11-29T23:25:49.962034+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r28-supplement-confirm.manifest.json",
+      "manifest_sha256": "fd2e4d06ee8ab22a60b24ea1dcf14cf0ae35ee0e23542707ee26c6c9bb86aeb4",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15393863,
+      "raw_path": "validation/performance/recursive-v1/r28-supplement-confirm.json",
+      "raw_sha256": "e397a3f4b45593d03a9d3dbbe729f7bfd7247bd81326024dd9d43c3de7d0f426",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 162.2989728970001
     }
   ]
 }

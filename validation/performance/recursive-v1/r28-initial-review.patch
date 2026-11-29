@@ -1,0 +1,40 @@
+diff --git a/src/dexted_dsp/experimental/_matrix_exact.py b/src/dexted_dsp/experimental/_matrix_exact.py
+index 45c02ab..6376559 100644
+--- a/src/dexted_dsp/experimental/_matrix_exact.py
++++ b/src/dexted_dsp/experimental/_matrix_exact.py
+@@ -56,11 +56,35 @@ class Q:
+         return Q(self.real*value, self.imag*value)
+ 
+     def norm_squared(self):
++        # A common rational denominator permits one exact construction instead
++        # of two Fraction products and an addition. Admission covers native
++        # immutable operands and the operators the original expression invokes.
++        # Instrumented/subclass objects retain that literal expression below.
++        if (type(self) is Q and Q.__getattribute__ is _NORM_Q_GETATTRIBUTE
++                and Q.real is _NORM_REAL and Q.imag is _NORM_IMAG
++                and F is _NORM_FRACTION and F.__new__ is _NORM_FRACTION_NEW
++                and F.__init__ is _NORM_FRACTION_INIT
++                and F.__getattribute__ is _NORM_FRACTION_GETATTRIBUTE
++                and F.numerator is _NORM_NUMERATOR and F.denominator is _NORM_DENOMINATOR
++                and F.__mul__ is _NORM_MULTIPLY and F.__add__ is _NORM_ADD):
++            real, imag = self.real, self.imag
++            if type(real) is F and type(imag) is F:
++                denominator = real.denominator
++                if denominator == imag.denominator:
++                    rn, inn = real.numerator, imag.numerator
++                    return bounded(F(rn*rn + inn*inn, denominator*denominator))
+         return bounded(self.real*self.real + self.imag*self.imag)
+ 
+ 
+ ZERO = Q()
+ ONE = Q(F(1))
++_NORM_Q_GETATTRIBUTE = Q.__getattribute__
++_NORM_REAL, _NORM_IMAG = Q.real, Q.imag
++_NORM_FRACTION = F
++_NORM_FRACTION_NEW, _NORM_FRACTION_INIT = F.__new__, F.__init__
++_NORM_FRACTION_GETATTRIBUTE = F.__getattribute__
++_NORM_NUMERATOR, _NORM_DENOMINATOR = F.numerator, F.denominator
++_NORM_MULTIPLY, _NORM_ADD = F.__mul__, F.__add__
+ 
+ 
+ def matrix_input(matrix):

@@ -221,25 +221,65 @@ silently replaced and no timing run is attributed to those earlier identities.
 
 ## R27 decision: independent integer Jury adopted
 
-Two complete37-case comparisons pass all proof-byte, old-consumer, source and
+Two complete 37-case comparisons pass all proof-byte, old-consumer, source and
 actual-exit checks. No case has a negative paired median in both runs; no
-case has p95 above5% in both runs. Attenuation08/16/32 confirmation reductions
-are13.28/19.15/22.21%; strict unity boundary7.09%, exact unity12.84%, and the
-unstable canceled case21.78%. Smaller polynomial-heavy improvements are also
+case has p95 above 5% in both runs. Attenuation08/16/32 confirmation reductions
+are 13.28/19.15/22.21%; strict unity boundary 7.09%, exact unity 12.84%, and the
+unstable canceled case 21.78%. Smaller polynomial-heavy improvements are also
 reported, including one confirmation median -0.052%.
 
 Retain every isolated adverse tail: initial butter2/.12+5.93%, cheby4/.2
 +17.71%, cheby8/.05+5.57%, attenuation04+13.01%; confirmation butter12/.3
 +10.39%, hidden-peak+8.22%, attenuation01+31.09%, attenuation08+13.37%,
-tangent equality+7.31%. Butter12/.3 is+3.50/+10.39%; butter8/.12 is
+tangent equality+7.31%. Butter12/.3 is +3.50/+10.39%; butter8/.12 is
 +3.80/+3.72%. These are finite observations, not a guarantee about population
 p95 or an asserted scheduler/GC cause. Under the unchanged finite gate there
 is material target gain and no repeated >5% adverse tail. Adopt the exact
-reviewed v3 source3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca.
+reviewed v3 source 3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca.
 
-The final native-enabled suite runs451 methods:448pass,3explicit delegated
-cgroup skips, observedexit0. Earlier review versions and the actual deleted-slot
-failure remain recorded. Each performance run checks10,064 canonical roundtrips
+The final native-enabled suite runs 451 methods: 448 pass, 3 explicit delegated
+cgroup skips, observed exit 0. Earlier review versions and the actual deleted-slot
+failure remain recorded. Each performance run checks 10,064 canonical roundtrips
 per lane (including first/warmups), plus untimed independent audits/profiles.
 Full rows are in `r27-decision.json` and lossless original reports. R27 becomes
 the baseline for subsequent candidates.
+
+## R32: isolated integer Bernstein basis transform, declared before timing
+
+R23 combined an integer Bernstein transform with the rejected R22 endpoint
+and remainder bundle. This candidate isolates the basis transform: keep
+Horner evaluation, remainder computation, Sturm construction and every
+producer unchanged. The independent consumer may scale native rational
+coefficients once, perform the two basis changes with integers, and restore
+exact Bernstein coefficients. Preserve the original logical operation debit,
+all coefficient checks, failure and callback ordering. Patched Fraction or
+budget protocols and non-native inputs must use the complete literal path.
+
+Use exactly two complete hybrid37 comparisons against the latest accepted
+source after independent correctness review and regression validation. R23's
+measurements supply a hypothesis only and cannot count as R32 evidence.
+Keep the candidate immutable across both runs, record all tails, and retain
+any implementation failures encountered before timing.
+
+## R28 decision: shared norm primitive rejected
+
+All four planned comparisons finish with equal proof bytes, statuses and
+source snapshots, actual exit 0. There is no workload with a paired median
+improvement of at least 5% in both original runs or both supplementary runs.
+Original median ranges are -1.53..2.04% and -2.67..5.09%; supplementary ranges
+are -1.94..2.40% and -2.53..3.35%. The isolated 5.09% control observation is
+not repeated and does not qualify as a gain.
+
+Original zero/prepared128 p95 worsens 19.42%/9.90%, with paired medians
+-0.93%/-1.85%. Supplementary distinct-m1-d1/one-shot p95 worsens
+5.61%/7.62%, and repeat-first-m2-d16/prepared128 p95 worsens 7.10%/5.53%.
+All 108 workload observations remain in the lossless archives and complete
+`r28-decision.json`. Reject R28 without another favorable-run search.
+
+The shared per-call protocol guard does not amortize into a material gain on
+this workload set. R31 instead admits the complete larger coefficient matrix
+once and changes only the producer. This is a separate experiment. R28's
+pre-R27 native-enabled suite records 446 methods (443 pass, 3 cgroup skips);
+the final measured candidate adds unchanged accepted R27 to that context.
+No combined-suite claim is made for this rejected source. Earlier source
+versions and review corrections remain archived.

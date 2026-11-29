@@ -1,0 +1,103 @@
+"""Independent expression and instrumentation checks for a norm experiment."""
+from fractions import Fraction as F
+import random
+import unittest
+from unittest.mock import patch
+
+from dexted_dsp.experimental import _matrix_exact as exact
+
+
+def original(value):
+    return exact.bounded(value.real*value.real + value.imag*value.imag)
+
+
+def outcome(function, value):
+    try:
+        return 'value', function(value)
+    except (ArithmeticError, ValueError) as exc:
+        return type(exc).__name__, str(exc)
+
+
+class NormSharedDenominatorTests(unittest.TestCase):
+    def test_seeded_rationals_match_independent_fraction_expression(self):
+        rng = random.Random(20261130028)
+        for _ in range(1200):
+            den = rng.choice((1, 2, 3, 5, 7, 11, 1 << 53, 1 << 1074))
+            den2 = den if rng.randrange(2) else rng.choice((1, 3, 7, 32))
+            value = exact.Q(F(rng.randint(-100, 100), den),
+                            F(rng.randint(-100, 100), den2))
+            self.assertEqual(value.norm_squared(), original(value))
+
+    def test_real_imaginary_zero_and_binary64_extremes(self):
+        huge = F(float.fromhex('0x1.fffffffffffffp+1023'))
+        tiny = F(float.fromhex('0x0.0000000000001p-1022'))
+        values = (F(0), F(1), F(-1), huge, tiny)
+        for real in values:
+            for imag in values:
+                value = exact.Q(real, imag)
+                self.assertEqual(value.norm_squared(), original(value))
+
+    def test_every_dynamic_cap_outcome_matches(self):
+        values = [exact.Q(F(3, 7), F(5, 7)), exact.Q(F(3, 7), F(5, 11)),
+                  exact.Q(F(0)), exact.Q(F(1 << 256), F(1 << 255)),
+                  exact.Q(F(1, 1 << 1024), F(3, 1 << 1024))]
+        for value in values:
+            for cap in (0, 1, 2, 3, 4, 6, 8, 16, 256, 512, 2048, 32768):
+                with patch.object(exact, 'MAX_BITS', cap):
+                    self.assertEqual(outcome(exact.Q.norm_squared, value),
+                                     outcome(original, value), (value, cap))
+
+    def test_fraction_operator_hooks_retain_literal_event_order(self):
+        value = exact.Q(F(3, 7), F(5, 7))
+        mul, add = F.__mul__, F.__add__
+        traces = []
+        for function in (original, exact.Q.norm_squared):
+            events = []
+            def multiply(a, b):
+                events.append(('multiply', a, b))
+                return mul(a, b)
+            def addition(a, b):
+                events.append(('add', a, b))
+                return add(a, b)
+            with patch.object(F, '__mul__', multiply), patch.object(F, '__add__', addition):
+                result = function(value)
+            traces.append((result, events))
+        self.assertEqual(traces[0], traces[1])
+
+    def test_fraction_subclasses_and_q_subclasses_use_original_operators(self):
+        class FractionChild(F):
+            def __mul__(self, other):
+                return F(42)
+        class QChild(exact.Q):
+            pass
+        values = (exact.Q(FractionChild(3, 7), F(5, 7)),
+                  QChild(F(3, 7), FractionChild(5, 7)))
+        for value in values:
+            self.assertEqual(value.norm_squared(), original(value))
+
+    def test_bounded_called_once_with_same_final_fraction(self):
+        value = exact.Q(F(3, 7), F(5, 7))
+        traces = []
+        for function in (original, exact.Q.norm_squared):
+            with patch.object(exact, 'bounded', wraps=exact.bounded) as bound:
+                result = function(value)
+                traces.append((result, bound.call_args_list))
+        self.assertEqual(traces[0], traces[1])
+
+    def test_constructor_hook_preserves_original_fraction_operations(self):
+        value = exact.Q(F(3, 7), F(5, 7))
+        new = F.__new__
+        traces = []
+        for function in (original, exact.Q.norm_squared):
+            events = []
+            def construct(cls, *args, **kwargs):
+                events.append((args, kwargs))
+                return new(cls, *args, **kwargs)
+            with patch.object(F, '__new__', construct):
+                result = function(value)
+            traces.append((result, events))
+        self.assertEqual(traces[0], traces[1])
+
+
+if __name__ == '__main__':
+    unittest.main()
