@@ -7,6 +7,7 @@ These records document earlier **local** checks and must not be confused with Gi
 | Initial v0.1.0 records | [runs/v0.1.0/](runs/v0.1.0/) | Original Python/C++ checks, generated wheel, CMake integration, benchmark run, sanitizer and earlier comparison logs |
 | Documentation refresh | [docs_refresh/](docs_refresh/) | Four-language consistency, packaging and re-run documentation checks |
 | Rebranding review | [rebrand/](rebrand/) | Dexted DSP renaming, package rebuild and regression records |
+| miniDSP FL12 exploratory regression | [minidsp_fl12/](minidsp_fl12/) | One field-reported filter, three coefficient representations; no hardware validation or production-corpus inclusion |
 
 Key original run: [benchmark_run.log](runs/v0.1.0/benchmark_run.log) · [original summary](runs/v0.1.0/summary.json) · [documentation summary](docs_refresh/summary.json) · [rebrand tests](rebrand/core-tests-final.log).
 
