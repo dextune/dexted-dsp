@@ -85,3 +85,64 @@ The existing dedicated quadratic API wins on every one-section PASS. The new hyb
 | unstable-canceled | 0.0284 | 0.0576 | 0.493x |
 
 The exact nondyadic equality case remains a new SOS rejection capability, independently of the timing conclusions. No population coverage, memory or independent-host claim follows from either pilot.
+
+## Native verified pipeline on clean public source
+
+The third run uses public source `8b2a8961e7df27fdd19abc3400dd621aa34ed028` and the rebuilt Release native library with SHA-256 `9b6e6051598577703b76ddcc66f91a36521013e972baea51600a8f20d4ac6515`. All 37 cases ran 30 untrimmed trials for four methods: **4,440 observations**, zero execution errors, zero oracle disagreements, and every claimed PASS independently checked. The saved-data audit found complete samples and no source-file drift. This is still one shared host and an internal run, not independent benchmark reproduction.
+
+Raw observations: [20261129-native-verified-v1.json.gz](20261129-native-verified-v1.json.gz). Compact provenance, p50/p95/p99 and status counts: [20261129-native-verified-v1.summary.json](20261129-native-verified-v1.summary.json). The raw JSON SHA-256 is `108a16519e98a3df4a2049b364438184e12d7bba3fdfec6b593ef04a8a22046a`.
+
+All four methods in this run use the bounded `parse_certificate_json` decoder. The native producer stage includes coefficient snapshots, all C ABI calls including any buffer retry, and canonical JSON generation; its separately listed serialization stage is zero because that work is already inside the producer stage. Library loading is excluded. Producer preparation is separately measured and excluded only for the explicitly prepared hybrid method. Because the earlier pilots used `json.loads`, their absolute times are not interchangeable with this lane.
+
+The native v1 pipeline is faster than the hybrid on most ordinary 2–6-section designed filters in this run. The hybrid wins the 16/32-section attenuation controls and the one-ULP-above tangency control. Its exact equality rejection is additional capability: both v1 pipelines return UNKNOWN there. The high-Q one-section gains below are relative to general cascade subdivision; the dedicated `certify`/`verify_biquad` baseline above remains the stronger single-section comparator. No universal acceleration follows.
+
+Legacy/native failures are predicate results with no independent rejection proof. Hybrid failure times include its rejection checker; UNKNOWN and rejection rows are therefore not equivalent verified output contracts. Native uses depth 48 / 20,000 nodes, hybrid depth 12 / 255 nodes plus bounded Sturm fallback; these distinct budgets are recorded in full.
+
+Times are full pipeline p50 milliseconds; ratio is native / hybrid prepared, so values below 1 favor native. All cases, including adverse results, follow.
+
+| Case | SOS | Precision | Native status | Hybrid status | Legacy ms | Native ms | Hybrid warm ms | Hybrid cold ms | Native / hybrid |
+|---|---:|---|---|---|---:|---:|---:|---:|---:|
+| designed/butter-lowpass-2-0.02 | 1 | float32 | certified | certified | 0.2884 | 0.2289 | 0.3286 | 0.4114 | 0.697x |
+| designed/butter-lowpass-2-0.12 | 1 | float32 | certified | certified | 0.3086 | 0.2605 | 0.3368 | 0.4670 | 0.773x |
+| designed/butter-lowpass-2-0.3 | 1 | float32 | certified | certified | 0.3873 | 0.2777 | 0.3862 | 0.6086 | 0.719x |
+| designed/butter-lowpass-4-0.02 | 2 | float32 | certified | certified | 0.8113 | 0.4962 | 0.8844 | 1.2297 | 0.561x |
+| designed/butter-lowpass-4-0.12 | 2 | float32 | certified | certified | 0.9364 | 0.4852 | 0.9315 | 1.4224 | 0.521x |
+| designed/butter-lowpass-4-0.3 | 2 | float32 | certified | certified | 0.8168 | 0.4788 | 0.9217 | 1.2556 | 0.519x |
+| designed/butter-lowpass-8-0.02 | 4 | float32 | certified | certified | 8.7699 | 2.5112 | 4.1804 | 4.9540 | 0.601x |
+| designed/butter-lowpass-8-0.12 | 4 | float32 | certified | certified | 3.8434 | 1.4536 | 2.7817 | 3.8017 | 0.523x |
+| designed/butter-lowpass-8-0.3 | 4 | float32 | certified | certified | 2.2790 | 0.9963 | 2.1567 | 2.9252 | 0.462x |
+| designed/butter-lowpass-12-0.02 | 6 | float32 | certified | certified | 20.7375 | 5.2411 | 9.4953 | 10.4189 | 0.552x |
+| designed/butter-lowpass-12-0.12 | 6 | float32 | certified | certified | 10.5154 | 2.9765 | 5.9837 | 7.1336 | 0.497x |
+| designed/butter-lowpass-12-0.3 | 6 | float32 | certified | certified | 6.5931 | 2.2155 | 4.7248 | 5.7734 | 0.469x |
+| designed/cheby1-lowpass-4-0.05 | 2 | float32 | certified | certified | 3.4505 | 1.3841 | 1.7899 | 2.1516 | 0.773x |
+| designed/cheby1-lowpass-4-0.2 | 2 | float32 | certified | certified | 2.3931 | 1.0856 | 1.3886 | 1.7748 | 0.782x |
+| designed/cheby1-lowpass-8-0.05 | 4 | float32 | certified | certified | 13.0952 | 3.6270 | 5.6232 | 6.0604 | 0.645x |
+| designed/cheby1-lowpass-8-0.2 | 4 | float32 | certified | certified | 9.6981 | 2.8074 | 4.4191 | 5.4122 | 0.635x |
+| designed/ellip-lowpass-4 | 2 | float32 | certified | certified | 2.1800 | 0.9333 | 1.3642 | 1.8305 | 0.684x |
+| designed/ellip-lowpass-8 | 4 | float32 | certified | certified | 12.4512 | 3.5687 | 5.4405 | 6.3164 | 0.656x |
+| designed/iirpeak-0.01-100 | 1 | float32 | certified | certified | 2.1504 | 0.9213 | 0.3816 | 0.6303 | 2.414x |
+| designed/iirpeak-0.49-100 | 1 | float32 | certified | certified | 1.1899 | 0.5949 | 0.3714 | 0.4704 | 1.602x |
+| designed/iirpeak-0.01-10000 | 1 | float32 | certified | certified | 2.7984 | 1.1500 | 0.4198 | 0.6446 | 2.740x |
+| designed/iirpeak-0.49-10000 | 1 | float32 | certified | certified | 1.9505 | 0.7985 | 0.3730 | 0.4648 | 2.141x |
+| designed/hidden-peak-adversarial | 1 | float32 | condition_failed | condition_failed | 0.1049 | 0.1032 | 0.3244 | 0.4907 | 0.318x |
+| designed/compensating-two-sections | 2 | float32 | certified | certified | 0.3140 | 0.2465 | 0.4384 | 0.7110 | 0.562x |
+| designed/strict-unity-boundary | 1 | float32 | condition_failed | condition_failed | 0.0792 | 0.0898 | 0.2592 | 0.3592 | 0.347x |
+| attenuation-01 | 1 | float64 | certified | certified | 0.1894 | 0.1806 | 0.2289 | 0.2794 | 0.789x |
+| attenuation-02 | 2 | float64 | certified | certified | 0.3017 | 0.2555 | 0.3089 | 0.4501 | 0.827x |
+| attenuation-04 | 4 | float64 | certified | certified | 0.6029 | 0.3994 | 0.4927 | 0.6317 | 0.811x |
+| attenuation-08 | 8 | float64 | certified | certified | 1.4739 | 0.8345 | 0.8729 | 1.2874 | 0.956x |
+| attenuation-16 | 16 | float64 | certified | certified | 4.2402 | 2.0976 | 1.5936 | 2.4259 | 1.316x |
+| attenuation-32 | 32 | float64 | certified | certified | 16.0775 | 6.9449 | 3.0837 | 4.4614 | 2.252x |
+| compensating-04 | 4 | float64 | certified | certified | 0.5804 | 0.4346 | 0.8134 | 1.3037 | 0.534x |
+| tangent-equality | 2 | float64 | unknown | condition_failed | 0.3809 | 0.2575 | 1.0772 | 1.3394 | 0.239x |
+| tangent-one-ulp-above | 2 | float64 | certified | certified | 6.1936 | 1.8858 | 1.4196 | 1.7346 | 1.328x |
+| tangent-one-ulp-below | 2 | float64 | condition_failed | condition_failed | 0.3239 | 0.3635 | 1.4737 | 1.8912 | 0.247x |
+| exact-unity | 1 | float64 | condition_failed | condition_failed | 0.0824 | 0.0901 | 0.2095 | 0.3284 | 0.430x |
+| unstable-canceled | 1 | float64 | denominator_not_schur | denominator_not_schur | 0.0660 | 0.0887 | 0.1180 | 0.1406 | 0.751x |
+
+
+```sh
+python benchmarks/suites/audit_hybrid_v1.py validation/hybrid/20261129-native-verified-v1.json.gz --allow-source-drift
+```
+
+Future runs should keep the measured source checkout clean, retain all raw trials, and compare the same parsing and verification boundaries. RSS, independent hardware, external mathematical review and population coverage remain unmeasured.

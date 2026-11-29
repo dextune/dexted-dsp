@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from dexted_dsp import (Biquad, prepare_cascade, check_hybrid_sos,
                        verify_serialized_certificate, verify_hybrid_rejection,
@@ -14,6 +15,23 @@ from dexted_dsp import certify_cascade, verify_cascade
 
 
 class HybridIntegrationTests(unittest.TestCase):
+    def test_cli_never_emits_success_after_consumer_rejects(self):
+        documents = [
+            ({'type':'biquad','coefficients':[.5,0,0,0,0]}, 'legacy', 'dexted_dsp.gate.verify_biquad'),
+            ({'type':'cascade','sections':[[.5,0,0,0,0]]}, 'legacy', 'dexted_dsp.gate.verify_cascade'),
+            ({'type':'cascade','sections':[[.5,0,0,0,0]]}, 'hybrid', 'dexted_dsp.verify_hybrid.verify_hybrid_cascade'),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            source, output = Path(directory)/'input.json', Path(directory)/'proof.json'
+            for document, engine, consumer in documents:
+                source.write_text(json.dumps(document))
+                with patch(consumer, return_value=False), contextlib.redirect_stdout(io.StringIO()):
+                    code = main(['check',str(source),'--engine',engine,'--output',str(output)])
+                self.assertEqual(code, 2)
+                failure = json.loads(output.read_text())
+                self.assertFalse(failure['certified'])
+                self.assertEqual(failure['status'], 'verification_failed')
+
     def test_legacy_certificate_cannot_claim_runtime_safety(self):
         rows = (Biquad.from_coefficients([.5, 0, 0, 0, 0]),)
         proof = certify_cascade(rows)

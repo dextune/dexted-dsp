@@ -1,6 +1,30 @@
 # Implementation progress against the 9.5/10 plan
 
-**Reference:** `DEXTED_DSP_95_MASTER_PLAN.md` (user-approved local planning artifact). **Date:** 2026-10-08. This status describes implemented source, not an achieved numerical score.
+Current mathematics-first execution is tracked in the
+[2026-11-29 ledger](../plan/MATHEMATICS_FIRST_EXECUTION.md), against the
+[committed master plan](../plan/MATHEMATICS_FIRST_95_MASTER_PLAN.md). This page
+retains the earlier implementation and benchmark record below.
+
+## 2026-11-29 source update
+
+The main branch now includes binary64 native predicates, portable native proof
+generation, an independently implemented native rational consumer, immutable
+prepared SOS products, an opt-in exact hybrid/Sturm solver, bounded immutable
+CLI requests and subprocess supervision. The experimental matrix engine has
+exact support enclosures, complete Crouzeix-Palencia polynomial bounds and
+fixed zero-input transient bounds. The proposed theorem constant 2 is disabled.
+
+The [hybrid pilot archive](../../validation/hybrid/README.md) retains untrimmed
+measurements and the strongest existing single-biquad comparator, including
+regressions. The [internal implementation review](../research/review/2026-11-29_IMPLEMENTATION_CROSS_REVIEW.md)
+records its exact scope and reviewed revisions. Neither record is an independent
+external audit or a completed qualification gate. See the execution ledger for
+current tests, source revisions, remaining limits and release-gate status.
+
+## Historical source assessment — 2026-10-08
+
+**Reference:** `DEXTED_DSP_95_MASTER_PLAN.md` (user-approved local planning artifact).
+This historical status describes then-implemented source, not an achieved numerical score.
 
 A green CI or finished README does **not** imply 9.5/10. Expert review, public distribution and external adoption are separate prerequisites.
 

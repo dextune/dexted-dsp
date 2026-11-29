@@ -33,7 +33,7 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--version',action='version',version=__version__)
     subs=parser.add_subparsers(dest='command',required=True)
-    check=subs.add_parser('check',help='check filter JSON; exit 0 only for CERTIFIED')
+    check=subs.add_parser('check',help='check filter JSON; exit 0 only for independently verified PASS')
     check.add_argument('input',type=Path)
     check.add_argument('--output',type=Path)
     check.add_argument('--max-depth',type=int,default=48)
@@ -58,8 +58,46 @@ def main(argv=None):
     demo=subs.add_parser('demo',help='run a deterministic proof-versus-grid demonstration')
     demo.add_argument('name',choices=['hidden-peak'])
     demo.add_argument('--grid',type=int,default=1024)
+    artifact_check=subs.add_parser('artifact-check',help='verify coefficient bytes against external policy and proof')
+    artifact_check.add_argument('input',type=Path)
+    artifact_check.add_argument('--proof',type=Path,required=True)
+    artifact_check.add_argument('--policy',type=Path,required=True)
+    artifact_check.add_argument('--expected-sha256',required=True,help='coefficient digest from the caller workflow')
+    artifact_check.add_argument('--output',type=Path,help='atomically publish a new verified bundle (supported POSIX only)')
+    artifact_verify=subs.add_parser('artifact-verify',help='reverify a bundle against external coefficient and policy pins')
+    artifact_verify.add_argument('input',type=Path)
+    artifact_verify.add_argument('--policy',type=Path,required=True)
+    artifact_verify.add_argument('--expected-sha256',required=True)
     args=parser.parse_args(argv)
     try:
+        if args.command in ('artifact-check','artifact-verify'):
+            from .artifact import (ArtifactPolicy, MAX_POLICY_BYTES, MAX_ARTIFACT_PROOF_BYTES,
+                                   approve_artifact_file, read_artifact_bundle,
+                                   publish_artifact_bundle)
+            policy=ArtifactPolicy.from_bytes(read_bounded_file(args.policy,max_bytes=MAX_POLICY_BYTES))
+            if args.command=='artifact-check':
+                proof=read_bounded_file(args.proof,max_bytes=MAX_ARTIFACT_PROOF_BYTES)
+                result=approve_artifact_file(args.input,proof,policy,
+                                             expected_artifact_sha256=args.expected_sha256)
+            else:
+                result=read_artifact_bundle(args.input,policy,
+                                             expected_artifact_sha256=args.expected_sha256)
+            summary={'status':result.status,'reason':result.reason,
+                     'artifact_release_allowed':result.artifact_release_allowed,
+                     'deployment_allowed':False}
+            if result.artifact_release_allowed:
+                summary.update(artifact_sha256=result.artifact.artifact_sha256,
+                               policy_sha256=result.artifact.policy_sha256,
+                               proof_sha256=result.artifact.proof_sha256)
+            if args.command=='artifact-check' and args.output is not None and result.artifact_release_allowed:
+                publication=publish_artifact_bundle(args.output,result.artifact.bundle_bytes,policy,
+                                                    expected_artifact_sha256=args.expected_sha256)
+                summary.update(publication_status=publication.status,published=publication.published)
+                print(json.dumps(summary,indent=2,allow_nan=False))
+                return 0 if publication.published else 2
+            print(json.dumps(summary,indent=2,allow_nan=False))
+            if result.artifact_release_allowed:return 0
+            return 2 if result.status in ('invalid_policy','io_error','verification_error') else 1
         if args.command=='demo':
             from .demo import hidden_peak_demo
             result=hidden_peak_demo(grid_size=args.grid)
@@ -126,20 +164,22 @@ def main(argv=None):
             from .gate import check_hybrid_sos
             result=check_hybrid_sos(rows,gamma,precision=precision,
                                     max_depth=args.max_depth,max_nodes=args.max_nodes)
+        else:
+            from .gate import check_biquad, check_sos
+            result=(check_biquad(rows[0],gamma) if kind=='biquad' else
+                    check_sos(rows,gamma,max_depth=args.max_depth,max_nodes=args.max_nodes))
+        if result.math_status=='certified' and not result.verified:
+            report={'status':'verification_failed','math_status':result.math_status,
+                    'certified':False,'proof_status':result.proof_status,'reason':result.reason}
+        else:
             report=result.proof or {'status':result.math_status,'reason':result.reason,
                                     'certified':False,'proof_status':result.proof_status}
-            text=json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+'\n'
-            if args.output:args.output.write_text(text,encoding='utf-8')
-            print(text,end='')
-            if result.verified:return 0
-            if result.math_status=='unknown' or result.execution_status=='resource_limited':return 3
-            return 2 if result.math_status=='certified' else 1
-        report=(certify(rows[0],gamma).as_dict() if kind=='biquad' else
-                certify_cascade(rows,gamma,max_depth=args.max_depth,max_nodes=args.max_nodes))
         text=json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+'\n'
         if args.output:args.output.write_text(text,encoding='utf-8')
         print(text,end='')
-        return 0 if report['certified'] else 3 if report['status']=='unknown' else 1
+        if result.verified:return 0
+        if result.math_status=='unknown' or result.execution_status=='resource_limited':return 3
+        return 2 if result.math_status=='certified' else 1
     except (ValueError,TypeError,KeyError,OSError,OverflowError,RecursionError,MemoryError) as exc:
         print(json.dumps({'status':'invalid_input','error':str(exc)}),file=sys.stderr)
         return 2

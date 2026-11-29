@@ -13,6 +13,10 @@ from .hybrid import certify_hybrid_cascade
 from .verify_hybrid import verify_hybrid_cascade, verify_hybrid_rejection
 from .request import FilterRequest, parse_filter_request
 from .worker import WorkerLimits, IsolatedResult, run_isolated
+from .artifact import (ArtifactPolicy, ArtifactResult, PublicationResult,
+                       decode_coefficient_artifact, approve_artifact,
+                       approve_artifact_file, verify_artifact_bundle,
+                       read_artifact_bundle, publish_artifact_bundle)
 
 __version__ = '0.1.0'
 __all__ = ['Biquad','BiquadCertificate','certify','from_sos','certify_cascade','verify_biquad','verify_cascade',
@@ -22,4 +26,7 @@ __all__ = ['Biquad','BiquadCertificate','certify','from_sos','certify_cascade','
            'parse_certificate_json','verify_serialized_certificate',
            'PreparedCascade','prepare_cascade','certify_hybrid_cascade',
            'verify_hybrid_cascade','verify_hybrid_rejection',
-           'FilterRequest','parse_filter_request','WorkerLimits','IsolatedResult','run_isolated']
+           'FilterRequest','parse_filter_request','WorkerLimits','IsolatedResult','run_isolated',
+           'ArtifactPolicy','ArtifactResult','PublicationResult',
+           'decode_coefficient_artifact','approve_artifact','approve_artifact_file',
+           'verify_artifact_bundle','read_artifact_bundle','publish_artifact_bundle']

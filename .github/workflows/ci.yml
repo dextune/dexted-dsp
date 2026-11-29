@@ -41,12 +41,28 @@ jobs:
         with:
           python-version: '3.13'
       - run: sudo apt-get update && sudo apt-get install -y libboost-dev cmake g++
-      - run: python -m pip install .
+      - run: python -m pip install . 'build>=1.2' 'sympy==1.14.0'
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --parallel 2
       - run: ctest --test-dir build --output-on-failure
       - run: python tools/native_cascade_differential.py "$(pwd)/build/libdexted_dsp.so"
       - run: python tools/native_consumer_smoke.py --build-dir build
+      - run: python -m build --wheel
+      - name: Test installed wheel with the native library
+        run: python tools/native_python_smoke.py --build-dir build --wheel-dir dist
+      - name: Check native portable proofs against exact independent consumers
+        run: python tools/native_certificate_audit.py "$(pwd)/build/libdexted_dsp.so" --producer native --count 32 --output validation/native_ci/certificate_ci.json
+      - name: Check all solver paths against the symbolic holdout catalog
+        run: python tools/integrated_catalog_audit.py --count 64 --split holdout --native-library "$(pwd)/build/libdexted_dsp.so" --output validation/integrated-ci.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: native-portable-proof-evidence
+          path: |
+            validation/native_ci/certificate_ci.json
+            validation/integrated-ci.json
+          if-no-files-found: error
+          retention-days: 14
 
   native-cross-platform:
     name: native consumer (${{ matrix.os }})
@@ -78,6 +94,10 @@ jobs:
       - run: cmake --build build --config Release --parallel 2
       - run: ctest --test-dir build -C Release --output-on-failure
       - run: python tools/native_consumer_smoke.py --build-dir build
+      - run: python -m pip install 'build>=1.2'
+      - run: python -m build --wheel
+      - name: Test installed wheel with the native library
+        run: python tools/native_python_smoke.py --build-dir build --wheel-dir dist
 
   designed-sos-benchmark-smoke:
     name: synthetic SOS benchmark audit
