@@ -63,6 +63,71 @@ subintervals remain unimplemented and are not counted as completed A02 work.
 The independent consumer recomputes the extrema from Fraction-valued original
 coefficients; it does not trust or consume the producer's cached upper bound.
 
+## A04: direct single-section quadratic, then normalized Bernstein
+
+A one-section input goes directly to the exact quadratic gap, before factor
+extrema or product-tree construction. The integer producer uses the same
+common-scale squared factors, joint positive content and strict quadratic
+criterion as the general construction. A prepared single section reuses its
+exact factor pair. Gap construction and quadratic arithmetic check their
+integer operations against the caller's bit cap. Input integer decoding and
+original Jury preprocessing retain their inherited fixed-binary-format
+behavior outside `WorkBudget`; this change does not add a stricter bound to
+that preprocessing. No depth, node or Sturm work is needed for this degree.
+Original Jury stability and precision/input identity remain mandatory.
+
+The proof retains the existing v2 `quadratic` witness. Earlier v2 factorized
+proofs remain valid; neither v1 schema nor legacy APIs change. Prepared values
+also reuse their immutable precision validation and input digest; the consumer
+independently validates the caller's precision and reconstructs that digest.
+
+The independent consumer computes the rational single-section quadratic
+directly when a static bound proves that all intermediate arithmetic fits its
+allowance. It requires the host's `sys.float_info` fields
+`radix=2, mant_dig=53, max_exp=1024, min_exp=-1021`, finite built-in float
+coefficients and threshold, at least 32,768 allowed integer bits, and at least
+64 remaining scalar work units. It reserves all 64 units before arithmetic.
+If any guard fails, the original per-operation checked Fraction path runs.
+The threshold positivity check still occurs before this dispatch.
+
+Here is the conservative bound, including mixed largest/subnormal inputs.
+Write every intermediate as a reduced rational. All denominators remain powers
+of two: this direct path performs no division by a polynomial coefficient.
+For finite binary64 input `x`, `|x| < 2^1024` and its denominator divides
+`2^1074`. Thus the following strict magnitude and denominator bounds apply:
+
+| Quantity | Absolute value below | Denominator divides | Numerator absolute value below |
+|---|---:|---:|---:|
+| Squared-factor coefficient `q` | `2^2051` | `2^2148` | `2^4199` |
+| `gamma^2 q` | `2^4099` | `2^4296` | `2^8395` |
+| Gap coefficient `p_i` | `2^4100` | `2^4296` | `2^8396` |
+| Endpoint `a +/- b + c` | `2^4102` | `2^4296` | `2^8398` |
+| `4ac` | `2^8202` | `2^8592` | `2^16794` |
+| `4ac-b^2` | `2^8203` | `2^8592` | `2^16795` |
+
+For example, `(x-z)^2+y^2` has magnitude less than
+`2^2050+2^2048 < 2^2051`; the other two factor coefficients are smaller.
+The final vertex subtraction has the largest conservative temporary bound:
+even an unreduced rational addition forms numerator cross-products less than
+`2^(16794+8592)` and `2^(16792+8592)`, so their sum has magnitude less than
+`2^25387`. Its denominator product is at most `2^17184`. Earlier products and
+cross-products have smaller bounds. Gcd cancellation only reduces these sizes.
+Therefore 32,768 bits covers both reduced results and unreduced temporaries,
+not only the final witness. At most 35 scalar rational arithmetic operations
+occur (18 for two squared factors, one threshold square, six gap operations,
+four endpoint operations, two vertex-location products and four vertex-gap
+operations); reserving 64 is conservative. These are arithmetic bounds, not a
+hard wall-clock or Python allocator/RSS guarantee.
+
+Regression tests compare the fast and per-operation checked consumers at
+32,768 and 32,767 bits on the same witnesses. They cover strict interior
+tangency, endpoints, constant/affine gaps, zero transfer with the smallest
+positive threshold, 15 explicit mixed-extreme cases, 120 seeded mixed-range
+binary64 cases, smaller producer/consumer caps, exhausted work allowance,
+non-float/nonfinite guard inputs, identity and witness tampering. This finite
+evidence supports the implementation review; the symbolic bound above is the
+reason the default fixed-degree path can omit repeated size checks.
+
 ## A04: normalized Bernstein and shared checking
 
 If the factor route is insufficient, degree 0..2 gaps use exact endpoints
@@ -162,6 +227,7 @@ positivity/root witness -> independently reconstructed consumer decision.
 | Primitive Sturm signs | Positive-multiplier derivation; 300 generated polynomials compared to SymPy squarefree distinct-root count |
 | Full SOS decision | 80 generated 1..4-section cases compared to independent rational SymPy polynomial |
 | Independent PASS/rejection consumer | Fraction implementation; tamper, identity, precision, cover and budget tests |
+| Direct quadratic consumer arithmetic allowance | Binary64/dyadic bound above; guarded 64-unit reservation; fast/checked agreement on strict and extreme regressions |
 | Legacy compatibility | Existing suite run unchanged; v1 and v2 cannot be confused |
 | Whole supported input space and all hostile execution | Not established by these finite tests; process isolation required at untrusted boundaries |
 | External mathematical sign-off | Not addressed; remains an external release prerequisite |
@@ -182,7 +248,8 @@ PYTHONPATH=src python benchmarks/suites/run_hybrid_v1.py --trials 30 --output va
 ```
 
 Sources: `src/dexted_dsp/_exact_poly.py`, `prepared.py`, `hybrid.py`,
-`verify_hybrid.py`; tests: `tests/test_hybrid_engine.py`.
+`verify_hybrid.py`; tests: `tests/test_hybrid_engine.py` and
+`tests/test_hybrid_quadratic.py`.
 
 ## Safe consumer contract and remaining work
 

@@ -1,0 +1,32 @@
+{
+  "schema": "dexted-dsp/matrix-transient-fixtures/v1",
+  "matrix_source_base": "8b2a8961e7df27fdd19abc3400dd621aa34ed028",
+  "coefficient_model": "exact represented binary64 real entries",
+  "horizons": [4, 16, 64],
+  "refinement_steps": 12,
+  "direct_sqrt_fraction_bits": 128,
+  "trials": 30,
+  "order_seed": 20261129,
+  "cases": [
+    {
+      "id": "jordan_0p9",
+      "description": "Master-plan nonnormal transient example; .9 is represented binary64",
+      "matrix_hex": [["0x1.0000000000000p-1", "0x1.ccccccccccccdp-1"], ["0x0.0p+0", "0x1.0000000000000p-1"]]
+    },
+    {
+      "id": "jordan_4",
+      "description": "Schur stable matrix whose numerical range extends outside the unit circle",
+      "matrix_hex": [["0x1.0000000000000p-1", "0x1.0000000000000p+2"], ["0x0.0p+0", "0x1.0000000000000p-1"]]
+    },
+    {
+      "id": "diagonal_control",
+      "description": "Normal diagonal contraction",
+      "matrix_hex": [["0x1.0000000000000p-1", "0x0.0p+0"], ["0x0.0p+0", "-0x1.0000000000000p-2"]]
+    },
+    {
+      "id": "zero_control",
+      "description": "Zero matrix, with identity at power zero",
+      "matrix_hex": [["0x0.0p+0", "0x0.0p+0"], ["0x0.0p+0", "0x0.0p+0"]]
+    }
+  ]
+}

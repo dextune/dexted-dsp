@@ -147,6 +147,17 @@ def input_digest(rows, precision):
     return sha256(json.dumps(content, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
+def _gap(numerator, denominator, gamma, budget):
+    """Preserve the pair's relative scale and return a positive primitive gap."""
+    gn, gd = gamma.as_integer_ratio()
+    gn, gd = budget.product(gn, gn), budget.product(gd, gd)
+    size = max(len(numerator), len(denominator))
+    p = [budget.add(budget.product(gn, denominator[i] if i < len(denominator) else 0),
+                    -budget.product(gd, numerator[i] if i < len(numerator) else 0))
+         for i in range(size)]
+    return primitive(p, budget)
+
+
 @dataclass(frozen=True, slots=True, init=False)
 class PreparedCascade:
     """Owning immutable values; no process-global or implicit mutable cache.
@@ -201,14 +212,7 @@ class PreparedCascade:
         gamma = positive_gamma(max_gain)
         bits = self.max_integer_bits if max_integer_bits is None else bit_limit(max_integer_bits)
         budget = WorkBudget(bits)
-        gn, gd = gamma.as_integer_ratio()
-        gn, gd = budget.product(gn, gn), budget.product(gd, gd)
-        n, d = self.numerator, self.denominator
-        size = max(len(n), len(d))
-        p = [budget.add(budget.product(gn, d[i] if i < len(d) else 0),
-                        -budget.product(gd, n[i] if i < len(n) else 0))
-             for i in range(size)]
-        return primitive(p, budget)
+        return _gap(self.numerator, self.denominator, gamma, budget)
 
     def with_section(self, index, section):
         """Return a new prepared value, sharing only unchanged product nodes."""

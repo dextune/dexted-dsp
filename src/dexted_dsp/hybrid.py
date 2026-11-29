@@ -8,10 +8,11 @@ from __future__ import annotations
 from .cascade import (ResourceLimitError, to_bernstein_scaled, split_scaled,
                       validate_sections)
 from .model import positive_gamma
+from .biquad import integer_coefficients
 from .prepared import (PreparedCascade, prepare_cascade, input_digest,
-                       _validate_precision, _jury, factorized_upper)
+                       _validate_precision, _jury, factorized_upper, _square, _gap)
 from ._exact_poly import (MAX_INTEGER_BITS, WorkBudget, primitive, sign,
-                          evaluate, sturm_summary)
+                          evaluate, sturm_summary, joint_primitive)
 
 SCHEMA = 'dexted-dsp/cascade/v2'
 METHOD = 'prepared-integer-hybrid'
@@ -38,6 +39,25 @@ def _quadratic(p, budget):
              'interior_required': interior, 'vertex_gap_sign': vertex_sign}
     passed = minus > 0 and plus > 0 and (not interior or vertex_sign > 0)
     return ('certified' if passed else 'condition_failed'), proof
+
+
+def _single_section(section, gamma, prepared, max_integer_bits):
+    """Use the exact quadratic before factor bounds or product-tree construction."""
+    budget = WorkBudget(max_integer_bits)
+    if prepared is None:
+        (b0, b1, b2, a1, a2), scale = integer_coefficients(section.coefficients)
+        for value in (b0, b1, b2, a1, a2, scale):
+            budget.check(value)
+        numerator, denominator, _ = joint_primitive(
+            _square(b0, b1, b2, budget), _square(scale, a1, a2, budget), budget)
+    else:
+        numerator, denominator = prepared.numerator, prepared.denominator
+    p = _gap(numerator, denominator, gamma, budget)
+    status, proof = _quadratic(p, budget)
+    return {'status': status, 'proof': proof,
+            'resources': {'bernstein_nodes': 0, 'bernstein_max_depth': 0,
+                          'sturm_steps': 0, 'peak_integer_bits': budget.peak_bits},
+            'reason': 'direct exact single-section quadratic'}, len(p)-1
 
 
 def _bernstein(p, max_depth, max_nodes, budget, resources):
@@ -140,8 +160,9 @@ def certify_hybrid_cascade(sections, max_gain=1.0, *, precision=None,
     rows = prepared.sections if prepared is not None else validate_sections(sections)
     if precision is None:
         precision = prepared.precision if prepared is not None else 'float64'
-    _validate_precision(rows, precision)
-    if prepared is not None and precision != prepared.precision:
+    if prepared is None:
+        _validate_precision(rows, precision)
+    elif precision != prepared.precision:
         raise ValueError('precision does not match prepared input identity')
     jury = prepared.jury if prepared is not None else tuple(_jury(row) for row in rows)
     stable = all(value > 0 for row in jury for value in row)
@@ -156,30 +177,33 @@ def certify_hybrid_cascade(sections, max_gain=1.0, *, precision=None,
                   'reason': 'an original denominator fails strict Jury stability'}
     else:
         try:
-            if prepared is None:
-                upper, factor_budget = factorized_upper(rows, max_integer_bits=max_integer_bits)
+            if len(rows) == 1:
+                result, degree = _single_section(rows[0], gamma, prepared, max_integer_bits)
             else:
-                upper = prepared.squared_gain_upper
-                factor_budget = WorkBudget(max_integer_bits)
-            gn, gd = gamma.as_integer_ratio()
-            gn2, gd2 = factor_budget.product(gn, gn), factor_budget.product(gd, gd)
-            factor_passed = (upper is not None
-                             and factor_budget.product(upper.numerator, gd2)
-                             < factor_budget.product(gn2, upper.denominator))
-            if factor_passed:
-                # No expanded cascade polynomial is required for this proof.
-                result = {'status': 'certified', 'proof': {'kind': 'factorized'},
-                          'resources': {'bernstein_nodes': 0, 'bernstein_max_depth': 0,
-                                        'sturm_steps': 0, 'peak_integer_bits': factor_budget.peak_bits},
-                          'reason': 'exact whole-interval factor upper bound'}
-            else:
-                prepared = prepared or prepare_cascade(rows, precision=precision,
-                                                       max_integer_bits=max_integer_bits)
-                p = prepared.gap_polynomial(gamma, max_integer_bits=max_integer_bits)
-                degree = len(p)-1
-                result = prove_positive_hybrid(p, max_depth=max_depth, max_nodes=max_nodes,
-                                                max_sturm_steps=max_sturm_steps,
-                                                max_integer_bits=max_integer_bits)
+                if prepared is None:
+                    upper, factor_budget = factorized_upper(rows, max_integer_bits=max_integer_bits)
+                else:
+                    upper = prepared.squared_gain_upper
+                    factor_budget = WorkBudget(max_integer_bits)
+                gn, gd = gamma.as_integer_ratio()
+                gn2, gd2 = factor_budget.product(gn, gn), factor_budget.product(gd, gd)
+                factor_passed = (upper is not None
+                                 and factor_budget.product(upper.numerator, gd2)
+                                 < factor_budget.product(gn2, upper.denominator))
+                if factor_passed:
+                    # No expanded cascade polynomial is required for this proof.
+                    result = {'status': 'certified', 'proof': {'kind': 'factorized'},
+                              'resources': {'bernstein_nodes': 0, 'bernstein_max_depth': 0,
+                                            'sturm_steps': 0, 'peak_integer_bits': factor_budget.peak_bits},
+                              'reason': 'exact whole-interval factor upper bound'}
+                else:
+                    prepared = prepared or prepare_cascade(rows, precision=precision,
+                                                           max_integer_bits=max_integer_bits)
+                    p = prepared.gap_polynomial(gamma, max_integer_bits=max_integer_bits)
+                    degree = len(p)-1
+                    result = prove_positive_hybrid(p, max_depth=max_depth, max_nodes=max_nodes,
+                                                    max_sturm_steps=max_sturm_steps,
+                                                    max_integer_bits=max_integer_bits)
         except (ResourceLimitError, MemoryError):
             result = {'status': 'unknown', 'proof': None,
                       'resources': {'bernstein_nodes': 0, 'bernstein_max_depth': 0,
@@ -188,6 +212,7 @@ def certify_hybrid_cascade(sections, max_gain=1.0, *, precision=None,
     result.update(schema=SCHEMA, method=METHOD, strict=True,
                   certified=result['status'] == 'certified', denominator_stable=stable,
                   precision=precision, sections_hex=[row.hex_coefficients() for row in rows],
-                  max_gain_hex=gamma.hex(), input_digest=input_digest(rows, precision),
+                  max_gain_hex=gamma.hex(),
+                  input_digest=prepared.input_digest if prepared is not None else input_digest(rows, precision),
                   degree=degree, scope=SCOPE)
     return result

@@ -10,10 +10,19 @@ from __future__ import annotations
 from fractions import Fraction as F
 from hashlib import sha256
 import json
-from math import comb
+from math import comb, isfinite
+from sys import float_info
 
 from .model import Biquad, positive_gamma
 from .request import bounded_take
+
+# For the finite binary64, fixed-degree direct quadratic only. The largest
+# conservative integer intermediate bound is 25,387 bits; see the proof note.
+# Smaller caller limits keep the ordinary per-operation checked path.
+_DIRECT_QUADRATIC_BITS = 32_768
+_DIRECT_QUADRATIC_WORK = 64
+_BINARY64_FLOATS = (float_info.radix, float_info.mant_dig,
+                    float_info.max_exp, float_info.min_exp) == (2, 53, 1024, -1021)
 
 
 class _Limit(ArithmeticError):
@@ -33,10 +42,10 @@ class _Budget:
             raise _Limit('checker integer bit budget exhausted')
         return value
 
-    def charge(self):
-        if not self.remaining:
+    def charge(self, count=1):
+        if self.remaining < count:
             raise _Limit('checker arithmetic work budget exhausted')
-        self.remaining -= 1
+        self.remaining -= count
 
     def multiply(self, a, b):
         self.charge()
@@ -137,6 +146,40 @@ def _same(value, expected):
     if type(expected) is list:
         return len(value) == len(expected) and all(_same(a, b) for a, b in zip(value, expected))
     return value == expected
+
+
+def _direct_quadratic(section, gamma, budget):
+    """Independently reconstruct a bounded single-section rational witness.
+
+    The guard covers mixed huge/subnormal inputs and gamma. There are at most
+    35 scalar rational arithmetic operations; reserving 64 also covers the
+    fixed construction overhead. No producer polynomial or witness is used.
+    Returning None selects the general checked path rather than weakening a
+    caller's smaller bit/work allowance.
+    """
+    values = section.coefficients
+    if (not _BINARY64_FLOATS or budget.bits < _DIRECT_QUADRATIC_BITS
+            or budget.remaining < _DIRECT_QUADRATIC_WORK
+            or len(values) != 5 or type(gamma) is not float or not isfinite(gamma)
+            or any(type(value) is not float or not isfinite(value) for value in values)):
+        return None
+    budget.charge(_DIRECT_QUADRATIC_WORK)
+    b0, b1, b2, a1, a2 = map(F, values)
+    # This separate rational expression deliberately does not use the
+    # integer producer's squared-polynomial or content-reduction helpers.
+    def square(x, y, z):
+        return ((x-z)**2+y*y, 2*y*(x+z), 4*x*z)
+    numerator, denominator = square(b0, b1, b2), square(F(1), a1, a2)
+    g2 = F(gamma)**2
+    c, b, a = [g2*d-n for n, d in zip(numerator, denominator)]
+    degree = 2 if a else 1 if b else 0
+    minus, plus = a-b+c, a+b+c
+    interior = a > 0 and -2*a < b < 2*a
+    vg = _sign(4*a*c-b*b) if interior else None
+    proof = {'kind': 'quadratic', 'endpoint_signs': [_sign(minus), _sign(plus)],
+             'interior_required': interior, 'vertex_gap_sign': vg}
+    passed = minus > 0 and plus > 0 and (not interior or vg > 0)
+    return degree, proof, 'certified' if passed else 'condition_failed'
 
 
 def _bernstein(p, budget):
@@ -301,6 +344,12 @@ def _verify(report, expected_sections, max_gain, precision, max_integer_bits,
         return (report['status'] == 'certified' and report['degree'] is None
                 and _same(proof, {'kind': 'factorized'})
                 and _factorized_bound(rows, gamma, budget))
+    if len(rows) == 1 and proof.get('kind') == 'quadratic':
+        direct = _direct_quadratic(rows[0], gamma, budget)
+        if direct is not None:
+            degree, witness, status = direct
+            return (type(report['degree']) is int and report['degree'] == degree
+                    and report['status'] == status and _same(proof, witness))
     p, _ = _polynomial(rows, gamma, budget)
     if type(report['degree']) is not int or report['degree'] != len(p)-1:
         return False

@@ -146,3 +146,35 @@ python benchmarks/suites/audit_hybrid_v1.py validation/hybrid/20261129-native-ve
 ```
 
 Future runs should keep the measured source checkout clean, retain all raw trials, and compare the same parsing and verification boundaries. RSS, independent hardware, external mathematical review and population coverage remain unmeasured.
+
+## Direct quadratic follow-up against the strongest biquad baseline
+
+The direct single-section path and guarded independent rational checker were measured from clean source `ef342fb3011f426cd3216c6349f58daa250ceec0`. The same **all 12** frozen one-section cases and four methods ran for 30 trials each (**1,440 observations**), with zero execution/warmup errors, zero claim disagreements and no source-file drift in the saved-data audit. The earlier raw pilot remains unchanged.
+
+Raw observations: [20261129-direct-quadratic-biquad-v1.json.gz](20261129-direct-quadratic-biquad-v1.json.gz); provenance and all p50/p95/p99 values: [20261129-direct-quadratic-biquad-v1.summary.json](20261129-direct-quadratic-biquad-v1.summary.json). The raw JSON SHA-256 is `d4b2725adb0b967e1d20a0f9521795eceafca8f0de0a577d65eaa4e82a5198a1`.
+
+The dedicated legacy biquad pipeline remains faster on every tested PASS. Its p50 divided by the prepared-hybrid p50 is now 0.847–0.983, compared with 0.573–0.696 in the earlier run. Thus these observations show a narrower gap, **not a win over the strongest existing API**. Both cold and prepared times, all failure cases and both before/after artifacts are retained. The runs were collected at different times on the same shared host, so this comparison is not a paired independent experiment or a population claim.
+
+This lane keeps the earlier strongest-biquad pipeline boundary: canonical JSON serialization, `json.loads`, and the independent checker. It must not be directly conflated with the bounded-parser native lane. Prepared construction is excluded only for the prepared method and measured separately; hybrid rejection checking remains additional work that legacy failures do not perform.
+
+| Case | Expected | Dedicated biquad p50 ms | Hybrid prepared p50 ms | Hybrid cold p50 ms | Dedicated / prepared | Dedicated / cold |
+|---|---|---:|---:|---:|---:|---:|
+| designed/butter-lowpass-2-0.02 | certified | 0.1723 | 0.1979 | 0.2686 | 0.870x | 0.641x |
+| designed/butter-lowpass-2-0.12 | certified | 0.1663 | 0.1927 | 0.2597 | 0.863x | 0.640x |
+| designed/butter-lowpass-2-0.3 | certified | 0.1753 | 0.2012 | 0.2545 | 0.871x | 0.689x |
+| designed/iirpeak-0.01-100 | certified | 0.1997 | 0.2117 | 0.2977 | 0.943x | 0.671x |
+| designed/iirpeak-0.49-100 | certified | 0.1764 | 0.2083 | 0.2658 | 0.847x | 0.664x |
+| designed/iirpeak-0.01-10000 | certified | 0.2002 | 0.2161 | 0.2800 | 0.926x | 0.715x |
+| designed/iirpeak-0.49-10000 | certified | 0.1916 | 0.2076 | 0.2924 | 0.923x | 0.655x |
+| designed/hidden-peak-adversarial | condition_failed | 0.0443 | 0.1703 | 0.2181 | 0.260x | 0.203x |
+| designed/strict-unity-boundary | condition_failed | 0.0346 | 0.1204 | 0.1754 | 0.288x | 0.197x |
+| attenuation-01 | certified | 0.1055 | 0.1073 | 0.1455 | 0.983x | 0.725x |
+| exact-unity | condition_failed | 0.0306 | 0.0985 | 0.1163 | 0.311x | 0.263x |
+| unstable-canceled | denominator_not_schur | 0.0292 | 0.0548 | 0.0624 | 0.532x | 0.468x |
+
+
+The direct route is a structural improvement to the opt-in uniform v2 interface: it reaches the already-known exact quadratic decision without factor-bound/product-tree work. It preserves strict rejection evidence and smaller caller-budget fallback. It does not establish a speed or proof-size advantage for every single-section request; for example the attenuation proof grew from 676 to 742 bytes when its witness changed from factorized to explicit quadratic. The default consumer still independently reconstructs caller inputs.
+
+```sh
+python benchmarks/suites/audit_hybrid_v1.py validation/hybrid/20261129-direct-quadratic-biquad-v1.json.gz --allow-source-drift
+```
