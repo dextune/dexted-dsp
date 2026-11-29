@@ -64,7 +64,8 @@ qualification score remains unassigned. No gate is removed.
 |---|---|---|
 | F01 | EXECUTED (internal pilot) | [Raw 47-case CI measurements](../../validation/factorized_checker/20261129-a0e0e9b.json); 15 factorized cases all faster, median case p50 speedup 1.4106x |
 | F02 | EXECUTED (internal warm-path pilot, factorized only) | [Raw 15-case threshold sweep](../../validation/prepared_factor_checker/20261129-1052016.json); median per-case warm p50 speedup 60.72x |
-| F03–F07 | PLANNED | Starting source and above criteria |
+| F03 | PLANNED | F03a exact 1x1/2x2 support search; F03b all-future fixed-matrix decay contract and exact block contraction comparator |
+| F04–F07 | PLANNED | Starting source and above criteria |
 
 F01 targets the factorized proof path, not general Bernstein/Sturm or native timing. F03 remains a research track, separate from
 product correctness. An externally qualified 9.5 score requires evidence beyond
@@ -130,3 +131,35 @@ general prepared pipeline and external qualification remain unapproved.
 
 Raw samples and source fingerprints are retained. No source or prior
 benchmark artifacts are overwritten by this evidence commit.
+
+## F03 experiment definition (before new timings)
+
+The previous [finite-power counterevidence](../../validation/matrix_transient_v1/README.md)
+remains binding: Crouzeix radial bounds were slower and never tighter on
+that finite cohort. Do not hide it. Two separable changes are justified:
+
+- F03a: for Hermitian 1x1/2x2 support matrices use the exact principal-minor
+  criterion for positive semidefiniteness of h I-H during bisection.
+  Preserve the same Gershgorin bracket, bisection count, final LDL*
+  certificate and independent consumer; do not trust floating eigenvalues.
+  Compare byte-identical proofs and producer+consumer timings against the
+  old LDL-at-every-step search on the old four matrices plus fixed complex,
+  degenerate, unstable-radius and dense 3x3/4x4 controls. Keep all outcomes.
+- F03b: certify the distinct requested statement
+  "for every integer k >= N, ||A^k||_2 < gamma", for fixed represented
+  binary64 matrices. This answers a genuinely unbounded-time question,
+  without claiming to simulate or test real elapsed time. Use the established
+  Crouzeix-Palencia constant, strictly contractive numerical-range radius and
+  outward fixed-point binary exponentiation, with bounded integer work.
+  Include a strong exact direct-power block-contraction comparator for the
+  *same* tail assertion: ||A^(qm+s)|| <= ||A^m||^q max_(0<=s<m)||A^s||.
+  Compare coverage, bound tightness and full verification cost; neither
+  failure to find a witness nor UNKNOWN means unstable. Retain unfavorable
+  cases, compare with Lyapunov where practicable, and keep the feature
+  experimental until independent review. No threshold relaxation or
+  unverified constant-two theorem.
+
+Use frozen deterministic fixtures, separate cold and warm measurements,
+>=30 timed observations/case/method, complete raw logs and explicit proof
+scope. A successful speedup in support construction is not by itself
+evidence of a matrix-engine advantage over external baselines.
