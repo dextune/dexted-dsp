@@ -1,0 +1,11 @@
+{
+  "baseline": "d7013e0e28a69d31ab535c82272d9486ade2c860",
+  "sha256": {
+    "src/dexted_dsp/model.py": "7586ae411a4024f33c8434fca97adb40d0df21810460a428f5bfa2647661ce0d",
+    "src/dexted_dsp/prepared.py": "4c73d18a91a4f0dbdaeca1846438ab85f21b14f4e18cefd6571ea796a8cd4067",
+    "src/dexted_dsp/verify_hybrid.py": "6e677a848f021aceb697d7f05ba2926a879636b228ad2bc942f5048c0b48e856",
+    "tests/test_hybrid_float32_membership.py": "f69fb348e7b1e4dfee4620b8d4e69861f79a112b50f5760631b4be4101a0e5ce"
+  },
+  "focused_receipt": "r29-float32-focused-v2.launcher.json",
+  "status": "review held for a public ABC registry registration counterexample; no timing performed"
+}

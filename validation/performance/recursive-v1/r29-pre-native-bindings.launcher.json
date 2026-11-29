@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "validation/performance/recursive-v1/r29-pre-native-bindings-diagnostic.py"
+  ],
+  "completed_at": "2026-11-29T23:48:35.814411+00:00",
+  "cwd": "/workspace/scratch/784914aa7981/dexted-dsp",
+  "exit_status": 1,
+  "launcher_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "log_sha256": "c9e96944cb7a766dcdce59ca40c9ab4b2cd82d606e4afd6f5ec86227ed653a45",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-29T23:48:35.444172+00:00",
+  "status": "finished",
+  "wrapper": "/workspace/scratch/784914aa7981/dexted-dsp/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

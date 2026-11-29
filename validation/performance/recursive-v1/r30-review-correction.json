@@ -1,0 +1,18 @@
+{
+  "schema": "dexted-dsp/optimization-review-correction/v1",
+  "baseline": "d7013e0",
+  "v1_source_sha256": {
+    "src/dexted_dsp/experimental/matrix_quotient.py": "a1e3798e83cc53cb64cf6081b4dbd7d30932790379d2cf46c73547ed159089c8",
+    "src/dexted_dsp/experimental/matrix_quotient_verify.py": "41c97f0adf0c928081b650cb2fc869a858dadbf8a2a58844d84834b2b92c6442",
+    "tests/test_matrix_quotient_global_dyadic.py": "a9504e97e38c442e481fe826ac8948af5bb7af21af8b73b594ff56b92c4a0eea"
+  },
+  "v1_patch_provenance": "Reconstructed from recorded patch operations; every file SHA-256 matches the observed v1 source hashes recorded before its full suite.",
+  "v1_full_suite_receipt": "r30-python-suite.launcher.json",
+  "findings": [
+    "All-zero identity skipped instrumented final equality/trim calls.",
+    "Consumer global denominator changes unnormalized Fraction constructor arguments when constructors are instrumented.",
+    "Whole-request speculation needed accessor/property capability guards, including a consumer wrapper guard before its extra receipt parts access."
+  ],
+  "resolution": "Restore literal zero trimming, guard original constructors/accessors and arithmetic capabilities, protect speculative receipt access, and add four targeted regression tests.",
+  "v2_focused_receipt": "r30-focused-v2.launcher.json"
+}

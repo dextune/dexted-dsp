@@ -1,0 +1,13 @@
+{
+  "source_sha256": "f5e24a8542395079d9d549b5920d98964376d70ddcd9bfd019f2a0e20da0dc52",
+  "literal": [
+    "value",
+    "104189770927852573530248610961801173277/170141183460469231731687303715884105728"
+  ],
+  "candidate": [
+    "error",
+    "ValueError",
+    "class descriptor hook"
+  ],
+  "equal": false
+}

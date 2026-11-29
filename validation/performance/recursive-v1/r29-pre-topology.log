@@ -1,0 +1,6 @@
+{"scenario": "public Real base changes before import place a caller subclass before Real", "baseline": "d7013e0e28a69d31ab535c82272d9486ade2c860", "patch_sha256": "511a8f745a708719a4f68aec6b19359b0f6bff20524b5e99c312bdb12ca7b839", "source_hashes_checked": true, "native_admitted": true, "literal": ["error", "ValueError", "preexisting earlier Complex float hook"], "candidate": ["value", null], "equal": false}
+Traceback (most recent call last):
+  File "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r29-pre-topology-diagnostic.py", line 70, in <module>
+    assert actual == expected, 'candidate bypassed an earlier actual numeric subclass hook'
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: candidate bypassed an earlier actual numeric subclass hook

@@ -1,0 +1,11 @@
+{
+  "baseline": "d7013e0e28a69d31ab535c82272d9486ade2c860",
+  "sha256": {
+    "src/dexted_dsp/model.py": "0038d176bd3ba741bb881eea16e1ce644443ba19f686887fcc6e8edee16a06f5",
+    "src/dexted_dsp/prepared.py": "4c73d18a91a4f0dbdaeca1846438ab85f21b14f4e18cefd6571ea796a8cd4067",
+    "src/dexted_dsp/verify_hybrid.py": "6e677a848f021aceb697d7f05ba2926a879636b228ad2bc942f5048c0b48e856",
+    "tests/test_hybrid_float32_membership.py": "ea46183bb72336e576ab187772468d70b52c04f7e156d7e001e13c83aba0c98e"
+  },
+  "patch_sha256": "511a8f745a708719a4f68aec6b19359b0f6bff20524b5e99c312bdb12ca7b839",
+  "purpose": "Preserve native-helper-repaired draft before checking altered pre-import actual numeric subclass order."
+}

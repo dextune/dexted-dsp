@@ -1,0 +1,7 @@
+{'scenario': 'explicit None replaces previously absent Biquad.__new__', 'literal': ('error', 'TypeError', "'NoneType' object is not callable"), 'candidate': ('value', None), 'equal': False}
+{'scenario': 'Real.__subclasshook__ rejects native float', 'literal': ('error', 'TypeError', 'object.__new__() takes exactly one argument (the type to instantiate)'), 'candidate': ('value', None), 'equal': False}
+Traceback (most recent call last):
+  File "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r29-initial-protocol-diagnostic.py", line 32, in <module>
+    assert all(record['equal'] for record in records),'candidate bypassed an original constructor or numeric-ABC hook'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: candidate bypassed an original constructor or numeric-ABC hook

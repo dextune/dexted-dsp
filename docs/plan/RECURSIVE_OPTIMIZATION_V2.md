@@ -283,3 +283,43 @@ pre-R27 native-enabled suite records 446 methods (443 pass, 3 cgroup skips);
 the final measured candidate adds unchanged accepted R27 to that context.
 No combined-suite claim is made for this rejected source. Earlier source
 versions and review corrections remain archived.
+
+## R30 decision: measured gains retained, correctness rejects this source
+
+The four complete comparisons preserve all proof bytes/statuses and exit 0.
+Two original and 24 supplementary workloads improve at least 5% in both
+runs. Zero/prepared32 improves 9.01%/8.72%; zero/prepared128 improves
+11.85%/9.24%. Every case, including all adverse medians and tails, is retained
+in `r30-decision.json` and lossless archives.
+
+The scalar supplementary control distinct-m1-d1/prepared128 has repeated
+p95 increases of 46.50%/5.25%, with paired medians -1.12%/-0.47%. This
+remains an unresolved observation, not an asserted noise cause. More
+seriously, a post-timing adversarial test finds an actual mismatch: a
+Fraction.numerator descriptor that raises only on class lookup is harmless
+to the literal calculation but is invoked by the proposed admission guard
+before arithmetic. Producer and consumer both raise ValueError instead of
+returning the original value. The source-asserting diagnostic and actual
+child exit 1 are retained. The earlier source review is superseded.
+
+Reject this R30 identity. Do not run a tail diagnosis to rescue an incorrect
+source. R30b is a separately reviewed revision that must inspect raw class
+descriptors without invoking them. It receives two full original18 and two
+full supplement36 comparisons against the latest accepted baseline after
+focused and complete regression checks. No R30 observation counts as an
+R30b adoption measurement.
+
+## R27 qualification reopened by expanded instrumentation review
+
+After the initial adoption, expanded review identifies omitted Fraction
+protocols that may make the skipped construction observable. Preserve the
+original R27 timing and published decision as historical evidence; they do
+not establish correctness for those newly examined hooks. A separate repair
+will add side-effect-free raw protocol admission and conservative numeric
+ABC capability, plus actual counterexample and regression evidence.
+
+Requalify the exact repaired source using two full hybrid37 comparisons with
+the original pre-R27 d7013e0 source, and two complete comparisons with the
+accepted pre-repair R27 source. The former evaluates the corrected mechanism;
+the latter exposes any added admission cost. Do not pool them or count the
+original R27 timings as validation of a different source identity.

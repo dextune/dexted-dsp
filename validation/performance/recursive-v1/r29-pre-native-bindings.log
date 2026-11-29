@@ -1,0 +1,18 @@
+{"baseline": "d7013e0e28a69d31ab535c82272d9486ade2c860", "source_hashes_checked": true, "patch_sha256": "c82a8ca9c7d549c60f3104775649d1add0913d6a38a1003de12577cd19a56f77"}
+{"scenario": "token", "native_admitted": true, "literal": ["value", null], "candidate": ["value", null], "literal_calls": [], "candidate_calls": ["token"], "equal": false}
+Traceback (most recent call last):
+  File "<string>", line 51, in <module>
+AssertionError: initial imported-helper instrumentation was not preserved
+{"scenario": "isfinite", "native_admitted": true, "literal": ["value", null], "candidate": ["value", null], "literal_calls": ["0x1.0000000000000p-1", "0x0.0p+0", "0x0.0p+0", "0x0.0p+0", "0x0.0p+0", "0x1.0000000000000p-1", "0x0.0p+0", "0x0.0p+0", "0x0.0p+0", "0x0.0p+0", "0x1.0000000000000p-1", "0x0.0p+0", "0x0.0p+0", "0x1.0000000000000p+0", "0x0.0p+0", "0x0.0p+0"], "candidate_calls": ["0x1.0000000000000p-1", "0x0.0p+0", "0x0.0p+0", "0x0.0p+0", "0x0.0p+0"], "equal": false}
+Traceback (most recent call last):
+  File "<string>", line 51, in <module>
+AssertionError: initial imported-helper instrumentation was not preserved
+{"scenario": "pack", "native_admitted": true, "literal": ["value", false], "candidate": ["value", false], "literal_calls": ["0x1.0000000000000p-1", "0x0.0p+0", "0x0.0p+0", "0x0.0p+0", "0x0.0p+0"], "candidate_calls": [], "equal": false}
+Traceback (most recent call last):
+  File "<string>", line 51, in <module>
+AssertionError: initial imported-helper instrumentation was not preserved
+Traceback (most recent call last):
+  File "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r29-pre-native-bindings-diagnostic.py", line 92, in <module>
+    assert statuses == [0, 0, 0], f'child diagnostics failed: {statuses}'
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: child diagnostics failed: [1, 1, 1]

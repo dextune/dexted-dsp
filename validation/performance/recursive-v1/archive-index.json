@@ -2377,6 +2377,134 @@
         "candidate": 68544
       },
       "runtime_seconds": 162.2989728970001
+    },
+    {
+      "archive_bytes": 130585,
+      "archive_path": "validation/performance/recursive-v1/r30-global-dyadic.json.gz",
+      "archive_sha256": "c3e1a52bad44be607a7afddd8dfb0d7868ba88a46a88573fe1df21ab46863b4a",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "Pending final descriptor review and resolution of repeated p95 slowdown on scalar distinct-m1-d1/prepared128; material target gains do not override this unresolved control.",
+          "recorded_at": "2026-11-29T23:40:02.546673+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Rejected: an actual class-level Fraction.numerator descriptor raises before the original arithmetic in both producer and consumer. Repeated scalar p95 slowdown remains unresolved; no tail diagnosis or adoption is justified for an incorrect source.",
+          "recorded_at": "2026-11-29T23:44:20.974083+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30-global-dyadic.manifest.json",
+      "manifest_sha256": "601f92118f66e25918c95b577b088c7ba3800031e969e8fe61c400fc3a75cfff",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7704935,
+      "raw_path": "validation/performance/recursive-v1/r30-global-dyadic.json",
+      "raw_sha256": "bec46b5ea7354d77f817dd190c3151e7cb15048eb1b66bfe703eb66041f6222f",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 31.166116288000012
+    },
+    {
+      "archive_bytes": 130510,
+      "archive_path": "validation/performance/recursive-v1/r30-matrix-confirm.json.gz",
+      "archive_sha256": "ba1a1505d7e19b60bf1b71919deb0f622ce9b2ccfd1be1994a3482b35cb6175a",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "Pending final descriptor review and resolution of repeated p95 slowdown on scalar distinct-m1-d1/prepared128; material target gains do not override this unresolved control.",
+          "recorded_at": "2026-11-29T23:40:02.914994+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Rejected: an actual class-level Fraction.numerator descriptor raises before the original arithmetic in both producer and consumer. Repeated scalar p95 slowdown remains unresolved; no tail diagnosis or adoption is justified for an incorrect source.",
+          "recorded_at": "2026-11-29T23:44:21.303057+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30-matrix-confirm.manifest.json",
+      "manifest_sha256": "f494264fc79184f8ea8579ad2dfb9682cdaea66371d857022decdde94e9a71ca",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7704909,
+      "raw_path": "validation/performance/recursive-v1/r30-matrix-confirm.json",
+      "raw_sha256": "d5d1214705629c6289c3455167b18d20343b231d5a1bf51e09f93798826ddba2",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 31.815472663000037
+    },
+    {
+      "archive_bytes": 284452,
+      "archive_path": "validation/performance/recursive-v1/r30-distinct-supplement.json.gz",
+      "archive_sha256": "997c361e5cabe2a29e9f8d9acae7e7e0dd216558f53992a296da35e63062f865",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "Pending final descriptor review and resolution of repeated p95 slowdown on scalar distinct-m1-d1/prepared128; material target gains do not override this unresolved control.",
+          "recorded_at": "2026-11-29T23:40:03.446863+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Rejected: an actual class-level Fraction.numerator descriptor raises before the original arithmetic in both producer and consumer. Repeated scalar p95 slowdown remains unresolved; no tail diagnosis or adoption is justified for an incorrect source.",
+          "recorded_at": "2026-11-29T23:44:21.659008+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30-distinct-supplement.manifest.json",
+      "manifest_sha256": "5e533b6f439b133a670a6c4b8f7259a6b2b5afe9a7ea96aa3b214f28b1842dde",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15395465,
+      "raw_path": "validation/performance/recursive-v1/r30-distinct-supplement.json",
+      "raw_sha256": "e52b1ee2c118a80d8aa5d11b0783e914640b2ec87b71c23b32769391cd6da213",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 151.06780556600006
+    },
+    {
+      "archive_bytes": 284453,
+      "archive_path": "validation/performance/recursive-v1/r30-supplement-confirm.json.gz",
+      "archive_sha256": "e6a28caeed5f1c4f38d3bf33804b0268524042f89d64f5b6fb5d9d59827a9e8c",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "Pending final descriptor review and resolution of repeated p95 slowdown on scalar distinct-m1-d1/prepared128; material target gains do not override this unresolved control.",
+          "recorded_at": "2026-11-29T23:40:03.874884+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Rejected: an actual class-level Fraction.numerator descriptor raises before the original arithmetic in both producer and consumer. Repeated scalar p95 slowdown remains unresolved; no tail diagnosis or adoption is justified for an incorrect source.",
+          "recorded_at": "2026-11-29T23:44:22.006033+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30-supplement-confirm.manifest.json",
+      "manifest_sha256": "e8e8fad1af81c60c5492184b325b08f97d248de9c5a5aaa11433b9dd3c234f58",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15395426,
+      "raw_path": "validation/performance/recursive-v1/r30-supplement-confirm.json",
+      "raw_sha256": "23aa65849eeb0036334eea8c66b04f32deba8ed766a0a5f7ca4bac45769ca902",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 153.10491477799997
     }
   ]
 }

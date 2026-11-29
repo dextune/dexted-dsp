@@ -1,0 +1,11 @@
+{
+  "baseline": "d7013e0e28a69d31ab535c82272d9486ade2c860",
+  "sha256": {
+    "src/dexted_dsp/model.py": "8b427178d051c568a6b37242c11a85c650bf96ffa085ff3cb9b2bf85d82fcd8d",
+    "src/dexted_dsp/prepared.py": "4c73d18a91a4f0dbdaeca1846438ab85f21b14f4e18cefd6571ea796a8cd4067",
+    "src/dexted_dsp/verify_hybrid.py": "6e677a848f021aceb697d7f05ba2926a879636b228ad2bc942f5048c0b48e856",
+    "tests/test_hybrid_float32_membership.py": "93bd39b381cdc9e51df66be9083d2e2ed0d4cb0982dfd557c6211b76e1b5f506"
+  },
+  "patch_sha256": "c82a8ca9c7d549c60f3104775649d1add0913d6a38a1003de12577cd19a56f77",
+  "purpose": "Preserve ABC-wrapper-repaired draft before checking initially instrumented imported native helpers."
+}

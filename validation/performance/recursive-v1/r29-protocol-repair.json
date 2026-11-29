@@ -1,0 +1,41 @@
+{
+  "schema": "dexted-dsp/optimization-correctness-repair/v1",
+  "candidate": "R29 native float32 precision validation",
+  "initial_patch": "r29-initial-review.patch",
+  "initial_hashes": "r29-initial-review.json",
+  "findings": [
+    {
+      "issue": "class dictionary absence was conflated with an explicit None value",
+      "valid_counterexample": "r29-initial-protocol.log first record",
+      "observed_original": "TypeError",
+      "observed_candidate": "successful precision validation",
+      "repair": "unique missing sentinel in both frozen class protocol and request-time lookup"
+    },
+    {
+      "issue": "numeric ABC subclasshook changes were not guarded",
+      "valid_counterexample": "r29-initial-abc-pair.log",
+      "observed_original": "ValueError: complex coefficients are not supported",
+      "observed_candidate": "successful precision validation",
+      "repair": "snapshot and check numeric MROs, inherited subclasshook descriptors, ABCMeta subclasscheck and instancecheck"
+    }
+  ],
+  "diagnostic_limitations": [
+    "The second record in r29-initial-protocol.log is confounded by CPython class __new__ restoration after the first experiment. It is retained, but is not evidence for the numeric ABC claim.",
+    "The separately isolated Real-only rejection hook in r29-initial-abc.log returned equal successful outcomes and observed exit0. It is a retained negative counterexample search.",
+    "The isolated Complex-true/Real-false pair in r29-initial-abc-pair.log establishes the numeric ABC mismatch with observed exit1. Final tests isolate __new__ changes in child interpreters to prevent contamination."
+  ],
+  "repaired_sha256": {
+    "src/dexted_dsp/model.py": "7586ae411a4024f33c8434fca97adb40d0df21810460a428f5bfa2647661ce0d",
+    "src/dexted_dsp/prepared.py": "4c73d18a91a4f0dbdaeca1846438ab85f21b14f4e18cefd6571ea796a8cd4067",
+    "src/dexted_dsp/verify_hybrid.py": "6e677a848f021aceb697d7f05ba2926a879636b228ad2bc942f5048c0b48e856",
+    "tests/test_hybrid_float32_membership.py": "f69fb348e7b1e4dfee4620b8d4e69861f79a112b50f5760631b4be4101a0e5ce"
+  },
+  "focused_validation": {
+    "methods": 16,
+    "observed_child_exit_status": 0,
+    "reported_seconds": 0.713,
+    "receipt": "r29-float32-focused-v2.launcher.json",
+    "log": "r29-float32-focused-v2.log"
+  },
+  "performance_status": "not measured; pending integration on adopted baseline and frozen full comparisons"
+}
