@@ -66,7 +66,7 @@ qualification score remains unassigned. No gate is removed.
 | F02 | EXECUTED (internal warm-path pilot, factorized only) | [Raw 15-case threshold sweep](../../validation/prepared_factor_checker/20261129-1052016.json); median per-case warm p50 speedup 60.72x |
 | F03a | EXECUTED (internal pilot) | [Raw 11-case measurements](../../validation/matrix_support/20261129-089a047.json); 9/9 small-matrix cases faster; median 1.3027x |
 | F03b | EXECUTED (internal pilot; adverse for Crouzeix) | [Raw 17-case comparison](../../validation/matrix_decay_tail/20261129-0255de7.json); range 10/17, direct 13/17; direct faster on all joint approvals |
-| F03c | PLANNED | Cancellation-aware centered matrix-polynomial symbol, exact FLINT direct comparator |
+| F03c | IMPLEMENTED, measurement pending | Exact Horner shift and independent binomial checker; frozen radial/centered/FLINT comparison |
 | F04–F07 | PLANNED | Starting source and above criteria |
 
 F01 targets the factorized proof path, not general Bernstein/Sturm or native timing. F03 remains a research track, separate from

@@ -187,3 +187,47 @@ noncontractive and equality controls. It is a separate experiment from the
 historical finite-power benchmark, which remains unmodified. Failure to beat
 direct block contraction is retained as counterevidence. External
 mathematical review and Lyapunov comparison remain open.
+
+## F03c: exact centered symbol enclosure
+
+For the same certified polygon, choose its coordinate bounding-box midpoint
+c as a complex rational and R >= max over vertices |v-c|. The closed disk
+is convex, so it contains the polygon and W(A). Exact translation gives
+P(c+w)=sum C_j w^j, with C_j=sum_{k>=j} binom(k,j) B_k c^(k-j).
+The producer obtains C_j by Horner in the polynomial ring: starting at B_d,
+repeatedly multiply by (w+c) and add the next coefficient. The consumer
+uses the binomial formula independently and checks the disk inequality at
+every verified vertex. Therefore, for z in W(A),
+||P(z)|| <= sum ||C_j|| R^j, and the same complete Crouzeix-Palencia
+constant bounds ||sum A^k tensor B_k||. The expression being certified
+is unchanged; no numerical polynomial cancellation or alternative theorem
+constant is used. A point enclosure (R=0) simply leaves the constant
+translated coefficient. For complex and matrix coefficients the scalar
+c commutes with each B_k and does not change their order.
+
+The new experimental API
+`bound_centered_matrix_polynomial(A, B)` /
+`verify_centered_matrix_certificate(proof, A, B)`
+uses a separate v1 schema; original radial certificates remain unchanged.
+Coefficient norms use the same outward Frobenius/induced inequalities
+as the original radial proof, now on exact translated coefficients.
+The independent consumer may accept another valid disk/upper bound rather
+than requiring the producer's particular midpoint. It checks the full
+represented input identity and approved theorem. Resource exhaustion stays
+UNKNOWN. This is an application of the published theorem; it is not a
+general optimized direct norm solver, a new theorem, or a claim of universal
+tightness. For some inputs the centered bound can be looser than the radial
+or direct bound. The frozen comparison retains both favorable and adverse
+cases, using exact public FLINT arithmetic for direct tensor evaluation.
+
+```python
+from dexted_dsp.experimental import (bound_centered_matrix_polynomial,
+                                    verify_centered_matrix_certificate)
+A = [[.75]]
+B = [[[.5625]], [[-1.5]], [[1.]]]
+p = bound_centered_matrix_polynomial(A, B)
+assert verify_centered_matrix_certificate(p, A, B)
+```
+
+Direct comparison dependency: [python-flint fmpq_mat](https://python-flint.readthedocs.io/en/latest/fmpq_mat.html).
+It is benchmark-only; the package retains no runtime dependency on FLINT.

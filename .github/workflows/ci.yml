@@ -73,6 +73,19 @@ jobs:
           path: validation/matrix_decay_tail_ci.json
           if-no-files-found: error
           retention-days: 14
+      - name: Install exact public FLINT comparator
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        run: python -m pip install --only-binary=:all: 'python-flint==0.9.0'
+      - name: Centered matrix polynomial comparison
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        run: python tools/benchmark_matrix_centered.py --output validation/matrix_centered_ci.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        with:
+          name: matrix-centered-pilot
+          path: validation/matrix_centered_ci.json
+          if-no-files-found: error
+          retention-days: 14
   native:
     runs-on: ubuntu-latest
     steps:
