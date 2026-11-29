@@ -231,3 +231,43 @@ assert verify_centered_matrix_certificate(p, A, B)
 
 Direct comparison dependency: [python-flint fmpq_mat](https://python-flint.readthedocs.io/en/latest/fmpq_mat.html).
 It is benchmark-only; the package retains no runtime dependency on FLINT.
+
+## F03d: trace-centered numerical-radius disk
+
+Let c=tr(A)/n and B=A-cI. For n>=2 and |u|=1,
+H=(conj(u)B+u B*)/2 is traceless Hermitian. Its eigenvalues sum to zero,
+so lambda^2 <= (n-1)/n tr(H^2) by Cauchy-Schwarz. Expansion of tr(H^2)
+gives (||B||_F^2+Re(conj(u)^2 tr(B^2)))/2. Maximizing over directions
+proves W(A) is contained in the disk at c with squared radius at most
+(n-1)/(2n)(||B||_F^2+|tr(B^2)|). For n=2 the exact expression gives the
+numerical radius of B: the two eigenvalues are +/-lambda and a direction
+attains the absolute trace term. Dimension one is a point. This argument
+is elementary and does not rely on an unverified new theorem.
+
+The producer uses 128-bit fractional outward square roots. The consumer
+checks c directly, and verifies that
+r^2*2n/(n-1)-||B||_F^2 >= 0 and its square is >= |tr(B^2)|^2.
+It does not use the producer's computed radius or polygon. It reconstructs
+P(c+w) via binomial coefficients, independently of the producer's Gaussian
+integer Horner. The latter keeps a positive common denominator for each
+entry and multiplies its scale by the center denominator on each step;
+the recurrence is exactly multiplication by (w+c) plus the next original
+coefficient. Integer products and outputs retain the 32,768-bit cap.
+Coefficient norm bounds are independently checked against Frobenius or
+induced one/infinity bounds. The complete Crouzeix-Palencia constant
+and exact tensor-polynomial contract are unchanged; no full polygon is
+claimed. No producer range search or coefficient witness is trusted.
+The new schema is separate from radial and centered polygon schemas.
+
+```python
+from dexted_dsp.experimental import (bound_disk_matrix_polynomial,
+                                    verify_disk_matrix_certificate)
+A = [[.75, .125], [0., .75]]
+B = [[[.5625]], [[-1.5]], [[1.]]]
+p = bound_disk_matrix_polynomial(A, B)
+assert verify_disk_matrix_certificate(p, A, B)
+```
+
+The fixed fractional grid and larger-dimensional Frobenius-based disk can
+be conservative. Exhaustion stays UNKNOWN. No universal speed or tighter
+bound versus direct evaluation is claimed.

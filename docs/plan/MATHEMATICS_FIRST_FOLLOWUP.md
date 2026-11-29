@@ -370,3 +370,5 @@ identity. Validate the expected schema and proof byte cap before approval.
 On failure or timeout, block approval and retain diagnostics. This is fault
 containment for trusted code and malformed results, not protection against
 arbitrary malicious same-UID execution or a hard RSS claim.
+
+F03d implementation: direct trace-centered disk, integer Horner and independent binomial consumer are under preflight. Raw comparative evidence is pending.
