@@ -153,3 +153,20 @@ the null exhibits comparable fixed-position CPU/tail effects. If source-linked
 adverse tails recur without comparable null behavior, investigate/fix/revert.
 Otherwise retain the sampling/phase uncertainty and make no tail-safety claim.
 Do not add identical reruns solely to obtain favorable sampled p95 values.
+
+## R07b finite unchanged-path diagnosis
+
+R07b's first run overlapped an unrelated focused test lasting under0.08s;
+it is retained as diagnostic only and excluded from adoption evidence. Two
+subsequent fully quiet37-case runs retain repeated butter2/0.3 p95 increases
+of6.67/7.00%, while medians are near neutral and all15,386 profiled calls
+match on the unchanged direct-quadratic path. Duplicate-section medians
+improve19–65%, but R07b remains held pending causal diagnosis.
+
+Before running additional timing, declare exactly one full37-case R11-vs-R11
+null and one full37-case reversed R07b-vs-R11 comparison. Preserve the original
+30pairs, worker/CPU policy, inputs and all observations. Normalize reversed
+paired effects by source before their median. Apply the same source-following
+p95>5% and comparable-null interpretation as R02/R11; if adverse effects
+persist by source without comparable null behavior, hold/fix the candidate.
+No favorable-result stopping or additional identical reruns are planned.
