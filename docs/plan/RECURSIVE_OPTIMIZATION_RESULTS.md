@@ -140,3 +140,34 @@ Reversed-lane paired reductions below are recomputed trial-by-trial as1−R02/R0
 | hybrid/unstable-canceled | +2.43% | -3.22% | -0.14% |
 
 The adopted source becomes the next baseline. R03/R04 test different producer/consumer arithmetic costs; they are not bundled into this adoption.
+
+## R03: accepted producer integer contraction
+
+The accepted R02 source is the new comparator. The producer retains all checked input/denominator/final scaling and Q construction, but compiles immutable transposed weight columns. The guard B_input+B_weight+ceil(log2(2(d+1)))<=current matrix_disk.MAX_BITS proves every old scalar product, complex component and running prefix fits; otherwise the original checked loop executes. Constants skip optional metadata. The independent consumer is unchanged.
+
+**Adopted.** Dense prepared roundtrips improve8.15–12.05% in the first run and7.16–12.65% in confirmation, in addition to R01. Zero one-shot p95+8.77% did not recur (confirmation−0.29%). Small constant/control medians range around neutrality, including constant128−1.12% and−0.63%; they are retained, with p95+1.33%/+0.19%, and are not claimed as improvements. All protected confirmation p95 differences are below3%.
+
+Both runs have34,272 timed roundtrips per lane, no proof/decision differences or old-consumer rejection, and unchanged source hashes. Eight adversarial tests cover prefix overflow before cancellation, successful conservative fallback, cap changes after preparation, distinct integer/rational caps, optional metadata failure, and concurrent reuse. Full local suite:293 run,272 passed,21 optional environment skips. R02 main CI meanwhile completed11/11 jobs successfully, including native builds; R03 main CI is recorded separately after execution.
+
+| Workload | Initial paired reduction | Confirmation |
+|---|---:|---:|
+| matrix/scalar/one-shot/8 | -0.35% | +1.38% |
+| matrix/scalar/prepared/32 | +2.75% | +3.28% |
+| matrix/scalar/prepared/128 | +4.66% | +3.63% |
+| matrix/dense2/one-shot/8 | +3.93% | +5.25% |
+| matrix/dense2/prepared/32 | +9.42% | +8.09% |
+| matrix/dense2/prepared/128 | +8.93% | +7.16% |
+| matrix/dense3/one-shot/8 | +2.64% | +4.81% |
+| matrix/dense3/prepared/32 | +9.07% | +8.31% |
+| matrix/dense3/prepared/128 | +8.15% | +8.28% |
+| matrix/dense4/one-shot/8 | +1.31% | +2.70% |
+| matrix/dense4/prepared/32 | +9.64% | +11.07% |
+| matrix/dense4/prepared/128 | +12.05% | +12.65% |
+| matrix/constant/one-shot/8 | +1.81% | -1.07% |
+| matrix/constant/prepared/32 | +1.32% | -0.14% |
+| matrix/constant/prepared/128 | -1.12% | -0.63% |
+| matrix/zero/one-shot/8 | -0.31% | -0.52% |
+| matrix/zero/prepared/32 | +0.92% | +0.85% |
+| matrix/zero/prepared/128 | +1.33% | +0.97% |
+
+Candidate profile after adoption remains dominated by coefficient parsing(0.180/0.551s), producer contraction(0.093s), producer norms(0.068s) and independent norm checks(0.056s). These diagnostic times motivate the next candidates; they are not wall-time speedup measurements.

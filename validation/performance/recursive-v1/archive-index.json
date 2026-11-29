@@ -132,6 +132,30 @@
       "passed_equality_and_completion": true,
       "performance_adoption": "adopted",
       "runtime_seconds": 28.330305628999668
+    },
+    {
+      "raw_path": "validation/performance/recursive-v1/r03-producer-contraction.json",
+      "archive_path": "validation/performance/recursive-v1/r03-producer-contraction.json.gz",
+      "raw_sha256": "d77c84cb8f8a112ca09b472fd53140130a3cbc511c2bd40f406e270f2d656222",
+      "archive_sha256": "fb8ce0b7ffd4474dad21b454209ecfd7d1ef505935533b6967b187e599877fff",
+      "raw_bytes": 7699692,
+      "archive_bytes": 130063,
+      "canonical_roundtrips_per_lane": 34272,
+      "passed_equality_and_completion": true,
+      "performance_adoption": "adopted",
+      "runtime_seconds": 47.98601288199961
+    },
+    {
+      "raw_path": "validation/performance/recursive-v1/r03-confirm.json",
+      "archive_path": "validation/performance/recursive-v1/r03-confirm.json.gz",
+      "raw_sha256": "63012fc1bed5c453440aeae6c68e76acf6691d9d68e4e2c8ba94b885568d0fcd",
+      "archive_sha256": "94251e18c355e4e7cab4635f2b36d3ba58120983e16c8830d4a27c804f7a4f22",
+      "raw_bytes": 7699955,
+      "archive_bytes": 129776,
+      "canonical_roundtrips_per_lane": 34272,
+      "passed_equality_and_completion": true,
+      "performance_adoption": "adopted",
+      "runtime_seconds": 47.091733075999855
     }
   ]
 }
