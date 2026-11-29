@@ -3,9 +3,13 @@
 `dexted_dsp.worker.run_isolated(payload, limits)` accepts **bytes only** in the
 existing CLI JSON filter format. It starts one disposable Python process, parses
 one immutable filter snapshot, produces a mathematical proof, serializes that
-proof, and independently verifies the serialized representation. The parent
-accepts a terminal result only after a successful child exit before the caller's
-deadline. `bool(result)` raises `TypeError`; use `result.verified` explicitly.
+proof, and independently verifies the serialized representation. A claimed
+PASS additionally crosses a fresh disposable verification process, which
+checks the caller's original bytes, exact certificate bytes, mathematical
+identity, expected schema and policy receipt. The producer's status alone is
+never sufficient. Both processes use the same remaining whole-request deadline
+and caller-owned address-space policy. The parent accepts a positive terminal
+result only after successful completion of both checks before that deadline. `bool(result)` raises `TypeError`; use `result.verified` explicitly.
 
 ```python
 from dexted_dsp.worker import WorkerLimits, run_isolated
@@ -25,7 +29,7 @@ supervisor is a resource boundary, not a filesystem or network sandbox.
 
 | Constraint | Implementation and scope |
 |---|---|
-| Wall deadline | Caller-owned, default 5 seconds, maximum 30 seconds. Covers interpreter startup, input parsing, producer, serialization, and independent verifier together. |
+| Wall deadline | Caller-owned, default 5 seconds, maximum 30 seconds. Covers both interpreter startups, input parsing, producer, serialization, both proof checks and parent transport together. |
 | Input bytes | Default/maximum 128 KiB, checked before parent hashing or parsing. |
 | Proof bytes | Default/maximum 4 MiB; worker terminal transport also capped at 4 MiB including envelope overhead. |
 | Subdivision | Existing defaults depth 48 and 20,000 nodes; maxima 128 and 100,000. |
@@ -100,3 +104,29 @@ results followed by a hang, timeout cleanup and subsequent recovery. Linux-only
 tests check the installed address-space receipt, an allocation exceeding that
 quota, and quota-installation failure. These tests are finite regression evidence;
 they do not establish cross-host reproduction or long-duration stability.
+
+## F06a second-process fault containment
+
+Only a claimed verified PASS starts the second process. Nonapprovals are
+returned as before. The parent creates fresh bounded request/proof/policy
+files from its original immutable request and the received proof, rather
+than using the first process's input files. The second child enforces its
+address-space policy before reading the request/proof and checks the proof
+with the expected legacy or hybrid schema and represented inputs. The
+receipt is bounded to 4 KiB and matched to request, proof, policy and
+recomputed gate identity digests. Wrong or missing receipt, invalid proof,
+crash, or deadline exhaustion cannot produce approval. A new whole-request
+timeout is **not** started for verification. Failure is reported as timeout,
+resource_limited or internal_error as appropriate. The public worker_pid
+and exit_code fields still describe the initial worker. This deliberately
+adds a cold process and repeated checking cost for PASS requests; in-process
+decision APIs remain unchanged. It is fault containment, not a sandbox
+against a malicious same-UID process, code tampering or an OS hard-RSS
+quota. The independent verifier still shares the package's mathematical
+checker implementation; this is a separate execution, not external audit.
+
+`tests/test_worker_second_verifier.py` injects swapped requests, forged
+witnesses and digests, wrong schema/precision, proof-cap bypass attempts,
+missing/malformed second receipts, crashes, timeout cleanup and quota
+installation failure. Valid legacy/hybrid requests are rechecked and
+post-fault recovery is tested.

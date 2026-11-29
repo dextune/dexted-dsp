@@ -157,13 +157,85 @@ def _stop(process: subprocess.Popen) -> bool:
         return False
 
 
+def _verification_command(request_path: Path, proof_path: Path, receipt_path: Path,
+                          policy_path: Path) -> list[str]:
+    return [sys.executable, '-m', 'dexted_dsp._worker_verify_process',
+            str(request_path), str(proof_path), str(receipt_path), str(policy_path)]
+
+
+def _recheck_pass(payload: bytes, decision: CheckResult, limits: WorkerLimits,
+                  deadline: float) -> tuple[str, str]:
+    """Fresh process, independent proof check, original bytes and shared deadline.
+
+    The producer's claimed proof status is not an approval receipt. This is
+    fault containment for trusted workers, not a same-UID malicious-code sandbox.
+    """
+    process = None
+    try:
+        proof = json.dumps(decision.proof, sort_keys=True, separators=(',', ':'),
+                           allow_nan=False).encode('utf-8')
+        if len(proof) > limits.max_proof_bytes:
+            return 'resource_limited', 'claimed PASS proof exceeds caller byte budget'
+        policy = json.dumps(asdict(limits), sort_keys=True, separators=(',', ':')).encode('utf-8')
+        with tempfile.TemporaryDirectory(prefix='dexted-verifier-') as directory:
+            root = Path(directory)
+            request_path, proof_path, receipt_path, policy_path = (
+                root/'request.json', root/'proof.json', root/'receipt.json', root/'policy.json')
+            # Do not reuse the producer's input path or trust its receipt digest.
+            request_path.write_bytes(payload)
+            proof_path.write_bytes(proof)
+            policy_path.write_bytes(policy)
+            if time.monotonic() >= deadline:
+                return 'timeout', 'whole-request deadline exhausted before second verifier'
+            process = subprocess.Popen(
+                _verification_command(request_path, proof_path, receipt_path, policy_path),
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                close_fds=True, start_new_session=(os.name == 'posix'))
+            try:
+                process.wait(timeout=max(0, deadline-time.monotonic()))
+            except subprocess.TimeoutExpired:
+                if not _stop(process):
+                    return 'internal_error', 'second verifier could not be reaped'
+                return 'timeout', 'whole-request deadline exceeded in second verifier'
+            if time.monotonic() >= deadline:
+                return 'timeout', 'whole-request deadline exceeded in second verifier'
+            if process.returncode != 0:
+                return 'internal_error', 'second verifier rejected proof or failed'
+            receipt = parse_json_object(read_bounded_file(receipt_path, max_bytes=4096),
+                                        max_bytes=4096)
+            expected = {
+                'schema': 'dexted-dsp/isolated-proof-receipt/v1',
+                'status': 'verified',
+                'request_digest': hashlib.sha256(payload).hexdigest(),
+                'proof_digest': hashlib.sha256(proof).hexdigest(),
+                'policy_digest': hashlib.sha256(policy).hexdigest(),
+                'input_digest': decision.input_digest,
+                'memory_enforcement': 'none' if limits.address_space_bytes is None else 'rlimit_as',
+                'address_space_bytes': limits.address_space_bytes,
+            }
+            if receipt != expected:
+                return 'internal_error', 'second verifier receipt does not bind caller request and policy'
+            if time.monotonic() >= deadline:
+                return 'timeout', 'deadline exhausted while reading second verifier receipt'
+            return 'completed', 'independent second verification passed'
+    except MemoryError:
+        return 'resource_limited', 'second verification transport allocation failed'
+    except (OSError, ValueError, TypeError, KeyError, ArithmeticError, RecursionError):
+        return 'internal_error', 'second verification transport failed'
+    finally:
+        if process is not None and process.poll() is None:
+            _stop(process)
+
+
 def run_isolated(payload: bytes, limits: WorkerLimits | None = None) -> IsolatedResult:
     """Run one JSON filter request in a disposable, supervised child.
 
     No arbitrary Python objects, iterators, or callables cross this boundary.
     A response is accepted only after a zero child exit before the deadline.
-    Bounded files replace pipes, so a large proof cannot deadlock a waiting
-    parent. KeyboardInterrupt propagates after the worker is terminated/reaped.
+    Every claimed PASS is additionally checked in a fresh process against
+    the original caller bytes and the same remaining deadline and resource
+    policy. Bounded files replace pipes. KeyboardInterrupt propagates after
+    the active child is terminated/reaped.
     """
     if type(payload) is not bytes:
         raise TypeError('isolated requests must be bytes')
@@ -251,6 +323,12 @@ def run_isolated(payload: bytes, limits: WorkerLimits | None = None) -> Isolated
                 return finish('internal_error', 'completed worker has no decision')
             if time.monotonic() >= deadline:
                 return finish('timeout', 'deadline exhausted while reading worker result')
+            if decision is not None and decision.verified:
+                checked_status, checked_reason = _recheck_pass(payload, decision, limits, deadline)
+                if checked_status != 'completed':
+                    return finish(checked_status, checked_reason)
+            if time.monotonic() >= deadline:
+                return finish('timeout', 'deadline exhausted before returning worker result')
             return finish(status, message['reason'], decision)
     except (OSError, ValueError, TypeError, KeyError, MemoryError, RecursionError):
         return finish('internal_error', 'worker launch, transport, or terminal parse failed')

@@ -372,3 +372,5 @@ containment for trusted code and malformed results, not protection against
 arbitrary malicious same-UID execution or a hard RSS claim.
 
 F03d implementation: direct trace-centered disk, integer Horner and independent binomial consumer are under preflight. Raw comparative evidence is pending.
+
+F06a implementation: a separate disposable proof-checking process binds original caller bytes, proof bytes and caller policy under the same deadline. Fault-injection and cross-platform preflight are pending. Existing hard-RSS and long-duration gates remain unmet.
