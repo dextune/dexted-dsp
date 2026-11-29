@@ -51,3 +51,7 @@
 ## 코어 엔지니어링 구현 명세 보강
 
 [core/README.md](core/README.md)에서 실제 파일·함수 변경, 수학 불변조건, 인증서·FFI·자원 예산, 24×8 장시간 연결, 42개 테스트와 24개 세부 작업을 확인합니다. 신규 API와 목표는 구현 제안이며 산업용 검증 완료가 아닙니다.
+
+## Mathematics-first continuation
+
+[Follow-up execution plan](MATHEMATICS_FIRST_FOLLOWUP.md) · [Master plan](MATHEMATICS_FIRST_95_MASTER_PLAN.md) · [Execution ledger](MATHEMATICS_FIRST_EXECUTION.md).

@@ -173,3 +173,7 @@ and a matrix symbol method that can justify its cost against strong baselines.
 Hard RSS and soak need suitable controlled hosts. Field-data, adoption and
 external-review gates need actual authorized external evidence. AI-authored
 reviews and self-created demos cannot approve those gates.
+
+## Follow-up execution
+
+The [follow-up execution plan](MATHEMATICS_FIRST_FOLLOWUP.md) tracks the next bounded engineering checkpoints, comparative measurements and remaining external gates. Historical measurements are retained.
