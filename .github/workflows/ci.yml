@@ -97,6 +97,16 @@ jobs:
           path: validation/matrix_disk_ci.json
           if-no-files-found: error
           retention-days: 14
+      - name: Exact characteristic quotient comparison
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        run: python tools/benchmark_matrix_quotient.py --output validation/matrix_quotient_ci.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        with:
+          name: matrix-quotient-pilot
+          path: validation/matrix_quotient_ci.json
+          if-no-files-found: error
+          retention-days: 14
   native:
     runs-on: ubuntu-latest
     steps:

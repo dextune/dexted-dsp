@@ -1,0 +1,154 @@
+"""Exact characteristic-quotient matrix-polynomial certificates (experimental).
+
+A polynomial of a fixed n-dimensional matrix can be reduced to degree < n
+before applying a rigorous disk bound. All reduction is exact; no eigenvalue
+rounding, approximate cancellation or unverified theorem constant is used.
+"""
+from __future__ import annotations
+
+from fractions import Fraction as F
+from math import lcm
+from ._matrix_exact import (Q, ZERO, ONE, THEOREM, MatrixBudgetError, bounded,
+                           matrix_input, coefficient_input, pack, pack_q, sqrt_upper)
+from .matrix_disk import _disk, _int, _mul
+from .matrix_tail import _norm_upper
+
+_SCHEMA = 'dexted-dsp/experimental/matrix-polynomial-quotient/v1'
+_Z = (0, 0)
+_I = (1, 0)
+
+
+def _add(a,b):
+    return _int(a[0]+b[0]),_int(a[1]+b[1])
+
+
+def _sub(a,b):
+    return _int(a[0]-b[0]),_int(a[1]-b[1])
+
+
+def _product(a,b):
+    if a==_Z or b==_Z:return _Z
+    return (_int(_mul(a[0],b[0])-_mul(a[1],b[1])),
+            _int(_mul(a[0],b[1])+_mul(a[1],b[0])))
+
+
+def _scale(a,b):
+    return _mul(a[0],b),_mul(a[1],b)
+
+
+def _integral(x,scale):
+    return (_mul(x.real.numerator,scale//x.real.denominator),
+            _mul(x.imag.numerator,scale//x.imag.denominator))
+
+
+def _powers(base,count):
+    out=[1]
+    for _ in range(count):out.append(_mul(out[-1],base))
+    return out
+
+
+def _matmul(a,b):
+    n=len(a);out=[]
+    for i in range(n):
+        row=[]
+        for j in range(n):
+            x=_Z
+            for k in range(n):x=_add(x,_product(a[i][k],b[k][j]))
+            row.append(x)
+        out.append(tuple(row))
+    return tuple(out)
+
+
+def _characteristic(a,center):
+    """Newton trace identities over a scaled Gaussian integer matrix."""
+    n=len(a)
+    scale=lcm(center.real.denominator,center.imag.denominator)
+    for row in a:
+        for x in row:scale=_int(lcm(scale,x.real.denominator,x.imag.denominator))
+    c=_integral(center,scale)
+    h=tuple(tuple(_sub(_integral(x,scale),c) if i==j else _integral(x,scale)
+                  for j,x in enumerate(row)) for i,row in enumerate(a))
+    traces=[_Z]
+    power=h
+    for k in range(1,n+1):
+        trace=_Z
+        for i in range(n):trace=_add(trace,power[i][i])
+        traces.append(trace)
+        if k<n:power=_matmul(power,h)
+    descending=[_I]
+    for k in range(1,n+1):
+        t=_Z
+        for j in range(k):t=_add(t,_product(descending[j],traces[k-j]))
+        if t[0]%k or t[1]%k:
+            raise ArithmeticError('nonintegral Gaussian characteristic coefficient')
+        descending.append((_int(-t[0]//k),_int(-t[1]//k)))
+    return scale,c,tuple(reversed(descending))
+
+
+def _quotient_coefficients(coefficients,center,scale,c,q):
+    """Compute integer quotient weights, then scale once per output entry.
+
+    H=scale*(A-center*I), C=scale*center. The kth weight vector is
+    (H+C)^k modulo the monic characteristic polynomial of H.
+    """
+    n=len(q)-1;d=len(coefficients)-1;m=len(coefficients[0])
+    powers=_powers(scale,max(d,n))
+    v=(_I,)+(_Z,)*(n-1)
+    weights=[v]
+    for _ in range(d):
+        lead=v[-1]
+        v=tuple(_sub(_add(_product(c,v[j]),v[j-1] if j else _Z),
+                     _product(lead,q[j])) for j in range(n))
+        weights.append(v)
+    out=[[[ZERO for _ in range(m)] for _ in range(m)] for _ in range(n)]
+    for i in range(m):
+        for j in range(m):
+            seq=[b[i][j] for b in coefficients]
+            den=1
+            for x in seq:den=_int(lcm(den,x.real.denominator,x.imag.denominator))
+            inputs=[_scale(_integral(x,den),powers[d-k]) for k,x in enumerate(seq)]
+            final_den=_mul(den,powers[d])
+            for r in range(n):
+                v=_Z
+                for k,entry in enumerate(inputs):
+                    v=_add(v,_product(entry,weights[k][r]))
+                # H=scale*w, so the coefficient of w^r gains scale^r.
+                if v!=_Z:
+                    re,im=_scale(v,powers[r])
+                    out[r][i][j]=Q(F(re,final_den),F(im,final_den))
+    while len(out)>1 and all(x==ZERO for row in out[-1] for x in row):out.pop()
+    return tuple(tuple(tuple(row) for row in b) for b in out)
+
+
+def bound_quotient_matrix_polynomial(matrix,coefficients,*,theorem=THEOREM):
+    """Rigorous tensor norm upper using exact Cayley-Hamilton reduction.
+
+    Scope: represented finite binary64 complex A and coefficient matrices of
+    dimensions 1..4; degree <=16. The original tensor polynomial and strict
+    input identity are preserved. Constant reduced symbols use their direct
+    coefficient norm rather than the Crouzeix factor. Exhaustion is UNKNOWN.
+    """
+    if theorem!=THEOREM:
+        raise ValueError('theorem is not approved by the experimental theorem policy')
+    a,binding=matrix_input(matrix);b,bb=coefficient_input(coefficients)
+    report={'schema':_SCHEMA,'matrix_hex':binding,'coefficients_hex':bb,
+            'evaluation':'sum(A^k tensor B_k); base-space-first',
+            'theorem':THEOREM,'symbol_method':'characteristic-quotient-disk'}
+    try:
+        center,radius=_disk(a)
+        scale,c,q=_characteristic(a,center)
+        scales=_powers(scale,len(a))
+        annihilator=[Q(F(x[0],scales[len(a)-j]),F(x[1],scales[len(a)-j]))
+                     for j,x in enumerate(q)]
+        reduced=_quotient_coefficients(b,center,scale,c,q)
+        bounds=[_norm_upper(x) for x in reduced]
+        symbol=F(0)
+        for x in reversed(bounds):symbol=bounded(symbol*radius+x)
+        factor=F(1) if len(reduced)==1 else bounded(1+sqrt_upper(F(2)))
+        return {**report,'status':'certified','center':pack_q(center),
+                'radius_upper':pack(radius),'annihilator':[pack_q(x) for x in annihilator],
+                'reduced_degree':len(reduced)-1,'coefficient_norm_uppers':[pack(x) for x in bounds],
+                'constant_upper':pack(factor),'symbol_upper':pack(symbol),
+                'norm_upper':pack(bounded(factor*symbol))}
+    except (ArithmeticError,MemoryError):
+        return {**report,'status':'unknown','reason':'exact quotient or norm resource budget exhausted'}

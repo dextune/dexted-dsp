@@ -271,3 +271,44 @@ assert verify_disk_matrix_certificate(p, A, B)
 The fixed fractional grid and larger-dimensional Frobenius-based disk can
 be conservative. Exhaustion stays UNKNOWN. No universal speed or tighter
 bound versus direct evaluation is claimed.
+
+## F03e: exact characteristic quotient before the disk bound
+
+For a fixed n-dimensional A, c=trace(A)/n and H=S(A-cI), choose a
+positive integer S clearing every represented denominator, including c.
+Newton's trace identities compute the monic Gaussian-integer characteristic
+polynomial q_H of H. Cayley-Hamilton gives q_H(H)=0. Reduce (S*c+x)^k
+modulo q_H(x); these n-dimensional integer weight vectors are generated
+once and reused across coefficient entries. With a common coefficient
+denominator T and original degree d, a weighted sum with denominator
+T*S^d gives the exact remainder in x. Converting x=S*w yields a matrix
+polynomial R(w), degree < n, such that
+P[A]=sum R_j tensor powers of (A-cI), in the original base-space-first
+convention (the actual expression is sum (A-cI)^j tensor R_j).
+No approximation or numerical rank decision is involved.
+
+The consumer accepts a monic degree-n polynomial q(w) only after exact
+matrix Horner confirms q(A-cI)=0. It uses independent binomial weights
+and powers of w modulo q to reconstruct R. It checks the trace-centered
+disk, each reduced coefficient's norm witness, and the final bound.
+For a constant remainder, P[A]=I tensor R_0, so its norm equals the
+coefficient norm and the factor is exactly one. Otherwise the complete
+Crouzeix-Palencia constant remains 1+sqrt(2), rounded outward.
+Norm bounds use the direct 1x1/2x2 Gram check or Frobenius/induced bounds
+for larger coefficient matrices. This is exact quotient algebra, not a
+new theorem or a claim to solve arbitrary eigenproblems.
+
+```python
+from dexted_dsp.experimental import (bound_quotient_matrix_polynomial,
+                                    verify_quotient_matrix_certificate)
+A = [[.75, .125], [0., .75]]
+B = [[[.5625]], [[-1.5]], [[1.]]]
+p = bound_quotient_matrix_polynomial(A, B)
+assert verify_quotient_matrix_certificate(p, A, B)
+```
+
+All intermediate Gaussian integer products and stored rationals retain
+the existing bit cap. Exhaustion remains UNKNOWN. The independent
+consumer checks annihilation, not a supplied claim about eigenvalues.
+The comparison against FLINT must include its stronger direct upper
+bound and all unfavorable cases; no universal speed claim is made.

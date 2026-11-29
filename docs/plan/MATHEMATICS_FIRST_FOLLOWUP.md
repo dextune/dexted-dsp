@@ -424,3 +424,5 @@ reproducible soak harness with actual elapsed-time accounting. F07
 engineering-only: deterministic package audit, build provenance and
 compatibility evidence, not third-party adoption. No external gates are
 waived and no automatic release is authorized by this amendment.
+
+F03e implementation: exact centered characteristic quotient, independent matrix annihilation and binomial remainder verification; full frozen three-lane preflight pending.
