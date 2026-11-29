@@ -1909,13 +1909,18 @@
           "decision": "pending",
           "reason": "First original18 R25 composite comparison complete; require original confirmation and both full supplements.",
           "recorded_at": "2026-11-29T18:58:25.077553+00:00"
+        },
+        {
+          "decision": "adopted",
+          "reason": "Adopt exact R25 composite after independent full-corpus/suite audit. Both original18 runs improve all medians/p95; all supplement medians positive. Predeclared full36 reversal has no source p95>5%; original isolated+33.943% remains explicit.",
+          "recorded_at": "2026-11-29T19:17:41.024990+00:00"
         }
       ],
       "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
       "manifest_path": "validation/performance/recursive-v1/r25-constant-identity.manifest.json",
       "manifest_sha256": "86dd7071771f5dd23e068b8e05f62dc3e9ad21ab5e4a9b2787af9373a357b093",
       "passed_equality_and_completion": true,
-      "performance_adoption": "pending",
+      "performance_adoption": "adopted",
       "raw_bytes": 7702882,
       "raw_path": "validation/performance/recursive-v1/r25-constant-identity.json",
       "raw_sha256": "e640353570ee02b31b855c57b8f58bd78c868f7c36f124e76ad6343d98e3226b",
@@ -1936,13 +1941,18 @@
           "decision": "pending",
           "reason": "Both original18 comparisons complete; both supplementary36 comparisons remain required.",
           "recorded_at": "2026-11-29T19:00:49.096092+00:00"
+        },
+        {
+          "decision": "adopted",
+          "reason": "Adopt exact R25 composite after independent full-corpus/suite audit. Both original18 runs improve all medians/p95; all supplement medians positive. Predeclared full36 reversal has no source p95>5%; original isolated+33.943% remains explicit.",
+          "recorded_at": "2026-11-29T19:17:41.304321+00:00"
         }
       ],
       "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
       "manifest_path": "validation/performance/recursive-v1/r25-matrix-confirm.manifest.json",
       "manifest_sha256": "dfba1feeacdc73584c86eb0deacb80ce4dc31384513c017901386db2a26a4f07",
       "passed_equality_and_completion": true,
-      "performance_adoption": "pending",
+      "performance_adoption": "adopted",
       "raw_bytes": 7702973,
       "raw_path": "validation/performance/recursive-v1/r25-matrix-confirm.json",
       "raw_sha256": "e3014567b2c46a6849da71c2b428c56064b44e51964bca765ca1d95c76598cdc",
@@ -1963,13 +1973,18 @@
           "decision": "pending",
           "reason": "First full supplementary36 comparison complete; require predeclared confirmation and all-case gate. Supplement argv appends --family matrix as before.",
           "recorded_at": "2026-11-29T19:04:03.688304+00:00"
+        },
+        {
+          "decision": "adopted",
+          "reason": "Adopt exact R25 composite after independent full-corpus/suite audit. Both original18 runs improve all medians/p95; all supplement medians positive. Predeclared full36 reversal has no source p95>5%; original isolated+33.943% remains explicit.",
+          "recorded_at": "2026-11-29T19:17:41.661176+00:00"
         }
       ],
       "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
       "manifest_path": "validation/performance/recursive-v1/r25-distinct-supplement.manifest.json",
       "manifest_sha256": "3f1fe2a1eb440002c3aa7c012e460f54a9a98c881066c31dee0264b962014e17",
       "passed_equality_and_completion": true,
-      "performance_adoption": "pending",
+      "performance_adoption": "adopted",
       "raw_bytes": 15390984,
       "raw_path": "validation/performance/recursive-v1/r25-distinct-supplement.json",
       "raw_sha256": "e261c87d721718d0b7cc14e44d7b2a430b4d67ead8f5615d4072e41efb59a27f",
@@ -1990,13 +2005,18 @@
           "decision": "pending",
           "reason": "All four predeclared comparisons complete; final independent full-population adoption audit pending.",
           "recorded_at": "2026-11-29T19:06:41.947839+00:00"
+        },
+        {
+          "decision": "adopted",
+          "reason": "Adopt exact R25 composite after independent full-corpus/suite audit. Both original18 runs improve all medians/p95; all supplement medians positive. Predeclared full36 reversal has no source p95>5%; original isolated+33.943% remains explicit.",
+          "recorded_at": "2026-11-29T19:17:41.887262+00:00"
         }
       ],
       "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
       "manifest_path": "validation/performance/recursive-v1/r25-supplement-confirm.manifest.json",
       "manifest_sha256": "9507ced04a6bce728738efcb6c9111fbf9ba5a148122105d2a8a5641fbf4c045",
       "passed_equality_and_completion": true,
-      "performance_adoption": "pending",
+      "performance_adoption": "adopted",
       "raw_bytes": 15391076,
       "raw_path": "validation/performance/recursive-v1/r25-supplement-confirm.json",
       "raw_sha256": "784694a4e3bca28bedebb1047ffb4c19afe582dd250bcd86cbec18d6c4cdd7d8",
@@ -2006,6 +2026,60 @@
         "candidate": 68544
       },
       "runtime_seconds": 141.42018909799663
+    },
+    {
+      "archive_bytes": 278295,
+      "archive_path": "validation/performance/recursive-v1/r25-supplement-null.json.gz",
+      "archive_sha256": "de01cca3e7c3021c5e330e032762c3304c53680f8efd91b2dad95b828b0190da",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "Single predeclared full36 identical-source supplement; retained for finite tail diagnosis, not performance adoption.",
+          "recorded_at": "2026-11-29T19:12:25.133046+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r25-supplement-null.manifest.json",
+      "manifest_sha256": "39ba0caefa31bae385eb37a0c70c3145f81288059f8cf4e36277a3c278a29760",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "raw_bytes": 15388707,
+      "raw_path": "validation/performance/recursive-v1/r25-supplement-null.json",
+      "raw_sha256": "92472d8e74c30e00eeff190fcd52a6afb0c51f433f24ddfd45d788ba1bf1a1b4",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 162.22327075200155
+    },
+    {
+      "archive_bytes": 287605,
+      "archive_path": "validation/performance/recursive-v1/r25-supplement-reversed.json.gz",
+      "archive_sha256": "40a3fce933cac281833fb65e927e45e8a41052212c21783b88223c9726921665",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "Single predeclared full36 reversal, normalized by source for finite all-case tail diagnosis.",
+          "recorded_at": "2026-11-29T19:15:07.222651+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r25-supplement-reversed.manifest.json",
+      "manifest_sha256": "c6571fcec42a25c1730a1d43444266ecc124992651999faf70ab5984389dc2b8",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "raw_bytes": 15391732,
+      "raw_path": "validation/performance/recursive-v1/r25-supplement-reversed.json",
+      "raw_sha256": "f8691f25d1cb0231ca1a2f52acd3632ad2d4719711ade98818f13bd7e72ecff7",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 138.1792195340022
     }
   ]
 }

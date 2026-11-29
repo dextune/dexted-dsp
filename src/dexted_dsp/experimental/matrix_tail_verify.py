@@ -7,7 +7,9 @@ the direct block powers and verifies their norm bounds.
 from __future__ import annotations
 
 from fractions import Fraction as F
+from math import gcd
 from ..model import positive_gamma
+from . import _matrix_exact as _exact
 from ._matrix_exact import (Q, ZERO, ONE, THEOREM, bounded, matrix_input,
                            unpack, sqrt_upper)
 from .matrix_verify import verify_numerical_range
@@ -50,6 +52,63 @@ def _product_columns(matrix, previous):
     return tuple(tuple(columns[j][i] for j in range(n)) for i in range(n))
 
 
+def _norm_valid_fraction_2x2(matrix, u2):
+    """Original checked principal minors, after the checked upper square."""
+    d0 = bounded(u2-matrix[0][0].norm_squared()-matrix[1][0].norm_squared())
+    d1 = bounded(u2-matrix[0][1].norm_squared()-matrix[1][1].norm_squared())
+    cross = matrix[0][0].conj()*matrix[0][1]+matrix[1][0].conj()*matrix[1][1]
+    return d0 >= 0 and d1 >= 0 and bounded(d0*d1) >= cross.norm_squared()
+
+
+def _norm_valid_integer_2x2(matrix, upper):
+    """Check the independent principal minors, or decline this representation.
+
+    Scale the eight matrix parts and upper by one positive denominator D.
+    If each scaled magnitude is below 2**B, every original checked norm,
+    deficit, complex product/prefix, determinant and cross norm fits when
+    4*B+8 <= MAX_BITS and 4*D.bit_length() <= MAX_BITS. Normalized old
+    denominators divide D**2 or D**4. Guard misses must use the original
+    Fraction path, since cancellation can make its intermediate values fit.
+    """
+    limit = _exact.MAX_BITS
+    denominator_bits, component_bits = limit//4, (limit-8)//4
+    if denominator_bits < 1 or component_bits < 0:
+        return None
+    a, b = matrix[0][0], matrix[0][1]
+    c, d = matrix[1][0], matrix[1][1]
+    parts = (a.real, a.imag, b.real, b.imag, c.real, c.imag, d.real, d.imag, upper)
+    denominator = 1
+    for part in parts:
+        other = part.denominator
+        if other.bit_length() > denominator_bits:
+            return None
+        factor = other//gcd(denominator, other)
+        if denominator.bit_length()+factor.bit_length() > denominator_bits+1:
+            return None
+        denominator *= factor
+        if denominator.bit_length() > denominator_bits:
+            return None
+    values = []
+    for part in parts:
+        numerator, factor = part.numerator, denominator//part.denominator
+        if numerator and numerator.bit_length()+factor.bit_length() > component_bits+1:
+            return None
+        value = numerator*factor
+        if value.bit_length() > component_bits:
+            return None
+        values.append(value)
+    ar, ai, br, bi, cr, ci, dr, di, u = values
+    x = ar*ar+ai*ai+cr*cr+ci*ci
+    y = br*br+bi*bi+dr*dr+di*di
+    u_squared = u*u
+    d0, d1 = u_squared-x, u_squared-y
+    # The original computes both complex products and their sum even when
+    # a deficit is negative. The guard above covers those checked prefixes.
+    wr = ar*br+ai*bi+cr*dr+ci*di
+    wi = ar*bi-ai*br+cr*di-ci*dr
+    return d0 >= 0 and d1 >= 0 and d0*d1 >= wr*wr+wi*wi
+
+
 def _norm_valid(matrix, upper):
     """Verify the norm inequality, not the producer's choice of upper."""
     if upper < 0:
@@ -60,10 +119,11 @@ def _norm_valid(matrix, upper):
         return u2 >= matrix[0][0].norm_squared()
     if n == 2:
         # u^2 I-P*P is Hermitian. Check all principal minors directly.
-        d0 = bounded(u2-matrix[0][0].norm_squared()-matrix[1][0].norm_squared())
-        d1 = bounded(u2-matrix[0][1].norm_squared()-matrix[1][1].norm_squared())
-        cross = matrix[0][0].conj()*matrix[0][1]+matrix[1][0].conj()*matrix[1][1]
-        return d0 >= 0 and d1 >= 0 and bounded(d0*d1) >= cross.norm_squared()
+        try:
+            valid = _norm_valid_integer_2x2(matrix, upper)
+        except (ArithmeticError, MemoryError):
+            valid = None
+        return _norm_valid_fraction_2x2(matrix, u2) if valid is None else valid
     squares = [[value.norm_squared() for value in row] for row in matrix]
     if u2 >= bounded(sum((v for row in squares for v in row), F(0))):
         return True

@@ -8,7 +8,9 @@ instability. The independent consumer is in matrix_tail_verify.
 from __future__ import annotations
 
 from fractions import Fraction as F
+from math import gcd
 from ..model import positive_gamma
+from . import _matrix_exact as _exact
 from ._matrix_exact import (Q, ZERO, ONE, THEOREM, bounded, matrix_input,
                            pack, unpack, sqrt_upper)
 from .matrix import certify_numerical_range
@@ -55,20 +57,88 @@ def _multiply(left, right):
     return tuple(result)
 
 
+def _integer_gram_2x2(matrix):
+    """Compile one bounded Gaussian integer Gram expression, or decline.
+
+    With component magnitudes below 2**B and common denominator D, the
+    guards 4*B+8 <= MAX_BITS and 4*D.bit_length()+2 <= MAX_BITS prove every
+    checked pre-root intermediate of the original Fraction expression fits.
+    A declined common scale or guard retains that original expression.
+    """
+    limit = _exact.MAX_BITS
+    denominator_bits, component_bits = (limit-2)//4, (limit-8)//4
+    if denominator_bits < 1 or component_bits < 0:
+        return None
+    a, b = matrix[0]
+    c, d = matrix[1]
+    parts = (a.real, a.imag, b.real, b.imag, c.real, c.imag, d.real, d.imag)
+    scale = 1
+    for part in parts:
+        denominator = part.denominator
+        if denominator.bit_length() > denominator_bits:
+            return None
+        factor = denominator//gcd(scale, denominator)
+        if scale.bit_length()+factor.bit_length() > denominator_bits+1:
+            return None
+        scale *= factor
+        if scale.bit_length() > denominator_bits:
+            return None
+    values = []
+    for part in parts:
+        numerator, factor = part.numerator, scale//part.denominator
+        if numerator and numerator.bit_length()+factor.bit_length() > component_bits+1:
+            return None
+        value = numerator*factor
+        if value.bit_length() > component_bits:
+            return None
+        values.append(value)
+    # Both compilation products are prebounded to at most one bit beyond
+    # their guard allowance, still below the global arithmetic cap.
+    ar, ai, br, bi, cr, ci, dr, di = values
+    x = ar*ar+ai*ai+cr*cr+ci*ci
+    y = br*br+bi*bi+dr*dr+di*di
+    wr = ar*br+ai*bi+cr*dr+ci*di
+    wi = ar*bi-ai*br+cr*di-ci*dr
+    scale2 = scale*scale
+    delta = x-y
+    return (F(x+y, 2*scale2),
+            F(delta*delta+4*(wr*wr+wi*wi), 4*scale2*scale2))
+
+
 def _norm_upper(matrix):
     """Rigorous direct norm upper; exact 2x2 Gram formula, else norm inequalities."""
     n = len(matrix)
     if n == 1:
         return sqrt_upper(matrix[0][0].norm_squared(), _NORM_BITS)
     if n == 2:
+        try:
+            gram = _integer_gram_2x2(matrix)
+        except MemoryError:
+            gram = None
+        if gram is not None:
+            trace, radicand = gram
+            radicand = bounded(radicand)
+            eigen_upper = bounded(trace+sqrt_upper(radicand, _NORM_BITS))
+            return sqrt_upper(eigen_upper, _NORM_BITS)
         x = bounded(sum((row[0].norm_squared() for row in matrix), F(0)))
         y = bounded(sum((row[1].norm_squared() for row in matrix), F(0)))
         w = matrix[0][0].conj()*matrix[0][1] + matrix[1][0].conj()*matrix[1][1]
         radicand = bounded(((x-y)/2)**2 + w.norm_squared())
         eigen_upper = bounded((x+y)/2 + sqrt_upper(radicand, _NORM_BITS))
         return sqrt_upper(eigen_upper, _NORM_BITS)
-    frobenius2 = bounded(sum((v.norm_squared() for row in matrix for v in row), F(0)))
-    absolute = [[sqrt_upper(v.norm_squared(), _NORM_BITS) for v in row] for row in matrix]
+    squares = []
+    frobenius2 = F(0)
+    for row in matrix:
+        squared_row = []
+        for value in row:
+            squared = value.norm_squared()
+            frobenius2 += squared
+            squared_row.append(squared)
+        squares.append(squared_row)
+    # Keep the original checked first pass and final sum check before taking
+    # any roots. These owned immutable Q values need no second square pass.
+    frobenius2 = bounded(frobenius2)
+    absolute = [[sqrt_upper(squared, _NORM_BITS) for squared in row] for row in squares]
     row_max = max(sum(row, F(0)) for row in absolute)
     col_max = max(sum((row[j] for row in absolute), F(0)) for j in range(n))
     return sqrt_upper(min(frobenius2, bounded(row_max*col_max)), _NORM_BITS)

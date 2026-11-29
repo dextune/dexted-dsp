@@ -11,7 +11,8 @@ from fractions import Fraction as F
 from math import comb, gcd
 from . import _matrix_exact as _exact
 from ._matrix_exact import (Q,ZERO,ONE,THEOREM,MAX_DEGREE,bounded,matrix_input,
-                           coefficient_input,unpack,unpack_q)
+                           coefficient_input,unpack,unpack_q,_CoefficientRatios,
+                           _quotient_coefficient_input,_materialize_coefficient_ratios)
 from .matrix_disk_verify import _disk_valid
 from .matrix_tail_verify import _norm_valid
 
@@ -126,54 +127,83 @@ def _binomial_weights_fraction(center,q,degree):
 
 
 def _integer_binomial_weights(center,q,degree):
-    """Independent modular powers, followed by a guarded integer transform.
+    """Independent modular and center powers over one guarded integer scale.
 
-    The modular recurrence and center powers retain their original Q checks.
-    Only the quadratic binomial transform changes representation; it does not
-    use the producer's scaled (c+w) recurrence.
+    For c=C/S and q_j=Q_j/S, V_k/S**k represents w**k modulo q, while
+    P_k/S**k represents c**k. Thus every term in binomial row k already has
+    denominator S**k. This retains the modular/binomial derivation and does
+    not use the producer's scaled (c+w) recurrence. Every original checked
+    product, subtraction, scaled term and prefix is guarded before raw work.
     """
     n=len(q)-1
-    v=(ONE,)+(ZERO,)*(n-1);wp=[v];cp=[ONE]
-    for _ in range(degree):
-        lead=v[-1]
-        v=tuple((v[j-1] if j else ZERO)-_times(lead,q[j]) for j in range(n))
-        wp.append(v);cp.append(_times(cp[-1],center))
-    centers=_integer_vector(cp)
-    columns=_integer_columns(wp)
-    if centers is None or columns is None:return None
-    center_den,center_values,center_bits=centers
-    limit=_exact.MAX_BITS
-    # The old transform bounds each scaled center term, each complex product
-    # and each partial sum as a Q. A component of any such partial sum has at
-    # most 2*(degree+1) products; comb(k,l) is at most comb(degree,degree//2).
-    # The bound also covers the individual terms/products, including terms
-    # later multiplied by zero. Normalization only reduces these sizes.
-    growth=(2*(degree+1)-1).bit_length()
-    choose_bits=comb(degree,degree//2).bit_length()
-    if center_bits+max(w[2] for w in columns)+choose_bits+growth>limit:return None
-    if center_den.bit_length()+max(w[0].bit_length() for w in columns)>limit:
-        return None
-    scaled_columns=tuple((center_den*den,values) for den,values,_ in columns)
+    if n<1:return None
+    compiled=_integer_vector((center,)+tuple(q[:-1]))
+    if compiled is None:return None
+    denominator,values,_=compiled
+    cr,ci=values[0];q_values=values[1:]
+    center_bits=max(abs(cr).bit_length(),abs(ci).bit_length())
+    q_bits=max(abs(part).bit_length() for value in q_values for part in value)
+    denominator_bits=denominator.bit_length()
+    v=((1,0),)+((0,0),)*(n-1);p=(1,0)
+    wp=[v];cp=[p];w_bits=[1];p_bits=[1];powers=[1]
+    for stage in range(1,degree+1):
+        # Old complex products have two scalar products per component;
+        # each modular update then subtracts from a shifted coefficient.
+        # The old center recurrence has one checked complex multiplication.
+        product_bits=w_bits[-1]+q_bits+1
+        next_bits=max(w_bits[-1]+denominator_bits,product_bits)+1
+        next_center_bits=p_bits[-1]+center_bits+1
+        limit=_exact.MAX_BITS
+        if (max(next_bits,next_center_bits)>limit or
+                stage*denominator_bits>limit):return None
+        powers.append(powers[-1]*denominator)
+        lr,li=v[-1];out=[];largest=0
+        for j,(qr,qi) in enumerate(q_values):
+            sr,si=v[j-1] if j else (0,0)
+            real=denominator*sr-(lr*qr-li*qi)
+            imag=denominator*si-(lr*qi+li*qr)
+            largest=max(largest,abs(real).bit_length(),abs(imag).bit_length())
+            out.append((real,imag))
+        v=tuple(out);wp.append(v);w_bits.append(largest)
+        pr,pi=p
+        p=(pr*cr-pi*ci,pr*ci+pi*cr)
+        cp.append(p);p_bits.append(max(abs(p[0]).bit_length(),abs(p[1]).bit_length()))
     result=[]
     for k in range(degree+1):
+        choices=tuple(comb(k,l) for l in range(k+1))
+        # Each old prefix has at most 2*(k+1) scalar products over S**k.
+        # Even if V_l is zero, this bound covers cp[k-l].scale(choose),
+        # which the old path checks before skipping a zero product.
+        product_bits=max(p_bits[k-l]+choose.bit_length()+w_bits[l]
+                         for l,choose in enumerate(choices))
+        growth=(2*(k+1)-1).bit_length()
+        limit=_exact.MAX_BITS
+        if product_bits+growth>limit or powers[k].bit_length()>limit:return None
         terms=[]
-        for l in range(k+1):
-            real,imag=center_values[k-l];choose=comb(k,l)
+        for l,choose in enumerate(choices):
+            real,imag=cp[k-l]
             terms.append((real*choose,imag*choose))
         row=[]
-        for denominator,values in scaled_columns:
+        for j in range(n):
             real=imag=0
-            for (tr,ti),(wr,wi) in zip(terms,values):
+            for l,(tr,ti) in enumerate(terms):
+                wr,wi=wp[l][j]
                 real+=tr*wr-ti*wi
                 imag+=tr*wi+ti*wr
-            row.append(Q(F(real,denominator),F(imag,denominator)))
+            row.append(Q(F(real,powers[k]),F(imag,powers[k])))
         result.append(tuple(row))
     return tuple(result)
 
 
 def _binomial_weights(center,q,degree):
-    # These paths have no costly dense binomial transform to amortize scaling.
-    if degree==0 or center==ZERO:return _binomial_weights_fraction(center,q,degree)
+    if degree==0:
+        n=len(q)-1
+        # The old first term ONE.scale(1) requires one bit even when all
+        # coefficients vanish. Retain that checked Q before the exact basis.
+        one=Q(F(1))
+        return ((one,)+(ZERO,)*(n-1),) if n>0 else ((),)
+    # Zero center has no costly dense binomial transform to amortize scaling.
+    if center==ZERO:return _binomial_weights_fraction(center,q,degree)
     try:
         result=_integer_binomial_weights(center,q,degree)
     except (ArithmeticError,MemoryError):
@@ -251,6 +281,10 @@ def _integer_reduce(coefficients,columns):
             vector=_integer_vector(tuple(b[i][j] for b in coefficients))
             if vector is None:return None
             inputs.append(vector)
+    return _integer_reduce_vectors(inputs,m,count,columns,limit)
+
+
+def _integer_reduce_vectors(inputs,m,count,columns,limit):
     # In the common denominator every old checked complex prefix is a sum
     # of at most 2*count integer products. Normalizing can only reduce its
     # numerator and denominator. These conservative bounds therefore prove
@@ -277,7 +311,64 @@ def _integer_reduce(coefficients,columns):
     return tuple(out)
 
 
+def _integer_ratio_vector(parts,indices):
+    """Consumer-owned common scale, independent of producer input scaling."""
+    real_num,real_den,imag_num,imag_den=parts
+    limit=_exact.MAX_BITS
+    denominator=1
+    for index in indices:
+        for other in (real_den[index],imag_den[index]):
+            quotient=denominator//gcd(denominator,other)
+            if quotient.bit_length()+other.bit_length()>limit+1:return None
+            denominator=quotient*other
+            if denominator.bit_length()>limit:return None
+    entries=[];largest=0
+    for index in indices:
+        pair=[]
+        for numerator,other in ((real_num[index],real_den[index]),
+                                (imag_num[index],imag_den[index])):
+            multiplier=denominator//other
+            if abs(numerator).bit_length()+multiplier.bit_length()>limit+1:return None
+            integer=numerator*multiplier
+            bits=abs(integer).bit_length()
+            if bits>limit:return None
+            largest=max(largest,bits);pair.append(integer)
+        entries.append(tuple(pair))
+    return denominator,tuple(entries),largest
+
+
+def _integer_reduce_ratios(coefficients,columns):
+    if columns is None:return None
+    m=coefficients._dimension;count=coefficients._count;limit=_exact.MAX_BITS
+    area=m*m;inputs=[]
+    for entry in range(area):
+        vector=_integer_ratio_vector(coefficients._parts,range(entry,count*area,area))
+        if vector is None:return None
+        inputs.append(vector)
+    return _integer_reduce_vectors(inputs,m,count,columns,limit)
+
+
+def _reduce_ratios(coefficients,center,q,prepared,integer_columns):
+    weights=_binomial_weights(center,q,len(coefficients)-1) if prepared is None else prepared
+    if len(coefficients)==1:
+        return _reduce(_materialize_coefficient_ratios(coefficients),center,q,weights,integer_columns)
+    real_num,_,imag_num,_=coefficients._parts
+    # Preserve independently checked weights before the zero shortcut.
+    if not any(real_num) and not any(imag_num):
+        zero=Q();m=coefficients._dimension
+        return (tuple((zero,)*m for _ in range(m)),)
+    columns=_integer_columns(weights) if integer_columns is _UNPREPARED else integer_columns
+    try:
+        reduced=_integer_reduce_ratios(coefficients,columns)
+    except (ArithmeticError,MemoryError):
+        reduced=None
+    if reduced is not None:return reduced
+    return _fraction_reduce(_materialize_coefficient_ratios(coefficients),weights)
+
+
 def _reduce(coefficients,center,q,prepared=None,integer_columns=_UNPREPARED):
+    if type(coefficients) is _CoefficientRatios:
+        return _reduce_ratios(coefficients,center,q,prepared,integer_columns)
     weights=_binomial_weights(center,q,len(coefficients)-1) if prepared is None else prepared
     # The independently derived degree-zero weights are (1,0,...,0), so
     # the remainder is exactly B0. Retain the original bounded Q/prefix
@@ -346,7 +437,7 @@ def _check_norms(report,reduced,radius):
 
 def verify_quotient_matrix_certificate(report,expected_matrix,expected_coefficients):
     try:
-        a,binding=matrix_input(expected_matrix);b,bb=coefficient_input(expected_coefficients)
+        a,binding=matrix_input(expected_matrix);b,bb=_quotient_coefficient_input(expected_coefficients)
         if not _header_valid(report,binding,bb):return False
         center,radius,q=_base_witness(report,a)
         return _check_norms(report,_reduce(b,center,q),radius)
@@ -407,7 +498,7 @@ class _PreparedQuotientVerifier:
 
     def verify(self,report,expected_coefficients):
         try:
-            b,bb=coefficient_input(expected_coefficients)
+            b,bb=_quotient_coefficient_input(expected_coefficients)
             if len(b)!=self._degree+1:return False
             binding=[[list(cell) for cell in row] for row in self._binding]
             if not _header_valid(report,binding,bb):return False

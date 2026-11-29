@@ -962,3 +962,111 @@ Both original18 runs pass the exactness/provenance gate and improve every paired
 Keep pending due to one large isolated tail: distinct-m1-d1/prepared32 p95+2.639% then+33.943%, medians+0.785/+1.154%. CPU p95+2.644/+33.947%. Confirmation candidate/base CPU milliseconds at trials16,24,18 are7.027/4.256,6.270/4.025,6.206/4.542; first-run excesses occur at other positions. Both runs have47229 baseline and41688 candidate profiled calls for this workload. Call-count reduction and positive medians do not establish the cause of the tail. The raw-input route is active on degree1, so it is not an unchanged parser path. Supplement confirmation constant/prepared128 p95+2.781% is also retained.
 
 The protocol declares exactly one full36 null and one full36 reversal before execution, retaining all original and supplementary observations. No production R25 source is on main until this finite all-case decision is closed.
+
+
+### R25 finite diagnostic closed: composite adopted
+
+Independent audit confirms both complete36-case diagnostic reports, exact source/proof/status/byte equality, original cadence, wrapper dependency, command transformation and durable actual exit0. Every reversed source-normalized paired median is positive0.130–43.239%, and no reversed source p95 exceeds5% (maximum+0.792%). The original distinct-m1-d1/prepared32 concern reverses to p95−3.366%, median+1.750%; null p95+0.268%. The prior+33.943% observation is retained without assigning a GC/scheduling cause or inferring population-tail safety.
+
+**Adopt the exact frozen R25 composite** after the declared finite gate and final438-test/source-map audit. Both original18 runs improve every median/p95, both full supplements have positive medians, and no adverse tail follows the source in the finite reversal. The13-path change set contains five production files, seven new tests and one strengthened existing test; there are no removals. Earlier R20/R20b/R21 remain rejected. Their algorithms are qualified here only as part of this new composite, not as standalone effects. The corrected19-method raw-input test remains SHA256 `8fdee6f851d1908b120fbefe23359a367c8e4224286ff92914fe78f0625cd594`; no assertion was relaxed.
+
+Measured incremental reductions versus R19: original dense matrices26.43–43.54%, scalar20.26–22.84%, zero26.31–47.61%, original constants5.46–9.24%. Supplement coefficient dimensions2..4 improve17.76–42.94% in confirmation; scalar degree1 controls improve only1.15–2.39%. These are full roundtrip/composite measurements with fresh prepared setup and independent wire consumers, not multiplied stage percentages. R25 becomes the new baseline for future candidates. No release/public-comparator qualification is asserted.
+
+| Original workload | Initial median reduction | Confirmation median | Initial p95 change | Confirmation p95 |
+|---|---:|---:|---:|---:|
+| matrix/scalar/one-shot/8 | +22.84% | +21.05% | -23.72% | -7.76% |
+| matrix/scalar/prepared/32 | +20.69% | +20.26% | -20.43% | -17.83% |
+| matrix/scalar/prepared/128 | +20.77% | +21.40% | -20.59% | -17.89% |
+| matrix/dense2/one-shot/8 | +33.25% | +31.78% | -33.20% | -32.14% |
+| matrix/dense2/prepared/32 | +41.87% | +41.30% | -36.77% | -40.85% |
+| matrix/dense2/prepared/128 | +42.35% | +41.61% | -43.76% | -40.08% |
+| matrix/dense3/one-shot/8 | +26.72% | +26.43% | -24.76% | -26.33% |
+| matrix/dense3/prepared/32 | +40.96% | +41.42% | -41.19% | -45.63% |
+| matrix/dense3/prepared/128 | +42.34% | +42.49% | -41.27% | -43.41% |
+| matrix/dense4/one-shot/8 | +30.82% | +30.70% | -36.28% | -32.06% |
+| matrix/dense4/prepared/32 | +41.89% | +41.44% | -34.97% | -33.02% |
+| matrix/dense4/prepared/128 | +43.54% | +42.14% | -43.09% | -39.58% |
+| matrix/constant/one-shot/8 | +6.39% | +5.46% | -11.49% | -3.04% |
+| matrix/constant/prepared/32 | +9.24% | +8.74% | -15.42% | -10.33% |
+| matrix/constant/prepared/128 | +7.15% | +7.93% | -12.33% | -5.46% |
+| matrix/zero/one-shot/8 | +26.31% | +27.13% | -29.32% | -28.56% |
+| matrix/zero/prepared/32 | +45.16% | +45.29% | -42.62% | -39.89% |
+| matrix/zero/prepared/128 | +47.61% | +47.52% | -45.52% | -48.43% |
+
+| Supplement workload | Initial median reduction | Confirmation median | Initial p95 change | Confirmation p95 |
+|---|---:|---:|---:|---:|
+| matrix/distinct-m1-d0/one-shot/8 | +4.15% | +1.74% | +1.14% | -2.23% |
+| matrix/distinct-m1-d0/prepared/32 | +8.82% | +10.62% | -6.82% | -9.63% |
+| matrix/distinct-m1-d0/prepared/128 | +9.29% | +11.22% | -11.09% | +2.78% |
+| matrix/distinct-m1-d1/one-shot/8 | +1.94% | +2.39% | -3.68% | -13.67% |
+| matrix/distinct-m1-d1/prepared/32 | +0.79% | +1.15% | +2.64% | +33.94% |
+| matrix/distinct-m1-d1/prepared/128 | +2.07% | +1.94% | -0.37% | -1.76% |
+| matrix/distinct-m2-d8/one-shot/8 | +33.67% | +32.06% | -32.78% | -31.12% |
+| matrix/distinct-m2-d8/prepared/32 | +42.84% | +41.94% | -40.33% | -44.06% |
+| matrix/distinct-m2-d8/prepared/128 | +41.85% | +41.79% | -42.72% | -37.67% |
+| matrix/distinct-m2-d16/one-shot/8 | +34.29% | +33.29% | -33.85% | -28.00% |
+| matrix/distinct-m2-d16/prepared/32 | +41.49% | +41.88% | -47.07% | -41.18% |
+| matrix/distinct-m2-d16/prepared/128 | +42.32% | +42.94% | -36.17% | -44.20% |
+| matrix/distinct-m3-d4/one-shot/8 | +19.33% | +17.76% | -14.82% | -41.41% |
+| matrix/distinct-m3-d4/prepared/32 | +19.97% | +19.23% | -13.18% | -20.24% |
+| matrix/distinct-m3-d4/prepared/128 | +20.55% | +19.24% | -15.73% | -22.36% |
+| matrix/distinct-m3-d8/one-shot/8 | +22.95% | +23.24% | -23.45% | -11.51% |
+| matrix/distinct-m3-d8/prepared/32 | +25.56% | +26.05% | -22.68% | -32.67% |
+| matrix/distinct-m3-d8/prepared/128 | +26.45% | +26.54% | -26.20% | -29.10% |
+| matrix/distinct-m4-d4/one-shot/8 | +20.20% | +18.99% | -17.25% | -17.83% |
+| matrix/distinct-m4-d4/prepared/32 | +22.77% | +21.09% | -22.99% | -23.94% |
+| matrix/distinct-m4-d4/prepared/128 | +22.73% | +21.65% | -22.90% | -23.28% |
+| matrix/distinct-m4-d8/one-shot/8 | +26.40% | +26.19% | -41.38% | -31.10% |
+| matrix/distinct-m4-d8/prepared/32 | +28.38% | +27.44% | -36.81% | -32.82% |
+| matrix/distinct-m4-d8/prepared/128 | +30.03% | +29.70% | -28.37% | -29.32% |
+| matrix/repeat-first-m2-d16/one-shot/8 | +34.07% | +34.07% | -28.90% | -31.96% |
+| matrix/repeat-first-m2-d16/prepared/32 | +39.75% | +41.18% | -34.26% | -38.73% |
+| matrix/repeat-first-m2-d16/prepared/128 | +41.46% | +41.95% | -38.87% | -40.56% |
+| matrix/repeat-tail-m2-d16/one-shot/8 | +31.33% | +29.91% | -33.98% | -17.35% |
+| matrix/repeat-tail-m2-d16/prepared/32 | +38.75% | +40.68% | -39.29% | -49.11% |
+| matrix/repeat-tail-m2-d16/prepared/128 | +41.32% | +41.10% | -41.09% | -14.70% |
+| matrix/repeat-first-m4-d8/one-shot/8 | +27.25% | +25.69% | -38.75% | -43.49% |
+| matrix/repeat-first-m4-d8/prepared/32 | +27.57% | +28.46% | -30.18% | -33.55% |
+| matrix/repeat-first-m4-d8/prepared/128 | +28.96% | +30.02% | -26.62% | -28.46% |
+| matrix/repeat-tail-m4-d8/one-shot/8 | +27.80% | +28.28% | -35.46% | -44.02% |
+| matrix/repeat-tail-m4-d8/prepared/32 | +31.66% | +30.63% | -40.01% | -42.73% |
+| matrix/repeat-tail-m4-d8/prepared/128 | +29.98% | +31.33% | -28.62% | -31.94% |
+
+| Supplement diagnostic | Reversed source median reduction | Reversed source p95 change | Null p95 change |
+|---|---:|---:|---:|
+| matrix/distinct-m1-d0/one-shot/8 | +5.42% | -3.24% | -1.07% |
+| matrix/distinct-m1-d0/prepared/32 | +8.48% | -7.48% | -1.57% |
+| matrix/distinct-m1-d0/prepared/128 | +9.12% | -5.76% | -0.81% |
+| matrix/distinct-m1-d1/one-shot/8 | +0.13% | +0.79% | +1.47% |
+| matrix/distinct-m1-d1/prepared/32 | +1.75% | -3.37% | +0.27% |
+| matrix/distinct-m1-d1/prepared/128 | +0.78% | -7.19% | +0.18% |
+| matrix/distinct-m2-d8/one-shot/8 | +31.49% | -31.07% | -3.55% |
+| matrix/distinct-m2-d8/prepared/32 | +42.59% | -43.38% | -1.04% |
+| matrix/distinct-m2-d8/prepared/128 | +43.24% | -45.75% | +2.34% |
+| matrix/distinct-m2-d16/one-shot/8 | +34.70% | -31.66% | +5.79% |
+| matrix/distinct-m2-d16/prepared/32 | +41.14% | -37.65% | +3.75% |
+| matrix/distinct-m2-d16/prepared/128 | +41.45% | -37.12% | +1.56% |
+| matrix/distinct-m3-d4/one-shot/8 | +17.47% | -14.49% | -1.65% |
+| matrix/distinct-m3-d4/prepared/32 | +20.94% | -24.91% | -0.26% |
+| matrix/distinct-m3-d4/prepared/128 | +20.12% | -19.92% | -0.26% |
+| matrix/distinct-m3-d8/one-shot/8 | +21.83% | -20.22% | +0.66% |
+| matrix/distinct-m3-d8/prepared/32 | +25.53% | -23.08% | -2.69% |
+| matrix/distinct-m3-d8/prepared/128 | +25.44% | -20.20% | -0.69% |
+| matrix/distinct-m4-d4/one-shot/8 | +20.34% | -18.25% | -9.44% |
+| matrix/distinct-m4-d4/prepared/32 | +22.29% | -19.47% | +1.16% |
+| matrix/distinct-m4-d4/prepared/128 | +20.22% | -16.71% | -0.64% |
+| matrix/distinct-m4-d8/one-shot/8 | +27.85% | -51.45% | +2.07% |
+| matrix/distinct-m4-d8/prepared/32 | +28.30% | -35.66% | +1.16% |
+| matrix/distinct-m4-d8/prepared/128 | +28.75% | -20.98% | +0.41% |
+| matrix/repeat-first-m2-d16/one-shot/8 | +34.20% | -35.33% | -0.37% |
+| matrix/repeat-first-m2-d16/prepared/32 | +40.82% | -39.29% | +1.58% |
+| matrix/repeat-first-m2-d16/prepared/128 | +41.59% | -41.72% | -1.76% |
+| matrix/repeat-tail-m2-d16/one-shot/8 | +31.68% | -33.54% | +8.77% |
+| matrix/repeat-tail-m2-d16/prepared/32 | +40.85% | -40.77% | -3.97% |
+| matrix/repeat-tail-m2-d16/prepared/128 | +41.24% | -41.20% | +3.22% |
+| matrix/repeat-first-m4-d8/one-shot/8 | +25.75% | -35.10% | +4.20% |
+| matrix/repeat-first-m4-d8/prepared/32 | +27.59% | -28.19% | -0.97% |
+| matrix/repeat-first-m4-d8/prepared/128 | +29.33% | -30.91% | -2.86% |
+| matrix/repeat-tail-m4-d8/one-shot/8 | +28.64% | -42.16% | +1.56% |
+| matrix/repeat-tail-m4-d8/prepared/32 | +29.68% | -37.01% | -2.83% |
+| matrix/repeat-tail-m4-d8/prepared/128 | +31.06% | -31.99% | -2.91% |

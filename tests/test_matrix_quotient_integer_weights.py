@@ -71,16 +71,35 @@ class IntegerBinomialWeightTests(unittest.TestCase):
             with self.assertRaises(exact.MatrixBudgetError):
                 consumer._binomial_weights(center,q,degree)
 
-    def test_conservative_common_scale_miss_falls_back_to_valid_transform(self):
+    def test_common_scale_admission_and_fallback_preserve_original_transform(self):
         center=Q(F(1,17));q=(center,ONE)
+        expected=((ONE,),(ZERO,))  # (c+w)^1 modulo w+c is exactly zero.
         with patch.object(exact,'MAX_BITS',8):
+            # Every old Fraction prefix has denominator at most17 (five
+            # bits). R04 declined after compiling separate17*17 scales;
+            # R16's shared row denominator17 safely admits the same result.
+            self.assertEqual(consumer._binomial_weights_fraction(center,q,1),expected)
+            self.assertEqual(consumer._integer_binomial_weights(center,q,1),expected)
+            with patch.object(consumer,'_binomial_weights_fraction',
+                              side_effect=AssertionError('safe shared scale declined')):
+                self.assertEqual(consumer._binomial_weights(center,q,1),expected)
+        with patch.object(exact,'MAX_BITS',5):
             self.assertIsNone(consumer._integer_binomial_weights(center,q,1))
-            self.assertEqual(consumer._binomial_weights_fraction(center,q,1),((ONE,),(ZERO,)))
-            self.assertEqual(consumer._binomial_weights(center,q,1),((ONE,),(ZERO,)))
+            self.assertEqual(consumer._binomial_weights_fraction(center,q,1),expected)
+            with patch.object(consumer,'_binomial_weights_fraction',
+                              wraps=consumer._binomial_weights_fraction) as fallback:
+                self.assertEqual(consumer._binomial_weights(center,q,1),expected)
+                self.assertEqual(fallback.call_count,1)
+        with patch.object(exact,'MAX_BITS',4):
+            with self.assertRaises(exact.MatrixBudgetError):
+                consumer._binomial_weights_fraction(center,q,1)
+            with self.assertRaises(exact.MatrixBudgetError):
+                consumer._binomial_weights(center,q,1)
         denominator=(1<<(exact.MAX_BITS-1))-1
         center=Q(F(1,denominator));q=(center,ONE)
         self.assertIsNone(consumer._integer_binomial_weights(center,q,1))
-        self.assertEqual(consumer._binomial_weights(center,q,1),((ONE,),(ZERO,)))
+        self.assertEqual(consumer._binomial_weights_fraction(center,q,1),expected)
+        self.assertEqual(consumer._binomial_weights(center,q,1),expected)
 
     def test_optimization_allocation_failure_preserves_fraction_path(self):
         center=Q(F(1,3),F(1,5));q=(ONE,Q(F(2,7)),ONE)

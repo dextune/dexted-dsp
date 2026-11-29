@@ -12,13 +12,19 @@ from math import lcm
 from . import matrix_disk as _disk_arithmetic
 from . import _matrix_exact as _exact
 from ._matrix_exact import (Q, ZERO, ONE, THEOREM, MAX_DEGREE, MatrixBudgetError, bounded,
-                           matrix_input, coefficient_input, pack, pack_q, sqrt_upper)
+                           matrix_input, coefficient_input, pack, pack_q, sqrt_upper,
+                           _CoefficientRatios, _quotient_coefficient_input,
+                           _materialize_coefficient_ratios)
 from .matrix_disk import _disk, _int, _mul
 from .matrix_tail import _norm_upper
 
 _SCHEMA = 'dexted-dsp/experimental/matrix-polynomial-quotient/v1'
 _Z = (0, 0)
 _I = (1, 0)
+_CONSTANT_FRACTION = F
+_CONSTANT_Q = Q
+_CONSTANT_CONSTRUCTORS = (F.__new__,F.__init__,Q.__new__,Q.__init__,Q.__post_init__)
+_CONSTANT_BOUNDED = _exact.bounded
 
 
 def _add(a,b):
@@ -114,14 +120,64 @@ def _quotient_columns(weights):
                  for column in zip(*weights))
 
 
+def _constant_identity_supported(coefficients,powers,weights,columns,n,m):
+    """Admit only owned native values and the checked constant basis plan."""
+    if (n<1 or columns is not None or type(coefficients) is not tuple or
+            type(powers) is not tuple or len(powers)<n+1 or
+            type(weights) is not tuple or len(weights)!=1):return False
+    if (F is not _CONSTANT_FRACTION or Q is not _CONSTANT_Q or
+            _exact.bounded is not _CONSTANT_BOUNDED or
+            F.__new__ is not _CONSTANT_CONSTRUCTORS[0] or
+            F.__init__ is not _CONSTANT_CONSTRUCTORS[1] or
+            Q.__new__ is not _CONSTANT_CONSTRUCTORS[2] or
+            Q.__init__ is not _CONSTANT_CONSTRUCTORS[3] or
+            Q.__post_init__ is not _CONSTANT_CONSTRUCTORS[4]):return False
+    if any(type(value) is not int for value in powers) or powers[0]!=1:return False
+    basis=weights[0]
+    if type(basis) is not tuple or len(basis)!=n:return False
+    for index,pair in enumerate(basis):
+        if (type(pair) is not tuple or len(pair)!=2 or
+                type(pair[0]) is not int or type(pair[1]) is not int or
+                pair!=(_I if index==0 else _Z)):return False
+    matrix=coefficients[0]
+    if type(matrix) is not tuple or len(matrix)!=m:return False
+    for row in matrix:
+        if type(row) is not tuple or len(row)!=m:return False
+        for value in row:
+            if (type(value) is not Q or type(value.real) is not F or
+                    type(value.imag) is not F):return False
+    return True
+
+
 def _quotient_coefficients(coefficients,center,scale,c,q,prepared=None):
     """Compute integer quotient weights, then scale once per output entry.
 
     H=scale*(A-center*I), C=scale*center. The kth weight vector is
     (H+C)^k modulo the monic characteristic polynomial of H.
     """
+    if type(coefficients) is _CoefficientRatios:
+        try:
+            return _quotient_coefficients_ratios(coefficients,scale,c,q,prepared)
+        except MemoryError:
+            coefficients=_materialize_coefficient_ratios(coefficients)
     n=len(q)-1;d=len(coefficients)-1;m=len(coefficients[0])
     powers,weights,columns=(_quotient_weights(scale,c,q,d) if prepared is None else prepared)
+    if d==0:
+        try:identity=_constant_identity_supported(coefficients,powers,weights,columns,n,m)
+        except MemoryError:identity=False
+        if identity:
+            # Keep setup above: unused scale powers can still exhaust the old
+            # budget. Each accepted positive denominator proves cap>=1, and the
+            # checked integral components prove all omitted products by0/1 and
+            # sums with0 safe. Nonzero output Q checks retain their dynamic order;
+            # old zero outputs never constructed Q and must still skip them.
+            for row in coefficients[0]:
+                for value in row:
+                    den=_int(lcm(1,value.real.denominator,value.imag.denominator))
+                    entry=_integral(value,den)
+                    if entry!=_Z:
+                        _exact.bounded(value.real);_exact.bounded(value.imag)
+            return (coefficients[0],)
     growth=(2*(d+1)-1).bit_length()
     out=[[[ZERO for _ in range(m)] for _ in range(m)] for _ in range(n)]
     for i in range(m):
@@ -150,6 +206,48 @@ def _quotient_coefficients(coefficients,center,scale,c,q,prepared=None):
                     for k,entry in enumerate(inputs):
                         v=_add(v,_product(entry,weights[k][r]))
                 # H=scale*w, so the coefficient of w^r gains scale^r.
+                if v!=_Z:
+                    re,im=_scale(v,powers[r])
+                    out[r][i][j]=Q(F(re,final_den),F(im,final_den))
+    while len(out)>1 and all(x==ZERO for row in out[-1] for x in row):out.pop()
+    return tuple(tuple(tuple(row) for row in b) for b in out)
+
+
+def _quotient_coefficients_ratios(coefficients,scale,c,q,prepared):
+    """Producer-owned scaling of already validated binary64 input ratios.
+
+    Keep every original denominator _int and scalar _mul check. This input
+    representation does not supply or certify the consumer's independent
+    weights, scales, or prefix bounds.
+    """
+    n=len(q)-1;d=coefficients._count-1;m=coefficients._dimension
+    real_num,real_den,imag_num,imag_den=coefficients._parts
+    powers,weights,columns=(_quotient_weights(scale,c,q,d) if prepared is None else prepared)
+    growth=(2*(d+1)-1).bit_length()
+    out=[[[ZERO for _ in range(m)] for _ in range(m)] for _ in range(n)]
+    for i in range(m):
+        for j in range(m):
+            indices=range(i*m+j,coefficients._count*m*m,m*m)
+            den=1
+            for index in indices:den=_int(lcm(den,real_den[index],imag_den[index]))
+            inputs=[_scale((_mul(real_num[index],den//real_den[index]),
+                            _mul(imag_num[index],den//imag_den[index])),powers[d-k])
+                    for k,index in enumerate(indices)]
+            final_den=_mul(den,powers[d])
+            if columns is not None:
+                input_bits=max(abs(x).bit_length() for entry in inputs for x in entry)
+                room=_disk_arithmetic.MAX_BITS-input_bits-growth
+            for r in range(n):
+                if columns is not None and columns[r][1]<=room:
+                    re=im=0
+                    for (ar,ai),(br,bi) in zip(inputs,columns[r][0]):
+                        re+=ar*br-ai*bi
+                        im+=ar*bi+ai*br
+                    v=(re,im)
+                else:
+                    v=_Z
+                    for k,entry in enumerate(inputs):
+                        v=_add(v,_product(entry,weights[k][r]))
                 if v!=_Z:
                     re,im=_scale(v,powers[r])
                     out[r][i][j]=Q(F(re,final_den),F(im,final_den))
@@ -214,7 +312,7 @@ def bound_quotient_matrix_polynomial(matrix,coefficients,*,theorem=THEOREM):
     """
     if theorem!=THEOREM:
         raise ValueError('theorem is not approved by the experimental theorem policy')
-    a,binding=matrix_input(matrix);b,bb=coefficient_input(coefficients)
+    a,binding=matrix_input(matrix);b,bb=_quotient_coefficient_input(coefficients)
     report=_report(binding,bb)
     try:
         center,radius=_disk(a)
@@ -238,7 +336,7 @@ class _PreparedQuotient:
     _witness: tuple | None = None
 
     def bound(self,coefficients):
-        b,bb=coefficient_input(coefficients)
+        b,bb=_quotient_coefficient_input(coefficients)
         if len(b)!=self._degree+1:
             raise ValueError('polynomial degree does not match prepared context')
         binding=[[list(cell) for cell in row] for row in self._binding]
