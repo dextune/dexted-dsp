@@ -1834,6 +1834,70 @@
         "candidate": 10064
       },
       "runtime_seconds": 12.842909656999836
+    },
+    {
+      "archive_bytes": 123205,
+      "archive_path": "validation/performance/recursive-v1/r24-unit-endpoint-horner.json.gz",
+      "archive_sha256": "0cff6ce96762cb5c5395f222c65348bb0f8de8cf9700b41ef3509b237d26c233",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "First full37 producer endpoint comparison complete; require planned confirmation and all-case gate.",
+          "recorded_at": "2026-11-29T18:51:51.989330+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Reject standalone R24: no workload repeats median paired reduction>=5%; tangent confirmation1.778/.440/-.322%, and attenuation02 p95+5.850/+7.914% repeats. No further identical diagnostic needed.",
+          "recorded_at": "2026-11-29T18:55:19.202117+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r24-unit-endpoint-horner.manifest.json",
+      "manifest_sha256": "935b2d9b13f6f86c44384f6cf82cc0d2f26c16d7d6f7404e0bbba5949bffc6e6",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3176874,
+      "raw_path": "validation/performance/recursive-v1/r24-unit-endpoint-horner.json",
+      "raw_sha256": "6f9d7b27cffa53af7d64795551131ae1d34968af1a02301b0a3e7484fadb2823",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 14.550260839001567
+    },
+    {
+      "archive_bytes": 123363,
+      "archive_path": "validation/performance/recursive-v1/r24-confirm.json.gz",
+      "archive_sha256": "8f98a058fad874eb85b98ce8bbfa5df13ee2a80c52ac3f975205473d0e9a1751",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "Second full37 comparison complete; exactness passes, paired target gain and tail review pending.",
+          "recorded_at": "2026-11-29T18:52:46.674210+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Reject standalone R24: no workload repeats median paired reduction>=5%; tangent confirmation1.778/.440/-.322%, and attenuation02 p95+5.850/+7.914% repeats. No further identical diagnostic needed.",
+          "recorded_at": "2026-11-29T18:55:19.323527+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r24-confirm.manifest.json",
+      "manifest_sha256": "de0aefc9d98d57f5ec21aeb95406338bd5e65164dc91742a5c94138167e5356c",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3177086,
+      "raw_path": "validation/performance/recursive-v1/r24-confirm.json",
+      "raw_sha256": "32d841837f7112759201f526800d49687d362ac8dc12b45c6413e52d535ca18c",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 15.001629525999306
     }
   ]
 }

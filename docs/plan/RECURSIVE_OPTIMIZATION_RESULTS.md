@@ -897,3 +897,59 @@ The adopted R19 and later experimental tangent profiles retain a producer `_exac
 Independent audit approves source SHA256 `4d933de7776d70cb0d52e8e103fc573e429abe01856eb5f5b70ec346ac1271bc` and nine-method test SHA256 `468a29775fdf48386a8c8a925e2977b6ed02629abd9846d791a832fd4cfaf737`. Every other R19 definition/import/docstring is unchanged. The exact two-path map and full patch are retained. Integrated suite374 run,353 pass,21 optional skips; actual child exit0 in a verified durable receipt. Tests cover original error order and partial counters, zero/cancellation peaks, actual cap boundaries, missing budget slots, callbacks/subclasses, allocation faults, complete Sturm state and all37 public proof/resource bytes.
 
 Before timing, declare exactly two complete original37 comparisons, `r24-unit-endpoint-horner` and `r24-confirm`, against actual adopted R19, with the frozen driver/corpus/CPU/limits/30pairs and durable receipts. R22/R23 helpers are absent from both lanes. Apply the unchanged all-case gain/nonregression gate; this scope estimate is not a promised speedup.
+
+
+### R24 complete comparison: insufficient material gain, rejected
+
+Both37-case reports pass equality/source checks, original cadence and durable observed child exit0, independently audited. No workload achieves at least5% median paired reduction in both runs. Target tangent equality/above/below reductions are2.243/6.432/3.919% initially but1.778/0.440/−0.322% in confirmation. The coarse profile scope did not translate into a repeatable material end-to-end improvement. The guard/state work remains real work and scope alone is not a speedup estimate.
+
+Reject standalone R24 for insufficient gain, also retaining repeated attenuation02 p95+5.850/+7.914% and all isolated adverse tails. No further identical diagnostic is needed to establish that the required gain gate fails. The exact source/tests remain archived as an experiment; R19 is unchanged.
+
+| Case | Initial median reduction | Confirmation median | Initial p95 change | Confirmation p95 |
+|---|---:|---:|---:|---:|
+| hybrid/designed/butter-lowpass-2-0.02 | +0.14% | -0.45% | +17.91% | -4.44% |
+| hybrid/designed/butter-lowpass-2-0.12 | +1.66% | -1.23% | +3.04% | +15.02% |
+| hybrid/designed/butter-lowpass-2-0.3 | -1.51% | -1.83% | +23.12% | +3.59% |
+| hybrid/designed/butter-lowpass-4-0.02 | +2.30% | -1.12% | -1.53% | +1.53% |
+| hybrid/designed/butter-lowpass-4-0.12 | +1.89% | +1.18% | -9.37% | -38.58% |
+| hybrid/designed/butter-lowpass-4-0.3 | +0.92% | +1.51% | -0.63% | -0.30% |
+| hybrid/designed/butter-lowpass-8-0.02 | -0.79% | -1.21% | +1.52% | +6.17% |
+| hybrid/designed/butter-lowpass-8-0.12 | -1.51% | +0.08% | +1.98% | -1.66% |
+| hybrid/designed/butter-lowpass-8-0.3 | +2.10% | -0.09% | -2.69% | +5.62% |
+| hybrid/designed/butter-lowpass-12-0.02 | +0.21% | +0.07% | +1.27% | +3.13% |
+| hybrid/designed/butter-lowpass-12-0.12 | -0.10% | -0.72% | +8.04% | -0.39% |
+| hybrid/designed/butter-lowpass-12-0.3 | -0.38% | +0.34% | +1.39% | -1.07% |
+| hybrid/designed/cheby1-lowpass-4-0.05 | -0.91% | -2.78% | +5.20% | +3.13% |
+| hybrid/designed/cheby1-lowpass-4-0.2 | +0.84% | -0.47% | -5.49% | +8.18% |
+| hybrid/designed/cheby1-lowpass-8-0.05 | +0.25% | +0.40% | +2.13% | -14.32% |
+| hybrid/designed/cheby1-lowpass-8-0.2 | +1.16% | -0.07% | +10.67% | +3.28% |
+| hybrid/designed/ellip-lowpass-4 | +0.49% | -0.22% | -4.52% | -2.57% |
+| hybrid/designed/ellip-lowpass-8 | -2.40% | +0.63% | +3.01% | -2.75% |
+| hybrid/designed/iirpeak-0.01-100 | +0.49% | -1.12% | +1.83% | +15.15% |
+| hybrid/designed/iirpeak-0.49-100 | -2.39% | -0.35% | -0.60% | +9.09% |
+| hybrid/designed/iirpeak-0.01-10000 | +1.75% | +1.00% | -4.06% | -2.65% |
+| hybrid/designed/iirpeak-0.49-10000 | -0.12% | -1.42% | +0.73% | -0.24% |
+| hybrid/designed/hidden-peak-adversarial | +3.65% | -2.13% | -7.55% | +6.09% |
+| hybrid/designed/compensating-two-sections | -1.13% | -0.46% | +1.22% | -8.49% |
+| hybrid/designed/strict-unity-boundary | +0.13% | -0.59% | -1.11% | -22.99% |
+| hybrid/attenuation-01 | -3.08% | -1.97% | -11.47% | -0.65% |
+| hybrid/attenuation-02 | -1.45% | -0.39% | +5.85% | +7.91% |
+| hybrid/attenuation-04 | +0.80% | -2.59% | -0.29% | +9.67% |
+| hybrid/attenuation-08 | -0.77% | -3.63% | +4.85% | -9.90% |
+| hybrid/attenuation-16 | +1.76% | +0.47% | -0.50% | -10.72% |
+| hybrid/attenuation-32 | +0.97% | -0.69% | -4.36% | -5.24% |
+| hybrid/compensating-04 | +0.53% | +2.11% | +2.47% | -7.78% |
+| hybrid/tangent-equality | +2.24% | +1.78% | +2.45% | +0.31% |
+| hybrid/tangent-one-ulp-above | +6.43% | +0.44% | -12.69% | -1.66% |
+| hybrid/tangent-one-ulp-below | +3.92% | -0.32% | -1.95% | +6.83% |
+| hybrid/exact-unity | -2.23% | +0.22% | -1.34% | -32.70% |
+| hybrid/unstable-canceled | +5.50% | +0.70% | -16.29% | -9.90% |
+
+
+## R25 producer constant identity composite: frozen before timing
+
+R25 adds a substantive constant-degree producer reduction to the rejected R21 composite. It keeps original weight/power setup (including apparently unused power-budget refusals), checked per-cell denominator LCM and integral conversion, then exploits the exact constant basis identity. These checks prove the omitted multiplication by0/1 and addition with0 safe. Nonzero output components retain real/imag bound checks in original order; zero outputs retain the old skipped constructor checks, including cap0. Native containers/metadata/basis plan and original constructors/bounded callable are required. Unsupported or instrumented inputs use the literal complete old reducer. Optional admission allocation failure falls back without repeating setup, while mandatory arithmetic remains outside the catch.
+
+Independent source/test/oracle audit approves producer SHA256 `d5bbfbddfd48842dc8ab89d3aa16b982f996849a4262ef104002ab57e8fa0e19` and new ten-method test SHA256 `1f13a866cdd3a3f70bd73da3900895ac61f78539fc3d06854cf048fdcf47bc83`. Compared with frozen R21, only that producer file and the new focused test differ; compared with actual adopted R19, the13-path map and full composite patch are retained. All other R21 source/test bytes, including the isolated constructor tests, are unchanged. Integrated suite438 run,417 pass,21 optional skips, observed child exit0 in a verified durable receipt. Tests include432 cap outcomes, exact old oracle equality, error order, constructor hooks, setup-once failures, alias/ownership and public proof bytes.
+
+Before timing, freeze exactly two full original18 comparisons (`r25-constant-identity`, `r25-matrix-confirm`) and two full supplement36 comparisons (`r25-distinct-supplement`, `r25-supplement-confirm`) against actual accepted R19. Retain frozen drivers/corpora/limits/CPU/30pairs, old-consumer checks and durable exit receipts. Report only composite effects. R20/R20b/R21 remain rejected; rejected R22/R23/R24 hybrid changes are absent from both lanes. Any remaining adverse control blocks adoption under the same gate.
