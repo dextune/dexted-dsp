@@ -1,0 +1,107 @@
+{
+  "schema": "dexted-dsp/mathematics-first-execution/v1",
+  "date": "2026-11-29",
+  "source_sha": "ac11e6b6c5034c26ddfc3a1e3a74af48445e8ea1",
+  "source_tree": "389cdf41a6a135d23fc5aaf8dc008fe2cf3e833c",
+  "qualification": "NOT_APPROVED",
+  "score_out_of_100": null,
+  "native_library_sha256": "9b6e6051598577703b76ddcc66f91a36521013e972baea51600a8f20d4ac6515",
+  "python_tests": {
+    "executed": 213,
+    "passed": 213,
+    "skipped": 0,
+    "command": "PYTHONPATH=src DEXTED_DSP_NATIVE_LIBRARY=/absolute/build/libdexted_dsp.so python -m unittest discover -s tests -v",
+    "tested_local_commit": "a12b12ba52ef4180c7e59a9e3bfe77bef2c757b3",
+    "tree_identical_to_published_source": true
+  },
+  "native_ctest": {
+    "passed": 5,
+    "unchanged_native_core_source": "4795059591e553614d725660162769d0065f0c20",
+    "source_files_match_published_tree": true
+  },
+  "sanitizers": {
+    "address_sanitizer": "passed",
+    "undefined_behavior_sanitizer": "passed",
+    "ctest_passed": 5,
+    "leak_sanitizer": "NOT_RUN: host ptrace limitation; detect_leaks=0",
+    "compiler": "GNU C++ 14.2.0",
+    "cmake": "4.4.5",
+    "boost_headers": "1.83",
+    "build_type": "Debug",
+    "compile_flags": "-O1 -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all",
+    "link_flags": "-fsanitize=address,undefined",
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1"
+    },
+    "source_revision": "4795059591e553614d725660162769d0065f0c20"
+  },
+  "commands": [
+    "PYTHONPATH=src python tools/integrated_catalog_audit.py --count 1200 --split all --seed 20261008 --native-library /absolute/build/libdexted_dsp.so --output /new/path/integrated_catalog.json.gz",
+    "PYTHONPATH=src python tools/native_certificate_audit.py /absolute/build/libdexted_dsp.so --producer native --count 256 --output /new/path/native_certificates.json",
+    "PYTHONPATH=src python tools/native_precision_audit.py /absolute/build/libdexted_dsp.so --count 256 --output /new/path/native_precision.json"
+  ],
+  "population_notes": [
+    "1200 synthetic catalog cases, 6000 method executions, not 6000 unique filters.",
+    "Both native audits use the same 540 precision-labelled cases; do not add their counts as unique filters.",
+    "No field coefficients, external mathematical sign-off, independent hardware reproduction or long-duration soak."
+  ],
+  "files": {
+    "integrated_catalog_1200.json.gz": {
+      "bytes": 203195,
+      "sha256": "918951f46d268947a20ac24b2acaac3b0245df6ec0569ef12520531432ef178a"
+    },
+    "integrated_catalog_1200.summary.json": {
+      "bytes": 2278,
+      "sha256": "e2983aa30b252ba4de0355413bf39d5a7bff45d8e13f281856881f390185ee9b"
+    },
+    "native_certificates_540.json.gz": {
+      "bytes": 79895,
+      "sha256": "5b3103783a4d62e4f9a704759c3e92299d59b419f1cdf4f65eaade35e7882aee"
+    },
+    "native_certificates_540.summary.json": {
+      "bytes": 1909,
+      "sha256": "18c1ef2fb9e76c33eabeed937b08fae081f3329db6c9706a5f1430f7cf101679"
+    },
+    "native_precision_540.json.gz": {
+      "bytes": 54981,
+      "sha256": "a4554e6100456125b2161a13c5dfa912c62c0297f8a3dd7a6f2927b2422d980e"
+    },
+    "native_precision_540.summary.json": {
+      "bytes": 604,
+      "sha256": "c7c6b6625dce52d608c097b98cf52dce317ec16a7aabce85217cc2bf8dca2617"
+    },
+    "native_sanitizer_ctest.log": {
+      "bytes": 3256,
+      "sha256": "f1d814f27661d8904e312c6c8f6476429dc77af7a50ec231c8c950f7a3a1021f"
+    },
+    "python_tests.log": {
+      "bytes": 26805,
+      "sha256": "c4ab65ad9865863f5457d618a21e8a5d24280b2ac8b2395813eca3c10fde4b0f"
+    },
+    "ci_evidence.json": {
+      "bytes": 3079,
+      "sha256": "cf9a92a2be819b05d743ac6a4984d82b3747286342ac9901c618877bc6a5c64a"
+    }
+  },
+  "native_source_files_sha256": {
+    "cpp/include/dexted_dsp/biquad.hpp": "dd1b2f05afa024a85c604e3ea633448096e18c48a9d7af588e226d7adefeb36f",
+    "cpp/include/dexted_dsp/cascade.hpp": "1eab6a9fd97c2c6c56d8139e2f2de190a16cf18109e8c209aeb7f19f4c16872d",
+    "cpp/include/dexted_dsp/verify.hpp": "a2d2accbb2f9c5e2ad5bb37ab94ce5dfe9470d4fab4c599c493fee845143c327",
+    "cpp/include/dexted_dsp/c_api.h": "427645a35d060c9e117cb81903548f081982f11fd220c77d707fecb7fac2f2a3",
+    "cpp/src/c_api.cpp": "83bf8c675401c4c403586dc9ccb3b87993c73db21f2015e3c33cbe9b845f285d"
+  },
+  "ci": {
+    "source_sha": "ac11e6b6c5034c26ddfc3a1e3a74af48445e8ea1",
+    "conclusion": "success",
+    "jobs": 11,
+    "run_url": "https://github.com/dextune/dexted-dsp/actions/runs/46242195569",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "hardware_families_independently_reproduced": false
+  },
+  "command_path_policy": "Commands are reproduction templates: /absolute and /new/path placeholders must be replaced with local build and fresh output paths. Preserved raw audit outputs retain their measured provenance."
+}

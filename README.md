@@ -59,7 +59,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/competitive/run.py --
 python tools/audit_competitive.py validation/my-competitive-run.json
 ```
 
-The private repository requires GitHub access. The output directory must be unused.
+The output directory must be unused.
 
 ## 5. Verify your deployed filter
 
@@ -83,13 +83,21 @@ dexted-dsp verify examples/safe.json proof.json
 
 Only exit code **0** passes. Nonconforming inputs fail closed; resource-limited checks return `unknown` (exit **3**). Python has no required third-party runtime dependencies.
 
-**Available:** exact real-coefficient biquad gain/stability tests, SOS cascade proofs, independently rechecked Python certificates, C++20 predicates, JSON/Markdown reports and binary32 export inspection.
+**Available in source:** exact real-coefficient biquad checks; prepared hybrid SOS proofs with exact boundary rejection; native FP32/FP64 predicates and portable proofs; independent Python/native consumers; bounded CLI/worker requests; coefficient artifact/policy binding; JSON/Markdown reports and optional compact proof transport. [Current API contracts](docs/reference/API.md).
 
 **Not proved:** audio throughput, real-device quantization/runtime error, arbitrary MIMO/DNN graphs, certified SOS peak-frequency locations or general hardware safety.
 
 ## 6. Project maturity and validation
 
 **Research alpha, not a certified safety product or approved public package.** Native Linux/macOS/Windows CI and the synthetic SymPy crosscheck pass, but real customer data, an external mathematics audit and independent cross-hardware replication are still required. [Implementation status and remaining gates](docs/product/implementation-status.md).
+
+The [2026-11-29 mathematics-first execution ledger](docs/plan/MATHEMATICS_FIRST_EXECUTION.md)
+records the integrated engine, 1,200-case actual-code oracle audit, native proof
+mutations and untrimmed comparison data. Selected multi-SOS cases improved;
+the dedicated biquad baseline remains faster for the tested single sections.
+Compact transport saves bytes with added processing cost. The experimental
+matrix bounds verified but showed no advantage over the tested direct-power
+baseline. The 9.5 qualification gates remain open.
 
 Earlier synthetic high-Q stress (separate archived experiment): **356 / 485** grid1024 and **213 / 485** grid16384 false accepts, versus **0 / 485** exact predicates. Not field prevalence. [Archived methodology](docs/en/benchmarks/BENCHMARKS.md).
 

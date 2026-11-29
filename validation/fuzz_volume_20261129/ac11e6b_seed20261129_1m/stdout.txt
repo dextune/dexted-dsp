@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "seed": 20261129,
+  "cases": 1000000,
+  "finite_checked": 984565,
+  "invalid_rejected": 15435,
+  "caveat": "two in-repository exact implementations, not external proof"
+}

@@ -1,0 +1,653 @@
+{
+  "aggregate_byte_reduction": 0.48565935368326796,
+  "aggregate_wire_bytes": {
+    "compact-zlib-6": 19529,
+    "json": 37969
+  },
+  "all_cases_compact_smaller": true,
+  "argv": [
+    "tools/review_proof_transport_archive.py",
+    "/workspace/scratch/1b6773794b09/proof-transport-ac11e6-v1.json.gz",
+    "--summary",
+    "/workspace/scratch/1b6773794b09/proof-transport-ac11e6-v1.summary.json",
+    "--output",
+    "validation/reviews/2026-11-29-proof-transport-crossreview.json"
+  ],
+  "cases": 37,
+  "cases_checked": [
+    {
+      "byte_reduction": 0.3427471116816432,
+      "compact_bytes": 512,
+      "compact_over_json_p50": 1.8123988818365453,
+      "compact_p50_ms": 0.3786355,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/butter-lowpass-2-0.02",
+      "json_bytes": 779,
+      "json_p50_ms": 0.208914,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.33634020618556704,
+      "compact_bytes": 515,
+      "compact_over_json_p50": 2.0135497600787238,
+      "compact_p50_ms": 0.4215155,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/butter-lowpass-2-0.12",
+      "json_bytes": 776,
+      "json_p50_ms": 0.2093395,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.34149484536082475,
+      "compact_bytes": 511,
+      "compact_over_json_p50": 1.918784253872608,
+      "compact_p50_ms": 0.3872145,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/butter-lowpass-2-0.3",
+      "json_bytes": 776,
+      "json_p50_ms": 0.20180199999999998,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.39227166276346603,
+      "compact_bytes": 519,
+      "compact_over_json_p50": 1.5147270986966115,
+      "compact_p50_ms": 0.9795725,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/butter-lowpass-4-0.02",
+      "json_bytes": 854,
+      "json_p50_ms": 0.646699,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.38875878220140514,
+      "compact_bytes": 522,
+      "compact_over_json_p50": 1.4144970674348285,
+      "compact_p50_ms": 0.973244,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/butter-lowpass-4-0.12",
+      "json_bytes": 854,
+      "json_p50_ms": 0.6880495,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.3901292596944771,
+      "compact_bytes": 519,
+      "compact_over_json_p50": 1.2708607435238009,
+      "compact_p50_ms": 0.9166655,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/butter-lowpass-4-0.3",
+      "json_bytes": 851,
+      "json_p50_ms": 0.721295,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.49474605954465845,
+      "compact_bytes": 577,
+      "compact_over_json_p50": 1.0820905651483073,
+      "compact_p50_ms": 3.994164,
+      "compact_slower_p50": true,
+      "compact_slower_p95": false,
+      "compact_slower_p99": false,
+      "id": "designed/butter-lowpass-8-0.02",
+      "json_bytes": 1142,
+      "json_p50_ms": 3.691155,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.49092558983666057,
+      "compact_bytes": 561,
+      "compact_over_json_p50": 1.069635656280067,
+      "compact_p50_ms": 2.6058635,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/butter-lowpass-8-0.12",
+      "json_bytes": 1102,
+      "json_p50_ms": 2.436216,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.49082568807339455,
+      "compact_bytes": 555,
+      "compact_over_json_p50": 1.1395964790509843,
+      "compact_p50_ms": 2.167239,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/butter-lowpass-8-0.3",
+      "json_bytes": 1090,
+      "json_p50_ms": 1.90176,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.5638067772170152,
+      "compact_bytes": 605,
+      "compact_over_json_p50": 1.0307475743075118,
+      "compact_p50_ms": 8.796725,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": false,
+      "id": "designed/butter-lowpass-12-0.02",
+      "json_bytes": 1387,
+      "json_p50_ms": 8.5343155,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.5590200445434299,
+      "compact_bytes": 594,
+      "compact_over_json_p50": 1.0327726657330913,
+      "compact_p50_ms": 5.8646285,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": false,
+      "id": "designed/butter-lowpass-12-0.12",
+      "json_bytes": 1347,
+      "json_p50_ms": 5.678528,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.5626406601650413,
+      "compact_bytes": 583,
+      "compact_over_json_p50": 1.1236394185614897,
+      "compact_p50_ms": 4.897924,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/butter-lowpass-12-0.3",
+      "json_bytes": 1333,
+      "json_p50_ms": 4.358982,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.4002111932418163,
+      "compact_bytes": 568,
+      "compact_over_json_p50": 1.214111682982786,
+      "compact_p50_ms": 1.741608,
+      "compact_slower_p50": true,
+      "compact_slower_p95": false,
+      "compact_slower_p99": false,
+      "id": "designed/cheby1-lowpass-4-0.05",
+      "json_bytes": 947,
+      "json_p50_ms": 1.434471,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.39222222222222225,
+      "compact_bytes": 547,
+      "compact_over_json_p50": 1.1614938581707086,
+      "compact_p50_ms": 1.5178604999999998,
+      "compact_slower_p50": true,
+      "compact_slower_p95": false,
+      "compact_slower_p99": false,
+      "id": "designed/cheby1-lowpass-4-0.2",
+      "json_bytes": 900,
+      "json_p50_ms": 1.3068175,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.4987551867219917,
+      "compact_bytes": 604,
+      "compact_over_json_p50": 1.1028768343068176,
+      "compact_p50_ms": 6.16439,
+      "compact_slower_p50": true,
+      "compact_slower_p95": false,
+      "compact_slower_p99": false,
+      "id": "designed/cheby1-lowpass-8-0.05",
+      "json_bytes": 1205,
+      "json_p50_ms": 5.589373,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.4969749351771824,
+      "compact_bytes": 582,
+      "compact_over_json_p50": 1.0695463866767647,
+      "compact_p50_ms": 4.5401335,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/cheby1-lowpass-8-0.2",
+      "json_bytes": 1157,
+      "json_p50_ms": 4.244915000000001,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.38307349665924273,
+      "compact_bytes": 554,
+      "compact_over_json_p50": 1.2469347270171545,
+      "compact_p50_ms": 1.3372845,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": false,
+      "id": "designed/ellip-lowpass-4",
+      "json_bytes": 898,
+      "json_p50_ms": 1.0724575,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.48020219039595624,
+      "compact_bytes": 617,
+      "compact_over_json_p50": 1.0631194027768713,
+      "compact_p50_ms": 5.220476,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/ellip-lowpass-8",
+      "json_bytes": 1187,
+      "json_p50_ms": 4.9105265,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.3311603650586702,
+      "compact_bytes": 513,
+      "compact_over_json_p50": 2.0088502282666636,
+      "compact_p50_ms": 0.3975605,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/iirpeak-0.01-100",
+      "json_bytes": 767,
+      "json_p50_ms": 0.1979045,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.326797385620915,
+      "compact_bytes": 515,
+      "compact_over_json_p50": 2.1174536026569037,
+      "compact_p50_ms": 0.3924245,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/iirpeak-0.49-100",
+      "json_bytes": 765,
+      "json_p50_ms": 0.1853285,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.3272490221642764,
+      "compact_bytes": 516,
+      "compact_over_json_p50": 1.7966366955428121,
+      "compact_p50_ms": 0.38285250000000004,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": false,
+      "id": "designed/iirpeak-0.01-10000",
+      "json_bytes": 767,
+      "json_p50_ms": 0.213094,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.3285528031290743,
+      "compact_bytes": 515,
+      "compact_over_json_p50": 1.915277387804764,
+      "compact_p50_ms": 0.3274205,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/iirpeak-0.49-10000",
+      "json_bytes": 767,
+      "json_p50_ms": 0.170952,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.33333333333333337,
+      "compact_bytes": 508,
+      "compact_over_json_p50": 3.341252228326118,
+      "compact_p50_ms": 0.183682,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/hidden-peak-adversarial",
+      "json_bytes": 762,
+      "json_p50_ms": 0.054974,
+      "status": "condition_failed"
+    },
+    {
+      "byte_reduction": 0.3916666666666667,
+      "compact_bytes": 511,
+      "compact_over_json_p50": 1.513382884823559,
+      "compact_p50_ms": 0.6270195000000001,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/compensating-two-sections",
+      "json_bytes": 840,
+      "json_p50_ms": 0.4143165,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.33107191316146545,
+      "compact_bytes": 493,
+      "compact_over_json_p50": 3.247748025938506,
+      "compact_p50_ms": 0.184058,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "designed/strict-unity-boundary",
+      "json_bytes": 737,
+      "json_p50_ms": 0.0566725,
+      "status": "condition_failed"
+    },
+    {
+      "byte_reduction": 0.3382749326145552,
+      "compact_bytes": 491,
+      "compact_over_json_p50": 2.335259245395103,
+      "compact_p50_ms": 0.2869695,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "attenuation-01",
+      "json_bytes": 742,
+      "json_p50_ms": 0.12288550000000001,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.3878627968337731,
+      "compact_bytes": 464,
+      "compact_over_json_p50": 1.5223774213944934,
+      "compact_p50_ms": 0.397272,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": false,
+      "id": "attenuation-02",
+      "json_bytes": 758,
+      "json_p50_ms": 0.260955,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.4994582881906826,
+      "compact_bytes": 462,
+      "compact_over_json_p50": 1.5100460789292491,
+      "compact_p50_ms": 0.7270215,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "attenuation-04",
+      "json_bytes": 923,
+      "json_p50_ms": 0.48145649999999995,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.6235011990407674,
+      "compact_bytes": 471,
+      "compact_over_json_p50": 1.2648251396841428,
+      "compact_p50_ms": 1.059649,
+      "compact_slower_p50": true,
+      "compact_slower_p95": false,
+      "compact_slower_p99": false,
+      "id": "attenuation-08",
+      "json_bytes": 1251,
+      "json_p50_ms": 0.8377829999999999,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.7503932878867331,
+      "compact_bytes": 476,
+      "compact_over_json_p50": 1.2361415384478396,
+      "compact_p50_ms": 1.94356,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "attenuation-16",
+      "json_bytes": 1907,
+      "json_p50_ms": 1.5722795,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.8487577639751553,
+      "compact_bytes": 487,
+      "compact_over_json_p50": 1.163274379605235,
+      "compact_p50_ms": 3.4039985,
+      "compact_slower_p50": true,
+      "compact_slower_p95": false,
+      "compact_slower_p99": false,
+      "id": "attenuation-32",
+      "json_bytes": 3220,
+      "json_p50_ms": 2.9262215,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.5060728744939271,
+      "compact_bytes": 488,
+      "compact_over_json_p50": 1.3211489101119203,
+      "compact_p50_ms": 0.9125955,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "compensating-04",
+      "json_bytes": 988,
+      "json_p50_ms": 0.690759,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.4051054384017758,
+      "compact_bytes": 536,
+      "compact_over_json_p50": 3.092698407545087,
+      "compact_p50_ms": 0.1905195,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "tangent-equality",
+      "json_bytes": 901,
+      "json_p50_ms": 0.061603000000000005,
+      "status": "condition_failed"
+    },
+    {
+      "byte_reduction": 0.40670391061452515,
+      "compact_bytes": 531,
+      "compact_over_json_p50": 1.3076198541615245,
+      "compact_p50_ms": 1.0939685,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "tangent-one-ulp-above",
+      "json_bytes": 895,
+      "json_p50_ms": 0.8366104999999999,
+      "status": "certified"
+    },
+    {
+      "byte_reduction": 0.40199335548172754,
+      "compact_bytes": 540,
+      "compact_over_json_p50": 3.894421618682215,
+      "compact_p50_ms": 0.2578185,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "tangent-one-ulp-below",
+      "json_bytes": 903,
+      "json_p50_ms": 0.066202,
+      "status": "condition_failed"
+    },
+    {
+      "byte_reduction": 0.33378561736770695,
+      "compact_bytes": 491,
+      "compact_over_json_p50": 3.2515835662974633,
+      "compact_p50_ms": 0.18377300000000002,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": false,
+      "id": "exact-unity",
+      "json_bytes": 737,
+      "json_p50_ms": 0.056518,
+      "status": "condition_failed"
+    },
+    {
+      "byte_reduction": 0.3687002652519894,
+      "compact_bytes": 476,
+      "compact_over_json_p50": 2.998789502864535,
+      "compact_p50_ms": 0.1622645,
+      "compact_slower_p50": true,
+      "compact_slower_p95": true,
+      "compact_slower_p99": true,
+      "id": "unstable-canceled",
+      "json_bytes": 754,
+      "json_p50_ms": 0.054110000000000005,
+      "status": "denominator_not_schur"
+    }
+  ],
+  "cases_meeting_seventy_percent_byte_reduction": 2,
+  "compact_slower_case_counts": {
+    "p50": 37,
+    "p95": 31,
+    "p99": 25
+  },
+  "created_utc": "2026-11-29T08:31:00.795789+00:00",
+  "first_calls_checked": 74,
+  "fixture_sha256": "500d2e106af784e28b777ce896d4d8d50ab8309d688235dabf2936cd516cf5a3",
+  "input_sha256_after": {
+    "archive": "70c2630289956c4e309882a7cef51b557a9850177653713b732b13250bbc1f2b",
+    "summary": "a5e08c793aa7aa313a04361f78dc8d014bb3913fefb1f1b7a263ab4c5e983b6c"
+  },
+  "input_sha256_before": {
+    "archive": "70c2630289956c4e309882a7cef51b557a9850177653713b732b13250bbc1f2b",
+    "summary": "a5e08c793aa7aa313a04361f78dc8d014bb3913fefb1f1b7a263ab4c5e983b6c"
+  },
+  "limitations": [
+    "No timing rerun or independent hardware measurement.",
+    "No UNKNOWN case occurs in this measured corpus.",
+    "Timed rejection rows check nonapproval; witness revalidation is outside their measured boundary.",
+    "Metadata/hash checks and these finite mutations are not external attestation.",
+    "No mathematical score or release gate is awarded by this internal review."
+  ],
+  "mutation_results": [
+    {
+      "mutation": "empty_source_hashes",
+      "reason": "missing clean-source provenance or incomplete byte coverage",
+      "rejected": true
+    },
+    {
+      "mutation": "false_source_hash",
+      "reason": "recorded file hash differs from its claimed Git source revision",
+      "rejected": true
+    },
+    {
+      "mutation": "false_source_revision",
+      "reason": "recorded source commit/path unavailable locally; fetch the measured revision",
+      "rejected": true
+    },
+    {
+      "mutation": "dropped_sample",
+      "reason": "missing or reordered trial IDs",
+      "rejected": true
+    },
+    {
+      "mutation": "dropped_warmup",
+      "reason": "missing or reordered trial IDs",
+      "rejected": true
+    },
+    {
+      "mutation": "resealed_forged_pass_witness",
+      "reason": "saved proof does not independently verify",
+      "rejected": true
+    },
+    {
+      "mutation": "resealed_forged_rejection_witness",
+      "reason": "saved rejection witness does not independently verify",
+      "rejected": true
+    },
+    {
+      "mutation": "resealed_wrong_input_digest",
+      "reason": "saved proof does not independently verify",
+      "rejected": true
+    },
+    {
+      "mutation": "false_approval",
+      "reason": "invalid observation",
+      "rejected": true
+    },
+    {
+      "mutation": "zero_elapsed",
+      "reason": "invalid observation",
+      "rejected": true
+    },
+    {
+      "mutation": "corrupt_quantile",
+      "reason": "summary differs from untrimmed observations",
+      "rejected": true
+    },
+    {
+      "mutation": "corrupt_aggregate",
+      "reason": "aggregate byte or status totals differ",
+      "rejected": true
+    }
+  ],
+  "new_timing_observations": 0,
+  "p50_compact_over_json_range": [
+    1.0307475743075118,
+    3.894421618682215
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "project_auditor_result": {
+    "aggregate_byte_reduction": 0.48565935368326796,
+    "cases": 37,
+    "raw_json_sha256": "27402d353f12eb9884b7a808fc9a23ce166b853c892e81ebb07f2ad990912165",
+    "source_drift": [],
+    "status": "passed",
+    "timed_observations": 2220
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "quantile_recomputation_tolerance_ms": {
+    "absolute": 1e-12,
+    "relative": 2e-15
+  },
+  "raw_json_sha256": "27402d353f12eb9884b7a808fc9a23ce166b853c892e81ebb07f2ad990912165",
+  "review_checkout_dirty_before_output": false,
+  "review_commit": "5100d890d690ee12115bb555548303eec9b20d06",
+  "review_kind": "separate internal saved-data audit, not external or timing reproduction",
+  "review_script_sha256": "4fc8ce8a9c4ddd913166e4e01fe18aae113981091d0e7c839f749d71c7e32fff",
+  "schema": "dexted-dsp/proof-transport-crossreview/v1",
+  "seventy_percent_target_met": false,
+  "source_files_checked_against_git_and_local": 31,
+  "source_sha": "ac11e6b6c5034c26ddfc3a1e3a74af48445e8ea1",
+  "status": "passed",
+  "status_byte_groups": {
+    "certified": {
+      "aggregate_wire_bytes": {
+        "compact-zlib-6": 16485,
+        "json": 33175
+      },
+      "byte_coverage_complete": true,
+      "byte_reduction": 0.5030896759608139,
+      "cases": 31
+    },
+    "condition_failed": {
+      "aggregate_wire_bytes": {
+        "compact-zlib-6": 2568,
+        "json": 4040
+      },
+      "byte_coverage_complete": true,
+      "byte_reduction": 0.36435643564356435,
+      "cases": 5
+    },
+    "denominator_not_schur": {
+      "aggregate_wire_bytes": {
+        "compact-zlib-6": 476,
+        "json": 754
+      },
+      "byte_coverage_complete": true,
+      "byte_reduction": 0.3687002652519894,
+      "cases": 1
+    }
+  },
+  "status_counts": {
+    "certified": 31,
+    "condition_failed": 5,
+    "denominator_not_schur": 1,
+    "error": 0,
+    "unknown": 0
+  },
+  "timed_observations_checked": 2220,
+  "warmups_checked": 370
+}

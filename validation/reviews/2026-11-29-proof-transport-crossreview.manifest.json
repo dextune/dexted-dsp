@@ -1,0 +1,319 @@
+{
+  "checks": [
+    {
+      "name": "separate_saved_data_audit",
+      "passed": true
+    },
+    {
+      "name": "specified_mutations",
+      "passed": true
+    }
+  ],
+  "claim_id": "PROOF_TRANSPORT_AC11E6_SAVED_DATA_CROSSREVIEW",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "tools/review_proof_transport_archive.py",
+    "/workspace/scratch/1b6773794b09/proof-transport-ac11e6-v1.json.gz",
+    "--summary",
+    "/workspace/scratch/1b6773794b09/proof-transport-ac11e6-v1.summary.json",
+    "--output",
+    "validation/reviews/2026-11-29-proof-transport-crossreview.json"
+  ],
+  "declared_results": [
+    "dexted-transport-review/validation/reviews/2026-11-29-proof-transport-crossreview.json"
+  ],
+  "environment": {
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41 / x86_64",
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "zlib",
+        "version": "1.3.2"
+      }
+    ]
+  },
+  "execution_artifacts": [
+    "dexted-transport-review/benchmarks/mathematics/PROOF_TRANSPORT_PROTOCOL.md",
+    "dexted-transport-review/benchmarks/suites/fixtures/hybrid_pilot_v1.json",
+    "dexted-transport-review/benchmarks/suites/run_hybrid_v1.py",
+    "dexted-transport-review/benchmarks/suites/run_proof_transport_v1.py",
+    "dexted-transport-review/src/dexted_dsp/__init__.py",
+    "dexted-transport-review/src/dexted_dsp/__main__.py",
+    "dexted-transport-review/src/dexted_dsp/_exact_poly.py",
+    "dexted-transport-review/src/dexted_dsp/_worker_process.py",
+    "dexted-transport-review/src/dexted_dsp/artifact.py",
+    "dexted-transport-review/src/dexted_dsp/biquad.py",
+    "dexted-transport-review/src/dexted_dsp/cascade.py",
+    "dexted-transport-review/src/dexted_dsp/cli.py",
+    "dexted-transport-review/src/dexted_dsp/compact.py",
+    "dexted-transport-review/src/dexted_dsp/demo.py",
+    "dexted-transport-review/src/dexted_dsp/envelope.py",
+    "dexted-transport-review/src/dexted_dsp/experimental/__init__.py",
+    "dexted-transport-review/src/dexted_dsp/experimental/_matrix_exact.py",
+    "dexted-transport-review/src/dexted_dsp/experimental/matrix.py",
+    "dexted-transport-review/src/dexted_dsp/experimental/matrix_verify.py",
+    "dexted-transport-review/src/dexted_dsp/gate.py",
+    "dexted-transport-review/src/dexted_dsp/hybrid.py",
+    "dexted-transport-review/src/dexted_dsp/inspection.py",
+    "dexted-transport-review/src/dexted_dsp/model.py",
+    "dexted-transport-review/src/dexted_dsp/native.py",
+    "dexted-transport-review/src/dexted_dsp/peak.py",
+    "dexted-transport-review/src/dexted_dsp/peak_region.py",
+    "dexted-transport-review/src/dexted_dsp/prepared.py",
+    "dexted-transport-review/src/dexted_dsp/reference.py",
+    "dexted-transport-review/src/dexted_dsp/request.py",
+    "dexted-transport-review/src/dexted_dsp/verify.py",
+    "dexted-transport-review/src/dexted_dsp/verify_hybrid.py",
+    "dexted-transport-review/src/dexted_dsp/worker.py",
+    "dexted-transport-review/tools/review_proof_transport_archive.py",
+    "proof-transport-ac11e6-v1.json.gz",
+    "proof-transport-ac11e6-v1.summary.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "dexted-transport-review/benchmarks/mathematics/PROOF_TRANSPORT_PROTOCOL.md",
+      "sha256": "c25d4bd5fae45506f516938f45b8f42725d306f52e0e46d551aa6c9417d40fe4",
+      "sha256_after": "c25d4bd5fae45506f516938f45b8f42725d306f52e0e46d551aa6c9417d40fe4"
+    },
+    {
+      "path": "dexted-transport-review/benchmarks/suites/fixtures/hybrid_pilot_v1.json",
+      "sha256": "500d2e106af784e28b777ce896d4d8d50ab8309d688235dabf2936cd516cf5a3",
+      "sha256_after": "500d2e106af784e28b777ce896d4d8d50ab8309d688235dabf2936cd516cf5a3"
+    },
+    {
+      "path": "dexted-transport-review/benchmarks/suites/run_hybrid_v1.py",
+      "sha256": "258d97997ee2d3fac139a6d587093611e3be3f503a43953a87a76f7d6d40ac08",
+      "sha256_after": "258d97997ee2d3fac139a6d587093611e3be3f503a43953a87a76f7d6d40ac08"
+    },
+    {
+      "path": "dexted-transport-review/benchmarks/suites/run_proof_transport_v1.py",
+      "sha256": "7b7773545f0a069c593a4b188df8646783c9bf772d69376a001152c261078e1a",
+      "sha256_after": "7b7773545f0a069c593a4b188df8646783c9bf772d69376a001152c261078e1a"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/__init__.py",
+      "sha256": "5b8c2c33b22b1add30abd24dfbdc159e35ce1dbf57f9962b3f328084ea6b7e5e",
+      "sha256_after": "5b8c2c33b22b1add30abd24dfbdc159e35ce1dbf57f9962b3f328084ea6b7e5e"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/__main__.py",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "sha256_after": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/_exact_poly.py",
+      "sha256": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7",
+      "sha256_after": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/_worker_process.py",
+      "sha256": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93",
+      "sha256_after": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/artifact.py",
+      "sha256": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e",
+      "sha256_after": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/biquad.py",
+      "sha256": "9f675cb2fd75cd1c8bffccdb65b1e84ca238c3b3686ca87ff15f36d8bb6a34d7",
+      "sha256_after": "9f675cb2fd75cd1c8bffccdb65b1e84ca238c3b3686ca87ff15f36d8bb6a34d7"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/cascade.py",
+      "sha256": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490",
+      "sha256_after": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/cli.py",
+      "sha256": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6",
+      "sha256_after": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/compact.py",
+      "sha256": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af",
+      "sha256_after": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/demo.py",
+      "sha256": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c",
+      "sha256_after": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/envelope.py",
+      "sha256": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6",
+      "sha256_after": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/experimental/__init__.py",
+      "sha256": "9abede292de9cd66bffcfc12565be31c96e2dac41b1975616e37b70f6df9d5f2",
+      "sha256_after": "9abede292de9cd66bffcfc12565be31c96e2dac41b1975616e37b70f6df9d5f2"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/experimental/_matrix_exact.py",
+      "sha256": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149",
+      "sha256_after": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/experimental/matrix.py",
+      "sha256": "3d7dd916c310f7366aa692ad4d99594681b740060670deaec8e373ddb822d93c",
+      "sha256_after": "3d7dd916c310f7366aa692ad4d99594681b740060670deaec8e373ddb822d93c"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/experimental/matrix_verify.py",
+      "sha256": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1",
+      "sha256_after": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/gate.py",
+      "sha256": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c",
+      "sha256_after": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/hybrid.py",
+      "sha256": "7b7f5e360d92da95f434ae1e1fe4414ca7c717ee195034b61d9999414b1bba61",
+      "sha256_after": "7b7f5e360d92da95f434ae1e1fe4414ca7c717ee195034b61d9999414b1bba61"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/inspection.py",
+      "sha256": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b",
+      "sha256_after": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/model.py",
+      "sha256": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5",
+      "sha256_after": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/native.py",
+      "sha256": "58a18ef3c3c25362520efc4852ac9783799190b55d9ab5201fbba619057467ae",
+      "sha256_after": "58a18ef3c3c25362520efc4852ac9783799190b55d9ab5201fbba619057467ae"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/peak.py",
+      "sha256": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e",
+      "sha256_after": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/peak_region.py",
+      "sha256": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff",
+      "sha256_after": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/prepared.py",
+      "sha256": "afb4d37617763b42c9d516fd3acca3c6d8ee37c4709af781f93a72b2f72d6d5e",
+      "sha256_after": "afb4d37617763b42c9d516fd3acca3c6d8ee37c4709af781f93a72b2f72d6d5e"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/reference.py",
+      "sha256": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1",
+      "sha256_after": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/request.py",
+      "sha256": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd",
+      "sha256_after": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/verify.py",
+      "sha256": "7063665460428456287fc4441f0b23c3c752182a3254256bb132f1a93cc73d4b",
+      "sha256_after": "7063665460428456287fc4441f0b23c3c752182a3254256bb132f1a93cc73d4b"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/verify_hybrid.py",
+      "sha256": "c226864c938a2b51734a1d45ceadf615f4a4e298a5c2000d7448fed00948f9e8",
+      "sha256_after": "c226864c938a2b51734a1d45ceadf615f4a4e298a5c2000d7448fed00948f9e8"
+    },
+    {
+      "path": "dexted-transport-review/src/dexted_dsp/worker.py",
+      "sha256": "6c51c35bfb9bf1b2daf94133e5042f51b3f6a176678bdc23db83c3f8193cb6ed",
+      "sha256_after": "6c51c35bfb9bf1b2daf94133e5042f51b3f6a176678bdc23db83c3f8193cb6ed"
+    },
+    {
+      "path": "dexted-transport-review/tools/review_proof_transport_archive.py",
+      "sha256": "4fc8ce8a9c4ddd913166e4e01fe18aae113981091d0e7c839f749d71c7e32fff",
+      "sha256_after": "4fc8ce8a9c4ddd913166e4e01fe18aae113981091d0e7c839f749d71c7e32fff"
+    },
+    {
+      "path": "proof-transport-ac11e6-v1.json.gz",
+      "sha256": "70c2630289956c4e309882a7cef51b557a9850177653713b732b13250bbc1f2b",
+      "sha256_after": "70c2630289956c4e309882a7cef51b557a9850177653713b732b13250bbc1f2b"
+    },
+    {
+      "path": "proof-transport-ac11e6-v1.summary.json",
+      "sha256": "a5e08c793aa7aa313a04361f78dc8d014bb3913fefb1f1b7a263ab4c5e983b6c",
+      "sha256_after": "a5e08c793aa7aa313a04361f78dc8d014bb3913fefb1f1b7a263ab4c5e983b6c"
+    }
+  ],
+  "manifest_root_convention": "Paths are relative to the containing workspace, which holds the repository worktree and the two original read-only archives. Validate with --root at that workspace.",
+  "mathematics": {
+    "assertion_tested": "The saved ac11e6 proof-transport archive contains all37 frozen cases and2220 raw timed observations, reproduces its proof bindings and aggregates, and all12 specified mutations are rejected.",
+    "bounds": {
+      "archive_read_bytes": 50000000,
+      "cases": 37,
+      "first_calls": 74,
+      "mutations": 12,
+      "new_timing_observations": 0,
+      "quantile_display_absolute_tolerance_ms": 1e-12,
+      "quantile_display_relative_tolerance": 2e-15,
+      "raw_observations": 2220,
+      "warmups": 370
+    },
+    "coefficient_domain": "Exact represented binary32/binary64 SOS values from the frozen37-case fixture; stored elapsed nanoseconds are integer observations, not newly measured.",
+    "conventions": "Saved-data audit only; independently decoded compact frames; existing separate rational PASS/rejection consumers; exact rational quantile-rank interpolation with a tiny tolerance solely for float-ms display.",
+    "inputs": [
+      "proof-transport-ac11e6-v1.json.gz",
+      "proof-transport-ac11e6-v1.summary.json"
+    ],
+    "non_claims": [
+      "No timing rerun or independent hardware measurement.",
+      "No UNKNOWN case occurs in this measured corpus.",
+      "Timed rejection rows check nonapproval; witness revalidation is outside their measured boundary.",
+      "Metadata/hash checks and these finite mutations are not external attestation.",
+      "No mathematical score or release gate is awarded by this internal review."
+    ]
+  },
+  "outputs": [
+    {
+      "kind": "result",
+      "path": "dexted-transport-review/validation/reviews/2026-11-29-proof-transport-crossreview.json",
+      "sha256": "5048bfd3d315c300ef1069a07755fb5d9428a0370b49b1fec688d1fd4c033031"
+    }
+  ],
+  "randomness": {
+    "generator": "",
+    "seed": null,
+    "used": false
+  },
+  "repository": {
+    "commit": "5100d890d690ee12115bb555548303eec9b20d06",
+    "dirty": false,
+    "path_from_manifest_root": "dexted-transport-review"
+  },
+  "residual_risks": [
+    "No timing rerun or independent hardware measurement.",
+    "No UNKNOWN case occurs in this measured corpus.",
+    "Timed rejection rows check nonapproval; witness revalidation is outside their measured boundary.",
+    "Metadata/hash checks and these finite mutations are not external attestation.",
+    "No mathematical score or release gate is awarded by this internal review."
+  ],
+  "result": "Internal saved-data review passed. Aggregate byte reduction48.5659353683%, below70%; compact p50 is slower on all37 measured cases. No new timing observations were collected.",
+  "run": {
+    "exit_status": 0,
+    "resource_limits": {
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null,
+      "memory_bytes": null
+    },
+    "runtime_seconds": 1.8861778620002951,
+    "started_at": "2026-11-29T08:30:58.945778+00:00",
+    "status": "completed"
+  },
+  "schema_version": 2,
+  "working_directory_from_manifest_root": "dexted-transport-review"
+}

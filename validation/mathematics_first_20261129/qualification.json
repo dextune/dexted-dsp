@@ -1,0 +1,184 @@
+{
+  "schema": "dexted-dsp/mathematics-first-qualification/v1",
+  "date": "2026-11-29",
+  "plan": "docs/plan/MATHEMATICS_FIRST_95_MASTER_PLAN.md",
+  "assessed_engine_source": "ac11e6b6c5034c26ddfc3a1e3a74af48445e8ea1",
+  "status": "NOT_APPROVED",
+  "score_out_of_100": null,
+  "score_out_of_10": null,
+  "required_score_out_of_100": 95,
+  "all_mandatory_gates_required": true,
+  "numeric_score_assigned": false,
+  "score_rationale": "No predeclared detailed scoring rubric or independent gate approval is available. Implementations and finite internal results do not justify a numerical maturity score.",
+  "categories": [
+    {
+      "id": "mathematical_correctness",
+      "maximum": 25,
+      "awarded": null
+    },
+    {
+      "id": "computational_competitiveness",
+      "maximum": 20,
+      "awarded": null
+    },
+    {
+      "id": "crouzeix_practical_result",
+      "maximum": 15,
+      "awarded": null
+    },
+    {
+      "id": "proof_engine",
+      "maximum": 10,
+      "awarded": null
+    },
+    {
+      "id": "memory_security_soak",
+      "maximum": 10,
+      "awarded": null
+    },
+    {
+      "id": "external_adoption",
+      "maximum": 10,
+      "awarded": null
+    },
+    {
+      "id": "api_release_reproducibility",
+      "maximum": 10,
+      "awarded": null
+    }
+  ],
+  "gates": [
+    {
+      "id": "M0",
+      "status": "PARTIAL_NOT_APPROVED",
+      "evidence": [
+        "validation/mathematics_first_20261129/baseline/manifest.json",
+        "benchmarks/mathematics/PROTOCOL.md"
+      ],
+      "remaining": [
+        "Authorized representative corpus",
+        "Independent host freeze",
+        "Predeclared detailed score rubric"
+      ]
+    },
+    {
+      "id": "M1",
+      "status": "PARTIAL_NOT_APPROVED",
+      "evidence": [
+        "validation/mathematics_first_20261129/integrated/manifest.json",
+        "docs/research/review/2026-11-29_IMPLEMENTATION_CROSS_REVIEW.md",
+        "docs/research/review/2026-11-29_QUADRATIC_GUARD_REVIEW.md",
+        "validation/fuzz_volume_20261129/ac11e6b_seed20261129_1m/manifest.json"
+      ],
+      "remaining": [
+        "External mathematical review",
+        "Broad distinct oracle-covered cases across required models",
+        "Full fuzz and shrink coverage beyond simple biquad predicates"
+      ]
+    },
+    {
+      "id": "M2",
+      "status": "NOT_APPROVED",
+      "evidence": [
+        "validation/hybrid/README.md",
+        "validation/proof_transport_v1/README.md"
+      ],
+      "remaining": [
+        "Per-cohort native p95 targets",
+        "Repeated-check and checker targets",
+        "50% peak RSS reduction",
+        "70% mean proof-byte reduction",
+        "Eight-core scaling",
+        "Independent hardware reproduction"
+      ]
+    },
+    {
+      "id": "M3",
+      "status": "PARTIAL_NOT_APPROVED",
+      "evidence": [
+        "validation/mathematics_first_20261129/integrated/native_certificates_540.summary.json",
+        "docs/reference/compact.md",
+        "docs/reference/artifact.md",
+        "validation/reviews/2026-11-29-proof-transport-crossreview.json"
+      ],
+      "remaining": [
+        "External proof/consumer review",
+        "Complete release compatibility and security qualification"
+      ]
+    },
+    {
+      "id": "M4",
+      "status": "NOT_APPROVED_ADVERSE_PILOT",
+      "evidence": [
+        "validation/matrix_transient_v1/manifest.json",
+        "validation/matrix_transient_v1/README.md",
+        "docs/research/openai-math/theorem-review-20261129.json"
+      ],
+      "remaining": [
+        "Practical advantage over strong baselines",
+        "Tighter and adaptive symbol bounds",
+        "External theorem and implementation review"
+      ],
+      "constant_two_enabled": false
+    },
+    {
+      "id": "M5",
+      "status": "PARTIAL_NOT_APPROVED",
+      "evidence": [
+        "docs/reference/worker.md",
+        "validation/mathematics_first_20261129/integrated/native_sanitizer_ctest.log",
+        "validation/fuzz_volume_20261129/ac11e6b_seed20261129_1m/manifest.json"
+      ],
+      "remaining": [
+        "Hard RSS enforcement",
+        "24h x 3 and 72h x 1 soak",
+        "Broader parser/native fault and fuzz coverage"
+      ],
+      "address_space_limit_is_rss": false,
+      "leak_sanitizer_pass_claimed": false
+    },
+    {
+      "id": "M6",
+      "status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "evidence": [],
+      "remaining": [
+        "5000 authorized field coefficient exports",
+        "1000 frozen representative field holdout cases",
+        "At least three independent external integrations",
+        "External usability evaluation"
+      ],
+      "external_integrations_established": 0,
+      "field_coefficients_established": 0,
+      "field_coefficient_counting_policy": "Qualified authorized field-corpus inputs only. The separately added exploratory miniDSP FL12 regression is preserved but excluded from corpus, independent-device and integration gates.",
+      "exploratory_evidence_not_qualified": [
+        "validation/minidsp_fl12/README.md"
+      ]
+    },
+    {
+      "id": "M7",
+      "status": "PARTIAL_NOT_APPROVED",
+      "evidence": [
+        "validation/mathematics_first_20261129/integrated/ci_evidence.json"
+      ],
+      "remaining": [
+        "Approved formal distribution",
+        "Reproducible release provenance and SBOM",
+        "Stable released API and signed/approved artifacts"
+      ]
+    }
+  ],
+  "old_industrial_gates": "G0-G7 remain unapproved",
+  "external_review_substituted_by_ai": false,
+  "public_release_performed": false,
+  "million_input_fuzz": {
+    "source_sha": "ac11e6b6c5034c26ddfc3a1e3a74af48445e8ea1",
+    "status": "completed",
+    "attempted_inputs": 1000000,
+    "finite_python_biquad_comparisons": 984565,
+    "invalid_inputs_rejected": 15435,
+    "observed_mismatches": 0,
+    "seed": 20261129,
+    "distinct_cases_established": false,
+    "scope": "Existing binary32 Python biquad integer/Fraction differential only; no SOS, native, parser or external-review qualification."
+  }
+}
