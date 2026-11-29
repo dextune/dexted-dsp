@@ -66,6 +66,7 @@ qualification score remains unassigned. No gate is removed.
 | F02 | EXECUTED (internal warm-path pilot, factorized only) | [Raw 15-case threshold sweep](../../validation/prepared_factor_checker/20261129-1052016.json); median per-case warm p50 speedup 60.72x |
 | F03a | EXECUTED (internal pilot) | [Raw 11-case measurements](../../validation/matrix_support/20261129-089a047.json); 9/9 small-matrix cases faster; median 1.3027x |
 | F03b | EXECUTED (internal pilot; adverse for Crouzeix) | [Raw 17-case comparison](../../validation/matrix_decay_tail/20261129-0255de7.json); range 10/17, direct 13/17; direct faster on all joint approvals |
+| F03c | PLANNED | Cancellation-aware centered matrix-polynomial symbol, exact FLINT direct comparator |
 | F04–F07 | PLANNED | Starting source and above criteria |
 
 F01 targets the factorized proof path, not general Bernstein/Sturm or native timing. F03 remains a research track, separate from
@@ -237,3 +238,31 @@ unchanged. Independent external review, stronger Lyapunov comparisons and
 broader matrix applications remain open. Further Crouzeix research should
 target cancellation-aware matrix-polynomial symbol bounds and reuse, rather
 than trying to beat the direct method on this demonstrated unfavorable tail cohort.
+
+## F03c preregistration — cancellation-aware matrix-polynomial bounds
+
+For P(z)=sum B_k z^k on a certified numerical-range polygon, center a disk
+at the midpoint of the polygon's exact coordinate bounds and bound its
+radius using all vertices. Translate the polynomial exactly to
+P(c+w)=sum C_j w^j, then apply the same complete Crouzeix-Palencia theorem
+to sum ||C_j|| r^j. No change to K, represented inputs, tensor convention or
+the old radial proof format. The independent consumer must check the disk
+and reconstruct translated coefficients using a different exact formula.
+The norm-upper witness contract is unchanged.
+
+The [frozen fixture](../../benchmarks/mathematics/matrix_polynomial_centered_cases_v1.json)
+includes cancellation, complex, nonnormal, non-cancellation, constant and
+dense matrix-coefficient controls. Benchmark three lanes: existing
+origin-centered radial proof, centered proof, and public python-flint
+exact direct tensor-polynomial evaluation with a checked norm upper.
+The direct producer uses exact rational matrix Horner; the independent
+direct consumer reconstructs from exact base powers and checks norm
+inequalities. Direct norm bounds use exact scalar/2x2 Gram checks where
+applicable and Frobenius/induced 1-infinity bounds otherwise; no claim of
+optimal spectral norm. Pin the FLINT binding version, retain all trials
+and compare the same upper-bound contract, including producer,
+serialization, parse and independent consumer. Record quality and latency
+separately; a smaller upper bound is not a speedup. Thirty retained warm
+trials per method and case, first call and five warmups separate. Preserve
+UNKNOWN, resource failures and negative comparisons. External mathematical
+review remains required even if internal comparisons are favorable.
