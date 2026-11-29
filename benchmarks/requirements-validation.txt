@@ -1,0 +1,6 @@
+# Direct validation dependencies for Python 3.13.
+# Full exact-oracle validation needs only SymPy; baseline also runs the samplers.
+sympy==1.14.0
+numpy==2.3.5
+scipy==1.17.0
+control==0.10.2

@@ -6,7 +6,7 @@ recursive-include tests *.py
 recursive-include examples *.json *.py
 recursive-include benchmarks *.py *.cpp *.hpp *.json *.md *.csv
 recursive-include benchmarks/figures *.svg
-include benchmarks/requirements-bench-tested.txt
+include benchmarks/requirements-bench-tested.txt benchmarks/requirements-validation.txt
 include .github/CONTRIBUTING.md .github/SECURITY.md
 recursive-include tools *.py
 recursive-include validation *.log *.json *.md *.npz
