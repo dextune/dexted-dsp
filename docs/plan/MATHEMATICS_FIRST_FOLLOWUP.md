@@ -511,3 +511,25 @@ Do not mutate root/ancestor controller policy or run OOM injection on
 an unspecified user host. The hosted CI test creates its own ephemeral
 subtree; unavailable kernel delegation must be printed as unsupported,
 not as passed kernel testing.
+
+## F06b kernel results, 2026-11-29
+
+Pinned source `699ea0b83f5c00cbd8b7dad4c34335cec3a75cc2`,
+[preflight CI](https://github.com/dextune/dexted-dsp/actions/runs/46261692073),
+Ubuntu job 141342605570. The explicit delegated kernel test step ran
+all five tests (no skips in that step); ordinary cross-platform unit tests
+still skip the three kernel-only cases without a delegated parent.
+
+The normal two-worker request verified with memory.max=67,108,864 bytes
+(64 MiB), swap disabled, pids.max=8, observed charged peak 11,214,848 bytes
+(10.695 MiB), no OOM or residual process. The allocation fault injected
+256 MiB into its dedicated leaf. The kernel reported 37 memory-limit
+events, one OOM event and two OOM kills, peak 67,108,864 bytes; approval
+was blocked and a following request verified. A residual descendant
+following an otherwise valid result was killed and approval blocked;
+the next request recovered. All temporary leaves were removed.
+[Typed kernel receipts](../../validation/cgroup_worker/20261129-699ea0b.json).
+The first full CI had 11/11 successful jobs. This establishes the
+stated Linux charged-memory and cleanup behavior on one CI host only.
+It does not establish an exact RSS cap, macOS/Windows hard memory
+enforcement, independent reproduction or 24/72-hour wall-clock stability.
