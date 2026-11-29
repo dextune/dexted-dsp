@@ -832,3 +832,10 @@ R23 adds an independently guarded integer Bernstein basis transform to the previ
 Independent static audit confirms every other R22 definition/import/docstring is unchanged, with source SHA256 `4ed7b466cafbaf8801229f737bcdcce033c1375f6ec43a6e1b016a665406b5a5` and new8-method test SHA256 `1ef4eeb082b1bb1cc9f208b95f06e8d16012abe6c78d6e91943c46c4bc88b56a`. Integrated source differs from accepted R19 only in verify_hybrid and the R22/R23 focused tests; map and full diff are retained. Full suite385 run,364 pass,21 optional skips, observed child exit0 in a durable receipt. Tests include zero factors too large for budget, exact second-stage product and sum refusal boundaries, actual262144-bit guard misses, original quota/state semantics, allocation faults, forged proofs, all37 frozen cases and concurrent ownership.
 
 Before timing, declare exactly two complete original37 comparisons, `r23-integer-bernstein` and `r23-confirm`, using actual R19 as baseline and immutable R23 as candidate, unchanged frozen driver/corpus/limits/30pairs and durable receipts. Apply the same all-case median/tail/equality gate and retain every adverse result. Any gain belongs to the new composite only; R22 stays rejected.
+
+
+### R23 initial and confirmation: large target gains, tail decision pending
+
+Both37-case runs pass equality, stable source/driver and actual exit0 receipt checks. Bernstein target median reductions13–40% and tangent reductions19–22% repeat. Unchanged high-Q direct controls retain repeated p95 increases: iirpeak0.01/10000+18.628/+5.049%, iirpeak0.49/10000+6.343/+5.237%. Their first medians are−6.576/−5.631%; confirmation+0.546/−1.946%. Hidden-peak p95+14.016/+4.627%, and isolated confirmation butter2/.02+116.844%, are not omitted.
+
+Keep R23 pending and declare the finite full-case null/reversal in the protocol before either executes. Apply the existing rule to every case, normalize reversal by source, retain every observation and close the decision without more identical attempts. R19 remains on main.

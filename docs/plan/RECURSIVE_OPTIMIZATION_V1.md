@@ -259,3 +259,10 @@ existing source-following adverse-tail/comparable-null rule. Preserve all data,
 including the earlier unknown-exit diagnostic. Close the decision afterward;
 no more identical favorable-seeking comparison is planned. No GC/scheduler
 mechanism or universal tail safety is asserted.
+
+
+## R23 finite unchanged-direct-path diagnosis
+
+Both full37 comparisons pass equality/provenance and durable observed child exit0. Broad Bernstein targets improve approximately13–40%, tangent controls19–22%. However, unchanged direct iirpeak0.01/10000 p95 is+18.628/+5.049%, and iirpeak0.49/10000 is+6.343/+5.237%. Hidden-peak+14.016/+4.627% also deserves scrutiny without treating rounding near5% as a sharp distinction. Retain the isolated confirmation butter2/.02 p95+116.844% and all other adverse observations. Source identity alone does not explain runtime effects.
+
+Before more timing, declare exactly one complete37-case R19/R19 null and one complete37-case R23/R19 lane reversal with the frozen driver, inputs, limits, CPU policy, warmups,30pairs and durable receipts. Normalize every reversed paired reduction by source before taking its median, and inspect every case under the same source-following adverse-tail/comparable-null rule used previously. Close this candidate afterward; no more identical favorable-seeking attempts. No scheduling/GC cause or population-tail guarantee is assumed.
