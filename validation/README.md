@@ -8,6 +8,8 @@ These records document earlier **local** checks and must not be confused with Gi
 | Documentation refresh | [docs_refresh/](docs_refresh/) | Four-language consistency, packaging and re-run documentation checks |
 | Rebranding review | [rebrand/](rebrand/) | Dexted DSP renaming, package rebuild and regression records |
 | miniDSP FL12 exploratory regression | [minidsp_fl12/](minidsp_fl12/) | One field-reported filter, three coefficient representations; no hardware validation or production-corpus inclusion |
+| Beocreate v11 exploratory qualification | [beocreate_banks/](beocreate_banks/) | Vendor-shipped coefficient banks replayed offline; no hardware validation or production-corpus inclusion |
+| WebRTC AudioProcessing high-pass exploratory qualification | [webrtc_highpass/](webrtc_highpass/) | One upstream filter family at three source sample rates and an exploratory strict unity cap; no deployment validation |
 
 Key original run: [benchmark_run.log](runs/v0.1.0/benchmark_run.log) · [original summary](runs/v0.1.0/summary.json) · [documentation summary](docs_refresh/summary.json) · [rebrand tests](rebrand/core-tests-final.log).
 
