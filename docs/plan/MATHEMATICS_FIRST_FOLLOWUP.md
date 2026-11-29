@@ -425,4 +425,31 @@ engineering-only: deterministic package audit, build provenance and
 compatibility evidence, not third-party adoption. No external gates are
 waived and no automatic release is authorized by this amendment.
 
-F03e implementation: exact centered characteristic quotient, independent matrix annihilation and binomial remainder verification; full frozen three-lane preflight pending.
+F03e EXECUTED: exact centered characteristic quotient and independent matrix annihilation/binomial verification. [All nine comparison cases](../../validation/matrix_quotient/20261129-9e70efb.json).
+
+## F03e result, 2026-11-29
+
+Pinned source `9e70efb503ef6625fc2620b5e016276782b55fd3`, [CI](https://github.com/dextune/dexted-dsp/actions/runs/46260371873),
+Ubuntu/Python 3.13 job 141338420006. All 27 case/method certificates
+passed their consumers and additional exact FLINT Gram PSD tests.
+All 810 warm timings are retained, with first-call and warmup costs separate.
+Same nine frozen cases and the same public direct comparator as F03d.
+
+| Comparison | Quotient tighter | Equal | Looser | Faster | Faster and no looser |
+|---|---:|---:|---:|---:|---:|
+| Disk | 7 | 2 | 0 | 3 | 3 |
+| FLINT direct | 2 | 4 | 3 | 3 | 2 |
+
+For a degree-16 polynomial on a 4x4 base and 4x4 coefficient matrices,
+the reduced degree was 3: disk 20.631312 ms, quotient 16.140408 ms,
+FLINT 23.550248 ms; quotient upper approximately 1.1244e-21 vs
+direct 1.7653e-22 (looser). Scalar and Jordan cancellation reduced to
+zero exactly, and the 8th-power diagonal case became a constant with
+the exact direct norm bound 2.3283064365386963e-10.
+The complex degree-6 case and constant matrix case had tighter valid
+bounds than the FLINT comparator's chosen Frobenius/induced upper.
+This is not superiority over FLINT's exact arithmetic or an optimal
+spectral norm solver. The direct baseline was still faster in some
+cases. A constant remainder is a justified direct coefficient norm
+case rather than a Crouzeix-dependent gain. No external review,
+independent host reproduction or M4 approval is implied.
