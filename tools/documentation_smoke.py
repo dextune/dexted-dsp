@@ -43,6 +43,14 @@ def main():
         malformed=Path(tmp)/'bad.json';malformed.write_text('{bad',encoding='utf-8')
         command('cli_invalid_input_is_exit_2','check',malformed,expected=2)
         command('cli_mismatched_input_rejected','verify','examples/hidden_peak.json',out,expected=1)
+        sos_input='examples/compensating_sos.json'
+        sos_report=Path(tmp)/'sos-report.md'
+        sos_proof=Path(tmp)/'sos-proof.json'
+        command('cli_scipy_sos_check','check',sos_input,'--output',out)
+        command('cli_scipy_sos_verify_core','verify',sos_input,out)
+        command('cli_scipy_sos_inspect','inspect',sos_input,'--output',sos_proof,'--report',sos_report)
+        command('cli_scipy_sos_verify_inspection','verify',sos_input,sos_proof)
+        assert sos_report.read_text(encoding='utf-8').startswith('# Dexted DSP filter inspection')
     print(json.dumps({'status':'passed','checks':len(passed),'passed':passed},indent=2))
 
 if __name__=='__main__':

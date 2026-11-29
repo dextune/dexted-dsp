@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 from . import Biquad, certify, certify_cascade, verify_biquad, verify_cascade, __version__
-from .model import positive_gamma
+from .model import from_sos, positive_gamma
 
 _MAX_JSON_BYTES = 1024 * 1024
 
@@ -61,14 +61,19 @@ def load_filter(path):
     if kind == 'biquad':
         coefficients = _array(obj.get('coefficients'), 'coefficients')
         rows = (Biquad.from_coefficients(coefficients, precision=precision),)
-    elif kind == 'cascade':
+    elif kind in ('cascade', 'sos'):
         sections = _array(obj.get('sections'), 'sections')
         if not 1 <= len(sections) <= 32:
             raise ValueError('one to 32 sections are required')
-        rows = tuple(Biquad.from_coefficients(_array(row, 'section'), precision=precision)
-                     for row in sections)
+        sections = [_array(row, 'section') for row in sections]
+        if kind == 'sos':
+            rows = from_sos(sections, precision=precision)
+            kind = 'cascade'
+        else:
+            rows = tuple(Biquad.from_coefficients(row, precision=precision)
+                         for row in sections)
     else:
-        raise ValueError('type must be biquad or cascade; .dsp/ONNX/native plugins are not parsed')
+        raise ValueError('type must be biquad, cascade or sos; .dsp/ONNX/native plugins are not parsed')
     return FilterInput(kind, rows, gamma, precision, obj.get('sample_rate_hz'))
 
 

@@ -80,6 +80,31 @@ class CliInputTests(unittest.TestCase):
                                        encoding='utf-8')
                 self.assert_invalid(('check', self.source), error)
 
+    def test_scipy_sos_json_shares_cascade_proof_binding(self):
+        sos = {'type': 'sos', 'sections': [[.37, 0, 0, 1, -.5, 0], [.7, 0, 0, 1, 0, 0]],
+               'precision': 'float32', 'max_gain': 0.6, 'sample_rate_hz': 48000}
+        legacy = self.directory / 'legacy.json'
+        legacy_payload = dict(sos, type='cascade',
+                              sections=[row[:3] + row[4:] for row in sos['sections']])
+        legacy.write_text(json.dumps(legacy_payload), encoding='utf-8')
+        self.source.write_text(json.dumps(sos), encoding='utf-8')
+        for command in ('check', 'inspect'):
+            with self.subTest(command=command):
+                code, stdout, stderr = self.invoke(command, self.source, '--output', self.proof)
+                self.assertEqual((code, stderr), (0, ''))
+                self.assertEqual(json.loads(stdout), json.loads(self.invoke(command, legacy)[1]))
+                self.assertEqual(self.invoke('verify', self.source, self.proof)[0], 0)
+                self.assertEqual(self.invoke('verify', legacy, self.proof)[0], 0)
+
+    def test_scipy_sos_does_not_renormalize_a0(self):
+        # Even an a0 which would round to 1 in binary32 must be checked first.
+        for a0 in (0.5, 0, 1.0 + 2**-30):
+            with self.subTest(a0=a0):
+                sos = {'type': 'sos', 'precision': 'float32',
+                       'sections': [[0.37, 0, 0, a0, 0, 0]]}
+                self.source.write_text(json.dumps(sos), encoding='utf-8')
+                self.assert_invalid(('check', self.source), 'with a0=1')
+
 
 if __name__ == '__main__':
     unittest.main()
