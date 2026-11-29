@@ -6,9 +6,10 @@ rounding, approximate cancellation or unverified theorem constant is used.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 from fractions import Fraction as F
 from math import lcm
-from ._matrix_exact import (Q, ZERO, ONE, THEOREM, MatrixBudgetError, bounded,
+from ._matrix_exact import (Q, ZERO, ONE, THEOREM, MAX_DEGREE, MatrixBudgetError, bounded,
                            matrix_input, coefficient_input, pack, pack_q, sqrt_upper)
 from .matrix_disk import _disk, _int, _mul
 from .matrix_tail import _norm_upper
@@ -85,21 +86,28 @@ def _characteristic(a,center):
     return scale,c,tuple(reversed(descending))
 
 
-def _quotient_coefficients(coefficients,center,scale,c,q):
+def _quotient_weights(scale,c,q,degree):
+    """Immutable scaled weights for (c+w)^k modulo the annihilator."""
+    n=len(q)-1
+    powers=tuple(_powers(scale,max(degree,n)))
+    v=(_I,)+(_Z,)*(n-1)
+    weights=[v]
+    for _ in range(degree):
+        lead=v[-1]
+        v=tuple(_sub(_add(_product(c,v[j]),v[j-1] if j else _Z),
+                     _product(lead,q[j])) for j in range(n))
+        weights.append(v)
+    return powers,tuple(weights)
+
+
+def _quotient_coefficients(coefficients,center,scale,c,q,prepared=None):
     """Compute integer quotient weights, then scale once per output entry.
 
     H=scale*(A-center*I), C=scale*center. The kth weight vector is
     (H+C)^k modulo the monic characteristic polynomial of H.
     """
     n=len(q)-1;d=len(coefficients)-1;m=len(coefficients[0])
-    powers=_powers(scale,max(d,n))
-    v=(_I,)+(_Z,)*(n-1)
-    weights=[v]
-    for _ in range(d):
-        lead=v[-1]
-        v=tuple(_sub(_add(_product(c,v[j]),v[j-1] if j else _Z),
-                     _product(lead,q[j])) for j in range(n))
-        weights.append(v)
+    powers,weights=(_quotient_weights(scale,c,q,d) if prepared is None else prepared)
     out=[[[ZERO for _ in range(m)] for _ in range(m)] for _ in range(n)]
     for i in range(m):
         for j in range(m):
@@ -120,6 +128,28 @@ def _quotient_coefficients(coefficients,center,scale,c,q):
     return tuple(tuple(tuple(row) for row in b) for b in out)
 
 
+def _report(binding,bb):
+    return {'schema':_SCHEMA,'matrix_hex':binding,'coefficients_hex':bb,
+            'evaluation':'sum(A^k tensor B_k); base-space-first',
+            'theorem':THEOREM,'symbol_method':'characteristic-quotient-disk'}
+
+
+def _certify(report,b,center,radius,scale,c,q,weights=None):
+    scales=_powers(scale,len(q)-1)
+    annihilator=[Q(F(x[0],scales[len(q)-1-j]),F(x[1],scales[len(q)-1-j]))
+                 for j,x in enumerate(q)]
+    reduced=_quotient_coefficients(b,center,scale,c,q,weights)
+    bounds=[_norm_upper(x) for x in reduced]
+    symbol=F(0)
+    for x in reversed(bounds):symbol=bounded(symbol*radius+x)
+    factor=F(1) if len(reduced)==1 else bounded(1+sqrt_upper(F(2)))
+    return {**report,'status':'certified','center':pack_q(center),
+            'radius_upper':pack(radius),'annihilator':[pack_q(x) for x in annihilator],
+            'reduced_degree':len(reduced)-1,'coefficient_norm_uppers':[pack(x) for x in bounds],
+            'constant_upper':pack(factor),'symbol_upper':pack(symbol),
+            'norm_upper':pack(bounded(factor*symbol))}
+
+
 def bound_quotient_matrix_polynomial(matrix,coefficients,*,theorem=THEOREM):
     """Rigorous tensor norm upper using exact Cayley-Hamilton reduction.
 
@@ -131,24 +161,51 @@ def bound_quotient_matrix_polynomial(matrix,coefficients,*,theorem=THEOREM):
     if theorem!=THEOREM:
         raise ValueError('theorem is not approved by the experimental theorem policy')
     a,binding=matrix_input(matrix);b,bb=coefficient_input(coefficients)
-    report={'schema':_SCHEMA,'matrix_hex':binding,'coefficients_hex':bb,
-            'evaluation':'sum(A^k tensor B_k); base-space-first',
-            'theorem':THEOREM,'symbol_method':'characteristic-quotient-disk'}
+    report=_report(binding,bb)
     try:
         center,radius=_disk(a)
         scale,c,q=_characteristic(a,center)
-        scales=_powers(scale,len(a))
-        annihilator=[Q(F(x[0],scales[len(a)-j]),F(x[1],scales[len(a)-j]))
-                     for j,x in enumerate(q)]
-        reduced=_quotient_coefficients(b,center,scale,c,q)
-        bounds=[_norm_upper(x) for x in reduced]
-        symbol=F(0)
-        for x in reversed(bounds):symbol=bounded(symbol*radius+x)
-        factor=F(1) if len(reduced)==1 else bounded(1+sqrt_upper(F(2)))
-        return {**report,'status':'certified','center':pack_q(center),
-                'radius_upper':pack(radius),'annihilator':[pack_q(x) for x in annihilator],
-                'reduced_degree':len(reduced)-1,'coefficient_norm_uppers':[pack(x) for x in bounds],
-                'constant_upper':pack(factor),'symbol_upper':pack(symbol),
-                'norm_upper':pack(bounded(factor*symbol))}
+        return _certify(report,b,center,radius,scale,c,q)
     except (ArithmeticError,MemoryError):
         return {**report,'status':'unknown','reason':'exact quotient or norm resource budget exhausted'}
+
+
+@dataclass(frozen=True,slots=True)
+class _PreparedQuotient:
+    # Trusted in-process context. Not a serializable proof or public constructor.
+    _binding: tuple
+    _degree: int
+    _center: Q
+    _radius: F
+    _scale: int
+    _c: tuple
+    _q: tuple
+    _weights: tuple
+
+    def bound(self,coefficients):
+        b,bb=coefficient_input(coefficients)
+        if len(b)!=self._degree+1:
+            raise ValueError('polynomial degree does not match prepared context')
+        binding=[[list(cell) for cell in row] for row in self._binding]
+        report=_report(binding,bb)
+        try:
+            return _certify(report,b,self._center,self._radius,self._scale,
+                            self._c,self._q,self._weights)
+        except (ArithmeticError,MemoryError):
+            return {**report,'status':'unknown','reason':'exact quotient or norm resource budget exhausted'}
+
+
+def prepare_quotient_matrix(matrix,degree):
+    """Prepare an owned immutable base/degree snapshot; no global cache.
+
+    Exact setup can raise ArithmeticError/MemoryError on exhaustion. No proof
+    is issued by setup. Bound reports retain the existing v1 wire format.
+    """
+    if type(degree) is not int or not 0<=degree<=MAX_DEGREE:
+        raise ValueError('prepared degree outside the supported profile')
+    a,binding=matrix_input(matrix)
+    center,radius=_disk(a)
+    scale,c,q=_characteristic(a,center)
+    weights=_quotient_weights(scale,c,q,degree)
+    return _PreparedQuotient(tuple(tuple(tuple(cell) for cell in row) for row in binding),
+                             degree,center,radius,scale,c,q,weights)
