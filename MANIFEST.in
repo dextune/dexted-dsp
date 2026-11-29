@@ -16,3 +16,5 @@ recursive-include examples *.md
 
 
 recursive-include examples *.cpp CMakeLists.txt
+
+include _dexted_build_backend.py tools/requirements-release-build.lock
