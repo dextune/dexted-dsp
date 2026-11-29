@@ -8,7 +8,7 @@ from pathlib import Path
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
-ROOT_FILES = {"README.md", "LICENSE", "CITATION.cff", "pyproject.toml", "CMakeLists.txt", "MANIFEST.in", ".gitignore", ".gitattributes"}
+ROOT_FILES = {"README.md", "LICENSE", "CITATION.cff", "pyproject.toml", "CMakeLists.txt", "MANIFEST.in", ".gitignore", ".gitattributes", "_dexted_build_backend.py"}
 ROOT_DIRS = {".github", "docs", "src", "cpp", "tests", "tools", "examples", "benchmarks", "validation"}
 GENERATED_DIRS = {".git", ".venv", ".wheel-test", ".pytest_cache", "build", "dist", "local-install", "_build", "__pycache__"}
 LANGS = ("en", "ko", "zh-CN", "ja")
