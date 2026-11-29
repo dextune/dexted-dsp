@@ -5,34 +5,28 @@ import json
 from pathlib import Path
 import sys
 from . import Biquad, certify, certify_cascade, verify_biquad, verify_cascade, __version__
-from .model import positive_gamma
+from .envelope import (MAX_INPUT_BYTES, MAX_PROOF_BYTES, read_bounded_file,
+                       parse_json_object, parse_certificate_json)
+from .request import parse_filter_request
 
 
-def load_json(path):
-    data = Path(path).read_bytes()
-    if len(data) > 1024*1024:
-        raise ValueError('JSON input exceeds 1 MiB; use Python API for larger trusted objects')
-    def bad_constant(x):
-        raise ValueError(f'invalid JSON number: {x}')
-    value = json.loads(data,parse_constant=bad_constant)
-    if not isinstance(value,dict):
-        raise ValueError('JSON root must be an object')
-    return value
+def load_json(path, *, max_bytes=MAX_INPUT_BYTES):
+    """Compatibility helper using the shared bounded, duplicate-safe parser."""
+    return parse_json_object(read_bounded_file(path, max_bytes=max_bytes), max_bytes=max_bytes)
 
 
 def load_filter(path):
-    obj = load_json(path)
-    kind = obj.get('type')
-    precision = obj.get('precision','float64')
-    gamma = positive_gamma(obj.get('max_gain',1.0))
-    if kind=='biquad':
-        rows = (Biquad.from_coefficients(obj['coefficients'],precision=precision),)
-    elif kind=='cascade':
-        rows = tuple(Biquad.from_coefficients(r,precision=precision) for r in obj['sections'])
-        if not 1<=len(rows)<=32:raise ValueError('one to 32 sections are required')
-    else:
-        raise ValueError('type must be biquad or cascade; .dsp/ONNX/native plugins are not parsed')
-    return kind,rows,gamma
+    request = parse_filter_request(read_bounded_file(path))
+    return request.kind, request.sections, request.max_gain
+
+
+def _same_file(left: Path, right: Path) -> bool:
+    if left.resolve() == right.resolve():
+        return True
+    try:
+        return left.samefile(right)
+    except FileNotFoundError:
+        return False
 
 
 def main(argv=None):
@@ -65,29 +59,30 @@ def main(argv=None):
             result=hidden_peak_demo(grid_size=args.grid)
             print(json.dumps(result,indent=2,allow_nan=False))
             return 0 if result['contradiction'] else 1
-        kind,rows,gamma=load_filter(args.input)
-        precision=load_json(args.input).get('precision','float64') if args.command=='inspect' else 'float64'
+        request=parse_filter_request(read_bounded_file(args.input))
+        kind,rows,gamma=request.kind,request.sections,request.max_gain
+        precision=request.precision
         if args.command=='verify':
-            certificate=load_json(args.certificate)
+            certificate=parse_certificate_json(read_bounded_file(args.certificate, max_bytes=MAX_PROOF_BYTES))
             if certificate.get('schema') in ('dexted-dsp/inspection/v1','dexted-dsp/inspection/v2'):
                 from .inspection import verify_inspection
                 ok=verify_inspection(certificate,rows[0] if kind=='biquad' else rows,
-                                     precision=load_json(args.input).get('precision','float64'),max_gain=gamma,
-                                     fs=load_json(args.input).get('sample_rate_hz'))
+                                     precision=precision,max_gain=gamma,
+                                     fs=request.sample_rate_hz)
             else:
                 ok=(verify_biquad(certificate,rows[0],gamma) if kind=='biquad'
                     else verify_cascade(certificate,rows,gamma))
             print(json.dumps({'verified':ok}))
             return 0 if ok else 1
-        if args.output is not None and args.output.resolve()==args.input.resolve():
+        if args.output is not None and _same_file(args.output,args.input):
             raise ValueError('output must not overwrite input')
         if args.command=='inspect':
             from .inspection import inspect_biquad,inspect_cascade
-            if args.report is not None and args.report.resolve()==args.input.resolve():
+            if args.report is not None and _same_file(args.report,args.input):
                 raise ValueError('report must not overwrite input')
-            if args.output is not None and args.report is not None and args.output.resolve()==args.report.resolve():
+            if args.output is not None and args.report is not None and _same_file(args.output,args.report):
                 raise ValueError('report and JSON output must be different paths')
-            sample_rate=load_json(args.input).get('sample_rate_hz')
+            sample_rate=request.sample_rate_hz
             report=(inspect_biquad(rows[0],max_gain=gamma,precision=precision,peak_bits=args.peak_bits,
                    region_bits=args.region_bits,fs=sample_rate)
                 if kind=='biquad' else inspect_cascade(rows,max_gain=gamma,precision=precision,fs=sample_rate,
@@ -103,6 +98,6 @@ def main(argv=None):
         if args.output:args.output.write_text(text,encoding='utf-8')
         print(text,end='')
         return 0 if report['certified'] else 3 if report['status']=='unknown' else 1
-    except (ValueError,TypeError,KeyError,OSError,OverflowError,MemoryError) as exc:
+    except (ValueError,TypeError,KeyError,OSError,OverflowError,RecursionError,MemoryError) as exc:
         print(json.dumps({'status':'invalid_input','error':str(exc)}),file=sys.stderr)
         return 2

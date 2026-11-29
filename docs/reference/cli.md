@@ -28,3 +28,17 @@ For automated deployment gates, accept **only zero**. A failed sufficient-condit
 ## Inspection/v2 options
 
 `dexted-dsp inspect input.json --region-bits 32 --output proof.json` includes exact cosine-domain peak intervals for one stable biquad. Input JSON may contain `sample_rate_hz: 48000`; this metadata is bound into the proof and validated by `verify`. Existing v1 proof commands remain supported. [Proof contract](../product/inspection.md).
+
+## Bounded file boundary
+
+Filter files are limited to **128 KiB**, and certificate files to **4 MiB**.
+The CLI opens a regular file once and reads at most the configured cap plus one
+byte. Duplicate object keys, nonfinite or oversized numeric tokens, excessive
+nesting, unknown filter fields and trailing data are rejected before arithmetic.
+The filter snapshot owns its ordered coefficients, declared precision, threshold
+and optional sample rate. Inspection and verification use that same snapshot
+throughout the request, even if the input path is subsequently changed.
+
+Output paths that already alias the input through a symbolic or hard link are
+rejected. This is file-input protection, not an atomic device deployment gate;
+another process can still change paths after they have been checked.

@@ -7,6 +7,9 @@ from __future__ import annotations
 
 import json
 import math
+import os
+from pathlib import Path
+import stat
 
 MAX_PROOF_BYTES = 4_194_304
 MAX_INPUT_BYTES = 131_072
@@ -35,6 +38,8 @@ def _bounded_integer(token):
 
 
 def _finite_decimal(token):
+    if len(token) > 1024:
+        raise ValueError('JSON decimal token exceeds limit')
     number = float(token)
     if not math.isfinite(number):
         raise ValueError('non-finite JSON float')
@@ -80,34 +85,71 @@ def _preflight_structure(payload: bytes) -> None:
         raise ValueError('incomplete JSON structure')
 
 
-def parse_certificate_json(payload: bytes, *, max_bytes: int = MAX_PROOF_BYTES) -> dict:
-    """Accept legacy JSON layout, but not duplicates, unknown schemas or overrun."""
-    if type(payload) is not bytes:
-        raise TypeError('certificate must be a byte string')
+def read_bounded_file(path, *, max_bytes: int = MAX_INPUT_BYTES) -> bytes:
+    """Read at most cap+1 bytes from one opened regular file.
+
+    The opened descriptor is checked, rather than trusting a prior path stat.
+    Nonblocking open avoids waiting for a FIFO writer on POSIX. A changing file
+    can yield an invalid snapshot, but cannot trigger an unbounded read.
+    """
     if type(max_bytes) is not int or not 1 <= max_bytes <= MAX_PROOF_BYTES:
-        raise ValueError('invalid maximum certificate length')
+        raise ValueError('invalid file byte limit')
+    flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0)
+    flags |= getattr(os, 'O_NONBLOCK', 0) | getattr(os, 'O_CLOEXEC', 0)
+    descriptor = os.open(Path(path), flags)
+    try:
+        stream = os.fdopen(descriptor, 'rb')
+    except BaseException:
+        os.close(descriptor)
+        raise
+    with stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode):
+            raise ValueError('input must be a regular file')
+        if info.st_size > max_bytes:
+            raise ValueError('file exceeds byte limit')
+        payload = stream.read(max_bytes + 1)
     if len(payload) > max_bytes:
-        raise ValueError('certificate exceeds byte limit')
+        raise ValueError('file exceeds byte limit')
+    return payload
+
+
+def parse_json_object(payload: bytes, *, max_bytes: int = MAX_INPUT_BYTES) -> dict:
+    """Parse a bounded UTF-8 object with one shared strict JSON policy."""
+    if type(payload) is not bytes:
+        raise TypeError('JSON payload must be a byte string')
+    if type(max_bytes) is not int or not 1 <= max_bytes <= MAX_PROOF_BYTES:
+        raise ValueError('invalid maximum JSON length')
+    if len(payload) > max_bytes:
+        raise ValueError('JSON payload exceeds byte limit')
     _preflight_structure(payload)
     document = json.loads(payload.decode('utf-8'), object_pairs_hook=_no_duplicate_keys,
                           parse_int=_bounded_integer, parse_float=_finite_decimal,
                           parse_constant=_forbid_constant)
-    if not isinstance(document, dict) or document.get('schema') not in KNOWN_SCHEMAS:
-        raise ValueError('unsupported certificate schema')
+    if not isinstance(document, dict):
+        raise ValueError('JSON root must be an object')
     stack = [(document, 1)]
     visited = 0
     while stack:
         item, depth = stack.pop()
         visited += 1
-        if depth > MAX_NESTING or visited > MAX_PROOF_BYTES:
+        if depth > MAX_NESTING or visited > 1_000_000:
             raise ValueError('JSON nesting or token count exceeds budget')
         if isinstance(item, dict):
             stack.extend((key, depth+1) for key in item.keys())
             stack.extend((value, depth+1) for value in item.values())
         elif isinstance(item, list):
             stack.extend((value, depth+1) for value in item)
-        elif isinstance(item, str) and len(item) > MAX_PROOF_BYTES:
+        elif isinstance(item, str) and len(item) > max_bytes:
             raise ValueError('oversized JSON token')
+    return document
+
+
+def parse_certificate_json(payload: bytes, *, max_bytes: int = MAX_PROOF_BYTES) -> dict:
+    """Accept legacy layouts, but not duplicates, unknown schemas or overrun."""
+    document = parse_json_object(payload, max_bytes=max_bytes)
+    if document.get('schema') not in KNOWN_SCHEMAS:
+        raise ValueError('unsupported certificate schema')
     return document
 
 
