@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "env",
+    "PYTHONPATH=src",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "completed_at": "2026-11-29T18:33:35.376944+00:00",
+  "cwd": "/workspace/scratch/e7f98dce2926/dexted-r21-integrated",
+  "exit_status": 0,
+  "launcher_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "log_sha256": "aeebd47f1f5e8f7d67a4edb15b6871be5eb18b33a9075277605cfbeeda32c25c",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-29T18:33:15.274078+00:00",
+  "status": "finished",
+  "wrapper": "/workspace/scratch/e7f98dce2926/dexted-dsp/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}
