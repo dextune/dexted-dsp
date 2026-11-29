@@ -1727,13 +1727,18 @@
           "decision": "pending",
           "reason": "First full37 comparison passed; require predeclared confirmation and all-case tail review.",
           "recorded_at": "2026-11-29T18:45:05.340273+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Reject standalone R23 after finite diagnostic: iirpeak0.49/10000 p95+6.343/+5.237% repeats source-normalized reversal+50.720%, versus null+3.458%. Preserve all target gains and other observations.",
+          "recorded_at": "2026-11-29T18:49:45.000446+00:00"
         }
       ],
       "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
       "manifest_path": "validation/performance/recursive-v1/r23-integer-bernstein.manifest.json",
       "manifest_sha256": "0dbf8def80f107be4cbcd4d07e5c798c9e8f123518572ea3ac5e168e9e0a2f19",
       "passed_equality_and_completion": true,
-      "performance_adoption": "pending",
+      "performance_adoption": "rejected",
       "raw_bytes": 3176386,
       "raw_path": "validation/performance/recursive-v1/r23-integer-bernstein.json",
       "raw_sha256": "7ba91b7c288656a8ccb1dcda388d9ce71933319b12c067a7a3b64d72051132a0",
@@ -1754,13 +1759,18 @@
           "decision": "pending",
           "reason": "Both planned full37 comparisons pass equality; all-case performance review remains pending.",
           "recorded_at": "2026-11-29T18:46:11.861851+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Reject standalone R23 after finite diagnostic: iirpeak0.49/10000 p95+6.343/+5.237% repeats source-normalized reversal+50.720%, versus null+3.458%. Preserve all target gains and other observations.",
+          "recorded_at": "2026-11-29T18:49:45.162455+00:00"
         }
       ],
       "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
       "manifest_path": "validation/performance/recursive-v1/r23-confirm.manifest.json",
       "manifest_sha256": "52097575f03b0a39cd26830ccb53948c62b18e2f1c819e0db035f992480aeeb1",
       "passed_equality_and_completion": true,
-      "performance_adoption": "pending",
+      "performance_adoption": "rejected",
       "raw_bytes": 3176280,
       "raw_path": "validation/performance/recursive-v1/r23-confirm.json",
       "raw_sha256": "4b09de4e0bca49e01bf55d88917690b313545829056237ddb74685c40666b906",
@@ -1770,6 +1780,60 @@
         "candidate": 10064
       },
       "runtime_seconds": 12.730786792999425
+    },
+    {
+      "archive_bytes": 121421,
+      "archive_path": "validation/performance/recursive-v1/r23-null-identical-source.json.gz",
+      "archive_sha256": "2ae967d7538e745ee5c8c69433cfe6b5c28f5d8250d79508d6c7b4dac2d676b5",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "Predeclared full37 identical-source comparison; finite tail diagnosis, not adoption data or a population-tail guarantee.",
+          "recorded_at": "2026-11-29T18:47:52.356077+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r23-null-identical-source.manifest.json",
+      "manifest_sha256": "28ae45a877d2ca1f46849214d49029aaed1193940ad34cb8770d7624ea14dab1",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "raw_bytes": 3176978,
+      "raw_path": "validation/performance/recursive-v1/r23-null-identical-source.json",
+      "raw_sha256": "b00c3439a6390425b95d2015df0e69d559a3875445417770935f3e548437279f",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 14.339801139001793
+    },
+    {
+      "archive_bytes": 124631,
+      "archive_path": "validation/performance/recursive-v1/r23-reversed-lanes.json.gz",
+      "archive_sha256": "9ef5e760de2990820a2eb3f8549037c156af9de4118806a62890ec10fa0699f7",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "Single predeclared complete37 lane reversal; normalize paired effects by source before median and inspect all controls.",
+          "recorded_at": "2026-11-29T18:48:50.279130+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r23-reversed-lanes.manifest.json",
+      "manifest_sha256": "d36228ed8553163b59b1a58495f35200c2b16dc7d71057603c127a155f99db62",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "raw_bytes": 3176874,
+      "raw_path": "validation/performance/recursive-v1/r23-reversed-lanes.json",
+      "raw_sha256": "e87e70f48cc6bca7a8cd8de9e37861264a6d8cec8bdb49df372f2f90cd700deb",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 12.842909656999836
     }
   ]
 }

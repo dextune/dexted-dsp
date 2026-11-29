@@ -1,0 +1,434 @@
+--- a/src/dexted_dsp/_exact_poly.py
++++ b/src/dexted_dsp/_exact_poly.py
+@@ -104,10 +104,61 @@
+     return trim(result)
+ 
+ 
+-def evaluate(p, x, budget):
++def _evaluate_checked(p, x, budget):
+     value = 0
+     for coefficient in reversed(p):
+         value = budget.add(budget.product(value, x), coefficient)
++    return value
++
++
++def _evaluate_unit(p, x, max_bits):
++    """Evaluate a proven-safe endpoint without changing the caller's budget.
++
++    Every Horner prefix sums at most len(p) signed coefficients. The bound
++    proves all old operand/result checks; a unit product never uses the
++    nonunit multiplication estimate. The peak includes every coefficient
++    and prefix, while an all-zero polynomial keeps its zero-bit peak.
++    """
++    peak = 0
++    for coefficient in p:
++        if type(coefficient) is not int:
++            return None
++        peak = max(peak, coefficient.bit_length())
++    if peak+(len(p)-1).bit_length() > max_bits:
++        return None
++    value = 0
++    for coefficient in reversed(p):
++        value = x*value+coefficient
++        peak = max(peak, value.bit_length())
++    return value, peak
++
++
++def evaluate(p, x, budget):
++    if (type(p) not in (list, tuple) or not 2 <= len(p) <= 65
++            or type(x) is not int or x not in (-1, 1)
++            or type(budget) is not WorkBudget):
++        return _evaluate_checked(p, x, budget)
++    if (type(getattr(budget, 'max_bits', None)) is not int
++            or type(getattr(budget, 'max_steps', None)) is not int
++            or type(getattr(budget, 'steps', None)) is not int
++            or type(getattr(budget, 'products', None)) is not int
++            or type(getattr(budget, 'peak_bits', None)) is not int):
++        return _evaluate_checked(p, x, budget)
++    work = 2*len(p)
++    if budget.steps+work > budget.max_steps:
++        return _evaluate_checked(p, x, budget)
++    try:
++        result = _evaluate_unit(p, x, budget.max_bits)
++    except MemoryError:
++        result = None
++    if result is None:
++        return _evaluate_checked(p, x, budget)
++    value, peak = result
++    # All original checks and charges are proved safe before this debit.
++    # Keep updates outside the optional path: charged failures cannot retry.
++    budget.charge(work)
++    budget.products += len(p)
++    budget.peak_bits = max(budget.peak_bits, peak)
+     return value
+ 
+ 
+--- /dev/null
++++ b/tests/test_exact_poly_unit_endpoints.py
+@@ -0,0 +1,366 @@
++"""Producer endpoint batching retains exact results and complete work state."""
++from concurrent.futures import ThreadPoolExecutor
++from fractions import Fraction
++import json
++from pathlib import Path
++import random
++import unittest
++from unittest.mock import patch
++
++from dexted_dsp import Biquad
++from dexted_dsp import _exact_poly as exact
++from dexted_dsp import hybrid as producer
++from dexted_dsp.verify_hybrid import verify_hybrid_cascade, verify_hybrid_rejection
++
++
++FIELDS = ('max_bits', 'max_steps', 'steps', 'products', 'peak_bits')
++
++
++def state(budget):
++    return tuple(getattr(budget, name, '<missing>') for name in FIELDS)
++
++
++def call(function, p, x, budget):
++    try:
++        value = function(p, x, budget)
++    except (TypeError, ValueError, ArithmeticError, AttributeError) as exc:
++        return 'error', type(exc), str(exc), state(budget)
++    return 'value', value, state(budget)
++
++
++def outcome(function, p, x, *, bits=262144, max_steps=1000,
++            initial=(0, 0, 0), mutations=None, deletions=()):
++    budget = exact.WorkBudget(bits, max_steps)
++    budget.steps, budget.products, budget.peak_bits = initial
++    for name, value in (mutations or {}).items():
++        setattr(budget, name, value)
++    for name in deletions:
++        delattr(budget, name)
++    return call(function, p, x, budget)
++
++
++def sturm_outcome(p, bits, steps):
++    budget = exact.WorkBudget(bits, steps)
++    try:
++        summary, returned = exact.sturm_summary(p, _budget=budget)
++    except (TypeError, ValueError, ArithmeticError, AttributeError) as exc:
++        return 'error', type(exc), str(exc), state(budget)
++    return 'value', summary, returned is budget, state(budget)
++
++
++class ExactPolyUnitEndpointTests(unittest.TestCase):
++    def test_exact_outputs_and_full_state_match_independent_power_sums(self):
++        rng = random.Random(2026112924)
++        for length in (2, 3, 4, 8, 16, 33, 65):
++            for container in (list, tuple):
++                p = container(rng.randint(-255, 255) for _ in range(length))
++                before = tuple(p)
++                for x in (-1, 1):
++                    options = dict(bits=32, max_steps=7+2*length, initial=(7, 11, 3))
++                    expected = outcome(exact._evaluate_checked, p, x, **options)
++                    with patch.object(exact, '_evaluate_checked',
++                                      side_effect=AssertionError('safe endpoint declined')):
++                        actual = outcome(exact.evaluate, p, x, **options)
++                    self.assertEqual(actual, expected)
++                    self.assertEqual(actual[1], sum(coefficient*x**i for i, coefficient in enumerate(p)))
++                    # These direct suffix sums independently describe every
++                    # Horner prefix; the coefficient checks also affect peak.
++                    prefixes = [sum(p[j]*x**(j-i) for j in range(i, length))
++                                for i in range(length)]
++                    peak = max([3]+[value.bit_length() for value in p]
++                               +[value.bit_length() for value in prefixes])
++                    self.assertEqual(actual[-1], (32, 7+2*length, 7+2*length, 11+length, peak))
++                self.assertEqual(tuple(p), before)
++
++    def test_zero_coefficient_and_prefix_peaks_and_untrimmed_work(self):
++        for length in (2, 3, 65):
++            for x in (-1, 1):
++                for previous_peak in (0, 17, -4):
++                    p = [0]*length
++                    options = dict(bits=8, initial=(5, -2, previous_peak))
++                    expected = outcome(exact._evaluate_checked, p, x, **options)
++                    actual = outcome(exact.evaluate, p, x, **options)
++                    self.assertEqual(actual, expected)
++                    self.assertEqual(actual, ('value', 0,
++                                     (8, 1000, 5+2*length, -2+length, max(previous_peak, 0))))
++        # The coefficient 16 has more bits than every prefix and the result.
++        for p, x, value in [([0, 16, -8], 1, 8), ([0, 16, 8], -1, -8)]:
++            self.assertEqual(outcome(exact.evaluate, p, x, bits=7),
++                             ('value', value, (7, 1000, 6, 3, 5)))
++        # An intermediate prefix needs more bits than every coefficient,
++        # although cancellation makes the final value zero.
++        for p, x in [([-7, -7, 7, 7], 1), ([7, -7, -7, 7], -1)]:
++            self.assertEqual(outcome(exact.evaluate, p, x, bits=5),
++                             ('value', 0, (5, 1000, 8, 4, 4)))
++        p = [5, 0, 0, 0]
++        self.assertEqual(outcome(exact.evaluate, p, 1, bits=5),
++                         ('value', 5, (5, 1000, 8, 4, 3)))
++        self.assertEqual(p, [5, 0, 0, 0])
++
++    def test_every_work_boundary_preserves_partial_failure_state(self):
++        cases = [(0, 0), (3, -3), (3, 3), (0, 256), (256, 0, 0), (0, 2, 0, 0)]
++        for p in cases:
++            for x in (-1, 1):
++                for bits in (1, 2, 3, 8, 9, 262144):
++                    for remaining in range(2*len(p)+2):
++                        options = dict(bits=bits, max_steps=3+remaining, initial=(3, 7, 1))
++                        expected = outcome(exact._evaluate_checked, p, x, **options)
++                        if remaining < 2*len(p):
++                            with patch.object(exact, '_evaluate_unit',
++                                              side_effect=AssertionError('tight work compiled')):
++                                actual = outcome(exact.evaluate, p, x, **options)
++                        else:
++                            actual = outcome(exact.evaluate, p, x, **options)
++                        self.assertEqual(actual, expected, (p, x, bits, remaining))
++        # A zero product charges and counts itself but never checks x or
++        # the later coefficient. The add charges before rejecting that value.
++        result = outcome(exact.evaluate, (256, 0, 0), 1, bits=8)
++        self.assertEqual(result[2], 'integer bit budget exhausted')
++        self.assertEqual(result[-1], (8, 1000, 6, 3, 0))
++        result = outcome(exact.evaluate, (0, 256), 1, bits=8, max_steps=1)
++        self.assertEqual(result[2], 'exact arithmetic step budget exhausted')
++        self.assertEqual(result[-1], (8, 1, 1, 1, 0))
++        result = outcome(exact.evaluate, (0, 256), 1, bits=8, max_steps=2)
++        self.assertEqual(result[2], 'integer bit budget exhausted')
++        self.assertEqual(result[-1], (8, 2, 2, 1, 0))
++        # A later zero final value cannot excuse the overflowing prefix 6.
++        result = outcome(exact.evaluate, (-3, -3, 3, 3), 1, bits=2)
++        self.assertEqual(result[2], 'integer bit budget exhausted')
++        self.assertEqual(result[-1], (2, 1000, 4, 2, 2))
++
++    def test_guard_inclusivity_and_actual_cap_misses_keep_old_success(self):
++        for length in (2, 3, 4, 8, 65):
++            p = [(-1)**i*256 for i in range(length)]
++            bits = 9+(length-1).bit_length()
++            expected = outcome(exact._evaluate_checked, p, 1, bits=bits)
++            with patch.object(exact, '_evaluate_checked',
++                              side_effect=AssertionError('inclusive endpoint bound declined')):
++                self.assertEqual(outcome(exact.evaluate, p, 1, bits=bits), expected)
++            self.assertIsNone(exact._evaluate_unit(p, 1, bits-1))
++            expected = outcome(exact._evaluate_checked, p, 1, bits=bits-1)
++            self.assertEqual(expected[0], 'value')
++            self.assertEqual(outcome(exact.evaluate, p, 1, bits=bits-1), expected)
++        # The conservative bound may miss even for valid tiny zero data.
++        self.assertIsNone(exact._evaluate_unit([0, 0, 0], 1, 1))
++        self.assertEqual(outcome(exact.evaluate, [0, 0, 0], 1, bits=1),
++                         ('value', 0, (1, 1000, 6, 3, 0)))
++        bits = 262144
++        for extra in (0, 1):
++            coefficient_bits = bits-1+extra
++            value = 1 << (coefficient_bits-1)
++            p = (value, -value)
++            expected = outcome(exact._evaluate_checked, p, 1)
++            self.assertEqual(expected, ('value', 0, (bits, 1000, 4, 2, coefficient_bits)))
++            if extra == 0:
++                with patch.object(exact, '_evaluate_checked',
++                                  side_effect=AssertionError('inclusive actual cap declined')):
++                    actual = outcome(exact.evaluate, p, 1)
++            else:
++                self.assertIsNone(exact._evaluate_unit(p, 1, bits))
++                actual = outcome(exact.evaluate, p, 1)
++            self.assertEqual(actual, expected)
++
++    def test_private_shapes_scalars_and_callbacks_use_literal_original(self):
++        class ListSubclass(list):
++            pass
++
++        class IntSubclass(int):
++            pass
++
++        cases = [([], 1), ([3], 1), ([0]*66, 1), (ListSubclass([1, 2]), 1),
++                 ([1, 2], 0), ([1, 2], 2), ([1, 2], -2), ([1, 2], True),
++                 ([1, 2], IntSubclass(1)), ([1, 2], Fraction(1)),
++                 ([1, 2], 1.), ([True, 0], 1), ([IntSubclass(3), 0], 1),
++                 ([Fraction(3), 0], 1), ([1., 0], 1)]
++        for p, x in cases:
++            self.assertEqual(outcome(exact.evaluate, p, x), outcome(exact._evaluate_checked, p, x))
++        self.assertEqual(outcome(exact.evaluate, iter([1, 2]), 1),
++                         outcome(exact._evaluate_checked, iter([1, 2]), 1))
++        self.assertEqual(call(exact.evaluate, [], object(), None),
++                         call(exact._evaluate_checked, [], object(), None))
++
++        class Reversible:
++            def __init__(self):
++                self.visits = []
++
++            def __reversed__(self):
++                self.visits.append('reversed')
++                return iter((2, 3))
++
++        left, right = Reversible(), Reversible()
++        with patch.object(exact, '_evaluate_unit',
++                          side_effect=AssertionError('private sequence compiled')):
++            actual = outcome(exact.evaluate, right, 1)
++        self.assertEqual(actual, outcome(exact._evaluate_checked, left, 1))
++        self.assertEqual(right.visits, left.visits)
++        visits = []
++
++        class ObservedInt(int):
++            def __abs__(self):
++                visits.append('abs')
++                return int.__abs__(self)
++
++            def __radd__(self, other):
++                visits.append('radd')
++                return int(other)+int(self)
++
++        p = [ObservedInt(3), 0]
++        expected = outcome(exact._evaluate_checked, p, 1)
++        old_visits = visits[:]
++        visits.clear()
++        self.assertEqual(outcome(exact.evaluate, p, 1), expected)
++        self.assertEqual(visits, old_visits)
++
++    def test_budget_overrides_mutated_fields_and_missing_slots_keep_order(self):
++        class ObservedBudget(exact.WorkBudget):
++            def __init__(self):
++                super().__init__(32, 1000)
++                self.operations = []
++
++            def charge(self, count=1):
++                self.operations.append(('charge', count))
++                return super().charge(count)
++
++            def check(self, value):
++                self.operations.append(('check', value))
++                return super().check(value)
++
++            def product(self, a, b):
++                self.operations.append(('product', a, b))
++                return super().product(a, b)
++
++            def add(self, a, b):
++                self.operations.append(('add', a, b))
++                return super().add(a, b)
++
++        p = (3, 0, -2, 0)
++        left, right = ObservedBudget(), ObservedBudget()
++        expected = call(exact._evaluate_checked, p, -1, left)
++        with patch.object(exact, '_evaluate_unit',
++                          side_effect=AssertionError('overridden budget compiled')):
++            actual = call(exact.evaluate, p, -1, right)
++        self.assertEqual((actual, right.operations), (expected, left.operations))
++        for name, value in [('max_bits', 32.), ('max_steps', 1000.), ('steps', 0.),
++                            ('products', 0.), ('peak_bits', 0.), ('steps', True)]:
++            options = dict(mutations={name: value})
++            expected = outcome(exact._evaluate_checked, p, -1, **options)
++            with patch.object(exact, '_evaluate_unit',
++                              side_effect=AssertionError('noninteger field compiled')):
++                self.assertEqual(outcome(exact.evaluate, p, -1, **options), expected)
++        for name in FIELDS:
++            options = dict(deletions=(name,))
++            expected = outcome(exact._evaluate_checked, p, -1, **options)
++            with patch.object(exact, '_evaluate_unit',
++                              side_effect=AssertionError('missing slot compiled')):
++                self.assertEqual(outcome(exact.evaluate, p, -1, **options), expected)
++        for p in ([], [0, 0]):
++            left = object.__new__(exact.WorkBudget)
++            right = object.__new__(exact.WorkBudget)
++            self.assertEqual(call(exact.evaluate, p, 1, right),
++                             call(exact._evaluate_checked, p, 1, left))
++        for mutations in ({'max_bits': 0}, {'max_bits': -1}, {'max_steps': -1},
++                          {'steps': -10, 'products': -3, 'peak_bits': -2}):
++            self.assertEqual(outcome(exact.evaluate, [0, 0], 1, mutations=mutations),
++                             outcome(exact._evaluate_checked, [0, 0], 1, mutations=mutations))
++
++    def test_optional_allocation_and_charged_failures_never_retry_state(self):
++        p = (3, -2, 5)
++        original, helper = exact._evaluate_checked, exact._evaluate_unit
++        options = dict(bits=32, initial=(7, 11, 2))
++        expected = outcome(original, p, 1, **options)
++        entries = []
++
++        def fallback(values, x, budget):
++            entries.append(state(budget))
++            return original(values, x, budget)
++
++        def completed_allocation_failure(*args):
++            helper(*args)
++            raise MemoryError('optional completed result')
++
++        for failure in (MemoryError('optional entry'), completed_allocation_failure):
++            with patch.object(exact, '_evaluate_unit', side_effect=failure):
++                with patch.object(exact, '_evaluate_checked', fallback):
++                    self.assertEqual(outcome(exact.evaluate, p, 1, **options), expected)
++        self.assertEqual(entries, [(32, 1000, 7, 11, 2)]*2)
++        budget = exact.WorkBudget(32, 1000)
++        budget.steps, budget.products, budget.peak_bits = 7, 11, 2
++        debit = exact.WorkBudget.charge
++        charges = []
++
++        def charged_failure(self, count=1):
++            charges.append(count)
++            debit(self, count)
++            raise MemoryError('charged failure')
++
++        with patch.object(exact.WorkBudget, 'charge', charged_failure):
++            with patch.object(exact, '_evaluate_checked',
++                              side_effect=AssertionError('charged endpoint retried')):
++                with self.assertRaisesRegex(MemoryError, 'charged failure'):
++                    exact.evaluate(p, 1, budget)
++        self.assertEqual((state(budget), charges), ((32, 1000, 13, 11, 2), [6]))
++        budget = exact.WorkBudget(32, 1000)
++        calls = []
++
++        def failed_original(values, x, current):
++            calls.append(True)
++            current.product(0, x)
++            raise MemoryError('original allocation')
++
++        with patch.object(exact, '_evaluate_unit', side_effect=MemoryError('optional entry')):
++            with patch.object(exact, '_evaluate_checked', failed_original):
++                with self.assertRaisesRegex(MemoryError, 'original allocation'):
++                    exact.evaluate(p, 1, budget)
++        self.assertEqual((state(budget), calls), ((32, 1000, 1, 1, 0), [True]))
++
++    def test_sturm_control_flow_and_full_public_proofs_remain_identical(self):
++        polynomials = [[], [0], [1], [1, 0, 1], [1, 1], [-1, 0, 1],
++                       [1, -6, 10, -6, 9], [1, 0, -8, 0, 16], [1, 0, 0, 0, 1]]
++        for p in polynomials:
++            for bits in (1, 5, 32, 262144):
++                for steps in (0, 1, 5, 10, 20, 40, 80, 1000):
++                    with patch.object(exact, 'evaluate', exact._evaluate_checked):
++                        expected = sturm_outcome(p, bits, steps)
++                    self.assertEqual(sturm_outcome(p, bits, steps), expected, (p, bits, steps))
++        fixture = Path(__file__).resolve().parents[1]/'benchmarks/suites/fixtures/hybrid_pilot_v1.json'
++        cases = json.loads(fixture.read_text())['cases']
++        self.assertEqual(len(cases), 37)
++        for case in cases:
++            rows = [Biquad.from_coefficients([float.fromhex(value) for value in values])
++                    for values in case['sections_hex']]
++            gamma = float.fromhex(case['max_gain_hex'])
++            options = dict(precision=case['precision'])
++            with patch.object(exact, 'evaluate', exact._evaluate_checked):
++                with patch.object(producer, 'evaluate', exact._evaluate_checked):
++                    expected = producer.certify_hybrid_cascade(rows, gamma, **options)
++            report = producer.certify_hybrid_cascade(rows, gamma, **options)
++            self.assertEqual(report['status'], case['expected'])
++            self.assertEqual(json.dumps(report, sort_keys=True, separators=(',', ':'), allow_nan=False),
++                             json.dumps(expected, sort_keys=True, separators=(',', ':'), allow_nan=False))
++            verify = verify_hybrid_cascade if report['certified'] else verify_hybrid_rejection
++            self.assertTrue(verify(report, rows, gamma, **options), case['id'])
++        for bits in (4, 8, 32, 262144):
++            for steps in (0, 1, 20, 100000):
++                options = dict(max_depth=0, max_nodes=1, max_integer_bits=bits, max_sturm_steps=steps)
++                p = [1, -6, 10, -6, 9]
++                with patch.object(exact, 'evaluate', exact._evaluate_checked):
++                    with patch.object(producer, 'evaluate', exact._evaluate_checked):
++                        expected = producer.prove_positive_hybrid(p, **options)
++                self.assertEqual(producer.prove_positive_hybrid(p, **options), expected)
++
++    def test_concurrent_calls_keep_polynomials_and_budgets_independent(self):
++        p = [7, -7, 7, -7, 0]
++        before = p[:]
++        jobs = [(x, bits, steps) for x in (-1, 1) for bits in (1, 4, 8, 262144)
++                for steps in (1, 9, 10, 1000)]
++        expected = [outcome(exact._evaluate_checked, p, x, bits=bits, max_steps=steps)
++                    for x, bits, steps in jobs]
++        with ThreadPoolExecutor(max_workers=4) as pool:
++            actual = list(pool.map(lambda job: outcome(exact.evaluate, p, job[0],
++                                                       bits=job[1], max_steps=job[2]), jobs))
++        self.assertEqual(actual, expected)
++        self.assertEqual(p, before)
++
++
++if __name__ == '__main__':
++    unittest.main()

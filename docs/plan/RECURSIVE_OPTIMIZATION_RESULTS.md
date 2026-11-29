@@ -839,3 +839,61 @@ Before timing, declare exactly two complete original37 comparisons, `r23-integer
 Both37-case runs pass equality, stable source/driver and actual exit0 receipt checks. Bernstein target median reductions13–40% and tangent reductions19–22% repeat. Unchanged high-Q direct controls retain repeated p95 increases: iirpeak0.01/10000+18.628/+5.049%, iirpeak0.49/10000+6.343/+5.237%. Their first medians are−6.576/−5.631%; confirmation+0.546/−1.946%. Hidden-peak p95+14.016/+4.627%, and isolated confirmation butter2/.02+116.844%, are not omitted.
 
 Keep R23 pending and declare the finite full-case null/reversal in the protocol before either executes. Apply the existing rule to every case, normalize reversal by source, retain every observation and close the decision without more identical attempts. R19 remains on main.
+
+
+### R23 finite diagnosis closed: standalone rejected
+
+Both diagnostic reports pass all37 equality/source checks and durable observed exit0; receipt command/CWD, stdout and wrapper hashes were verified. Initial iirpeak0.01/10000 resolves under reversal (p95+0.888%, null+0.637%), and hidden-peak reverses to+2.030% against null+5.804%. The isolated butter2/.02+116.844% does not recur (reverse+0.288%, null+1.339%).
+
+**Reject R23** because iirpeak0.49/10000 remains adverse by source: original p95+6.343/+5.237%, reversed+50.720%, null+3.458%. Its reversed median is−1.197%. Butter2/.3 also has original+6.644/−3.278%, reversed+12.562%, null+6.880%; this does not erase the stronger unresolved high-Q blocker. Reversed isolated adverse tails (compensating-two+7.799%, attenuation01+7.039%, attenuation08+8.642%) and negative near-neutral medians remain. R19 stays adopted; no R23 code is on main. No more identical R23 attempts are planned.
+
+The integer basis transformation is mathematically exact and its broad13–40% gains are retained, but isolated target improvements cannot override the full-population gate. R24 is a separate producer endpoint candidate compared directly to R19, without rejected R22/R23 consumer changes. Any future composite must make a substantive change and qualify afresh.
+
+| Case | Initial median reduction | Confirmation median | Initial p95 change | Confirmation p95 | Reversed source p95 | Null p95 |
+|---|---:|---:|---:|---:|---:|---:|
+| hybrid/designed/butter-lowpass-2-0.02 | +0.69% | -1.61% | +1.64% | +116.84% | +0.29% | +1.34% |
+| hybrid/designed/butter-lowpass-2-0.12 | +0.08% | +0.21% | -3.30% | -6.33% | -1.85% | +5.22% |
+| hybrid/designed/butter-lowpass-2-0.3 | -0.43% | +0.32% | +6.64% | -3.28% | +12.56% | +6.88% |
+| hybrid/designed/butter-lowpass-4-0.02 | +24.44% | +24.16% | -21.40% | -27.21% | -14.88% | -3.50% |
+| hybrid/designed/butter-lowpass-4-0.12 | +23.46% | +23.26% | -18.17% | -26.18% | -15.92% | +16.20% |
+| hybrid/designed/butter-lowpass-4-0.3 | +23.01% | +23.32% | -26.67% | -25.14% | -28.02% | -19.05% |
+| hybrid/designed/butter-lowpass-8-0.02 | +25.63% | +25.92% | -25.49% | -24.70% | -24.77% | -1.06% |
+| hybrid/designed/butter-lowpass-8-0.12 | +31.30% | +31.35% | -32.13% | -29.61% | -33.54% | +1.15% |
+| hybrid/designed/butter-lowpass-8-0.3 | +36.15% | +35.37% | -35.96% | -35.38% | -38.79% | -0.36% |
+| hybrid/designed/butter-lowpass-12-0.02 | +29.42% | +30.22% | -31.52% | -29.86% | -25.81% | -0.59% |
+| hybrid/designed/butter-lowpass-12-0.12 | +37.32% | +36.38% | -38.89% | -33.80% | -38.17% | +2.13% |
+| hybrid/designed/butter-lowpass-12-0.3 | +40.32% | +40.14% | -45.00% | -38.80% | -36.86% | +2.81% |
+| hybrid/designed/cheby1-lowpass-4-0.05 | +12.97% | +15.28% | -29.05% | -13.41% | -15.69% | +6.05% |
+| hybrid/designed/cheby1-lowpass-4-0.2 | +18.10% | +15.31% | -24.81% | -17.73% | -16.65% | -0.90% |
+| hybrid/designed/cheby1-lowpass-8-0.05 | +21.09% | +18.52% | -17.33% | -14.36% | -18.64% | +1.52% |
+| hybrid/designed/cheby1-lowpass-8-0.2 | +22.79% | +22.96% | -11.20% | -20.08% | -23.92% | +0.19% |
+| hybrid/designed/ellip-lowpass-4 | +17.29% | +14.24% | -16.28% | -19.10% | -16.45% | -15.27% |
+| hybrid/designed/ellip-lowpass-8 | +20.25% | +20.56% | -19.06% | -15.60% | -18.27% | -0.28% |
+| hybrid/designed/iirpeak-0.01-100 | -2.62% | -0.61% | +2.82% | +0.83% | +3.35% | +0.99% |
+| hybrid/designed/iirpeak-0.49-100 | +1.67% | -0.34% | -23.33% | -1.24% | +2.06% | -2.94% |
+| hybrid/designed/iirpeak-0.01-10000 | -6.58% | +0.55% | +18.63% | +5.05% | +0.89% | +0.64% |
+| hybrid/designed/iirpeak-0.49-10000 | -5.63% | -1.95% | +6.34% | +5.24% | +50.72% | +3.46% |
+| hybrid/designed/hidden-peak-adversarial | -5.23% | +1.82% | +14.02% | +4.63% | +2.03% | +5.80% |
+| hybrid/designed/compensating-two-sections | +0.62% | -0.39% | -4.69% | +1.43% | +7.80% | +1.87% |
+| hybrid/designed/strict-unity-boundary | -1.28% | +1.28% | -9.81% | -0.85% | -4.65% | +2.49% |
+| hybrid/attenuation-01 | +4.56% | -4.36% | -6.37% | +3.14% | +7.04% | -6.27% |
+| hybrid/attenuation-02 | -2.31% | +0.99% | +6.32% | -0.77% | +0.08% | -2.86% |
+| hybrid/attenuation-04 | -0.92% | +0.16% | +2.19% | +0.65% | -24.59% | -1.20% |
+| hybrid/attenuation-08 | +0.95% | +0.47% | +4.09% | -2.16% | +8.64% | -1.81% |
+| hybrid/attenuation-16 | -3.11% | -1.40% | +5.88% | +3.27% | +0.51% | +4.30% |
+| hybrid/attenuation-32 | -0.27% | -0.71% | +0.98% | +3.10% | -1.00% | +1.80% |
+| hybrid/compensating-04 | +21.96% | +23.21% | -22.58% | -20.37% | -19.01% | -8.77% |
+| hybrid/tangent-equality | +20.05% | +20.70% | -20.74% | -24.14% | -14.21% | -0.25% |
+| hybrid/tangent-one-ulp-above | +19.40% | +21.25% | -20.18% | -22.02% | -18.47% | +4.75% |
+| hybrid/tangent-one-ulp-below | +21.76% | +19.77% | -22.12% | -18.15% | -24.47% | +1.22% |
+| hybrid/exact-unity | +1.43% | +0.09% | -6.58% | +1.07% | -4.99% | +4.65% |
+| hybrid/unstable-canceled | +3.13% | +0.25% | +6.12% | -0.24% | -21.53% | +1.85% |
+
+
+## R24 producer unit-endpoint Horner: frozen before timing
+
+The adopted R19 and later experimental tangent profiles retain a producer `_exact_poly.evaluate` scope of approximately7–15% at millisecond profile resolution. R24 changes this producer helper only. Exact built-in integer endpoints±1, integer coefficients, supported containers of length2..65 and exact WorkBudget state may use one fused Horner pass. A bound on every intermediate prefix and full available quota proves the skipped old checks safe. The result preserves exactly2n steps, n products and the maximum bits of all coefficients and intermediate prefixes; an all-zero polynomial retains prior peak0. Tight bounds, insufficient quota, unsupported or instrumented types and optional precharge allocation failures use the literal original evaluation with original partial refusal state. No retry occurs after charging.
+
+Independent audit approves source SHA256 `4d933de7776d70cb0d52e8e103fc573e429abe01856eb5f5b70ec346ac1271bc` and nine-method test SHA256 `468a29775fdf48386a8c8a925e2977b6ed02629abd9846d791a832fd4cfaf737`. Every other R19 definition/import/docstring is unchanged. The exact two-path map and full patch are retained. Integrated suite374 run,353 pass,21 optional skips; actual child exit0 in a verified durable receipt. Tests cover original error order and partial counters, zero/cancellation peaks, actual cap boundaries, missing budget slots, callbacks/subclasses, allocation faults, complete Sturm state and all37 public proof/resource bytes.
+
+Before timing, declare exactly two complete original37 comparisons, `r24-unit-endpoint-horner` and `r24-confirm`, against actual adopted R19, with the frozen driver/corpus/CPU/limits/30pairs and durable receipts. R22/R23 helpers are absent from both lanes. Apply the unchanged all-case gain/nonregression gate; this scope estimate is not a promised speedup.
