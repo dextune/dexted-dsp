@@ -223,3 +223,22 @@ effects trial by trial by source. Apply the same source-following adverse
 tail/comparable-null rule to every case; reject or revise if adverse effects
 persist without comparable null behavior. No more identical favorable-seeking
 attempts are planned. This diagnostic does not claim a GC or scheduling cause.
+
+
+## R22 durable launcher recovery (before remaining timing)
+
+The first R22 report completes with passed=true and all37 records, but polling
+exec session83561 returns Unknown process id. The actual launcher exit status
+is unavailable. Preserve the raw report as diagnostic only; do not infer exit0
+or fabricate a manifest. Its tangent median reductions19.520/23.529/21.940%
+are observations, not sufficient adoption evidence.
+
+Before either remaining run executes, declare the originally planned full37
+confirmation plus exactly one additional full37 recorded-exit recovery run.
+Both use the same frozen driver, source pair R19/R22, inputs, worker limits,
+CPU, warmups and30 pairs. A passive parent launcher records its child command,
+CWD, actual returncode, timestamps, wrapper hashes and stdout hash to an exclusive
+new receipt/log. It does not modify environment, affinity, resources or timers.
+The receipt preserves status if the tool session later becomes unavailable.
+Require both new complete runs for adoption; preserve all original observations
+and all adverse results. No additional identical favorable-seeking run is planned.

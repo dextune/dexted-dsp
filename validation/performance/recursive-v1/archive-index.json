@@ -1434,6 +1434,28 @@
         "candidate": 68544
       },
       "runtime_seconds": 155.71042830999977
+    },
+    {
+      "archive_bytes": 123568,
+      "archive_path": "validation/performance/recursive-v1/r22-integer-sturm-helpers.json.gz",
+      "archive_sha256": "cec9b71a64be873c00c91795085bc6db852034b8e52a06093f23d209f0e6fb74",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "Actual launcher exit unknown; retain all observations without adoption.",
+          "recorded_at": "2026-11-29T17:54:11.190051+00:00"
+        }
+      ],
+      "manifest_path": null,
+      "observed_launcher_exit_status": null,
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "provenance_note": "Raw completed/pass record retained. Exec session83561 was unavailable when polled; actual launcher exit is unknown. No fabricated exit status or v2 manifest. Excluded from adoption; one planned confirmation and exactly one additional recorded-exit recovery run declared before either executes.",
+      "raw_bytes": 3177167,
+      "raw_path": "validation/performance/recursive-v1/r22-integer-sturm-helpers.json",
+      "raw_sha256": "28899d948c07b7d94a1bff4311ab51badd0beb9977dd388dbbd5cdba9e8b0122",
+      "runtime_seconds": 14.52152281599956
     }
   ]
 }

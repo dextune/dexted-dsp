@@ -673,3 +673,10 @@ Independent proof/source/test audit approved source `f1838c03a8f8e52d8727c9c1ceb
 R21 remains a separate prospective matrix composite: reviewed R20b arithmetic plus a new owned raw-coefficient route, compared against the actual adopted source. Its generic/constant-degree route is the exact original parser, without R13. Before timing, validate its final source and integration; run two original18 and two supplement36 comparisons, preserve old-consumer first checks and all outcomes. Failed R20/R20b records remain rejected; a successful future composite will not retroactively qualify them.
 
 R19 main CI completed successfully, including native/platform jobs: [CI](https://github.com/dextune/dexted-dsp/actions/runs/46289766246), [engineering audit](https://github.com/dextune/dexted-dsp/actions/runs/46289766195), [competitive reproducibility](https://github.com/dextune/dexted-dsp/actions/runs/46289766210). The separate N100 clone was updated by fast-forward after its existing checkpoint files were preserved and their restored hashes verified; no remote benchmark data was overwritten.
+
+
+### R22 first measurement: diagnostic only because launcher exit is unavailable
+
+The complete first37-case raw report passes equality/provenance checks and shows tangent-equality/above/below median reductions19.520/23.529/21.940%. However, the execution service returned `Unknown process id 83561` when the launcher was polled, so its actual exit status is unknown. Preserve this report losslessly as diagnostic only, with no invented exit0 or v2 manifest. This is an execution-recording failure, not discarded unfavorable timing.
+
+Before further timing, the protocol declares the originally planned confirmation plus exactly one additional recorded-exit recovery run. A passive launcher now persists the actual child returncode without changing the benchmark driver/inputs/timing/resource settings. Its focused bookkeeping checks verify child0, child3 and refusal to overwrite existing receipts/logs; the validation log is retained. Require both new full37 reports and observed exits for adoption, keeping the first report and all later adverse results.
