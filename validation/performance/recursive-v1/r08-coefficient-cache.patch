@@ -1,0 +1,308 @@
+--- a/src/dexted_dsp/experimental/_matrix_exact.py
++++ b/src/dexted_dsp/experimental/_matrix_exact.py
+@@ -99,11 +99,114 @@
+     return tuple(result), binding
+ 
+ 
++class _CoefficientFractions:
++    """Optional, call-local reuse with a bounded speculative miss allowance.
++
++    Four initial misses probe two complex cells. Every reuse permits one
++    further miss; exhaustion disables caching for the rest of the call.
++    This is an amortization heuristic, not an assumption about input values.
++    The public degree/dimension limits permit at most 544 component keys.
++    """
++    __slots__ = ('values', 'credit')
++
++    def __init__(self):
++        self.values = {}
++        self.credit = 4
++
++    def fraction(self, value):
++        cache = self.values
++        if cache is None:
++            return F(value)
++        try:
++            result = cache.get(value)
++        except MemoryError:
++            self.values = None
++            return F(value)
++        if result is not None:
++            self.credit += 1
++            return result
++        # Conversion failure is the original parser's failure, not a reason
++        # to retry a caller iterator. Only optional cache allocation falls back.
++        result = F(value)
++        self.credit -= 1
++        if self.credit:
++            try:
++                cache[value] = result
++            except MemoryError:
++                self.values = None
++        else:
++            self.values = None
++        return result
++
++
++def _matrix_input_with_reuse(matrix, fractions):
++    """The same matrix parser, with optional reuse after all scalar checks."""
++    rows = bounded_take(matrix, MAX_DIMENSION, 'matrix rows')
++    if not 1 <= len(rows) <= MAX_DIMENSION:
++        raise ValueError('matrix dimension must be 1..4')
++    result, binding = [], []
++    for row in rows:
++        cells = bounded_take(row, MAX_DIMENSION, 'matrix columns')
++        if len(cells) != len(rows):
++            raise ValueError('matrix must be square')
++        exact_row, hex_row = [], []
++        convert = fractions.fraction if fractions.values is not None else F
++        for cell in cells:
++            if type(cell) not in (int, float, complex):
++                raise ValueError('matrix entries must be built-in real or complex numbers')
++            if type(cell) is int:
++                if cell.bit_length() > 1024:
++                    raise ValueError('integer matrix entry exceeds binary64 range')
++                real, imag = float(cell), 0.0
++                if not isfinite(real) or F(real) != cell:
++                    raise ValueError('integer matrix entry is not exactly represented in binary64')
++            elif type(cell) is float:
++                real, imag = cell, 0.0
++            else:
++                real, imag = cell.real, cell.imag
++            if not isfinite(real) or not isfinite(imag):
++                raise ValueError('matrix entries must be finite')
++            # Q still enforces the current component budget, even on cache hits.
++            exact_row.append(Q(convert(real), convert(imag)))
++            # Equal rational zeros can share a Fraction; their wire signs cannot.
++            hex_row.append([real.hex(), imag.hex()])
++        result.append(tuple(exact_row))
++        binding.append(hex_row)
++    return tuple(result), binding
++
++
++def _coefficient_input_uncached(coefficients):
++    """Original parser retained for exact differential checks and fallback."""
++    values = bounded_take(coefficients, MAX_DEGREE + 1, 'matrix polynomial coefficients')
++    if not values:
++        raise ValueError('at least one coefficient matrix is required')
++    parsed = [matrix_input(value) for value in values]
++    if len({len(value[0]) for value in parsed}) != 1:
++        raise ValueError('coefficient matrices must have a common dimension')
++    return tuple(value[0] for value in parsed), [value[1] for value in parsed]
++
++
+ def coefficient_input(coefficients):
+     values = bounded_take(coefficients, MAX_DEGREE + 1, 'matrix polynomial coefficients')
+     if not values:
+         raise ValueError('at least one coefficient matrix is required')
+-    parsed = [matrix_input(value) for value in values]
++    # At most two coefficient matrices cannot amortize a cross-cell probe
++    # reliably; preserve their original path without allocating a cache.
++    if len(values) <= 2:
++        parsed = [matrix_input(value) for value in values]
++    else:
++        try:
++            fractions = _CoefficientFractions()
++        except MemoryError:
++            fractions = None
++        if fractions is None:
++            parsed = [matrix_input(value) for value in values]
++        else:
++            parsed = []
++            for value in values:
++                parse = matrix_input(value) if fractions.values is None else \
++                    _matrix_input_with_reuse(value, fractions)
++                parsed.append(parse)
+     if len({len(value[0]) for value in parsed}) != 1:
+         raise ValueError('coefficient matrices must have a common dimension')
+     return tuple(value[0] for value in parsed), [value[1] for value in parsed]
+--- a/tests/test_matrix_coefficient_fraction_cache.py
++++ b/tests/test_matrix_coefficient_fraction_cache.py
+@@ -0,0 +1,187 @@
++"""Differential input-contract checks for call-local Fraction reuse."""
++from fractions import Fraction
++import math
++import random
++import unittest
++from unittest.mock import patch
++
++from dexted_dsp.experimental import (
++    bound_quotient_matrix_polynomial,
++    prepare_quotient_verifier,
++    verify_quotient_matrix_certificate,
++)
++from dexted_dsp.experimental import _matrix_exact as exact
++
++
++class Once:
++    def __init__(self,values,label,events):
++        self.values=values;self.label=label;self.events=events;self.used=False
++
++    def __iter__(self):
++        if self.used:raise AssertionError('caller iterator consumed twice')
++        self.used=True;self.events.append((self.label,'iter'))
++        for index,value in enumerate(self.values):
++            self.events.append((self.label,index));yield value
++
++
++def streamed(coefficients,events):
++    return Once([Once([Once(row,(k,i),events) for i,row in enumerate(matrix)],
++                           (k,),events) for k,matrix in enumerate(coefficients)],(),events)
++
++
++def outcome(parse,values):
++    try:return ('value',parse(values))
++    except (ArithmeticError,ValueError,TypeError,OverflowError,MemoryError) as error:
++        return ('error',type(error),str(error))
++
++
++class IntSubclass(int):
++    def __float__(self):raise AssertionError('numeric subclass was converted')
++
++
++class FloatSubclass(float):
++    def __float__(self):raise AssertionError('numeric subclass was converted')
++
++
++class ComplexSubclass(complex):
++    @property
++    def real(self):raise AssertionError('numeric subclass was inspected')
++
++
++class CoefficientFractionReuseTests(unittest.TestCase):
++    def test_all_dimensions_degrees_and_builtin_scalars_match_original(self):
++        rng=random.Random(2026112908)
++        values=(0,-1,2**53,2**53+2,2**1023,.1,-0.,0.,
++                float.fromhex('0x0.0000000000001p-1022'),
++                float.fromhex('0x1.fffffffffffffp+1023'),
++                complex(-0.,0.),complex(0.,-0.),complex(-0.,-0.),.25-.5j)
++        for m in (1,2,3,4):
++            for degree in (0,1,8,16):
++                coefficients=[[[rng.choice(values) for _ in range(m)] for _ in range(m)]
++                              for _ in range(degree+1)]
++                self.assertEqual(exact.coefficient_input(coefficients),
++                                 exact._coefficient_input_uncached(coefficients),(m,degree))
++        zeros=[[[complex(-0.,0.)]],[[complex(0.,-0.)]],[[complex(-0.,-0.)]]]
++        parsed,binding=exact.coefficient_input(zeros)
++        self.assertEqual(parsed[0][0][0],parsed[1][0][0])
++        self.assertNotEqual(binding[0],binding[1])
++        self.assertNotEqual(binding[1],binding[2])
++
++    def test_invalid_scalar_contract_matches_original_before_cache_lookup(self):
++        invalid=(True,None,'0',Fraction(1,2),IntSubclass(0),FloatSubclass(0.),
++                 ComplexSubclass(0j),2**53+1,2**1024,2**1024-1,
++                 math.inf,-math.inf,math.nan,complex(0.,math.inf),complex(math.nan,0.))
++        for value in invalid:
++            # The first two cells establish hot zero entries before the attacker.
++            coefficients=[[[0.]],[[0.]],[[value]]]
++            self.assertEqual(outcome(exact.coefficient_input,coefficients),
++                             outcome(exact._coefficient_input_uncached,coefficients),type(value))
++
++    def test_shapes_and_bounded_iterator_consumption_match_original(self):
++        cases=([],[[[0.]]]*18,[[]]*3,[[[0.]]*5]*3,
++               [[[0.]*5,[0.,0.]]]*3,[[[0.,0.],[0.,0.]],[[0.]],[[0.]]],
++               [[[0.,0.],[0.,0.]]]*3,
++               [[[.125+.25j,.375+.5j],[.625+.75j,.875+1.j]]]*3)
++        for coefficients in cases:
++            old_events=[];new_events=[]
++            expected=outcome(exact._coefficient_input_uncached,streamed(coefficients,old_events))
++            actual=outcome(exact.coefficient_input,streamed(coefficients,new_events))
++            self.assertEqual(actual,expected)
++            self.assertEqual(new_events,old_events)
++        for invalid in (None,0,[[None]]*3,[None]*3):
++            self.assertEqual(outcome(exact.coefficient_input,invalid),
++                             outcome(exact._coefficient_input_uncached,invalid))
++
++    def test_degree_zero_and_one_do_not_allocate_a_cache(self):
++        for count in (1,2):
++            coefficients=[[[.25,.5],[.5,.25]]]*count
++            expected=exact._coefficient_input_uncached(coefficients)
++            with patch.object(exact,'_CoefficientFractions',
++                              side_effect=AssertionError('small profile allocated cache')):
++                self.assertEqual(exact.coefficient_input(coefficients),expected)
++
++    def test_fraction_reuse_is_call_local_and_preserves_owning_values(self):
++        coefficients=[[[complex(.25,.25)]] for _ in range(3)]
++        first,binding=exact.coefficient_input(coefficients)
++        second,_=exact.coefficient_input(coefficients)
++        self.assertIs(first[0][0][0].real,first[0][0][0].imag)
++        self.assertIs(first[0][0][0].real,first[2][0][0].real)
++        self.assertIsNot(first[0][0][0].real,second[0][0][0].real)
++        coefficients[0][0][0]=1.
++        self.assertEqual(first[0][0][0].real,Fraction(1,4))
++        self.assertEqual(binding[0][0][0][0],(.25).hex())
++
++    def test_adaptive_miss_allowance_is_frozen_and_disables_unique_tails(self):
++        cache=exact._CoefficientFractions()
++        for index in range(4):
++            self.assertEqual(cache.fraction(index+.125),Fraction(index+.125))
++        self.assertIsNone(cache.values)
++        cache=exact._CoefficientFractions()
++        first=cache.fraction(.125)
++        self.assertIs(cache.fraction(.125),first)  # One hit funds one extra miss.
++        for index in range(1,5):cache.fraction(index+.125)
++        self.assertIsNone(cache.values)
++        # A misleading repeated prefix cannot keep a unique tail active forever.
++        cache=exact._CoefficientFractions()
++        for _ in range(32):cache.fraction(0.)
++        for index in range(1,36):cache.fraction(index+.125)
++        self.assertIsNone(cache.values)
++
++    def test_cache_hits_still_check_the_current_q_budget(self):
++        class LoweringRows:
++            def __iter__(self):
++                exact.MAX_BITS=8
++                return iter([[complex(256.,256.)]])
++        for parse in (exact._coefficient_input_uncached,exact.coefficient_input):
++            with patch.object(exact,'MAX_BITS',16):
++                with self.assertRaises(exact.MatrixBudgetError):
++                    parse([[[complex(256.,256.)]],LoweringRows(),[[0.]]])
++
++    def test_optional_allocation_failures_do_not_reconsume_input(self):
++        coefficients=[[[complex(.25,.25)]] for _ in range(3)]
++        old_events=[]
++        expected=exact._coefficient_input_uncached(streamed(coefficients,old_events))
++        events=[]
++        with patch.object(exact,'_CoefficientFractions',side_effect=MemoryError):
++            self.assertEqual(exact.coefficient_input(streamed(coefficients,events)),expected)
++        self.assertEqual(events,old_events)
++        class LookupFailure(dict):
++            def get(self,key):raise MemoryError
++        class InsertFailure(dict):
++            def __setitem__(self,key,value):raise MemoryError
++        for mapping in (LookupFailure(),InsertFailure()):
++            cache=exact._CoefficientFractions();cache.values=mapping;events=[]
++            with patch.object(exact,'_CoefficientFractions',return_value=cache):
++                self.assertEqual(exact.coefficient_input(streamed(coefficients,events)),expected)
++            self.assertIsNone(cache.values)
++            self.assertEqual(events,old_events)
++
++    def test_largest_public_profile_bounds_cache_storage(self):
++        coefficients=[[[complex((k*16+i*4+j+1)/1024.,0.) for j in range(4)]
++                       for i in range(4)] for k in range(17)]
++        cache=exact._CoefficientFractions()
++        with patch.object(exact,'_CoefficientFractions',return_value=cache):
++            self.assertEqual(exact.coefficient_input(coefficients),
++                             exact._coefficient_input_uncached(coefficients))
++        self.assertIsNotNone(cache.values)
++        self.assertLessEqual(len(cache.values),544)
++
++    def test_continuous_and_phase_changing_inputs_preserve_full_roundtrips(self):
++        rng=random.Random(2026112908)
++        matrix=[[.125,.25],[-.5,.75]]
++        for m,degree in ((1,8),(2,1),(3,0),(4,16)):
++            unique=[[[complex(rng.uniform(-.75,.75),rng.uniform(-.75,.75))
++                      for _ in range(m)] for _ in range(m)] for _ in range(degree+1)]
++            repeated=[[complex(.25,.25) for _ in range(m)] for _ in range(m)]
++            for coefficients in (unique,[repeated]+unique[1:],
++                                 unique[:1]+[repeated]*degree):
++                expected=exact._coefficient_input_uncached(coefficients)
++                self.assertEqual(exact.coefficient_input(coefficients),expected)
++                report=bound_quotient_matrix_polynomial(matrix,coefficients)
++                self.assertEqual(report['status'],'certified')
++                self.assertTrue(verify_quotient_matrix_certificate(report,matrix,coefficients))
++                checker=prepare_quotient_verifier(matrix,report,degree)
++                self.assertTrue(checker.verify(report,coefficients))
++
++
++if __name__=='__main__':unittest.main()

@@ -1,0 +1,2490 @@
+{
+  "checks": [
+    {
+      "check": "raw result matches original captured --output declaration",
+      "passed": true
+    },
+    {
+      "check": "current executed inputs match captured after hashes",
+      "passed": true
+    },
+    {
+      "check": "raw bytes retained losslessly in gzip archival replica",
+      "passed": true
+    },
+    {
+      "check": "benchmark equality/completion gate",
+      "passed": true
+    },
+    {
+      "check": "recorded source hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "recorded driver hashes unchanged",
+      "passed": true
+    }
+  ],
+  "claim_id": "r07-confirm",
+  "command": [
+    "python3",
+    "tools/benchmark_recursive_optimization.py",
+    "--baseline",
+    "/workspace/scratch/e7f98dce2926/dexted-r06",
+    "--candidate",
+    "/workspace/scratch/e7f98dce2926/dexted-r07",
+    "--family",
+    "hybrid",
+    "--output",
+    "validation/performance/recursive-v1/r07-confirm.json"
+  ],
+  "declared_results": [
+    "dexted-dsp/validation/performance/recursive-v1/r07-confirm.json"
+  ],
+  "environment": {
+    "hardware": "AMD EPYC 9V45 96-Core Processor",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "selected_worker_cpu": 0,
+    "software": [
+      {
+        "name": "benchmark Python",
+        "version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+      },
+      {
+        "name": "benchmark schema",
+        "version": "dexted-dsp/recursive-optimization/v1"
+      }
+    ]
+  },
+  "execution_artifacts": [
+    "dexted-dsp/tools/benchmark_recursive_optimization.py",
+    "dexted-r06/src/dexted_dsp/__init__.py",
+    "dexted-r06/src/dexted_dsp/__main__.py",
+    "dexted-r06/src/dexted_dsp/_exact_poly.py",
+    "dexted-r06/src/dexted_dsp/_worker_process.py",
+    "dexted-r06/src/dexted_dsp/_worker_verify_process.py",
+    "dexted-r06/src/dexted_dsp/artifact.py",
+    "dexted-r06/src/dexted_dsp/biquad.py",
+    "dexted-r06/src/dexted_dsp/cascade.py",
+    "dexted-r06/src/dexted_dsp/cli.py",
+    "dexted-r06/src/dexted_dsp/compact.py",
+    "dexted-r06/src/dexted_dsp/demo.py",
+    "dexted-r06/src/dexted_dsp/envelope.py",
+    "dexted-r06/src/dexted_dsp/experimental/__init__.py",
+    "dexted-r06/src/dexted_dsp/experimental/_matrix_exact.py",
+    "dexted-r06/src/dexted_dsp/experimental/matrix.py",
+    "dexted-r06/src/dexted_dsp/experimental/matrix_centered.py",
+    "dexted-r06/src/dexted_dsp/experimental/matrix_centered_verify.py",
+    "dexted-r06/src/dexted_dsp/experimental/matrix_disk.py",
+    "dexted-r06/src/dexted_dsp/experimental/matrix_disk_verify.py",
+    "dexted-r06/src/dexted_dsp/experimental/matrix_quotient.py",
+    "dexted-r06/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+    "dexted-r06/src/dexted_dsp/experimental/matrix_tail.py",
+    "dexted-r06/src/dexted_dsp/experimental/matrix_tail_verify.py",
+    "dexted-r06/src/dexted_dsp/experimental/matrix_verify.py",
+    "dexted-r06/src/dexted_dsp/gate.py",
+    "dexted-r06/src/dexted_dsp/hybrid.py",
+    "dexted-r06/src/dexted_dsp/inspection.py",
+    "dexted-r06/src/dexted_dsp/model.py",
+    "dexted-r06/src/dexted_dsp/native.py",
+    "dexted-r06/src/dexted_dsp/peak.py",
+    "dexted-r06/src/dexted_dsp/peak_region.py",
+    "dexted-r06/src/dexted_dsp/prepared.py",
+    "dexted-r06/src/dexted_dsp/reference.py",
+    "dexted-r06/src/dexted_dsp/request.py",
+    "dexted-r06/src/dexted_dsp/verify.py",
+    "dexted-r06/src/dexted_dsp/verify_hybrid.py",
+    "dexted-r06/src/dexted_dsp/worker.py",
+    "dexted-r06/src/dexted_dsp/worker_cgroup.py",
+    "dexted-r07/src/dexted_dsp/__init__.py",
+    "dexted-r07/src/dexted_dsp/__main__.py",
+    "dexted-r07/src/dexted_dsp/_exact_poly.py",
+    "dexted-r07/src/dexted_dsp/_worker_process.py",
+    "dexted-r07/src/dexted_dsp/_worker_verify_process.py",
+    "dexted-r07/src/dexted_dsp/artifact.py",
+    "dexted-r07/src/dexted_dsp/biquad.py",
+    "dexted-r07/src/dexted_dsp/cascade.py",
+    "dexted-r07/src/dexted_dsp/cli.py",
+    "dexted-r07/src/dexted_dsp/compact.py",
+    "dexted-r07/src/dexted_dsp/demo.py",
+    "dexted-r07/src/dexted_dsp/envelope.py",
+    "dexted-r07/src/dexted_dsp/experimental/__init__.py",
+    "dexted-r07/src/dexted_dsp/experimental/_matrix_exact.py",
+    "dexted-r07/src/dexted_dsp/experimental/matrix.py",
+    "dexted-r07/src/dexted_dsp/experimental/matrix_centered.py",
+    "dexted-r07/src/dexted_dsp/experimental/matrix_centered_verify.py",
+    "dexted-r07/src/dexted_dsp/experimental/matrix_disk.py",
+    "dexted-r07/src/dexted_dsp/experimental/matrix_disk_verify.py",
+    "dexted-r07/src/dexted_dsp/experimental/matrix_quotient.py",
+    "dexted-r07/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+    "dexted-r07/src/dexted_dsp/experimental/matrix_tail.py",
+    "dexted-r07/src/dexted_dsp/experimental/matrix_tail_verify.py",
+    "dexted-r07/src/dexted_dsp/experimental/matrix_verify.py",
+    "dexted-r07/src/dexted_dsp/gate.py",
+    "dexted-r07/src/dexted_dsp/hybrid.py",
+    "dexted-r07/src/dexted_dsp/inspection.py",
+    "dexted-r07/src/dexted_dsp/model.py",
+    "dexted-r07/src/dexted_dsp/native.py",
+    "dexted-r07/src/dexted_dsp/peak.py",
+    "dexted-r07/src/dexted_dsp/peak_region.py",
+    "dexted-r07/src/dexted_dsp/prepared.py",
+    "dexted-r07/src/dexted_dsp/reference.py",
+    "dexted-r07/src/dexted_dsp/request.py",
+    "dexted-r07/src/dexted_dsp/verify.py",
+    "dexted-r07/src/dexted_dsp/verify_hybrid.py",
+    "dexted-r07/src/dexted_dsp/worker.py",
+    "dexted-r07/src/dexted_dsp/worker_cgroup.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "dexted-dsp/tools/benchmark_recursive_optimization.py",
+      "roles": [
+        "benchmark driver"
+      ],
+      "sha256": "086294ac7bcc8fdd7c9139a91648b4339eb5416d3a2afc844f1342aec92d9bc5",
+      "sha256_after": "086294ac7bcc8fdd7c9139a91648b4339eb5416d3a2afc844f1342aec92d9bc5"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/__init__.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857",
+      "sha256_after": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/__main__.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "sha256_after": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/_exact_poly.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7",
+      "sha256_after": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/_worker_process.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93",
+      "sha256_after": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/_worker_verify_process.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f",
+      "sha256_after": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/artifact.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e",
+      "sha256_after": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/biquad.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24",
+      "sha256_after": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/cascade.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490",
+      "sha256_after": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/cli.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6",
+      "sha256_after": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/compact.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af",
+      "sha256_after": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/demo.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c",
+      "sha256_after": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/envelope.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6",
+      "sha256_after": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/__init__.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67",
+      "sha256_after": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/_matrix_exact.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149",
+      "sha256_after": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/matrix.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08",
+      "sha256_after": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/matrix_centered.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83",
+      "sha256_after": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/matrix_centered_verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b",
+      "sha256_after": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/matrix_disk.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb",
+      "sha256_after": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/matrix_disk_verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9",
+      "sha256_after": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/matrix_quotient.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "140ecc59955d5ad3ffd65f2cf6007d4205450d1396b32c9043be2ca66c26d780",
+      "sha256_after": "140ecc59955d5ad3ffd65f2cf6007d4205450d1396b32c9043be2ca66c26d780"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "c1ecdd379ff37c8921c642c69167b9f432ce41c9f3017db61e1a05e59e69952b",
+      "sha256_after": "c1ecdd379ff37c8921c642c69167b9f432ce41c9f3017db61e1a05e59e69952b"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/matrix_tail.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "1e778224560d6234a2b8012372740cd7531024597a39eadf736a8a25c55399f1",
+      "sha256_after": "1e778224560d6234a2b8012372740cd7531024597a39eadf736a8a25c55399f1"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/matrix_tail_verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "9167890c7eafd75abb9b2686ac38d3039659969caee3beb34048a5610d1242d8",
+      "sha256_after": "9167890c7eafd75abb9b2686ac38d3039659969caee3beb34048a5610d1242d8"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/experimental/matrix_verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1",
+      "sha256_after": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/gate.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c",
+      "sha256_after": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/hybrid.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "b6d7e7e46440af321f0e44146ee8dc994f9e5dfcd8845ac4da69ad5b2f13fbce",
+      "sha256_after": "b6d7e7e46440af321f0e44146ee8dc994f9e5dfcd8845ac4da69ad5b2f13fbce"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/inspection.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b",
+      "sha256_after": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/model.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5",
+      "sha256_after": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/native.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc",
+      "sha256_after": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/peak.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e",
+      "sha256_after": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/peak_region.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff",
+      "sha256_after": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/prepared.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "06c2cd0ad51218ba1d81f24faca28ded66653fd03d88ad1862342443cadbac89",
+      "sha256_after": "06c2cd0ad51218ba1d81f24faca28ded66653fd03d88ad1862342443cadbac89"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/reference.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1",
+      "sha256_after": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/request.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd",
+      "sha256_after": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f",
+      "sha256_after": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/verify_hybrid.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "5fd5ee9393d984393d8a715bf637ea47d13c5396e5c3c011aceaa30dbc64b5e5",
+      "sha256_after": "5fd5ee9393d984393d8a715bf637ea47d13c5396e5c3c011aceaa30dbc64b5e5"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/worker.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf",
+      "sha256_after": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf"
+    },
+    {
+      "path": "dexted-r06/src/dexted_dsp/worker_cgroup.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6",
+      "sha256_after": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/__init__.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857",
+      "sha256_after": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/__main__.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "sha256_after": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/_exact_poly.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7",
+      "sha256_after": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/_worker_process.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93",
+      "sha256_after": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/_worker_verify_process.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f",
+      "sha256_after": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/artifact.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e",
+      "sha256_after": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/biquad.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24",
+      "sha256_after": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/cascade.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490",
+      "sha256_after": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/cli.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6",
+      "sha256_after": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/compact.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af",
+      "sha256_after": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/demo.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c",
+      "sha256_after": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/envelope.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6",
+      "sha256_after": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/__init__.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67",
+      "sha256_after": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/_matrix_exact.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149",
+      "sha256_after": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/matrix.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08",
+      "sha256_after": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/matrix_centered.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83",
+      "sha256_after": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/matrix_centered_verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b",
+      "sha256_after": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/matrix_disk.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb",
+      "sha256_after": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/matrix_disk_verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9",
+      "sha256_after": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/matrix_quotient.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "140ecc59955d5ad3ffd65f2cf6007d4205450d1396b32c9043be2ca66c26d780",
+      "sha256_after": "140ecc59955d5ad3ffd65f2cf6007d4205450d1396b32c9043be2ca66c26d780"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "c1ecdd379ff37c8921c642c69167b9f432ce41c9f3017db61e1a05e59e69952b",
+      "sha256_after": "c1ecdd379ff37c8921c642c69167b9f432ce41c9f3017db61e1a05e59e69952b"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/matrix_tail.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "1e778224560d6234a2b8012372740cd7531024597a39eadf736a8a25c55399f1",
+      "sha256_after": "1e778224560d6234a2b8012372740cd7531024597a39eadf736a8a25c55399f1"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/matrix_tail_verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "9167890c7eafd75abb9b2686ac38d3039659969caee3beb34048a5610d1242d8",
+      "sha256_after": "9167890c7eafd75abb9b2686ac38d3039659969caee3beb34048a5610d1242d8"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/experimental/matrix_verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1",
+      "sha256_after": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/gate.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c",
+      "sha256_after": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/hybrid.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "b6d7e7e46440af321f0e44146ee8dc994f9e5dfcd8845ac4da69ad5b2f13fbce",
+      "sha256_after": "b6d7e7e46440af321f0e44146ee8dc994f9e5dfcd8845ac4da69ad5b2f13fbce"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/inspection.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b",
+      "sha256_after": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/model.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5",
+      "sha256_after": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/native.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc",
+      "sha256_after": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/peak.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e",
+      "sha256_after": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/peak_region.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff",
+      "sha256_after": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/prepared.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "06c2cd0ad51218ba1d81f24faca28ded66653fd03d88ad1862342443cadbac89",
+      "sha256_after": "06c2cd0ad51218ba1d81f24faca28ded66653fd03d88ad1862342443cadbac89"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/reference.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1",
+      "sha256_after": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/request.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd",
+      "sha256_after": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f",
+      "sha256_after": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/verify_hybrid.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "5e060af6a992434f58c10ea4e0ea5d5306f4f4ddf7eb7bbe34e7acc3cbbfa39c",
+      "sha256_after": "5e060af6a992434f58c10ea4e0ea5d5306f4f4ddf7eb7bbe34e7acc3cbbfa39c"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/worker.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf",
+      "sha256_after": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf"
+    },
+    {
+      "path": "dexted-r07/src/dexted_dsp/worker_cgroup.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6",
+      "sha256_after": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6"
+    }
+  ],
+  "manual_adapter": {
+    "archive": "gzip mtime=0; lossless post-run replica, not a previously declared result",
+    "generated_after_run": true,
+    "generated_at": "2026-11-29T15:10:59.479186+00:00",
+    "kind": "post-run manual adapter",
+    "operator_observations": {
+      "exit_status": 0,
+      "launcher": "python3",
+      "run_cwd": "/workspace/scratch/e7f98dce2926/dexted-dsp"
+    },
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "raw_sha256": "000665b0d2d950f9f1cb65c7cbb5fbac1bbd006f8c2e6b52260eef492b55bd4d",
+    "script_sha256": "60071ae98bfa78cc79ba70cf0262a7d8310c218ffdecd6de0dc7f0738444ab16",
+    "validator": {
+      "path": "/home/agent/.codex/plugins/cache/openai-curated-remote/mathbox/4.0.0/skills/computation-audit/scripts/validate_manifest.py",
+      "sha256": "fda9d340735b02a649038cc9c023da33d049ee1ae69d9c6ab06dd93b4d683e4e"
+    },
+    "zlib_version": "1.3.2"
+  },
+  "mathematics": {
+    "assertion_tested": "For the recorded finite workloads, compare baseline/candidate canonical certificate hashes and independent consumer acceptance, retaining matched complete-roundtrip timings.",
+    "bounds": {
+      "families": [
+        "hybrid"
+      ],
+      "observed_phases_by_lane": {
+        "baseline": {
+          "first": 37,
+          "measured": 1110,
+          "warmup": 111
+        },
+        "candidate": {
+          "first": 37,
+          "measured": 1110,
+          "warmup": 111
+        }
+      },
+      "record_count": 37,
+      "recorded_roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "roundtrip_count_scope": "reported first/warmup/measured batches; excludes extra profiles and audits",
+      "trials_declared": 30,
+      "warmups_declared": 3
+    },
+    "coefficient_domain": "Represented binary64 inputs and exact rational proof arithmetic; timings are observations.",
+    "conventions": "Canonical sorted JSON; matrix coefficients in ascending order and base-space-first tensor order; all preparation included.",
+    "inputs": [
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-2-0.02",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.ef4a640000000p-11",
+              "0x1.ef4a640000000p-10",
+              "0x1.ef4a640000000p-11",
+              "-0x1.e944360000000p+0",
+              "0x1.d477b60000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-2-0.02"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-2-0.12",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.c874540000000p-6",
+              "0x1.c874540000000p-5",
+              "0x1.c874540000000p-6",
+              "-0x1.79b9160000000p+0",
+              "0x1.2c80b60000000p-1"
+            ]
+          ],
+          "split": "holdout"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-2-0.12"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-2-0.3",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.0c81880000000p-3",
+              "0x1.0c81880000000p-2",
+              "0x1.0c81880000000p-3",
+              "-0x1.7ede3a0000000p-1",
+              "0x1.16bf840000000p-2"
+            ]
+          ],
+          "split": "holdout"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-2-0.3"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-4-0.02",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.e25efe0000000p-21",
+              "0x1.e25efe0000000p-20",
+              "0x1.e25efe0000000p-21",
+              "-0x1.e2f8d80000000p+0",
+              "0x1.c7da9c0000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.f2ffd20000000p+0",
+              "0x1.e7f8c60000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-4-0.02"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-4-0.12",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.a6c3ca0000000p-11",
+              "0x1.a6c3ca0000000p-10",
+              "0x1.a6c3ca0000000p-11",
+              "-0x1.633b0c0000000p+0",
+              "0x1.f83db40000000p-2"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.a143740000000p+0",
+              "0x1.818e7c0000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-4-0.12"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-4-0.3",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.3022e80000000p-6",
+              "0x1.3022e80000000p-5",
+              "0x1.3022e80000000p-6",
+              "-0x1.5871800000000p-1",
+              "0x1.2802120000000p-3"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.cb99d20000000p-1",
+              "0x1.0deb720000000p-1"
+            ]
+          ],
+          "split": "holdout"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-4-0.3"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-8-0.02",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.c7e43a0000000p-41",
+              "0x1.c7e43a0000000p-40",
+              "0x1.c7e43a0000000p-41",
+              "-0x1.e158b00000000p+0",
+              "0x1.c498a60000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.e5a2ac0000000p+0",
+              "0x1.cd30f40000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.edc3d20000000p+0",
+              "0x1.dd7b7c0000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.f8ce500000000p+0",
+              "0x1.f39ba40000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-8-0.02"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-8-0.12",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.638ca40000000p-21",
+              "0x1.638ca40000000p-20",
+              "0x1.638ca40000000p-21",
+              "-0x1.5dc3600000000p+0",
+              "0x1.e0b8280000000p-2"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.6c7ba60000000p+0",
+              "0x1.1005da0000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.8b37600000000p+0",
+              "0x1.5221c00000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.bc25e00000000p+0",
+              "0x1.bb62f20000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-8-0.12"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-8-0.3",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.77d9b80000000p-12",
+              "0x1.77d9b80000000p-11",
+              "0x1.77d9b80000000p-12",
+              "-0x1.4f9a040000000p-1",
+              "0x1.d7ad3a0000000p-4"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.67d6a60000000p-1",
+              "0x1.90c6680000000p-3"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.9f40420000000p-1",
+              "0x1.84ef340000000p-2"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.03ec140000000p+0",
+              "0x1.74697a0000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-8-0.3"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-12-0.02",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.ae8ece0000000p-61",
+              "0x1.ae8ece0000000p-60",
+              "0x1.ae8ece0000000p-61",
+              "-0x1.e10b0c0000000p+0",
+              "0x1.c3fd0e0000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.e2f8d80000000p+0",
+              "0x1.c7da9c0000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.e6be1a0000000p+0",
+              "0x1.cf68ee0000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.ec2d300000000p+0",
+              "0x1.da4c9c0000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.f2ffd20000000p+0",
+              "0x1.e7f8c60000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.fad5f40000000p+0",
+              "0x1.f7acfc0000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-12-0.02"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-12-0.12",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.29c95c0000000p-31",
+              "0x1.29c95c0000000p-30",
+              "0x1.29c95c0000000p-31",
+              "-0x1.5cc1f60000000p+0",
+              "0x1.dc64c00000000p-2"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.633b0c0000000p+0",
+              "0x1.f83db40000000p-2"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.7070f60000000p+0",
+              "0x1.1889880000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.84e4f20000000p+0",
+              "0x1.44886e0000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.a143740000000p+0",
+              "0x1.818e7c0000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.c638660000000p+0",
+              "0x1.d10d7e0000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-12-0.12"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-butter",
+          "id": "designed/butter-lowpass-12-0.3",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.cc73840000000p-18",
+              "0x1.cc73840000000p-17",
+              "0x1.cc73840000000p-18",
+              "-0x1.4dfee20000000p-1",
+              "0x1.c1d1840000000p-4"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.5871800000000p-1",
+              "0x1.2802120000000p-3"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.6e98ce0000000p-1",
+              "0x1.bec47e0000000p-3"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.93473a0000000p-1",
+              "0x1.5c32220000000p-2"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.cb99d20000000p-1",
+              "0x1.0deb720000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.1033bc0000000p+0",
+              "0x1.9e32180000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/butter-lowpass-12-0.3"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-cheby1",
+          "id": "designed/cheby1-lowpass-4-0.05",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.a0beac0000000p-17",
+              "0x1.a0beac0000000p-16",
+              "0x1.a0beac0000000p-17",
+              "-0x1.ddf71c0000000p+0",
+              "0x1.c029180000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.ebd0180000000p+0",
+              "0x1.e4abb60000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/cheby1-lowpass-4-0.05"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-cheby1",
+          "id": "designed/cheby1-lowpass-4-0.2",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.44c2d20000000p-9",
+              "0x1.44c2d20000000p-8",
+              "0x1.44c2d20000000p-9",
+              "-0x1.7759e20000000p+0",
+              "0x1.2967b00000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.72a8bc0000000p+0",
+              "0x1.a0d76e0000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/cheby1-lowpass-4-0.2"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-cheby1",
+          "id": "designed/cheby1-lowpass-8-0.05",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.0562f00000000p-35",
+              "0x1.0562f00000000p-34",
+              "0x1.0562f00000000p-35",
+              "-0x1.ee62dc0000000p+0",
+              "0x1.ddd9fa0000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.ef45020000000p+0",
+              "0x1.e2f3280000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.f1a24a0000000p+0",
+              "0x1.ec73400000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.f631f40000000p+0",
+              "0x1.f90f780000000p-1"
+            ]
+          ],
+          "split": "holdout"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/cheby1-lowpass-8-0.05"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-cheby1",
+          "id": "designed/cheby1-lowpass-8-0.2",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.a8c2a20000000p-20",
+              "0x1.a8c2a20000000p-19",
+              "0x1.a8c2a20000000p-20",
+              "-0x1.b863920000000p+0",
+              "0x1.814e8e0000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.a927320000000p+0",
+              "0x1.953b580000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.9730ba0000000p+0",
+              "0x1.b8add80000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p+1",
+              "0x1.0000000000000p+0",
+              "-0x1.92d87e0000000p+0",
+              "0x1.e66e1e0000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/cheby1-lowpass-8-0.2"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-ellip",
+          "id": "designed/ellip-lowpass-4",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.6faa180000000p-8",
+              "-0x1.20b81c0000000p-12",
+              "0x1.6faa180000000p-8",
+              "-0x1.aa67b20000000p+0",
+              "0x1.6e64520000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "-0x1.6466d80000000p+0",
+              "0x1.0000000000000p+0",
+              "-0x1.c0c2fa0000000p+0",
+              "0x1.c9bb2e0000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/ellip-lowpass-4"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-ellip",
+          "id": "designed/ellip-lowpass-8",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.053f440000000p-8",
+              "-0x1.87d3f60000000p-9",
+              "0x1.053f440000000p-8",
+              "-0x1.bfc3ec0000000p+0",
+              "0x1.8e22180000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "-0x1.b829540000000p+0",
+              "0x1.0000000000000p+0",
+              "-0x1.cc31600000000p+0",
+              "0x1.c45bf20000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "-0x1.d188fc0000000p+0",
+              "0x1.0000000000000p+0",
+              "-0x1.d525340000000p+0",
+              "0x1.eaae400000000p-1"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "-0x1.d6cd220000000p+0",
+              "0x1.0000000000000p+0",
+              "-0x1.d999540000000p+0",
+              "0x1.fb1c000000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/ellip-lowpass-8"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-high-q",
+          "id": "designed/iirpeak-0.01-100",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.495e3e0000000p-13",
+              "0x0.0p+0",
+              "-0x1.495e3e0000000p-13",
+              "-0x1.ffaac00000000p+0",
+              "0x1.ffd6d40000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/iirpeak-0.01-100"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-high-q",
+          "id": "designed/iirpeak-0.49-100",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.f494c40000000p-8",
+              "0x0.0p+0",
+              "-0x1.f494c40000000p-8",
+              "-0x1.feb3f60000000p-5",
+              "0x1.f82dac0000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/iirpeak-0.49-100"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-high-q",
+          "id": "designed/iirpeak-0.01-10000",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.a5a8220000000p-20",
+              "0x0.0p+0",
+              "-0x1.a5a8220000000p-20",
+              "-0x1.ffbf1e0000000p+0",
+              "0x1.ffff960000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/iirpeak-0.01-10000"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "designed-high-q",
+          "id": "designed/iirpeak-0.49-10000",
+          "max_gain_hex": "0x1.028f5c28f5c29p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.42ce7e0000000p-14",
+              "0x0.0p+0",
+              "-0x1.42ce7e0000000p-14",
+              "-0x1.014c120000000p-4",
+              "0x1.ffebd40000000p-1"
+            ]
+          ],
+          "split": "holdout"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/iirpeak-0.49-10000"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "condition_failed",
+          "family": "constructed-adversarial",
+          "id": "designed/hidden-peak-adversarial",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p-14",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-14",
+              "0x0.0p+0",
+              "0x1.fff8000000000p-1"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/hidden-peak-adversarial"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "constructed-adversarial",
+          "id": "designed/compensating-two-sections",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p+0",
+              "-0x1.8000000000000p-1",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-3",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.8000000000000p-1",
+              "-0x1.8000000000000p-4",
+              "0x0.0p+0",
+              "-0x1.8000000000000p-1",
+              "0x0.0p+0"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/compensating-two-sections"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "condition_failed",
+          "family": "constructed-adversarial",
+          "id": "designed/strict-unity-boundary",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "complete-existing-designed-sos-pilot-v1",
+          "precision": "float32",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/designed/strict-unity-boundary"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "hybrid-mechanism-control",
+          "id": "attenuation-01",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/attenuation-01"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "hybrid-mechanism-control",
+          "id": "attenuation-02",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/attenuation-02"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "hybrid-mechanism-control",
+          "id": "attenuation-04",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/attenuation-04"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "hybrid-mechanism-control",
+          "id": "attenuation-08",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/attenuation-08"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "hybrid-mechanism-control",
+          "id": "attenuation-16",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/attenuation-16"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "hybrid-mechanism-control",
+          "id": "attenuation-32",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p-1",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-2",
+              "0x0.0p+0"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/attenuation-32"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "hybrid-mechanism-control",
+          "id": "compensating-04",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p+0",
+              "-0x1.8000000000000p-1",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-3",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.8000000000000p-1",
+              "-0x1.8000000000000p-4",
+              "0x0.0p+0",
+              "-0x1.8000000000000p-1",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.0000000000000p+0",
+              "-0x1.8000000000000p-1",
+              "0x0.0p+0",
+              "-0x1.0000000000000p-3",
+              "0x0.0p+0"
+            ],
+            [
+              "0x1.8000000000000p-1",
+              "-0x1.8000000000000p-4",
+              "0x0.0p+0",
+              "-0x1.8000000000000p-1",
+              "0x0.0p+0"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/compensating-04"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "condition_failed",
+          "family": "hybrid-mechanism-control",
+          "id": "tangent-equality",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "-0x1.4000000000000p-1",
+              "0x0.0p+0",
+              "0x1.4000000000000p-1",
+              "-0x1.4000000000000p-1",
+              "-0x1.0000000000000p-2"
+            ],
+            [
+              "0x1.0000000000000p-3",
+              "0x1.0000000000000p-2",
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p-2",
+              "0x1.0000000000000p-3"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/tangent-equality"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "certified",
+          "family": "hybrid-mechanism-control",
+          "id": "tangent-one-ulp-above",
+          "max_gain_hex": "0x1.0000000000001p+0",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "-0x1.4000000000000p-1",
+              "0x0.0p+0",
+              "0x1.4000000000000p-1",
+              "-0x1.4000000000000p-1",
+              "-0x1.0000000000000p-2"
+            ],
+            [
+              "0x1.0000000000000p-3",
+              "0x1.0000000000000p-2",
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p-2",
+              "0x1.0000000000000p-3"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/tangent-one-ulp-above"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "condition_failed",
+          "family": "hybrid-mechanism-control",
+          "id": "tangent-one-ulp-below",
+          "max_gain_hex": "0x1.fffffffffffffp-1",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "-0x1.4000000000000p-1",
+              "0x0.0p+0",
+              "0x1.4000000000000p-1",
+              "-0x1.4000000000000p-1",
+              "-0x1.0000000000000p-2"
+            ],
+            [
+              "0x1.0000000000000p-3",
+              "0x1.0000000000000p-2",
+              "0x1.0000000000000p+0",
+              "0x1.0000000000000p-2",
+              "0x1.0000000000000p-3"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/tangent-one-ulp-below"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "condition_failed",
+          "family": "hybrid-mechanism-control",
+          "id": "exact-unity",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0",
+              "0x0.0p+0"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/exact-unity"
+      },
+      {
+        "batch_size": 8,
+        "case": {
+          "expected": "denominator_not_schur",
+          "family": "hybrid-mechanism-control",
+          "id": "unstable-canceled",
+          "max_gain_hex": "0x1.0000000000000p+0",
+          "origin": "supplemental-synthetic-control",
+          "precision": "float64",
+          "sections_hex": [
+            [
+              "0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x1.0000000000000p+0",
+              "0x0.0p+0",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "split": "development"
+        },
+        "family": "hybrid",
+        "id": "hybrid/unstable-canceled"
+      }
+    ],
+    "non_claims": [
+      "Finite agreement is not a universal correctness proof or global optimality.",
+      "No external-library superiority, public score or release qualification is asserted.",
+      "Performance adoption is an explicit index decision, not inferred from the benchmark passed flag."
+    ]
+  },
+  "outputs": [
+    {
+      "kind": "result",
+      "path": "dexted-dsp/validation/performance/recursive-v1/r07-confirm.json",
+      "sha256": "000665b0d2d950f9f1cb65c7cbb5fbac1bbd006f8c2e6b52260eef492b55bd4d"
+    },
+    {
+      "generated_after_run": true,
+      "path": "dexted-dsp/validation/performance/recursive-v1/r07-confirm.json.gz",
+      "role": "archival replica of the raw result",
+      "sha256": "4821a25e37723ef542c58c854a159614f78f88c87910a4a890cf66cc38138432"
+    },
+    {
+      "kind": "log",
+      "path": "dexted-dsp/validation/performance/recursive-v1/r07-confirm.baseline.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "path": "dexted-dsp/validation/performance/recursive-v1/r07-confirm.candidate.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "path": "dexted-dsp/validation/performance/recursive-v1/r07-confirm.log",
+      "sha256": "4a4ac43fe1b5009f54366f8889941ece83cb1554d9cd215d9ca5f6a09e95d0c0"
+    }
+  ],
+  "randomness": {
+    "generator": "random.Random",
+    "scope": "matrix corpus; hybrid inputs are frozen fixture cases",
+    "seed": 20261130,
+    "used": false
+  },
+  "repository": {
+    "commit": "89d4d93fcae8521a2ad08604f63f1758e79e483a",
+    "dirty": true,
+    "lanes": {
+      "baseline": {
+        "after": {
+          "commit": "89d4d93fcae8521a2ad08604f63f1758e79e483a",
+          "status": "M src/dexted_dsp/experimental/matrix_quotient.py\n M src/dexted_dsp/experimental/matrix_quotient_verify.py\n?? tests/test_matrix_quotient_canonical_witness.py\n?? tests/test_matrix_quotient_integer_weights.py\n?? tests/test_matrix_quotient_prepared_witness.py"
+        },
+        "before": {
+          "commit": "89d4d93fcae8521a2ad08604f63f1758e79e483a",
+          "status": "M src/dexted_dsp/experimental/matrix_quotient.py\n M src/dexted_dsp/experimental/matrix_quotient_verify.py\n?? tests/test_matrix_quotient_canonical_witness.py\n?? tests/test_matrix_quotient_integer_weights.py\n?? tests/test_matrix_quotient_prepared_witness.py"
+        },
+        "path": "dexted-r06"
+      },
+      "candidate": {
+        "after": {
+          "commit": "89d4d93fcae8521a2ad08604f63f1758e79e483a",
+          "status": "M src/dexted_dsp/experimental/matrix_quotient.py\n M src/dexted_dsp/experimental/matrix_quotient_verify.py\n M src/dexted_dsp/verify_hybrid.py\n?? tests/test_hybrid_consumer_leaf_reuse.py\n?? tests/test_matrix_quotient_canonical_witness.py\n?? tests/test_matrix_quotient_integer_weights.py\n?? tests/test_matrix_quotient_prepared_witness.py"
+        },
+        "before": {
+          "commit": "89d4d93fcae8521a2ad08604f63f1758e79e483a",
+          "status": "M src/dexted_dsp/experimental/matrix_quotient.py\n M src/dexted_dsp/experimental/matrix_quotient_verify.py\n M src/dexted_dsp/verify_hybrid.py\n?? tests/test_hybrid_consumer_leaf_reuse.py\n?? tests/test_matrix_quotient_canonical_witness.py\n?? tests/test_matrix_quotient_integer_weights.py\n?? tests/test_matrix_quotient_prepared_witness.py"
+        },
+        "path": "dexted-r07"
+      }
+    },
+    "scope": "candidate executed clone; both captured lane identities follow"
+  },
+  "residual_risks": [
+    "This manifest was generated after the run; it is not bounded-runner capture.",
+    "The launcher name/CWD/OS exit status are explicit operator observations, not fields captured in raw JSON.",
+    "Only captured source/driver hashes are pinned; external dependency closure is not established.",
+    "fixture_sha256 in the raw driver record is an expected SOS digest, not separate observed before/after fixture hashes; it is unused by matrix-only workloads.",
+    "Thread environment variables can be ignored by libraries and are not OS thread limits.",
+    "The gzip replica was created after execution; only the original --output raw JSON was declared beforehand."
+  ],
+  "result": "Benchmark reports passed=True; launcher exit=0. All original observations are retained; interpretation requires review.",
+  "run": {
+    "benchmark_passed": true,
+    "completed_at": "2026-11-29T15:04:58.887843+00:00",
+    "exit_status": 0,
+    "exit_status_source": "explicit observed launcher status supplied to manual adapter",
+    "resource_limits": {
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null,
+      "memory_bytes": null
+    },
+    "resource_limits_scope": "coordinator limits were not captured; null is not an assertion of unlimited resources",
+    "runtime_seconds": 25.667605078000634,
+    "started_at": "2026-11-29T15:04:33.220239+00:00",
+    "status": "completed",
+    "worker_policy": {
+      "address_space_bytes": 2147483648,
+      "cpu_seconds": null,
+      "hash_environment": {
+        "PYTHONHASHSEED": "0"
+      },
+      "logical_cpu_count": 1,
+      "scope": "pinned driver policy for initialized workers, not coordinator caps or independent OS telemetry",
+      "selected_cpu": 0,
+      "thread_environment": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "thread_limit_is_os_enforced": false
+    }
+  },
+  "schema_version": 2,
+  "working_directory": "dexted-dsp"
+}

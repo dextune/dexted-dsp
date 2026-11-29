@@ -210,3 +210,62 @@ Full local suites: R04 301run/280pass/21skip; R05 310run/289pass/21skip; R06 318
 `tools/archive_recursive_evidence.py` is a manual post-run adapter. It pins actual captured source/driver hashes, requires explicit observed launcher/CWD/status, preserves raw bytes in deterministic gzip, validates the v2 manifest before updating the archive index, and records adoption separately from the raw equality/completion flag. It is not retroactive bounded-runner telemetry. Manifests use the enclosing experiment workspace containing the named clones; decompress archived JSON and reconstruct those snapshots before local manifest verification. The earlier runner-generated R01b manifest remains unchanged. The separately retained unknown-exit R06 diagnostic has no fabricated v2 execution manifest.
 
 `tools/benchmark_recursive_supplement.py` implements the already declared distinct-component and dimension3/4 cases plus four prefix-transition controls. It pins the unchanged original driver and shares its timing/worker framework. Its population digest is a pre-run expected fixture digest, not a claim of separately observed per-worker telemetry. No supplementary timing has yet been used for this adoption. Subsequent input-cache and norm candidates will be evaluated on this separate population as well as relevant original controls.
+
+## R07: independent SOS duplicate-factor receipts — rejected
+
+The consumer independently recomputes each unique exact built-in Biquad ratio and its budget charge, then replays the charge before the original sequential upper product for duplicates. It shares no producer receipts. Singletons, subclasses and iterators use the original path. Eight focused tests passed, including exact remaining-budget refusal behavior.
+
+Both fixed37-case runs pass all proof/consumer comparisons and exit0. Repeated attenuation sections improve17.59–64.97% initially and19.52–64.80% in confirmation. Nevertheless, butter-lowpass-8-0.02 p95 rises21.53% and28.69%; its paired medians are−1.70% and−1.36%. **Not adopted.** Smaller adverse medians and isolated tails in other cases remain in the archives.
+
+Profile inspection shows this particular butter8 proof uses Bernstein verification, not the changed factor routine: both lanes record433,994 total calls,8 cover checks,8 polynomial reconstructions,4,112 Fraction constructors and8,832 internal coprime constructors. Tail samples are CPU time as well as wall time; candidate process high-water RSS is about1MiB higher. No GC counters were captured, so cross-case allocation/GC causation remains a hypothesis. An upcoming duplicate-only admission prepass may remove needless receipt allocation from unique-section factor cases, but is not yet evidence of a fix to this unchanged Bernstein path.
+
+## R08: call-local coefficient Fraction cache — rejected
+
+A bounded value cache attempted to reuse immutable input Fractions, preserving signedzero hex identity and each current arithmetic-cap check. Four initial misses were allowed and each hit funded one additional miss; after exhaustion the original parser continued without restarting an iterator. This rule was declared before timing. Ten focused tests passed.
+
+The18 original workloads pass exact proof comparisons but show no broad speed gain: dense prepared medians range−1.86% to+1.53%; scalar medians−2.89% to−4.49%; constant medians−3.23% to−4.52%. Only zero prepared controls improve10.13/12.47%. Protected sample p95 regressions include scalar one-shot+12.92%, scalar prepared128+12.21%, constant one-shot+19.57% and constant prepared32+22.12%. **Not adopted; no hit-rate tuning or population change was made after seeing the results.**
+
+The already declared36-workload distinct-component/prefix-transition supplement also completed exit0 with no proof/consumer differences. It uses the same worker, resource, timing, firstcall/warmup/30-pair machinery; its results remain separately labeled and never replace original controls. All observations and source/driver/dependency hashes are archived. The table below preserves every supplementary paired median; p95/p99 and individual trials remain in raw JSON.
+
+| Supplement workload | Median paired reduction | Sample p95 change |
+|---|---:|---:|
+| matrix/distinct-m1-d0/one-shot/8 | +0.13% | -0.39% |
+| matrix/distinct-m1-d0/prepared/32 | -0.45% | -3.90% |
+| matrix/distinct-m1-d0/prepared/128 | -2.28% | +3.70% |
+| matrix/distinct-m1-d1/one-shot/8 | +0.70% | -0.90% |
+| matrix/distinct-m1-d1/prepared/32 | -0.72% | -3.25% |
+| matrix/distinct-m1-d1/prepared/128 | -0.32% | -0.38% |
+| matrix/distinct-m2-d8/one-shot/8 | -0.30% | -1.17% |
+| matrix/distinct-m2-d8/prepared/32 | -1.38% | -4.46% |
+| matrix/distinct-m2-d8/prepared/128 | -3.17% | +1.03% |
+| matrix/distinct-m2-d16/one-shot/8 | -0.85% | +6.09% |
+| matrix/distinct-m2-d16/prepared/32 | -1.44% | -21.64% |
+| matrix/distinct-m2-d16/prepared/128 | -1.63% | +0.49% |
+| matrix/distinct-m3-d4/one-shot/8 | -2.43% | -0.92% |
+| matrix/distinct-m3-d4/prepared/32 | +0.99% | -1.10% |
+| matrix/distinct-m3-d4/prepared/128 | -0.93% | +3.47% |
+| matrix/distinct-m3-d8/one-shot/8 | -1.15% | -2.91% |
+| matrix/distinct-m3-d8/prepared/32 | +0.00% | +0.16% |
+| matrix/distinct-m3-d8/prepared/128 | -1.54% | +2.50% |
+| matrix/distinct-m4-d4/one-shot/8 | -3.88% | +4.69% |
+| matrix/distinct-m4-d4/prepared/32 | -1.01% | +0.97% |
+| matrix/distinct-m4-d4/prepared/128 | -1.57% | +1.94% |
+| matrix/distinct-m4-d8/one-shot/8 | +0.75% | -6.94% |
+| matrix/distinct-m4-d8/prepared/32 | -1.04% | +1.23% |
+| matrix/distinct-m4-d8/prepared/128 | +0.46% | +1.93% |
+| matrix/repeat-first-m2-d16/one-shot/8 | -2.10% | +3.14% |
+| matrix/repeat-first-m2-d16/prepared/32 | -2.39% | +25.04% |
+| matrix/repeat-first-m2-d16/prepared/128 | -1.52% | +1.08% |
+| matrix/repeat-tail-m2-d16/one-shot/8 | +0.36% | -5.02% |
+| matrix/repeat-tail-m2-d16/prepared/32 | -1.91% | -6.61% |
+| matrix/repeat-tail-m2-d16/prepared/128 | -0.43% | +0.37% |
+| matrix/repeat-first-m4-d8/one-shot/8 | +0.72% | -4.39% |
+| matrix/repeat-first-m4-d8/prepared/32 | +0.07% | -3.36% |
+| matrix/repeat-first-m4-d8/prepared/128 | +1.29% | -3.76% |
+| matrix/repeat-tail-m4-d8/one-shot/8 | -0.46% | +9.90% |
+| matrix/repeat-tail-m4-d8/prepared/32 | -0.76% | -0.23% |
+| matrix/repeat-tail-m4-d8/prepared/128 | -0.39% | +5.28% |
+
+The failed cache motivates a different prospective strategy: after unchanged strict finite binary64 validation, prove input Fraction component bounds once per Q construction from the representation's maximum numerator/denominator sizes. This avoids repeated bound checks regardless of repetition, retaining the normal constructor under reduced caps or an unsupported float profile. It is a new candidate, not an interpretation of R08 as successful.
+
+R06 main CI completed successfully, including native/platform jobs: [CI](https://github.com/dextune/dexted-dsp/actions/runs/46276110772). The accepted baseline remains R06 while these candidates are rejected.

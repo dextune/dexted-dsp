@@ -313,6 +313,114 @@
       "raw_sha256": "050fa0e4219437df1aefae5e5b48e05ac14269202092ebf7b1ec8cdb8fddd0bf",
       "reason": "Complete passed report retained; terminal launcher status was not recoverable after session context transition. A separately named fixed-protocol confirmation records observed exit0. No observations replaced.",
       "runtime_seconds": 44.00758286600012
+    },
+    {
+      "archive_bytes": 125327,
+      "archive_path": "validation/performance/recursive-v1/r07-consumer-leaf-reuse.json.gz",
+      "archive_sha256": "0bfbd03415af00166713b644d0f5dc0651a9aeb6a7398eb3f15821d34fc33ba8",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "explicit operator decision; see the experiment ledger",
+          "recorded_at": "2026-11-29T15:10:59.290955+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r07-consumer-leaf-reuse.manifest.json",
+      "manifest_sha256": "48964b2537add9efe11881cd4f6b025f00efd02ff78392963efff9a3464a1803",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3176976,
+      "raw_path": "validation/performance/recursive-v1/r07-consumer-leaf-reuse.json",
+      "raw_sha256": "71a0df033ab31b0bfad88fad08e9828296b47c955123581858b89bb1c7ce78d4",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 26.059296209999957
+    },
+    {
+      "archive_bytes": 124842,
+      "archive_path": "validation/performance/recursive-v1/r07-confirm.json.gz",
+      "archive_sha256": "4821a25e37723ef542c58c854a159614f78f88c87910a4a890cf66cc38138432",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "explicit operator decision; see the experiment ledger",
+          "recorded_at": "2026-11-29T15:10:59.517527+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r07-confirm.manifest.json",
+      "manifest_sha256": "c2c6bab094253c112e409a1748faebb239d24b6aacf5db3daf499139b772e60d",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3176797,
+      "raw_path": "validation/performance/recursive-v1/r07-confirm.json",
+      "raw_sha256": "000665b0d2d950f9f1cb65c7cbb5fbac1bbd006f8c2e6b52260eef492b55bd4d",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 25.667605078000634
+    },
+    {
+      "archive_bytes": 130663,
+      "archive_path": "validation/performance/recursive-v1/r08-coefficient-cache.json.gz",
+      "archive_sha256": "8ad48678ef6073c43b03e56c8e490713619f39620228145486313e463f43f003",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "explicit operator decision; see the experiment ledger",
+          "recorded_at": "2026-11-29T15:10:59.755268+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r08-coefficient-cache.manifest.json",
+      "manifest_sha256": "5783f99b6ad1a8884327df707444032a249aabec06955622cca2d36a23914da2",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7701347,
+      "raw_path": "validation/performance/recursive-v1/r08-coefficient-cache.json",
+      "raw_sha256": "0741751ddf048a56777e1f404e748211e66292add31ab931bd5819088949e34b",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 41.96694863999983
+    },
+    {
+      "archive_bytes": 281226,
+      "archive_path": "validation/performance/recursive-v1/r08-distinct-supplement.json.gz",
+      "archive_sha256": "b104a0c1f0b6d5bb9841c93e51102ccf3de14d736e4fd8eb6aca263a42ed026b",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "explicit operator decision; see the experiment ledger",
+          "recorded_at": "2026-11-29T15:11:00.175721+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r08-distinct-supplement.manifest.json",
+      "manifest_sha256": "f84cfab4b8c9a7ea1ffdf4f8db567dace5d3e6539f55d386084dd29ee0a4ebbd",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15388891,
+      "raw_path": "validation/performance/recursive-v1/r08-distinct-supplement.json",
+      "raw_sha256": "7c84fbd8f05d9386ed7dab7eab6f0615cdb6cc0b2b86e52249f84e6a49ebb3ad",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 167.71413874100017
     }
   ]
 }
