@@ -170,3 +170,20 @@ paired effects by source before their median. Apply the same source-following
 p95>5% and comparable-null interpretation as R02/R11; if adverse effects
 persist by source without comparable null behavior, hold/fix the candidate.
 No favorable-result stopping or additional identical reruns are planned.
+
+## R14 finite attenuation-path diagnosis
+
+R14 remains unadopted despite repeated large Bernstein median gains. The
+unchanged attenuation04 factor path has p95+4.967/+5.136%, almost identical
+absolute excess95.64/95.85microseconds per batch, and CPU median slowdowns
+2.35/2.90%. Do not treat rounding across5% as a material distinction.
+
+Declare before execution exactly one full37-case R11/R11 null and one full
+R14/R11 lane reversal, using the frozen driver/30pairs/resource/input policy.
+Retain all observations and normalize reversed paired effects by source
+before taking a median. Apply the established source-following p95>5% and
+comparable-null rule; if the adverse factor behavior persists without
+comparable null effects, reject the standalone candidate. No more identical
+favorable-seeking runs are planned. A separately measured composite with
+duplicate-factor receipts would be a substantive algorithmic change to this
+adverse factor workload, not evidence supplied by these diagnostic runs.
