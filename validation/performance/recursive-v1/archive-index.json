@@ -1208,6 +1208,60 @@
         "candidate": 68544
       },
       "runtime_seconds": 153.62086084800103
+    },
+    {
+      "archive_bytes": 125896,
+      "archive_path": "validation/performance/recursive-v1/r19-integer-polynomial.json.gz",
+      "archive_sha256": "3ac6cb3b0f5c2a63642f9d574f91aab000e7ee381a550b148517eccd3b784bd9",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "Repeated CPU-backed unchanged direct-path tail; finite null/reversal predeclared before adoption decision.",
+          "recorded_at": "2026-11-29T17:23:20.570422+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r19-integer-polynomial.manifest.json",
+      "manifest_sha256": "aab25f877043a78b5e4eeebc0607514ec1b755359bdbc1b17975f06d3548a31f",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "pending",
+      "raw_bytes": 3176141,
+      "raw_path": "validation/performance/recursive-v1/r19-integer-polynomial.json",
+      "raw_sha256": "48d54897f60d88455206d1e7ef9a69590e75ec1948dd93224a24a51282d5ccaf",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 16.949769226999706
+    },
+    {
+      "archive_bytes": 124644,
+      "archive_path": "validation/performance/recursive-v1/r19-confirm.json.gz",
+      "archive_sha256": "bd2346bbce5aa52c1cfbfc632d075d9a88de434899d9bb83617923e8ca3db52e",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "Repeated CPU-backed unchanged direct-path tail; finite null/reversal predeclared before adoption decision.",
+          "recorded_at": "2026-11-29T17:23:20.794856+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r19-confirm.manifest.json",
+      "manifest_sha256": "fdad9e1972cdfb0207c101635d08668b8342c2b972867d6f3a4fc50d7e7b9883",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "pending",
+      "raw_bytes": 3176119,
+      "raw_path": "validation/performance/recursive-v1/r19-confirm.json",
+      "raw_sha256": "12e9b7591c81c989480c4d10e8ba5d1b6c5903e8ab7c779128a875fd8a5504e9",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 16.364196990998607
     }
   ]
 }

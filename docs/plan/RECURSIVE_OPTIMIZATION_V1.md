@@ -207,3 +207,19 @@ null behavior. No third identical run or favorable-result stopping is
 planned. High-Q 0.49/10000 p95 +4.35/+4.28% and near-neutral medians remain
 disclosed even though below the threshold. This is a finite diagnostic,
 not a population-tail guarantee.
+
+## R19 finite unchanged-direct-path diagnosis
+
+R19's two complete 37-case runs improve the multi-section polynomial paths
+by approximately 13–41% with equal proofs and stable source hashes. However,
+the unchanged iirpeak .49/100 direct path has p95 +18.361/+27.424%, while
+paired medians are +1.886/−2.338%. Keep the candidate pending. Unchanged
+function source alone does not explain away a process-lifetime timing effect.
+
+Before further timing, declare exactly one full 37-case R18b/R18b null and
+one full R19/R18b lane reversal with the frozen driver, original 30 pairs,
+inputs, CPU and resources. Preserve all rows and normalize reversed paired
+effects trial by trial by source. Apply the same source-following adverse
+tail/comparable-null rule to every case; reject or revise if adverse effects
+persist without comparable null behavior. No more identical favorable-seeking
+attempts are planned. This diagnostic does not claim a GC or scheduling cause.

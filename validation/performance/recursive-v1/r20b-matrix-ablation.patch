@@ -1,0 +1,1296 @@
+--- a/src/dexted_dsp/experimental/matrix_quotient_verify.py
++++ b/src/dexted_dsp/experimental/matrix_quotient_verify.py
+@@ -126,54 +126,83 @@
+ 
+ 
+ def _integer_binomial_weights(center,q,degree):
+-    """Independent modular powers, followed by a guarded integer transform.
+-
+-    The modular recurrence and center powers retain their original Q checks.
+-    Only the quadratic binomial transform changes representation; it does not
+-    use the producer's scaled (c+w) recurrence.
++    """Independent modular and center powers over one guarded integer scale.
++
++    For c=C/S and q_j=Q_j/S, V_k/S**k represents w**k modulo q, while
++    P_k/S**k represents c**k. Thus every term in binomial row k already has
++    denominator S**k. This retains the modular/binomial derivation and does
++    not use the producer's scaled (c+w) recurrence. Every original checked
++    product, subtraction, scaled term and prefix is guarded before raw work.
+     """
+     n=len(q)-1
+-    v=(ONE,)+(ZERO,)*(n-1);wp=[v];cp=[ONE]
+-    for _ in range(degree):
+-        lead=v[-1]
+-        v=tuple((v[j-1] if j else ZERO)-_times(lead,q[j]) for j in range(n))
+-        wp.append(v);cp.append(_times(cp[-1],center))
+-    centers=_integer_vector(cp)
+-    columns=_integer_columns(wp)
+-    if centers is None or columns is None:return None
+-    center_den,center_values,center_bits=centers
+-    limit=_exact.MAX_BITS
+-    # The old transform bounds each scaled center term, each complex product
+-    # and each partial sum as a Q. A component of any such partial sum has at
+-    # most 2*(degree+1) products; comb(k,l) is at most comb(degree,degree//2).
+-    # The bound also covers the individual terms/products, including terms
+-    # later multiplied by zero. Normalization only reduces these sizes.
+-    growth=(2*(degree+1)-1).bit_length()
+-    choose_bits=comb(degree,degree//2).bit_length()
+-    if center_bits+max(w[2] for w in columns)+choose_bits+growth>limit:return None
+-    if center_den.bit_length()+max(w[0].bit_length() for w in columns)>limit:
+-        return None
+-    scaled_columns=tuple((center_den*den,values) for den,values,_ in columns)
++    if n<1:return None
++    compiled=_integer_vector((center,)+tuple(q[:-1]))
++    if compiled is None:return None
++    denominator,values,_=compiled
++    cr,ci=values[0];q_values=values[1:]
++    center_bits=max(abs(cr).bit_length(),abs(ci).bit_length())
++    q_bits=max(abs(part).bit_length() for value in q_values for part in value)
++    denominator_bits=denominator.bit_length()
++    v=((1,0),)+((0,0),)*(n-1);p=(1,0)
++    wp=[v];cp=[p];w_bits=[1];p_bits=[1];powers=[1]
++    for stage in range(1,degree+1):
++        # Old complex products have two scalar products per component;
++        # each modular update then subtracts from a shifted coefficient.
++        # The old center recurrence has one checked complex multiplication.
++        product_bits=w_bits[-1]+q_bits+1
++        next_bits=max(w_bits[-1]+denominator_bits,product_bits)+1
++        next_center_bits=p_bits[-1]+center_bits+1
++        limit=_exact.MAX_BITS
++        if (max(next_bits,next_center_bits)>limit or
++                stage*denominator_bits>limit):return None
++        powers.append(powers[-1]*denominator)
++        lr,li=v[-1];out=[];largest=0
++        for j,(qr,qi) in enumerate(q_values):
++            sr,si=v[j-1] if j else (0,0)
++            real=denominator*sr-(lr*qr-li*qi)
++            imag=denominator*si-(lr*qi+li*qr)
++            largest=max(largest,abs(real).bit_length(),abs(imag).bit_length())
++            out.append((real,imag))
++        v=tuple(out);wp.append(v);w_bits.append(largest)
++        pr,pi=p
++        p=(pr*cr-pi*ci,pr*ci+pi*cr)
++        cp.append(p);p_bits.append(max(abs(p[0]).bit_length(),abs(p[1]).bit_length()))
+     result=[]
+     for k in range(degree+1):
++        choices=tuple(comb(k,l) for l in range(k+1))
++        # Each old prefix has at most 2*(k+1) scalar products over S**k.
++        # Even if V_l is zero, this bound covers cp[k-l].scale(choose),
++        # which the old path checks before skipping a zero product.
++        product_bits=max(p_bits[k-l]+choose.bit_length()+w_bits[l]
++                         for l,choose in enumerate(choices))
++        growth=(2*(k+1)-1).bit_length()
++        limit=_exact.MAX_BITS
++        if product_bits+growth>limit or powers[k].bit_length()>limit:return None
+         terms=[]
+-        for l in range(k+1):
+-            real,imag=center_values[k-l];choose=comb(k,l)
++        for l,choose in enumerate(choices):
++            real,imag=cp[k-l]
+             terms.append((real*choose,imag*choose))
+         row=[]
+-        for denominator,values in scaled_columns:
++        for j in range(n):
+             real=imag=0
+-            for (tr,ti),(wr,wi) in zip(terms,values):
++            for l,(tr,ti) in enumerate(terms):
++                wr,wi=wp[l][j]
+                 real+=tr*wr-ti*wi
+                 imag+=tr*wi+ti*wr
+-            row.append(Q(F(real,denominator),F(imag,denominator)))
++            row.append(Q(F(real,powers[k]),F(imag,powers[k])))
+         result.append(tuple(row))
+     return tuple(result)
+ 
+ 
+ def _binomial_weights(center,q,degree):
+-    # These paths have no costly dense binomial transform to amortize scaling.
+-    if degree==0 or center==ZERO:return _binomial_weights_fraction(center,q,degree)
++    if degree==0:
++        n=len(q)-1
++        # The old first term ONE.scale(1) requires one bit even when all
++        # coefficients vanish. Retain that checked Q before the exact basis.
++        one=Q(F(1))
++        return ((one,)+(ZERO,)*(n-1),) if n>0 else ((),)
++    # Zero center has no costly dense binomial transform to amortize scaling.
++    if center==ZERO:return _binomial_weights_fraction(center,q,degree)
+     try:
+         result=_integer_binomial_weights(center,q,degree)
+     except (ArithmeticError,MemoryError):
+--- a/src/dexted_dsp/experimental/matrix_tail.py
++++ b/src/dexted_dsp/experimental/matrix_tail.py
+@@ -8,7 +8,9 @@
+ from __future__ import annotations
+ 
+ from fractions import Fraction as F
++from math import gcd
+ from ..model import positive_gamma
++from . import _matrix_exact as _exact
+ from ._matrix_exact import (Q, ZERO, ONE, THEOREM, bounded, matrix_input,
+                            pack, unpack, sqrt_upper)
+ from .matrix import certify_numerical_range
+@@ -55,20 +57,88 @@
+     return tuple(result)
+ 
+ 
++def _integer_gram_2x2(matrix):
++    """Compile one bounded Gaussian integer Gram expression, or decline.
++
++    With component magnitudes below 2**B and common denominator D, the
++    guards 4*B+8 <= MAX_BITS and 4*D.bit_length()+2 <= MAX_BITS prove every
++    checked pre-root intermediate of the original Fraction expression fits.
++    A declined common scale or guard retains that original expression.
++    """
++    limit = _exact.MAX_BITS
++    denominator_bits, component_bits = (limit-2)//4, (limit-8)//4
++    if denominator_bits < 1 or component_bits < 0:
++        return None
++    a, b = matrix[0]
++    c, d = matrix[1]
++    parts = (a.real, a.imag, b.real, b.imag, c.real, c.imag, d.real, d.imag)
++    scale = 1
++    for part in parts:
++        denominator = part.denominator
++        if denominator.bit_length() > denominator_bits:
++            return None
++        factor = denominator//gcd(scale, denominator)
++        if scale.bit_length()+factor.bit_length() > denominator_bits+1:
++            return None
++        scale *= factor
++        if scale.bit_length() > denominator_bits:
++            return None
++    values = []
++    for part in parts:
++        numerator, factor = part.numerator, scale//part.denominator
++        if numerator and numerator.bit_length()+factor.bit_length() > component_bits+1:
++            return None
++        value = numerator*factor
++        if value.bit_length() > component_bits:
++            return None
++        values.append(value)
++    # Both compilation products are prebounded to at most one bit beyond
++    # their guard allowance, still below the global arithmetic cap.
++    ar, ai, br, bi, cr, ci, dr, di = values
++    x = ar*ar+ai*ai+cr*cr+ci*ci
++    y = br*br+bi*bi+dr*dr+di*di
++    wr = ar*br+ai*bi+cr*dr+ci*di
++    wi = ar*bi-ai*br+cr*di-ci*dr
++    scale2 = scale*scale
++    delta = x-y
++    return (F(x+y, 2*scale2),
++            F(delta*delta+4*(wr*wr+wi*wi), 4*scale2*scale2))
++
++
+ def _norm_upper(matrix):
+     """Rigorous direct norm upper; exact 2x2 Gram formula, else norm inequalities."""
+     n = len(matrix)
+     if n == 1:
+         return sqrt_upper(matrix[0][0].norm_squared(), _NORM_BITS)
+     if n == 2:
++        try:
++            gram = _integer_gram_2x2(matrix)
++        except MemoryError:
++            gram = None
++        if gram is not None:
++            trace, radicand = gram
++            radicand = bounded(radicand)
++            eigen_upper = bounded(trace+sqrt_upper(radicand, _NORM_BITS))
++            return sqrt_upper(eigen_upper, _NORM_BITS)
+         x = bounded(sum((row[0].norm_squared() for row in matrix), F(0)))
+         y = bounded(sum((row[1].norm_squared() for row in matrix), F(0)))
+         w = matrix[0][0].conj()*matrix[0][1] + matrix[1][0].conj()*matrix[1][1]
+         radicand = bounded(((x-y)/2)**2 + w.norm_squared())
+         eigen_upper = bounded((x+y)/2 + sqrt_upper(radicand, _NORM_BITS))
+         return sqrt_upper(eigen_upper, _NORM_BITS)
+-    frobenius2 = bounded(sum((v.norm_squared() for row in matrix for v in row), F(0)))
+-    absolute = [[sqrt_upper(v.norm_squared(), _NORM_BITS) for v in row] for row in matrix]
++    squares = []
++    frobenius2 = F(0)
++    for row in matrix:
++        squared_row = []
++        for value in row:
++            squared = value.norm_squared()
++            frobenius2 += squared
++            squared_row.append(squared)
++        squares.append(squared_row)
++    # Keep the original checked first pass and final sum check before taking
++    # any roots. These owned immutable Q values need no second square pass.
++    frobenius2 = bounded(frobenius2)
++    absolute = [[sqrt_upper(squared, _NORM_BITS) for squared in row] for row in squares]
+     row_max = max(sum(row, F(0)) for row in absolute)
+     col_max = max(sum((row[j] for row in absolute), F(0)) for j in range(n))
+     return sqrt_upper(min(frobenius2, bounded(row_max*col_max)), _NORM_BITS)
+--- a/src/dexted_dsp/experimental/matrix_tail_verify.py
++++ b/src/dexted_dsp/experimental/matrix_tail_verify.py
+@@ -7,7 +7,9 @@
+ from __future__ import annotations
+ 
+ from fractions import Fraction as F
++from math import gcd
+ from ..model import positive_gamma
++from . import _matrix_exact as _exact
+ from ._matrix_exact import (Q, ZERO, ONE, THEOREM, bounded, matrix_input,
+                            unpack, sqrt_upper)
+ from .matrix_verify import verify_numerical_range
+@@ -50,6 +52,63 @@
+     return tuple(tuple(columns[j][i] for j in range(n)) for i in range(n))
+ 
+ 
++def _norm_valid_fraction_2x2(matrix, u2):
++    """Original checked principal minors, after the checked upper square."""
++    d0 = bounded(u2-matrix[0][0].norm_squared()-matrix[1][0].norm_squared())
++    d1 = bounded(u2-matrix[0][1].norm_squared()-matrix[1][1].norm_squared())
++    cross = matrix[0][0].conj()*matrix[0][1]+matrix[1][0].conj()*matrix[1][1]
++    return d0 >= 0 and d1 >= 0 and bounded(d0*d1) >= cross.norm_squared()
++
++
++def _norm_valid_integer_2x2(matrix, upper):
++    """Check the independent principal minors, or decline this representation.
++
++    Scale the eight matrix parts and upper by one positive denominator D.
++    If each scaled magnitude is below 2**B, every original checked norm,
++    deficit, complex product/prefix, determinant and cross norm fits when
++    4*B+8 <= MAX_BITS and 4*D.bit_length() <= MAX_BITS. Normalized old
++    denominators divide D**2 or D**4. Guard misses must use the original
++    Fraction path, since cancellation can make its intermediate values fit.
++    """
++    limit = _exact.MAX_BITS
++    denominator_bits, component_bits = limit//4, (limit-8)//4
++    if denominator_bits < 1 or component_bits < 0:
++        return None
++    a, b = matrix[0][0], matrix[0][1]
++    c, d = matrix[1][0], matrix[1][1]
++    parts = (a.real, a.imag, b.real, b.imag, c.real, c.imag, d.real, d.imag, upper)
++    denominator = 1
++    for part in parts:
++        other = part.denominator
++        if other.bit_length() > denominator_bits:
++            return None
++        factor = other//gcd(denominator, other)
++        if denominator.bit_length()+factor.bit_length() > denominator_bits+1:
++            return None
++        denominator *= factor
++        if denominator.bit_length() > denominator_bits:
++            return None
++    values = []
++    for part in parts:
++        numerator, factor = part.numerator, denominator//part.denominator
++        if numerator and numerator.bit_length()+factor.bit_length() > component_bits+1:
++            return None
++        value = numerator*factor
++        if value.bit_length() > component_bits:
++            return None
++        values.append(value)
++    ar, ai, br, bi, cr, ci, dr, di, u = values
++    x = ar*ar+ai*ai+cr*cr+ci*ci
++    y = br*br+bi*bi+dr*dr+di*di
++    u_squared = u*u
++    d0, d1 = u_squared-x, u_squared-y
++    # The original computes both complex products and their sum even when
++    # a deficit is negative. The guard above covers those checked prefixes.
++    wr = ar*br+ai*bi+cr*dr+ci*di
++    wi = ar*bi-ai*br+cr*di-ci*dr
++    return d0 >= 0 and d1 >= 0 and d0*d1 >= wr*wr+wi*wi
++
++
+ def _norm_valid(matrix, upper):
+     """Verify the norm inequality, not the producer's choice of upper."""
+     if upper < 0:
+@@ -60,10 +119,11 @@
+         return u2 >= matrix[0][0].norm_squared()
+     if n == 2:
+         # u^2 I-P*P is Hermitian. Check all principal minors directly.
+-        d0 = bounded(u2-matrix[0][0].norm_squared()-matrix[1][0].norm_squared())
+-        d1 = bounded(u2-matrix[0][1].norm_squared()-matrix[1][1].norm_squared())
+-        cross = matrix[0][0].conj()*matrix[0][1]+matrix[1][0].conj()*matrix[1][1]
+-        return d0 >= 0 and d1 >= 0 and bounded(d0*d1) >= cross.norm_squared()
++        try:
++            valid = _norm_valid_integer_2x2(matrix, upper)
++        except (ArithmeticError, MemoryError):
++            valid = None
++        return _norm_valid_fraction_2x2(matrix, u2) if valid is None else valid
+     squares = [[value.norm_squared() for value in row] for row in matrix]
+     if u2 >= bounded(sum((v for row in squares for v in row), F(0))):
+         return True
+--- a/tests/test_matrix_norm_integer_gram.py
++++ b/tests/test_matrix_norm_integer_gram.py
+@@ -0,0 +1,165 @@
++"""Guarded Gaussian integer 2x2 Gram calculation versus the old Fraction path."""
++from fractions import Fraction as F
++import random
++import unittest
++from unittest.mock import patch
++
++from dexted_dsp.experimental import (
++    bound_quotient_matrix_polynomial, prepare_quotient_matrix,
++    verify_quotient_matrix_certificate,
++)
++from dexted_dsp.experimental import _matrix_exact as exact
++from dexted_dsp.experimental import matrix_disk as disk
++from dexted_dsp.experimental import matrix_quotient as producer
++from dexted_dsp.experimental import matrix_tail as tail
++from dexted_dsp.experimental._matrix_exact import Q, ZERO, ONE, MatrixBudgetError
++
++
++def fraction_gram(matrix):
++    """The previous checked pre-root expression, including cancellation prefixes."""
++    x=tail.bounded(sum((row[0].norm_squared() for row in matrix),F(0)))
++    y=tail.bounded(sum((row[1].norm_squared() for row in matrix),F(0)))
++    w=matrix[0][0].conj()*matrix[0][1]+matrix[1][0].conj()*matrix[1][1]
++    radicand=tail.bounded(((x-y)/2)**2+w.norm_squared())
++    return (x+y)/2,radicand
++
++
++def fraction_norm(matrix):
++    trace,radicand=fraction_gram(matrix)
++    eigen_upper=tail.bounded(trace+tail.sqrt_upper(radicand,tail._NORM_BITS))
++    return tail.sqrt_upper(eigen_upper,tail._NORM_BITS)
++
++
++def outcome(function,matrix):
++    try:return 'value',function(matrix)
++    except MatrixBudgetError as exc:return 'limit',str(exc)
++
++
++def diagonal(value):
++    return ((value,ZERO),(ZERO,value))
++
++
++class IntegerGramNormTests(unittest.TestCase):
++    def test_general_rational_complex_gram_and_norm_equal_fraction_expression(self):
++        rng=random.Random(2026112910)
++        matrices=[((ZERO,ZERO),(ZERO,ZERO)),((ONE,ONE),(ONE,Q(F(-1)))),
++                  ((Q(F(0),F(1)),Q(F(1),F(-1))),
++                   (Q(F(1),F(1)),Q(F(0),F(-1))))]
++        matrices += [tuple(tuple(Q(F(rng.randint(-17,17),rng.choice((1,2,3,5,7,11))),
++                                     F(rng.randint(-17,17),rng.choice((1,2,3,5,7,11))))
++                                   for _ in range(2)) for _ in range(2)) for _ in range(80)]
++        for matrix in matrices:
++            expected=fraction_norm(matrix)
++            self.assertEqual(tail._integer_gram_2x2(matrix),fraction_gram(matrix))
++            with patch.object(Q,'norm_squared',
++                              side_effect=AssertionError('old squares used despite guard')):
++                with patch.object(Q,'conj',
++                                  side_effect=AssertionError('old complex products used despite guard')):
++                    self.assertEqual(tail._norm_upper(matrix),expected)
++
++    def test_guard_misses_preserve_successful_and_refused_cancellation(self):
++        magnitude=1<<20
++        z=Q(F(magnitude),F(magnitude))
++        opposite=Q(F(-magnitude),F(-magnitude))
++        matrix=((z,z),(z,opposite))
++        for limit in (40,41,42,43,44,48):
++            with patch.object(exact,'MAX_BITS',limit):
++                self.assertIsNone(tail._integer_gram_2x2(matrix))
++                self.assertEqual(outcome(tail._norm_upper,matrix),outcome(fraction_norm,matrix))
++        with patch.object(exact,'MAX_BITS',48):
++            self.assertEqual(tail._norm_upper(matrix),F(2*magnitude))
++        rotation=((Q(F(3,5)),Q(F(4,5))),(Q(F(4,5)),Q(F(-3,5))))
++        with patch.object(exact,'MAX_BITS',8):
++            self.assertIsNone(tail._integer_gram_2x2(rotation))
++            self.assertEqual(tail._norm_upper(rotation),F(1))
++            self.assertEqual(fraction_norm(rotation),F(1))
++
++    def test_extremes_and_dynamic_caps_match_every_fraction_refusal(self):
++        huge=Q(F(float.fromhex('0x1.fffffffffffffp+1023')))
++        tiny=Q(F(float.fromhex('0x0.0000000000001p-1022')))
++        cases=[((huge,ZERO),(ZERO,tiny)),((huge,tiny),(tiny,huge)),
++               ((Q(F(1,3),F(2,7)),Q(F(-3,5),F(4,11))),
++                (Q(F(2,7),F(-1,5)),Q(F(3,11),F(2,3)))),
++               ((ONE,ONE),(ZERO,ONE)),diagonal(ZERO)]
++        for matrix in cases:
++            for limit in (0,1,2,4,6,8,12,16,32,64,128,129,256,512,4096,32768):
++                with patch.object(exact,'MAX_BITS',limit):
++                    self.assertEqual(outcome(tail._norm_upper,matrix),
++                                     outcome(fraction_norm,matrix),limit)
++
++    def test_actual_cap_component_and_denominator_guard_boundaries(self):
++        component_bits=(exact.MAX_BITS-8)//4
++        denominator_bits=(exact.MAX_BITS-2)//4
++        cases=[(diagonal(Q(F(1<<(component_bits-1)))),True),
++               (diagonal(Q(F(1<<component_bits))),False),
++               (diagonal(Q(F(1,1<<(denominator_bits-1)))),True),
++               (diagonal(Q(F(1,1<<denominator_bits))),False)]
++        for matrix,accepted in cases:
++            self.assertEqual(tail._integer_gram_2x2(matrix) is not None,accepted)
++            self.assertEqual(tail._norm_upper(matrix),fraction_norm(matrix))
++        # Reject an impossible common scale before gcd or its multiplication.
++        matrix=diagonal(Q(F(1,1<<1000)))
++        with patch.object(exact,'MAX_BITS',64):
++            with patch.object(tail,'gcd',side_effect=AssertionError('oversized scale explored')):
++                self.assertIsNone(tail._integer_gram_2x2(matrix))
++
++    def test_checked_roots_and_eigenvalue_addition_are_not_skipped(self):
++        cases=[(((ONE,ONE),(ZERO,ONE)),12,1),
++               (((ONE,ONE),(ONE,Q(F(-1)))),12,2),
++               (((Q(F(1,3)),ZERO),(ZERO,Q(F(1,5)))),129,1)]
++        for matrix,limit,root_calls in cases:
++            with patch.object(exact,'MAX_BITS',limit):
++                self.assertIsNotNone(tail._integer_gram_2x2(matrix))
++                with self.assertRaises(MatrixBudgetError):fraction_norm(matrix)
++                with patch.object(Q,'conj',side_effect=AssertionError('guard declined')):
++                    with patch.object(tail,'sqrt_upper',wraps=tail.sqrt_upper) as roots:
++                        with self.assertRaises(MatrixBudgetError):tail._norm_upper(matrix)
++                        self.assertEqual(roots.call_count,root_calls)
++
++    def test_optional_allocation_miss_and_independent_integer_cap(self):
++        matrix=((ONE,ONE),(ZERO,ONE))
++        expected=fraction_norm(matrix)
++        with patch.object(tail,'_integer_gram_2x2',side_effect=MemoryError('optional allocation')):
++            self.assertEqual(tail._norm_upper(matrix),expected)
++        with patch.object(tail,'gcd',side_effect=MemoryError('optional scale allocation')):
++            self.assertEqual(tail._norm_upper(matrix),expected)
++        with patch.object(disk,'MAX_BITS',1):
++            with patch.object(Q,'conj',side_effect=AssertionError('wrong module cap used')):
++                self.assertEqual(tail._norm_upper(matrix),expected)
++
++    def test_full_quotient_proofs_and_prepared_results_are_identical(self):
++        rng=random.Random(20261129101)
++        for n in (1,2,3,4):
++            matrix=[[complex(rng.randint(-3,3)/8,rng.randint(-3,3)/8)
++                     for _ in range(n)] for _ in range(n)]
++            for degree in (0,4,16):
++                coefficients=[[[complex(rng.randint(-3,3)/8,rng.randint(-3,3)/8)
++                                for _ in range(2)] for _ in range(2)]
++                              for _ in range(degree+1)]
++                prepared=prepare_quotient_matrix(matrix,degree)
++                proof=bound_quotient_matrix_polynomial(matrix,coefficients)
++                self.assertEqual(proof,prepared.bound(coefficients))
++                with patch.object(producer,'_norm_upper',fraction_norm):
++                    expected=bound_quotient_matrix_polynomial(matrix,coefficients)
++                    self.assertEqual(expected,prepared.bound(coefficients))
++                self.assertEqual(proof,expected)
++                self.assertTrue(verify_quotient_matrix_certificate(proof,matrix,coefficients))
++
++    def test_other_dimensions_keep_r09_dispatch_and_square_counts(self):
++        original_square=Q.norm_squared
++        for n in (1,3,4):
++            matrix=tuple(tuple(Q(F(i+j+1,7),F(i-j,5)) for j in range(n))
++                         for i in range(n))
++            expected=tail._norm_upper(matrix)
++            calls=[]
++            def square(value):
++                calls.append(value)
++                return original_square(value)
++            with patch.object(tail,'_integer_gram_2x2',
++                              side_effect=AssertionError('unrelated branch changed')):
++                with patch.object(Q,'norm_squared',square):
++                    self.assertEqual(tail._norm_upper(matrix),expected)
++            self.assertEqual(len(calls),n*n)
++
++
++if __name__=='__main__':unittest.main()
+--- a/tests/test_matrix_norm_integer_verify.py
++++ b/tests/test_matrix_norm_integer_verify.py
+@@ -0,0 +1,249 @@
++"""Independent integer principal minors versus exact and checked old formulas."""
++import copy
++from fractions import Fraction as F
++import json
++import random
++import unittest
++from unittest.mock import patch
++
++from dexted_dsp.experimental import (
++    bound_quotient_matrix_polynomial, prepare_quotient_matrix,
++    prepare_quotient_verifier, verify_quotient_matrix_certificate,
++    certify_decay_tail, verify_decay_tail,
++)
++from dexted_dsp.experimental import _matrix_exact as exact
++from dexted_dsp.experimental import matrix_tail_verify as consumer
++from dexted_dsp.experimental._matrix_exact import Q, ZERO, ONE, pack
++
++
++def diagonal(value):
++    return ((value, ZERO), (ZERO, value))
++
++
++def filled(value):
++    return ((value, value), (value, value))
++
++
++def fraction_principal_minors(matrix, upper):
++    """Gaussian-Fraction formula with no Q arithmetic or optimized helpers."""
++    if upper < 0:
++        return False
++    a, b = matrix[0]
++    c, d = matrix[1]
++    def square(value):
++        return value.real*value.real+value.imag*value.imag
++    d0 = upper*upper-square(a)-square(c)
++    d1 = upper*upper-square(b)-square(d)
++    wr = a.real*b.real+a.imag*b.imag+c.real*d.real+c.imag*d.imag
++    wi = a.real*b.imag-a.imag*b.real+c.real*d.imag-c.imag*d.real
++    return d0 >= 0 and d1 >= 0 and d0*d1 >= wr*wr+wi*wi
++
++
++def checked_fraction_norm(matrix, upper):
++    """Literal prior norm checker, preserving checked intermediate order."""
++    if upper < 0:
++        return False
++    n = len(matrix)
++    u2 = exact.bounded(upper*upper)
++    if n == 1:
++        return u2 >= matrix[0][0].norm_squared()
++    if n == 2:
++        d0 = exact.bounded(u2-matrix[0][0].norm_squared()-matrix[1][0].norm_squared())
++        d1 = exact.bounded(u2-matrix[0][1].norm_squared()-matrix[1][1].norm_squared())
++        cross = matrix[0][0].conj()*matrix[0][1]+matrix[1][0].conj()*matrix[1][1]
++        return d0 >= 0 and d1 >= 0 and exact.bounded(d0*d1) >= cross.norm_squared()
++    squares = [[value.norm_squared() for value in row] for row in matrix]
++    if u2 >= exact.bounded(sum((v for row in squares for v in row), F(0))):
++        return True
++    rows = [F(0)]*n
++    columns = [F(0)]*n
++    for i in range(n):
++        for j in range(n):
++            magnitude = exact.sqrt_upper(squares[i][j], 128)
++            rows[i] += magnitude
++            columns[j] += magnitude
++    return u2 >= exact.bounded(max(rows)*max(columns))
++
++
++def outcome(function, matrix, upper):
++    try:
++        return 'value', function(matrix, upper)
++    except exact.MatrixBudgetError as error:
++        return 'budget', str(error)
++
++
++class IntegerNormVerifierTests(unittest.TestCase):
++    def test_general_rational_complex_principal_minors_match_independent_formula(self):
++        rng = random.Random(2026112915)
++        matrices = [diagonal(ZERO), filled(ONE),
++                    ((Q(F(0), F(1)), ONE), (Q(F(-1)), Q(F(0), F(1))))]
++        matrices += [tuple(tuple(Q(F(rng.randint(-7, 7), rng.choice((1, 2, 3, 5, 7, 11))),
++                                  F(rng.randint(-7, 7), rng.choice((1, 2, 3, 5, 7, 11))))
++                                 for _ in range(2)) for _ in range(2)) for _ in range(60)]
++        for matrix in matrices:
++            for upper in (F(0), F(1, 3), F(2), F(11, 2), F(23)):
++                expected = fraction_principal_minors(matrix, upper)
++                self.assertEqual(checked_fraction_norm(matrix, upper), expected)
++                self.assertIs(consumer._norm_valid_integer_2x2(matrix, upper), expected)
++                with patch.object(consumer, '_norm_valid_fraction_2x2',
++                                  side_effect=AssertionError('ordinary rational guard declined')):
++                    self.assertIs(consumer._norm_valid(matrix, upper), expected)
++
++    def test_exact_psd_boundaries_and_false_are_not_representation_misses(self):
++        rotation = ((Q(F(3, 5)), Q(F(4, 5))), (Q(F(4, 5)), Q(F(-3, 5))))
++        fixtures = ((diagonal(ONE), F(1)), (filled(ONE), F(2)),
++                    (rotation, F(1)), (diagonal(Q(F(12), F(5))), F(13)))
++        for matrix, upper in fixtures:
++            with patch.object(consumer, '_norm_valid_fraction_2x2',
++                              side_effect=AssertionError('boolean result retried')):
++                self.assertTrue(consumer._norm_valid(matrix, upper))
++                self.assertFalse(consumer._norm_valid(matrix, upper-F(1, 1000)))
++
++    def test_negative_upper_and_checked_square_precede_optional_compilation(self):
++        with patch.object(consumer, '_norm_valid_integer_2x2',
++                          side_effect=AssertionError('compiled before original checks')):
++            with patch.object(exact, 'MAX_BITS', 0):
++                self.assertFalse(consumer._norm_valid(object(), F(-1)))
++                with self.assertRaises(exact.MatrixBudgetError):
++                    consumer._norm_valid(diagonal(ZERO), F(0))
++            with patch.object(exact, 'MAX_BITS', 8):
++                with self.assertRaises(exact.MatrixBudgetError):
++                    consumer._norm_valid(diagonal(ZERO), F(16))
++
++    def test_overflow_before_sign_short_circuit_and_final_comparison_is_preserved(self):
++        # Respectively: cross prefix before negative deficits; determinant;
++        # cross norm after a bounded determinant. A final-only test loses each.
++        fixtures = ((filled(Q(F(3))), F(3), 4),
++                    (diagonal(ZERO), F(3), 4),
++                    (filled(Q(F(2))), F(3), 6))
++        for matrix, upper, limit in fixtures:
++            with patch.object(exact, 'MAX_BITS', limit):
++                self.assertIsNone(consumer._norm_valid_integer_2x2(matrix, upper))
++                with self.assertRaises(exact.MatrixBudgetError):
++                    checked_fraction_norm(matrix, upper)
++                with self.assertRaises(exact.MatrixBudgetError):
++                    consumer._norm_valid(matrix, upper)
++
++    def test_successful_cancellation_uses_literal_fraction_fallback(self):
++        rotation = ((Q(F(3, 5)), Q(F(4, 5))), (Q(F(4, 5)), Q(F(-3, 5))))
++        fixtures = ((rotation, F(1), 5),
++                    (diagonal(Q(F(12), F(5))), F(13), 8))
++        for matrix, upper, limit in fixtures:
++            with patch.object(exact, 'MAX_BITS', limit):
++                self.assertIsNone(consumer._norm_valid_integer_2x2(matrix, upper))
++                self.assertTrue(checked_fraction_norm(matrix, upper))
++                with patch.object(consumer, '_norm_valid_fraction_2x2',
++                                  wraps=consumer._norm_valid_fraction_2x2) as fallback:
++                    self.assertTrue(consumer._norm_valid(matrix, upper))
++                    self.assertEqual(fallback.call_count, 1)
++
++    def test_actual_cap_denominator_lcm_and_magnitude_misses_preserve_success(self):
++        magnitude = 1 << (exact.MAX_BITS//2-1)
++        first = (1 << (exact.MAX_BITS//4-1))+1
++        second = first+2  # Odd and differing by two, so the denominators are coprime.
++        fixtures = ((diagonal(Q(F(magnitude))), F(magnitude)),
++                    (diagonal(Q(F(1, magnitude))), F(1, magnitude)),
++                    (((Q(F(1, first)), ZERO), (ZERO, Q(F(1, second)))), F(1)))
++        for matrix, upper in fixtures:
++            self.assertIsNone(consumer._norm_valid_integer_2x2(matrix, upper))
++            self.assertTrue(checked_fraction_norm(matrix, upper))
++            self.assertTrue(consumer._norm_valid(matrix, upper))
++
++    def test_actual_cap_guard_boundaries_and_oversized_scale_precheck(self):
++        component_bits = (exact.MAX_BITS-8)//4
++        denominator_bits = exact.MAX_BITS//4
++        fixtures = ((F(1 << (component_bits-1)), True),
++                    (F(1 << component_bits), False),
++                    (F(1, 1 << (denominator_bits-1)), True),
++                    (F(1, 1 << denominator_bits), False))
++        for value, accepted in fixtures:
++            matrix = diagonal(Q(value))
++            self.assertEqual(consumer._norm_valid_integer_2x2(matrix, value) is not None, accepted)
++            self.assertTrue(consumer._norm_valid(matrix, value))
++            self.assertTrue(checked_fraction_norm(matrix, value))
++        matrix = diagonal(Q(F(1, 1 << 1000)))
++        with patch.object(exact, 'MAX_BITS', 64):
++            with patch.object(consumer, 'gcd', side_effect=AssertionError('oversized scale explored')):
++                self.assertIsNone(consumer._norm_valid_integer_2x2(matrix, F(1)))
++
++    def test_dynamic_small_caps_match_every_original_outcome(self):
++        matrices = (diagonal(ZERO), filled(Q(F(3))),
++                    ((Q(F(1, 3), F(2, 7)), Q(F(-3, 5), F(4, 11))),
++                     (Q(F(2, 7), F(-1, 5)), Q(F(3, 11), F(2, 3)))),
++                    diagonal(Q(F(12), F(5))))
++        for matrix in matrices:
++            self.assertIsNotNone(consumer._norm_valid_integer_2x2(matrix, F(17)))
++            for upper in (F(0), F(1, 3), F(1), F(3), F(17)):
++                for limit in (0, 1, 2, 3, 4, 5, 6, 8, 12, 16, 32, 64, 128):
++                    with patch.object(exact, 'MAX_BITS', limit):
++                        self.assertEqual(outcome(consumer._norm_valid, matrix, upper),
++                                         outcome(checked_fraction_norm, matrix, upper),
++                                         (upper, limit))
++
++    def test_optional_compiler_and_allocation_failures_use_original_checker(self):
++        matrix = ((ONE, ONE), (ZERO, ONE))
++        for upper in (F(1), F(2)):
++            expected = checked_fraction_norm(matrix, upper)
++            for helper, error in (('gcd', MemoryError),
++                                  ('_norm_valid_integer_2x2', MemoryError),
++                                  ('_norm_valid_integer_2x2', ArithmeticError)):
++                with patch.object(consumer, helper, side_effect=error('optional integer work')):
++                    self.assertEqual(consumer._norm_valid(matrix, upper), expected)
++
++    def test_other_dimensions_retain_original_checked_paths(self):
++        for n in (1, 3, 4):
++            matrix = tuple(tuple(Q(F(i+j+1, 7), F(i-j, 5)) for j in range(n))
++                           for i in range(n))
++            for upper in (F(0), F(1), F(5)):
++                for limit in (6, 32, exact.MAX_BITS):
++                    with patch.object(exact, 'MAX_BITS', limit):
++                        expected = outcome(checked_fraction_norm, matrix, upper)
++                        with patch.object(consumer, '_norm_valid_integer_2x2',
++                                          side_effect=AssertionError('other dimension compiled')):
++                            self.assertEqual(outcome(consumer._norm_valid, matrix, upper), expected)
++
++    def test_public_quotient_one_shot_prepared_proofs_and_norm_tampering(self):
++        rng = random.Random(20261129151)
++        for n in (1, 2, 3, 4):
++            matrix = [[complex(rng.randint(-3, 3)/8, rng.randint(-3, 3)/8)
++                       for _ in range(n)] for _ in range(n)]
++            for degree in (0, 4):
++                coefficients = [[[complex(rng.randint(-3, 3)/8, rng.randint(-3, 3)/8)
++                                  for _ in range(2)] for _ in range(2)]
++                                for _ in range(degree+1)]
++                report = bound_quotient_matrix_polynomial(matrix, coefficients)
++                self.assertEqual(report['status'], 'certified')
++                self.assertEqual(report, prepare_quotient_matrix(matrix, degree).bound(coefficients))
++                report = json.loads(json.dumps(report, sort_keys=True))
++                with patch.object(consumer, '_norm_valid_fraction_2x2',
++                                  side_effect=AssertionError('public guard declined')):
++                    self.assertTrue(verify_quotient_matrix_certificate(report, matrix, coefficients))
++                    checker = prepare_quotient_verifier(matrix, report, degree)
++                    self.assertTrue(checker.verify(report, coefficients))
++                with patch.object(consumer, '_norm_valid_integer_2x2', return_value=None):
++                    self.assertTrue(verify_quotient_matrix_certificate(report, matrix, coefficients))
++                    self.assertTrue(checker.verify(report, coefficients))
++                for upper in (pack(F(-1)), pack(F(0)), ['0X0', '0x1']):
++                    bad = copy.deepcopy(report)
++                    bad['coefficient_norm_uppers'][0] = upper
++                    self.assertFalse(verify_quotient_matrix_certificate(bad, matrix, coefficients))
++                    self.assertFalse(checker.verify(bad, coefficients))
++
++    def test_public_tail_norm_witness_and_canonical_tampering(self):
++        matrix = [[.5, .125j], [0., .5]]
++        report = certify_decay_tail(matrix, 16, .1, method='block-contraction')
++        self.assertEqual(report['status'], 'certified')
++        report = json.loads(json.dumps(report))
++        with patch.object(consumer, '_norm_valid_fraction_2x2',
++                          side_effect=AssertionError('tail guard declined')):
++            self.assertTrue(verify_decay_tail(report, matrix, 16, .1))
++        with patch.object(consumer, '_norm_valid_integer_2x2', return_value=None):
++            self.assertTrue(verify_decay_tail(report, matrix, 16, .1))
++        for value in (pack(F(-1)), pack(F(0)), ['0X0', '0x1']):
++            bad = copy.deepcopy(report)
++            bad['witness']['block_upper'] = value
++            self.assertFalse(verify_decay_tail(bad, matrix, 16, .1))
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- a/tests/test_matrix_norm_square_reuse.py
++++ b/tests/test_matrix_norm_square_reuse.py
+@@ -0,0 +1,170 @@
++"""Differential checks for exact norm-square reuse in larger coefficient blocks."""
++from fractions import Fraction as F
++import random
++import unittest
++from unittest.mock import patch
++
++from dexted_dsp.experimental import (
++    bound_quotient_matrix_polynomial, prepare_quotient_matrix,
++    verify_quotient_matrix_certificate, certify_decay_tail, verify_decay_tail,
++)
++from dexted_dsp.experimental import _matrix_exact as exact
++from dexted_dsp.experimental import matrix_quotient as producer
++from dexted_dsp.experimental import matrix_tail as tail
++from dexted_dsp.experimental._matrix_exact import Q, ZERO, MatrixBudgetError
++
++
++def original_norm_upper(matrix):
++    """Literal previous norm expression, including all old check positions."""
++    n=len(matrix)
++    if n==1:
++        return tail.sqrt_upper(matrix[0][0].norm_squared(),tail._NORM_BITS)
++    if n==2:
++        x=tail.bounded(sum((row[0].norm_squared() for row in matrix),F(0)))
++        y=tail.bounded(sum((row[1].norm_squared() for row in matrix),F(0)))
++        w=matrix[0][0].conj()*matrix[0][1]+matrix[1][0].conj()*matrix[1][1]
++        radicand=tail.bounded(((x-y)/2)**2+w.norm_squared())
++        eigen_upper=tail.bounded((x+y)/2+tail.sqrt_upper(radicand,tail._NORM_BITS))
++        return tail.sqrt_upper(eigen_upper,tail._NORM_BITS)
++    frobenius2=tail.bounded(sum((v.norm_squared() for row in matrix for v in row),F(0)))
++    absolute=[[tail.sqrt_upper(v.norm_squared(),tail._NORM_BITS) for v in row]
++              for row in matrix]
++    row_max=max(sum(row,F(0)) for row in absolute)
++    col_max=max(sum((row[j] for row in absolute),F(0)) for j in range(n))
++    return tail.sqrt_upper(min(frobenius2,tail.bounded(row_max*col_max)),tail._NORM_BITS)
++
++
++def outcome(function,matrix):
++    try:return 'value',function(matrix)
++    except MatrixBudgetError as exc:return 'limit',str(exc)
++
++
++class MatrixNormSquareReuseTests(unittest.TestCase):
++    def test_general_rational_complex_values_match_original_expression(self):
++        rng=random.Random(2026112909)
++        for n in (1,2,3,4):
++            for _ in range(20):
++                matrix=tuple(tuple(Q(F(rng.randint(-9,9),rng.choice((1,2,3,5,7,11))),
++                                     F(rng.randint(-9,9),rng.choice((1,2,3,5,7,11))))
++                                   for _ in range(n)) for _ in range(n))
++                self.assertEqual(tail._norm_upper(matrix),original_norm_upper(matrix))
++            zero=tuple((ZERO,)*n for _ in range(n))
++            self.assertEqual(tail._norm_upper(zero),F(0))
++
++    def test_one_square_per_entry_and_small_dimension_controls(self):
++        original_square=Q.norm_squared
++        for n in (1,2,3,4):
++            matrix=tuple(tuple(Q(F(i+j+1,7),F(i-j,5)) for j in range(n))
++                         for i in range(n))
++            counts=[]
++            results=[]
++            for function in (original_norm_upper,tail._norm_upper):
++                seen=[]
++                def square(value):
++                    seen.append(value)
++                    return original_square(value)
++                with patch.object(Q,'norm_squared',square):
++                    results.append(function(matrix))
++                counts.append(len(seen))
++            self.assertEqual(results[0],results[1])
++            # The separate guarded Gram path now handles the 2x2 case.
++            expected={1:(1,1),2:(5,0),3:(18,9),4:(32,16)}[n]
++            self.assertEqual(tuple(counts),expected)
++
++    def test_first_pass_addition_order_and_final_sum_check_are_identical(self):
++        class EndFirstPass(Exception):pass
++        original_add=F.__add__
++        original_square=Q.norm_squared
++        for n in (3,4):
++            matrix=tuple(tuple(Q(F(i+j+1,7),F(i-j,5)) for j in range(n))
++                         for i in range(n))
++            traces=[]
++            for function in (original_norm_upper,tail._norm_upper):
++                events=[]
++                def add(left,right):
++                    events.append(('add',left,right))
++                    return original_add(left,right)
++                def square(value):
++                    events.append(('square',value))
++                    return original_square(value)
++                def sum_check(value):
++                    events.append(('frobenius_check',value))
++                    raise EndFirstPass
++                with patch.object(F,'__add__',add),patch.object(Q,'norm_squared',square):
++                    with patch.object(tail,'bounded',sum_check):
++                        with self.assertRaises(EndFirstPass):function(matrix)
++                traces.append(events)
++            self.assertEqual(traces[0],traces[1])
++
++    def test_bit_budget_outcomes_and_initial_failure_order(self):
++        huge=F(float.fromhex('0x1.fffffffffffffp+1023'))
++        tiny=F(float.fromhex('0x0.0000000000001p-1022'))
++        original_square=Q.norm_squared
++        for n in (3,4):
++            matrices=[tuple(tuple(Q(F(15)) if i==j else ZERO for j in range(n))
++                            for i in range(n)),
++                      tuple(tuple(Q(F(1,3)) for _ in range(n)) for _ in range(n)),
++                      tuple(tuple(Q(F(1,7),F(2,5)) for _ in range(n)) for _ in range(n)),
++                      tuple(tuple(Q(huge,tiny) if i==j else ZERO for j in range(n))
++                            for i in range(n))]
++            for matrix in matrices:
++                for bits in (1,4,8,9,10,16,32,64,128,255,256,4096,32768):
++                    with patch.object(exact,'MAX_BITS',bits):
++                        self.assertEqual(outcome(tail._norm_upper,matrix),
++                                         outcome(original_norm_upper,matrix),(n,bits))
++            matrix=tuple(tuple(Q(F(16)) if i==j==1 else ZERO for j in range(n))
++                         for i in range(n))
++            traces=[]
++            for function in (original_norm_upper,tail._norm_upper):
++                seen=[]
++                def square(value):
++                    seen.append(value)
++                    return original_square(value)
++                with patch.object(exact,'MAX_BITS',8),patch.object(Q,'norm_squared',square):
++                    self.assertEqual(outcome(function,matrix)[0],'limit')
++                traces.append(seen)
++            self.assertEqual(traces[0],traces[1])
++
++    def test_induced_product_cap_is_checked_even_when_frobenius_is_smaller(self):
++        matrix=tuple((Q(F(1,3)),)*3 for _ in range(3))
++        for function in (original_norm_upper,tail._norm_upper):
++            # Each rounded absolute value fits 128 bits; their induced product
++            # needs 255 bits, although the exact Frobenius squared bound is 1.
++            with patch.object(exact,'MAX_BITS',128):
++                with patch.object(tail,'bounded',wraps=tail.bounded) as bounded:
++                    with self.assertRaises(MatrixBudgetError):function(matrix)
++                    self.assertEqual(bounded.call_count,2)
++                    self.assertEqual(bounded.call_args_list[0].args[0],F(1))
++            with patch.object(exact,'MAX_BITS',255):
++                self.assertEqual(function(matrix),F(1))
++
++    def test_full_quotient_proofs_for_three_and_four_dimensional_coefficients(self):
++        rng=random.Random(20261129091)
++        for n in (1,2,3,4):
++            matrix=[[complex(rng.randint(-3,3)/8,rng.randint(-3,3)/8)
++                     for _ in range(n)] for _ in range(n)]
++            for m in (3,4):
++                for degree in (0,4,16):
++                    coefficients=[[[complex(rng.randint(-3,3)/8,rng.randint(-3,3)/8)
++                                    for _ in range(m)] for _ in range(m)]
++                                  for _ in range(degree+1)]
++                    prepared=prepare_quotient_matrix(matrix,degree)
++                    proof=bound_quotient_matrix_polynomial(matrix,coefficients)
++                    self.assertEqual(proof,prepared.bound(coefficients))
++                    with patch.object(producer,'_norm_upper',original_norm_upper):
++                        expected=bound_quotient_matrix_polynomial(matrix,coefficients)
++                        self.assertEqual(expected,prepared.bound(coefficients))
++                    self.assertEqual(proof,expected)
++                    self.assertTrue(verify_quotient_matrix_certificate(proof,matrix,coefficients))
++
++    def test_block_tail_proofs_remain_identical_for_larger_matrices(self):
++        for n in (3,4):
++            matrix=[[.25 if i==j else .0625j for j in range(n)] for i in range(n)]
++            proof=certify_decay_tail(matrix,16,.1,method='block-contraction',max_block=4)
++            with patch.object(tail,'_norm_upper',original_norm_upper):
++                expected=certify_decay_tail(matrix,16,.1,method='block-contraction',max_block=4)
++            self.assertEqual(proof,expected)
++            self.assertTrue(verify_decay_tail(proof,matrix,16,.1))
++
++
++if __name__=='__main__':unittest.main()
+--- a/tests/test_matrix_quotient_constant_weights.py
++++ b/tests/test_matrix_quotient_constant_weights.py
+@@ -0,0 +1,81 @@
++"""The degree-zero basis shortcut retains the old checked one-bit floor."""
++from fractions import Fraction as F
++import unittest
++from unittest.mock import patch
++
++from dexted_dsp.experimental import (
++    bound_quotient_matrix_polynomial,
++    prepare_quotient_verifier,
++    verify_quotient_matrix_certificate,
++)
++from dexted_dsp.experimental import _matrix_exact as exact
++from dexted_dsp.experimental import matrix_quotient_verify as consumer
++from dexted_dsp.experimental._matrix_exact import Q, ZERO, ONE
++
++
++def outcome(function,center,q):
++    try:return ('value',function(center,q,0))
++    except exact.MatrixBudgetError:return ('budget',)
++
++
++class ConstantWeightTests(unittest.TestCase):
++    def test_basis_matches_original_for_every_supported_dimension(self):
++        center=Q(F(2,3),F(-1,5))
++        for n in (1,2,3,4):
++            q=(Q(F(1,7),F(2,11)),)*n+(ONE,)
++            expected=consumer._binomial_weights_fraction(center,q,0)
++            with patch.object(consumer,'_binomial_weights_fraction',
++                              side_effect=AssertionError('constant transform repeated')):
++                actual=consumer._binomial_weights(center,q,0)
++            self.assertEqual(actual,expected)
++            self.assertEqual(actual,((ONE,)+(ZERO,)*(n-1),))
++
++    def test_one_bit_budget_and_unused_center_coefficient_semantics(self):
++        class UnusedCenter:
++            def __eq__(self,other):raise AssertionError('degree-zero center was compared')
++        huge_denominator=(1<<(exact.MAX_BITS-1))-1
++        coefficient=Q(F(1,huge_denominator))
++        for n in (0,1,2,3,4):
++            q=(coefficient,)*n+(ONE,)
++            for limit in (-1,0,1,2,8,exact.MAX_BITS):
++                with patch.object(exact,'MAX_BITS',limit):
++                    self.assertEqual(outcome(consumer._binomial_weights,UnusedCenter(),q),
++                                     outcome(consumer._binomial_weights_fraction,UnusedCenter(),q),
++                                     (n,limit))
++        # Retain the old private helper's empty-row behavior as well.
++        self.assertEqual(consumer._binomial_weights(UnusedCenter(),(),0),
++                         consumer._binomial_weights_fraction(UnusedCenter(),(),0))
++
++    def test_zero_constant_still_performs_the_checked_basis_construction(self):
++        coefficients=(((ZERO,),),);q=(ZERO,ZERO,ONE)
++        with patch.object(exact,'MAX_BITS',0):
++            with self.assertRaises(exact.MatrixBudgetError):consumer._reduce(coefficients,ZERO,q)
++            with patch.object(consumer,'_binomial_weights',consumer._binomial_weights_fraction):
++                with self.assertRaises(exact.MatrixBudgetError):consumer._reduce(coefficients,ZERO,q)
++
++    def test_nonconstant_binomial_transform_is_unchanged(self):
++        for n in (1,2,3,4):
++            q=(Q(F(1,7),F(-1,5)),)*n+(ONE,)
++            for center in (ZERO,Q(F(1,3),F(1,11))):
++                for degree in (1,4,16):
++                    self.assertEqual(consumer._binomial_weights(center,q,degree),
++                                     consumer._binomial_weights_fraction(center,q,degree))
++
++    def test_public_constant_one_shot_and_prepared_keep_the_same_certificate(self):
++        for n in (1,2,3,4):
++            matrix=[[complex((i+j+1)/16.,(i-j)/16.) for j in range(n)] for i in range(n)]
++            for m in (1,2,4):
++                coefficients=[[[complex((i+j+1)/8.,(i-j)/16.) for j in range(m)] for i in range(m)]]
++                report=bound_quotient_matrix_polynomial(matrix,coefficients)
++                self.assertEqual(report['status'],'certified')
++                with patch.object(consumer,'_binomial_weights',consumer._binomial_weights_fraction):
++                    self.assertTrue(verify_quotient_matrix_certificate(report,matrix,coefficients))
++                    checked=prepare_quotient_verifier(matrix,report,0)
++                    self.assertTrue(checked.verify(report,coefficients))
++                self.assertTrue(verify_quotient_matrix_certificate(report,matrix,coefficients))
++                shortcut=prepare_quotient_verifier(matrix,report,0)
++                self.assertEqual(shortcut._weights,checked._weights)
++                self.assertTrue(shortcut.verify(report,coefficients))
++
++
++if __name__=='__main__':unittest.main()
+--- a/tests/test_matrix_quotient_integer_power_weights.py
++++ b/tests/test_matrix_quotient_integer_power_weights.py
+@@ -0,0 +1,260 @@
++"""Fixed-scale modular/center powers preserve independent weights and refusals."""
++import copy
++from fractions import Fraction as F
++from math import comb
++import random
++import unittest
++from unittest.mock import patch
++
++from dexted_dsp.experimental import (
++    bound_quotient_matrix_polynomial, prepare_quotient_verifier,
++    verify_quotient_matrix_certificate,
++)
++from dexted_dsp.experimental import _matrix_exact as exact
++from dexted_dsp.experimental import matrix_quotient_verify as consumer
++from dexted_dsp.experimental._matrix_exact import Q, ZERO, ONE, pack_q
++
++
++def long_division_weights(center, q, degree):
++    """Expand each (c+w)^k then divide it by q using Gaussian Fractions."""
++    zero = (F(0), F(0))
++    one = (F(1), F(0))
++    def multiply(x, y):
++        return x[0]*y[0]-x[1]*y[1], x[0]*y[1]+x[1]*y[0]
++    def subtract(x, y):
++        return x[0]-y[0], x[1]-y[1]
++    n = len(q)-1
++    c = (center.real, center.imag)
++    rational_q = tuple((value.real, value.imag) for value in q)
++    powers = [one]
++    for _ in range(degree):
++        powers.append(multiply(powers[-1], c))
++    result = []
++    for k in range(degree+1):
++        polynomial = [zero]*max(n, k+1)
++        for l in range(k+1):
++            real, imag = powers[k-l]
++            choose = comb(k, l)
++            polynomial[l] = (real*choose, imag*choose)
++        for exponent in range(k, n-1, -1):
++            lead = polynomial[exponent]
++            for j in range(n):
++                index = exponent-n+j
++                polynomial[index] = subtract(polynomial[index], multiply(lead, rational_q[j]))
++            polynomial[exponent] = zero
++        result.append(tuple(Q(real, imag) for real, imag in polynomial[:n]))
++    return tuple(result)
++
++
++def outcome(function, center, q, degree):
++    try:
++        return 'value', function(center, q, degree)
++    except exact.MatrixBudgetError as error:
++        return 'budget', str(error)
++
++
++class Once:
++    def __init__(self, values):
++        self.values = values
++        self.used = False
++
++    def __iter__(self):
++        if self.used:
++            raise AssertionError('caller iterator was restarted after optional failure')
++        self.used = True
++        return iter(self.values)
++
++
++def once_matrix(matrix):
++    return Once([Once(row) for row in matrix])
++
++
++class IntegerPowerWeightTests(unittest.TestCase):
++    def test_general_rational_complex_weights_match_independent_long_division(self):
++        rng = random.Random(2026112916)
++        def value():
++            return Q(F(rng.randint(-5, 5), rng.choice((2, 3, 5, 7))),
++                     F(rng.randint(-5, 5), rng.choice((2, 3, 5, 7))))
++        for n in (1, 2, 3, 4):
++            for degree in (1, 2, 4, 8, 16):
++                center = value()
++                if center == ZERO:
++                    center = Q(F(1, 3), F(1, 5))
++                q = tuple(value() for _ in range(n))+(ONE,)
++                expected = long_division_weights(center, q, degree)
++                self.assertEqual(consumer._binomial_weights_fraction(center, q, degree), expected)
++                with patch.object(consumer, '_binomial_weights_fraction',
++                                  side_effect=AssertionError('ordinary rational guard declined')):
++                    with patch.object(Q, '__mul__',
++                                      side_effect=AssertionError('Fraction power multiplication retained')):
++                        with patch.object(Q, '__sub__',
++                                          side_effect=AssertionError('Fraction modular subtraction retained')):
++                            self.assertEqual(consumer._binomial_weights(center, q, degree), expected)
++
++    def test_linear_quotient_closed_form_and_owned_immutable_outputs(self):
++        for center, a in ((Q(F(1, 3), F(2, 5)), Q(F(-1, 7), F(1, 11))),
++                          (Q(F(2, 7)), Q(F(2, 7))),
++                          (Q(F(0), F(1)), Q(F(0), F(-1)))):
++            expected = []
++            power = ONE
++            for _ in range(17):
++                expected.append((power,))
++                power = power*(center-a)
++            with patch.object(consumer, '_times',
++                              side_effect=AssertionError('Fraction recurrence was used')):
++                weights = consumer._binomial_weights(center, (a, ONE), 16)
++                self.assertEqual(consumer._binomial_weights(center, [a, ONE], 16), weights)
++            self.assertEqual(weights, tuple(expected))
++            self.assertIs(type(weights), tuple)
++            self.assertTrue(all(type(row) is tuple and type(row[0]) is Q for row in weights))
++            with self.assertRaises(TypeError):
++                weights[0][0] = ZERO
++            with self.assertRaises(AttributeError):
++                weights[0][0].real = F(0)
++
++    def test_degree_zero_zero_center_and_private_empty_rows_keep_original_routes(self):
++        fixtures = ((Q(F(1, 3), F(1, 5)), (ONE, ZERO, ONE), 0),
++                    (ZERO, (ONE, ONE), 16),
++                    (ZERO, (ONE, ZERO, ZERO, ONE), 8))
++        for center, q, degree in fixtures:
++            expected = consumer._binomial_weights_fraction(center, q, degree)
++            with patch.object(consumer, '_integer_binomial_weights',
++                              side_effect=AssertionError('protected dispatch changed')):
++                self.assertEqual(consumer._binomial_weights(center, q, degree), expected)
++        for q in ((), (ONE,)):
++            self.assertIsNone(consumer._integer_binomial_weights(ONE, q, 1))
++            self.assertEqual(consumer._binomial_weights(ONE, q, 1),
++                             consumer._binomial_weights_fraction(ONE, q, 1))
++
++    def test_modular_product_subtraction_and_center_power_refusals_are_preserved(self):
++        fixtures = ((Q(F(16)), (Q(F(16)), ONE), 2, 8),
++                    (ONE, (Q(F(-7)), Q(F(11)), ONE), 3, 7),
++                    (Q(F(16)), (ZERO, ONE), 2, 8))
++        for center, q, degree, limit in fixtures:
++            with patch.object(exact, 'MAX_BITS', limit):
++                self.assertIsNone(consumer._integer_binomial_weights(center, q, degree))
++                with self.assertRaises(exact.MatrixBudgetError):
++                    consumer._binomial_weights_fraction(center, q, degree)
++                with self.assertRaises(exact.MatrixBudgetError):
++                    consumer._binomial_weights(center, q, degree)
++
++    def test_complex_center_scalar_cancellation_preserves_successful_fallback(self):
++        center = Q(F(12), F(5))
++        q = (ZERO, ONE)
++        with patch.object(exact, 'MAX_BITS', 7):
++            # The raw scalar12*12 needs eight bits, while the checked
++            # complex square119+120i and all old final weights fit seven.
++            self.assertIsNone(consumer._integer_binomial_weights(center, q, 2))
++            expected = consumer._binomial_weights_fraction(center, q, 2)
++            self.assertEqual(expected, ((ONE,), (center,), (Q(F(119), F(120)),)))
++            self.assertEqual(consumer._binomial_weights(center, q, 2), expected)
++
++    def test_scaled_zero_terms_and_complex_products_still_refuse_before_cancellation(self):
++        fixtures = ((ONE, (ZERO, ONE), 12, 8),
++                    (Q(F(1), F(1)), (Q(F(1), F(1)), ONE), 8, 10))
++        for center, q, degree, limit in fixtures:
++            with patch.object(exact, 'MAX_BITS', limit):
++                with self.assertRaises(exact.MatrixBudgetError):
++                    consumer._binomial_weights_fraction(center, q, degree)
++                with self.assertRaises(exact.MatrixBudgetError):
++                    consumer._binomial_weights(center, q, degree)
++
++    def test_unused_near_cap_general_q_and_center_denominators_remain_valid(self):
++        first = (1 << (exact.MAX_BITS-1))-1
++        second = first-2
++        q = (ZERO, Q(F(1, first)), Q(F(1, second)), ZERO, ONE)
++        fixtures = ((ONE, q, 1),
++                    (Q(F(1, first)), (Q(F(1, first)), ONE), 1))
++        for center, polynomial, degree in fixtures:
++            self.assertIsNone(consumer._integer_binomial_weights(center, polynomial, degree))
++            expected = consumer._binomial_weights_fraction(center, polynomial, degree)
++            self.assertEqual(consumer._binomial_weights(center, polynomial, degree), expected)
++
++    def test_stage_guard_precedes_scale_shift_and_integer_products(self):
++        class ProductTrap(int):
++            def __mul__(self, other):
++                raise AssertionError('stage guard ran after integer multiplication')
++            def __rmul__(self, other):
++                raise AssertionError('stage guard ran after integer multiplication')
++        compiled = (ProductTrap(1), ((ProductTrap(1), 0), (ProductTrap(1), 0)), 1)
++        with patch.object(exact, 'MAX_BITS', 2):
++            with patch.object(consumer, '_integer_vector', return_value=compiled):
++                self.assertIsNone(consumer._integer_binomial_weights(ONE, (ONE, ONE), 1))
++
++    def test_dynamic_cap_sweep_matches_every_original_outcome(self):
++        centers = (ONE, Q(F(1), F(1)), Q(F(1, 3)), Q(F(12), F(5)))
++        polynomials = ((ZERO, ONE), (ONE, ONE),
++                       (Q(F(-7)), Q(F(11)), ONE),
++                       (Q(F(1, 3), F(1, 5)), ZERO, ONE))
++        for center in centers:
++            for q in polynomials:
++                for degree in (1, 2, 3, 6):
++                    for limit in (0, 1, 2, 4, 6, 7, 8, 10, 16, 32, 64, 128):
++                        with patch.object(exact, 'MAX_BITS', limit):
++                            self.assertEqual(outcome(consumer._binomial_weights, center, q, degree),
++                                             outcome(consumer._binomial_weights_fraction, center, q, degree),
++                                             (center, q, degree, limit))
++
++    def test_optional_failure_does_not_restart_caller_inputs(self):
++        matrix = [[.5, .125j], [.125, .75]]
++        coefficients = [[[.25, .125j], [0., .5]], [[.125, 0.], [.25j, .125]]]
++        report = bound_quotient_matrix_polynomial(matrix, coefficients)
++        self.assertEqual(report['status'], 'certified')
++        for helper, error in (('_integer_vector', MemoryError),
++                              ('_integer_binomial_weights', MemoryError),
++                              ('_integer_binomial_weights', ArithmeticError)):
++            with patch.object(consumer, helper, side_effect=error('optional integer work')):
++                self.assertTrue(verify_quotient_matrix_certificate(
++                    report, once_matrix(matrix), Once([once_matrix(value) for value in coefficients])))
++
++    def test_public_one_shot_prepared_and_coefficient_tampering(self):
++        rng = random.Random(20261129161)
++        for n in (1, 2, 3, 4):
++            matrix = [[complex(rng.randint(-3, 3)/8, rng.randint(-3, 3)/8)
++                       for _ in range(n)] for _ in range(n)]
++            # Keep the trace center nonzero so this actually exercises R16.
++            matrix[0][0] += 2.
++            for degree in (1, 4, 16):
++                coefficients = [[[complex(rng.randint(-3, 3)/8, rng.randint(-3, 3)/8)
++                                  for _ in range(2)] for _ in range(2)]
++                                for _ in range(degree+1)]
++                report = bound_quotient_matrix_polynomial(matrix, coefficients)
++                self.assertEqual(report['status'], 'certified')
++                with patch.object(consumer, '_binomial_weights_fraction',
++                                  side_effect=AssertionError('public integer powers declined')):
++                    self.assertTrue(verify_quotient_matrix_certificate(report, matrix, coefficients))
++                    checker = prepare_quotient_verifier(matrix, report, degree)
++                    self.assertTrue(checker.verify(report, coefficients))
++                with patch.object(consumer, '_integer_binomial_weights', return_value=None):
++                    self.assertTrue(verify_quotient_matrix_certificate(report, matrix, coefficients))
++                    self.assertTrue(checker.verify(report, coefficients))
++                bad = copy.deepcopy(report)
++                bad['coefficients_hex'][0][0][0][0] = '0X0.0P+0'
++                changed = copy.deepcopy(coefficients)
++                changed[0][0][0] += 1.
++                self.assertFalse(verify_quotient_matrix_certificate(report, matrix, changed))
++                self.assertFalse(checker.verify(report, changed))
++                self.assertFalse(verify_quotient_matrix_certificate(bad, matrix, coefficients))
++                self.assertFalse(checker.verify(bad, coefficients))
++
++    def test_public_noncharacteristic_general_q_unused_at_low_degree(self):
++        n = 4
++        matrix = [[1. if i == j else 0. for j in range(n)] for i in range(n)]
++        coefficients = [[[.5, .125j], [.25, .5]], [[.125, 0.], [.25j, .125]]]
++        report = bound_quotient_matrix_polynomial(matrix, coefficients)
++        self.assertEqual(report['status'], 'certified')
++        first = (1 << (exact.MAX_BITS-1))-1
++        second = first-2
++        q = (ZERO, Q(F(1, first)), Q(F(1, second)), ZERO, ONE)
++        report['annihilator'] = [pack_q(value) for value in q]
++        self.assertTrue(verify_quotient_matrix_certificate(report, matrix, coefficients))
++        checker = prepare_quotient_verifier(matrix, report, 1)
++        self.assertTrue(checker.verify(report, coefficients))
++        bad = copy.deepcopy(report)
++        bad['annihilator'][1][0][0] = '0X1'
++        self.assertFalse(verify_quotient_matrix_certificate(bad, matrix, coefficients))
++        self.assertFalse(checker.verify(bad, coefficients))
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- a/tests/test_matrix_quotient_integer_weights.py
++++ b/tests/test_matrix_quotient_integer_weights.py
+@@ -71,16 +71,35 @@
+             with self.assertRaises(exact.MatrixBudgetError):
+                 consumer._binomial_weights(center,q,degree)
+ 
+-    def test_conservative_common_scale_miss_falls_back_to_valid_transform(self):
++    def test_common_scale_admission_and_fallback_preserve_original_transform(self):
+         center=Q(F(1,17));q=(center,ONE)
++        expected=((ONE,),(ZERO,))  # (c+w)^1 modulo w+c is exactly zero.
+         with patch.object(exact,'MAX_BITS',8):
++            # Every old Fraction prefix has denominator at most17 (five
++            # bits). R04 declined after compiling separate17*17 scales;
++            # R16's shared row denominator17 safely admits the same result.
++            self.assertEqual(consumer._binomial_weights_fraction(center,q,1),expected)
++            self.assertEqual(consumer._integer_binomial_weights(center,q,1),expected)
++            with patch.object(consumer,'_binomial_weights_fraction',
++                              side_effect=AssertionError('safe shared scale declined')):
++                self.assertEqual(consumer._binomial_weights(center,q,1),expected)
++        with patch.object(exact,'MAX_BITS',5):
+             self.assertIsNone(consumer._integer_binomial_weights(center,q,1))
+-            self.assertEqual(consumer._binomial_weights_fraction(center,q,1),((ONE,),(ZERO,)))
+-            self.assertEqual(consumer._binomial_weights(center,q,1),((ONE,),(ZERO,)))
++            self.assertEqual(consumer._binomial_weights_fraction(center,q,1),expected)
++            with patch.object(consumer,'_binomial_weights_fraction',
++                              wraps=consumer._binomial_weights_fraction) as fallback:
++                self.assertEqual(consumer._binomial_weights(center,q,1),expected)
++                self.assertEqual(fallback.call_count,1)
++        with patch.object(exact,'MAX_BITS',4):
++            with self.assertRaises(exact.MatrixBudgetError):
++                consumer._binomial_weights_fraction(center,q,1)
++            with self.assertRaises(exact.MatrixBudgetError):
++                consumer._binomial_weights(center,q,1)
+         denominator=(1<<(exact.MAX_BITS-1))-1
+         center=Q(F(1,denominator));q=(center,ONE)
+         self.assertIsNone(consumer._integer_binomial_weights(center,q,1))
+-        self.assertEqual(consumer._binomial_weights(center,q,1),((ONE,),(ZERO,)))
++        self.assertEqual(consumer._binomial_weights_fraction(center,q,1),expected)
++        self.assertEqual(consumer._binomial_weights(center,q,1),expected)
+ 
+     def test_optimization_allocation_failure_preserves_fraction_path(self):
+         center=Q(F(1,3),F(1,5));q=(ONE,Q(F(2,7)),ONE)
