@@ -129,3 +129,41 @@ no explicitly delegated cgroup parent was supplied on Technobot and the
 host had substantial swap occupancy. Do not reinterpret short tests as
 24h/72h completion. Windows Job Object implementation and actual Windows
 quota testing remain uncompleted. No numeric maturity claim.
+
+
+## 2026-11-29 — branch integration audit
+
+The cgroup receipt preflight initially failed on two Windows CI jobs because
+the mocked path was POSIX-only (run 46264579644). Corrected the test to use
+a platform-native absolute path, then all 11 CI jobs passed on source
+`f0c351eb875a9c939043ea82dae2b9d37796b79a`
+([CI](https://github.com/dextune/dexted-dsp/actions/runs/46266247364)).
+The Ubuntu 3.13 job 141356750687 executed all three delegated kernel cases:
+OOM block/recovery, residual-descendant cleanup and valid receipt. OOM
+receipt recorded 37 limit events, one OOM event and two kills at 64 MiB;
+normal receipt recorded 11,264,000 peak charged bytes, zero events.
+Mock fault injection remains distinct from real kernel evidence.
+[PR #2](https://github.com/dextune/dexted-dsp/pull/2) merged as
+`dae45b8ef261e8196319615f1d611bbf785f93fd`. No Windows Job Object
+qualification, long soak or new RSS guarantee.
+
+Selectively restore historical, previously unmerged comparison tools and
+data from `dot/dsp-reproducibility` (commits 4ff810a, b0c0a58 and associated
+runner documentation) without replacing the hardened main CLI, request
+parser, worker or current documentation. The [numerical comparison
+archive](../../benchmarks/numerical/README.md) preserves its original nine
+cases and 30 warm trials per available method, comparator and fixture
+SHA-256 verified against the archived metadata. The [validation
+runner](../product/validation-runner.md) provides checkpointed synthetic
+validation, not a replacement for current engineering qualification.
+In isolated Linux CPython 3.12 with optional comparator dependencies
+installed, all three validation-runner unit tests and all three numerical
+comparator tests passed. These tests exercise catalog selection, checkpoint
+integrity, verdict classification, SLICOT realization and off-grid peak
+refinement. The first invocation timed out after successful runner tests;
+a separate comparator invocation passed all three tests. The full pinned
+CPython 3.13 benchmark and 1,200-case profile were not rerun in this
+integration; original measured results remain historical. Local link
+check: 869 links, zero missing. No new numerical speed claim or release.
+Older temporary CI branches and superseded competitive/CLI changes are
+intentionally not merged wholesale.
