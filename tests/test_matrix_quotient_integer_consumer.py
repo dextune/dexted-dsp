@@ -149,6 +149,24 @@ class IntegerQuotientConsumerTests(unittest.TestCase):
                           side_effect=AssertionError('constant setup must not compile')):
             checker=prepare_quotient_verifier(matrix,report,0)
             self.assertTrue(checker.verify(report,coefficients))
+
+    def test_constant_remainder_retains_original_component_caps(self):
+        coefficients=(((Q(F(3,7),F(2,5)),ZERO),(ONE,Q(F(-5,3)))),)
+        weights=((ONE,ZERO,ZERO),)
+        q=(ZERO,ZERO,ZERO,ONE)
+        expected=consumer._fraction_reduce(coefficients,weights)
+        with patch.object(consumer,'_fraction_reduce',
+                          side_effect=AssertionError('unnecessary constant contraction')):
+            self.assertEqual(consumer._reduce(coefficients,ZERO,q,weights,None),expected)
+        # Exercise cached weights with a subsequently lowered arithmetic cap.
+        for limit,value in ((8,Q(F(257))),(8,Q(F(1,257))),(0,ZERO)):
+            coefficients=scalar_coefficients((value,))
+            with patch.object(exact,'MAX_BITS',limit):
+                with self.assertRaises(exact.MatrixBudgetError):
+                    consumer._fraction_reduce(coefficients,weights)
+                with self.assertRaises(exact.MatrixBudgetError):
+                    consumer._reduce(coefficients,ZERO,q,weights,None)
+
     def test_public_noncharacteristic_annihilator_and_tampering(self):
         matrix=[[0.,0.],[0.,0.]]
         coefficients=[[[0.]],[[0.]],[[1.]]]

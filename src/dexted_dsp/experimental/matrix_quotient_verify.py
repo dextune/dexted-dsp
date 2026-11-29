@@ -157,8 +157,14 @@ def _integer_reduce(coefficients,columns):
 
 def _reduce(coefficients,center,q,prepared=None,integer_columns=_UNPREPARED):
     weights=_binomial_weights(center,q,len(coefficients)-1) if prepared is None else prepared
-    # A constant has no repeated contraction to amortize integer conversion.
-    if len(coefficients)==1:return _fraction_reduce(coefficients,weights)
+    # The independently derived degree-zero weights are (1,0,...,0), so
+    # the remainder is exactly B0. Retain the original bounded Q/prefix
+    # checks even if a trusted prepared context outlives a budget change.
+    if len(coefficients)==1:
+        for row in coefficients[0]:
+            for value in row:
+                bounded(value.real);bounded(value.imag)
+        return (coefficients[0],)
     # Keep weight construction above this check: it can exhaust its budget
     # even for zero coefficients, and that original refusal must be retained.
     if not any(x.real or x.imag for b in coefficients for row in b for x in row):
