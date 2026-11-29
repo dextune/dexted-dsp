@@ -269,3 +269,36 @@ The already declared36-workload distinct-component/prefix-transition supplement 
 The failed cache motivates a different prospective strategy: after unchanged strict finite binary64 validation, prove input Fraction component bounds once per Q construction from the representation's maximum numerator/denominator sizes. This avoids repeated bound checks regardless of repetition, retaining the normal constructor under reduced caps or an unsupported float profile. It is a new candidate, not an interpretation of R08 as successful.
 
 R06 main CI completed successfully, including native/platform jobs: [CI](https://github.com/dextune/dexted-dsp/actions/runs/46276110772). The accepted baseline remains R06 while these candidates are rejected.
+
+## R11: accepted independent integer Horner annihilator check
+
+Candidate numbers identify proposals; R11 was measured next after R07/R08 failed, before the pending R09/R10 norm work. Its comparator is the accepted R06 source.
+
+The consumer retains monic/shape checks and the original checked H=A−cI construction. For a scaled integer matrix H_int/D and q_int/E, it evaluates V0=E I and V_s=H_int V_(s−1)+q_int[n−s]D^s I. The original rational state is V_s/(E D^s). Conservative stage bounds cover every old complex product, checked prefix, diagonal coefficient addition and denominator before raw integer multiplication. Any conservative guard/compilation/allocation miss executes the literally preserved Fraction Horner function; a genuinely nonzero result False is distinct from a declined optimization None. The scalar case retains the old arithmetic. No producer Newton/contraction helper is imported.
+
+**Adopted.** Dense one-shot median paired reductions are5.49/23.05/27.41% initially and8.12/25.48/30.83% in confirmation. Constant one-shot improves20.86/20.73%, more than recovering R06's small constant-path overhead against its prior baseline; zero one-shot improves28.43/29.18%. Prepared improvements are modest because setup is already amortized. Dense2 prepared128 has tiny adverse medians−0.26/−0.03%, retained rather than called an improvement.
+
+Initial dense4 prepared32 p95+7.26% reverses to−4.41% in confirmation. Confirmation zero prepared128 has p95+6.81% versus−3.29% initially. These opposite-direction, different-case tails are retained; neither repeats across these two runs. We do not keep rerunning until all sampled tails happen to be favorable, and do not assert a population-tail guarantee. All proof/decision comparisons, old-consumer first checks and source/driver hashes pass, and both launcher exits are0. Each run retains34,272 roundtrips per lane.
+
+Thirteen focused tests include general complex rational annihilators, true/false outcomes, old prefix/product overflow before cancellation, valid complex cancellation, near32768-bit denominator and LCM fallback, current budget changes, and public one-shot/prepared paths. Full local suite:331 run,310 pass,21 optional environment skips. Independent source review verified the old fallback AST and guarded invariant; this is not external human review.
+
+| Workload | Initial paired reduction | Confirmation | Initial p95 change | Confirmation p95 change |
+|---|---:|---:|---:|---:|
+| matrix/scalar/one-shot/8 | +0.87% | +0.89% | +0.99% | -1.99% |
+| matrix/scalar/prepared/32 | +1.49% | +1.24% | -17.57% | -0.14% |
+| matrix/scalar/prepared/128 | +0.35% | +1.26% | -6.11% | -5.08% |
+| matrix/dense2/one-shot/8 | +5.49% | +8.12% | -4.64% | -11.72% |
+| matrix/dense2/prepared/32 | +0.75% | +2.15% | -10.64% | -1.64% |
+| matrix/dense2/prepared/128 | -0.26% | -0.03% | +1.29% | -3.55% |
+| matrix/dense3/one-shot/8 | +23.05% | +25.48% | -14.12% | -33.61% |
+| matrix/dense3/prepared/32 | +1.54% | +3.16% | -2.02% | +1.83% |
+| matrix/dense3/prepared/128 | +0.58% | +1.20% | -0.91% | -7.08% |
+| matrix/dense4/one-shot/8 | +27.41% | +30.83% | -26.21% | -26.89% |
+| matrix/dense4/prepared/32 | +2.85% | +3.08% | +7.26% | -4.41% |
+| matrix/dense4/prepared/128 | +0.83% | +1.22% | -2.75% | +2.02% |
+| matrix/constant/one-shot/8 | +20.86% | +20.73% | -19.86% | -7.29% |
+| matrix/constant/prepared/32 | +1.08% | +4.16% | -6.00% | -3.35% |
+| matrix/constant/prepared/128 | +1.48% | +2.35% | -5.05% | -2.34% |
+| matrix/zero/one-shot/8 | +28.43% | +29.18% | -38.20% | -29.76% |
+| matrix/zero/prepared/32 | +3.49% | +3.74% | -3.52% | -16.54% |
+| matrix/zero/prepared/128 | +0.59% | +1.02% | -3.29% | +6.81% |

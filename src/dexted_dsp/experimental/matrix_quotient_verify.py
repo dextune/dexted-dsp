@@ -30,7 +30,7 @@ def _sum(values):
     return r
 
 
-def _annihilates(a,center,q):
+def _annihilates_fraction(a,center,q):
     n=len(a)
     if len(q)!=n+1 or q[-1]!=ONE:return False
     h=tuple(tuple(x-center if i==j else x for j,x in enumerate(row))
@@ -40,6 +40,72 @@ def _annihilates(a,center,q):
         v=tuple(tuple(_sum(_times(h[i][k],v[k][j]) for k in range(n))+
                       (coefficient if i==j else ZERO) for j in range(n)) for i in range(n))
     return all(x==ZERO for row in v for x in row)
+
+
+def _integer_annihilates(h,q):
+    """Guarded integer matrix Horner, independent of the producer's traces.
+
+    If H_int=D*h and q_int=E*q, the stage-s numerator V represents the old
+    Horner matrix as V/(E*D**s), starting with V=E*I. Representation/guard
+    misses return None; a completed nonzero polynomial returns False.
+    """
+    n=len(h)
+    compiled_h=_integer_vector(tuple(value for row in h for value in row))
+    if compiled_h is None:return None
+    compiled_q=_integer_vector(q)
+    if compiled_q is None:return None
+    denominator,h_values,h_bits=compiled_h
+    coefficient_den,q_values,q_bits=compiled_q
+    rows=tuple(h_values[i*n:(i+1)*n] for i in range(n))
+    v=tuple(tuple((coefficient_den if i==j else 0,0) for j in range(n))
+            for i in range(n))
+    v_bits=coefficient_den.bit_length()
+    denominator_bits=denominator.bit_length()
+    coefficient_den_bits=coefficient_den.bit_length()
+    growth=(2*n-1).bit_length()
+    power=1
+    for stage,(qr,qi) in enumerate(reversed(q_values[:-1]),1):
+        # Each old complex product/prefix has at most 2*n scalar products.
+        # The diagonal addition contributes q_int*D**stage. All denominators
+        # divide E*D**stage; normalization can only reduce these bounds.
+        # Check BEFORE multiplying powers, coefficients or matrix entries.
+        product_bits=h_bits+v_bits+growth
+        next_bits=max(product_bits,q_bits+stage*denominator_bits)+1
+        limit=_exact.MAX_BITS
+        if (next_bits>limit or
+                coefficient_den_bits+stage*denominator_bits>limit):return None
+        power*=denominator
+        diagonal_real=qr*power;diagonal_imag=qi*power
+        out=[];largest=0
+        for i in range(n):
+            row=[]
+            for j in range(n):
+                real=imag=0
+                for k in range(n):
+                    hr,hi=rows[i][k];vr,vi=v[k][j]
+                    real+=hr*vr-hi*vi
+                    imag+=hr*vi+hi*vr
+                if i==j:
+                    real+=diagonal_real;imag+=diagonal_imag
+                largest=max(largest,abs(real).bit_length(),abs(imag).bit_length())
+                row.append((real,imag))
+            out.append(tuple(row))
+        v=tuple(out);v_bits=largest
+    return all(real==0 and imag==0 for row in v for real,imag in row)
+
+
+def _annihilates(a,center,q):
+    n=len(a)
+    if len(q)!=n+1 or q[-1]!=ONE:return False
+    if n==1:return _annihilates_fraction(a,center,q)
+    # Preserve the original checked subtraction before integer compilation.
+    h=tuple(tuple(x-center if i==j else x for j,x in enumerate(row))
+            for i,row in enumerate(a))
+    try:
+        result=_integer_annihilates(h,q)
+    except (ArithmeticError,MemoryError):
+        result=None
+    return _annihilates_fraction(a,center,q) if result is None else result
 
 
 def _binomial_weights_fraction(center,q,degree):
