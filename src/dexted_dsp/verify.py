@@ -6,6 +6,19 @@ from .request import bounded_take
 from . import reference
 
 
+def _strict_wire_equal(actual, expected):
+    """Compare a fixed canonical witness, including JSON scalar types."""
+    if type(actual) is not type(expected):
+        return False
+    if type(expected) is dict:
+        return actual.keys() == expected.keys() and all(
+            _strict_wire_equal(actual[k], v) for k, v in expected.items())
+    if type(expected) is list:
+        return len(actual) == len(expected) and all(
+            _strict_wire_equal(a, b) for a, b in zip(actual, expected))
+    return actual == expected
+
+
 def verify_biquad(report: dict, expected: Biquad, max_gain=1.0) -> bool:
     try:
         if not isinstance(report,dict) or not isinstance(expected,Biquad):
@@ -18,7 +31,7 @@ def verify_biquad(report: dict, expected: Biquad, max_gain=1.0) -> bool:
         if not reference.reference_decision(expected,gamma):
             return False
         from .biquad import certify
-        return report == certify(expected,gamma).as_dict()
+        return _strict_wire_equal(report, certify(expected,gamma).as_dict())
     except (TypeError,ValueError,OverflowError,ArithmeticError,MemoryError):
         return False
 
@@ -32,7 +45,7 @@ def verify_cascade(report: dict, expected_sections, max_gain=1.0) -> bool:
             return False
         fields={'schema','method','status','certified','strict','denominator_stable',
                 'max_gain_hex','sections_hex','degree','scope','nodes','max_depth','cover'}
-        if not set(report).issubset(fields):
+        if set(report) != fields:
             return False
         if (report.get('schema')!='dexted-dsp/cascade/v1'
             or report.get('method')!='integer-bernstein-subdivision'
@@ -59,6 +72,10 @@ def verify_cascade(report: dict, expected_sections, max_gain=1.0) -> bool:
                 return False
             if index<0 or index.bit_length()>depth or index>=1<<depth:
                 return False
+        # A complete dyadic cover is a full binary tree with L leaves.
+        # Reject fabricated work/depth receipts before checking positivity.
+        if nodes != 2*len(cover)-1 or md != max(d for _,d in cover):
+            return False
         p,stable=reference.polynomial(rows,max_gain)
         if not stable or degree!=len(p)-1:
             return False

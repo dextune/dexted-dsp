@@ -17,3 +17,24 @@ Certificates bind the exact decoded input coefficients and the strict gain thres
 ## Inspection v2
 
 New `dexted-dsp/inspection/v2` envelopes carry a `peak_region` (biquads) and `region_bits`; the verifier redoes exact rational stationary-point isolation for the caller-supplied coefficients. Existing `dexted-dsp/inspection/v1` envelopes remain verifiable without an implied peak-location claim. `frequency_hz_approx` is explicitly **non-certified**. Neither an SHA-256 digest nor this exact model guarantees finite-precision runtime/device safety. [Proof derivation](../research/proofs/peak-localization.md).
+
+## F04 legacy witness canonicality and coverage accounting
+
+A v1 biquad certificate's integer witness decimal strings retain their
+canonical wire form even under a caller's stricter CPython integer-string
+digit setting. For finite binary64 inputs, a common coefficient denominator
+is at most 2^1074 and the scaled coefficient magnitude is below 2^2098.
+The quadratic magnitude is below 2^4200; the gain-gap coefficients below
+2^6350; the vertex expression below 2^12704. A 16,384-bit witness cap is
+therefore conservative. The encoder uses bounded base-10^9 chunks only
+when ordinary conversion fails and never changes the interpreter setting.
+The verifier compares every canonical field and scalar type, so integer
+1/0 cannot substitute for a JSON boolean.
+
+For a certified legacy SOS cover with L leaves, a complete binary
+subdivision tree has exactly 2L-1 visited nodes and maximum depth equal
+to the deepest leaf. Python and native Python consumers enforce these
+identities before checking the exact positivity proof. The v1 cover
+remains order-independent. The C ABI cover verifier's wire layout and
+mathematical contract are unchanged. Malformed resource metadata is not
+a valid certificate even when a supplied cover happens to be positive.

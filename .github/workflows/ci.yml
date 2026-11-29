@@ -128,6 +128,8 @@ jobs:
         run: python tools/native_certificate_audit.py "$(pwd)/build/libdexted_dsp.so" --producer native --count 32 --output validation/native_ci/certificate_ci.json
       - name: Check all solver paths against the symbolic holdout catalog
         run: python tools/integrated_catalog_audit.py --count 64 --split holdout --native-library "$(pwd)/build/libdexted_dsp.so" --output validation/integrated-ci.json
+      - name: Extended exact SOS and transport audit
+        run: python tools/extended_sos_transport_audit.py "$(pwd)/build/libdexted_dsp.so" --per-cell 8 --output validation/extended_sos_transport_ci.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
@@ -135,6 +137,7 @@ jobs:
           path: |
             validation/native_ci/certificate_ci.json
             validation/integrated-ci.json
+            validation/extended_sos_transport_ci.json
           if-no-files-found: error
           retention-days: 14
 

@@ -242,7 +242,7 @@ class NativeCascadeVerifier:
                 return False
             fields = {'schema', 'method', 'status', 'certified', 'strict', 'denominator_stable',
                       'max_gain_hex', 'sections_hex', 'degree', 'scope', 'nodes', 'max_depth', 'cover'}
-            if not set(report).issubset(fields):
+            if set(report) != fields:
                 return False
             if (report.get('schema') != 'dexted-dsp/cascade/v1'
                     or report.get('method') != 'integer-bernstein-subdivision'
@@ -270,6 +270,8 @@ class NativeCascadeVerifier:
                         or index < 0 or index.bit_length() > d or index >= 1 << d):
                     return False
                 leaves.append(_DyadicLeaf(index >> 64, index & ((1 << 64) - 1), d, 0))
+            if nodes != 2*len(cover)-1 or depth != max(d for _,d in cover):
+                return False
             packed = []
             for section in rows:
                 represented = Biquad.from_coefficients(section.coefficients, precision=self.precision)

@@ -453,3 +453,22 @@ spectral norm solver. The direct baseline was still faster in some
 cases. A constant remainder is a justified direct coefficient norm
 case rather than a Crouzeix-dependent gain. No external review,
 independent host reproduction or M4 approval is implied.
+
+## F04 expanded correctness pilot protocol
+
+Freeze seed 20261130, precisions FP32/FP64, section counts 1/2/4/8/16/32,
+six families and eight generated distinct cases per cell, plus six
+opposed-scale 32-section controls. Retain full outcomes, unique input
+digests, method-specific UNKNOWN counts, and errors with actual failing
+coefficients. Analytic aligned maxima and original-section instability
+are independent of producer code; mixed chains have <=4 non-all-pass
+sections checked by SymPy exact root count and stable unity all-pass
+extensions. Cross-check first small-order cases with full SymPy oracle.
+Do not claim all general degree-64 root-counts or 100,000-case qualification.
+Both Python v2 and native v1 pipelines must agree with the oracle whenever
+definitive, and every positive proof must be independently checked.
+Re-seal altered JSON into compact transport, mutate framing and change
+v1 node/depth/degree metadata; never accept a modified claim.
+All 576 generated cells plus six scale controls are retained; no
+post-measurement filtering. Also harden legacy proof canonical types and
+resource metadata without changing the v1 schema or process digit policy.
