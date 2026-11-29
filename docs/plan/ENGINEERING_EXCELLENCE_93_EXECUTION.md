@@ -74,3 +74,58 @@ native matrix checker or hybrid matrix selector yet. Constant 2 remains off.
 - C: historical clean three-OS installs retained; reproducible hashes,
   offline hashed lock, ABI migration, SBOM, provenance and independent
   rebuild qualification not yet established. No public distribution.
+
+
+## 2026-11-29 — reproducible Python package builds (C05/C07/C12/C13/C15)
+
+[Protocol and lock](PYTHON_DISTRIBUTION_REPRODUCIBILITY_V1.md);
+[adverse result and preregistered fix](PYTHON_DISTRIBUTION_REPRODUCIBILITY_FIX_V1.md).
+Initial raw sdist hashes differed and rebuilt wheels had mode metadata
+differences; this failure remains archived. In-tree PEP 517 backend
+canonicalizes archive metadata only when SOURCE_DATE_EPOCH is explicitly
+supplied, preserving files/content and executable intent. Ordinary build
+mode otherwise delegates to setuptools unchanged. Six hashed build-tool
+wheels are locked. No registry publishing.
+
+Intermediate candidate a3dc08a7c4c7e238f6844905741f718f6c2b99b0:
+two clean builds and sdist rebuilds passed byte equality, both installed
+smokes passed. Repository layout allowed the in-tree backend in follow-up
+18e1e4680f568b6ff943d2fdd173682113a7a3f4. The layout checker rejects a
+linked worktree's .git file; clean ordinary clone passed. Repeated the full
+protocol on that exact final source. Both wheel hashes and both sdist
+hashes identical; both sdist-rebuilt wheels equal to both direct wheels.
+Two clean offline installs, installed API/CLI checks passed. Archive
+canonicalization tests 5/5, repository layout passed, 860 local links checked
+with zero missing. [Cross-platform CI](https://github.com/dextune/dexted-dsp/actions/runs/46264091222)
+11/11 jobs successful; this is not independent reproducible builds on all OSes.
+
+Final source artifact SHA-256:
+- wheel: `79374d6885996e57406cdd99d15849576731abbc82c71a40e8b7dfe9fe115237`
+- sdist: `9b6d602afd15fc1b9a5385988bb423a3fb40f44e94be4c24dcf8ab468115f246`
+
+[Intermediate report](../../validation/reproducible_distribution/20261129-package-fixed-pilot/report.json.gz)
+(decompressed SHA-256 7b4d0b231551cd11804e79779d4c4deef00eb40f1da2846257763b3e2a32688e);
+[intermediate logs](../../validation/reproducible_distribution/20261129-package-fixed-pilot/logs.json.gz).
+[Final report](../../validation/reproducible_distribution/20261129-package-final-pilot/report.json.gz)
+(decompressed SHA-256 3c90e8fd712e987aa07ab855776b6e34192de3686f2d8da15920c3df62366e3d);
+[final logs](../../validation/reproducible_distribution/20261129-package-final-pilot/logs.json.gz).
+All 24 final subprocess logs retained.
+[Archive tests](../../validation/reproducible_distribution/20261129-package-final-pilot/package-final-tests.log).
+
+Scope: CPython 3.12 Linux Python-only distribution, same host/toolchain,
+six hashed build tools, offline pip resolution, not OS network isolation.
+Native binary reproducibility, independently reproduced multi-host builds,
+complete SBOM/license/ABI evidence, release CI automation and other
+architectures are still open. This does not approve C12/C13/C15/C20 at
+their full rubric scope or authorize a release. No final score.
+
+## Current stability checkpoint
+
+Existing delegated cgroup evidence remains unchanged. Conservative receipt
+hardening has been predeclared on a separate preflight branch
+`engineering93/cgroup-receipt-preflight-20261129`; actual delegated kernel
+testing on the changed source remains required. Long soak not started:
+no explicitly delegated cgroup parent was supplied on Technobot and the
+host had substantial swap occupancy. Do not reinterpret short tests as
+24h/72h completion. Windows Job Object implementation and actual Windows
+quota testing remain uncompleted. No numeric maturity claim.

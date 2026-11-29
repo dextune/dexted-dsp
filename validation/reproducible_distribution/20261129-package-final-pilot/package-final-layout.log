@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "root_file_count": 9,
+  "root_folder_count": 9,
+  "languages": [
+    "en",
+    "ko",
+    "zh-CN",
+    "ja"
+  ]
+}

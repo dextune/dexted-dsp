@@ -1,0 +1,10 @@
+test_epoch_contract (test_build_reproducibility.ArchiveTests.test_epoch_contract) ... ok
+test_special_tar_rejected_without_overwrite (test_build_reproducibility.ArchiveTests.test_special_tar_rejected_without_overwrite) ... ok
+test_tar_same_contents_and_mode (test_build_reproducibility.ArchiveTests.test_tar_same_contents_and_mode) ... ok
+test_unsafe_zip_rejected_without_overwrite (test_build_reproducibility.ArchiveTests.test_unsafe_zip_rejected_without_overwrite) ... ok
+test_zip_same_contents_and_mode (test_build_reproducibility.ArchiveTests.test_zip_same_contents_and_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK
