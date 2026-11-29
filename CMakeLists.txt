@@ -20,6 +20,9 @@ if(BUILD_TESTING)
     add_executable(dexted_dsp_cascade_tests cpp/tests/test_cascade.cpp)
     target_link_libraries(dexted_dsp_cascade_tests PRIVATE dexted_dsp)
     add_test(NAME native_cascade COMMAND dexted_dsp_cascade_tests)
+    add_executable(dexted_dsp_precision_tests cpp/tests/test_native_precision.cpp)
+    target_link_libraries(dexted_dsp_precision_tests PRIVATE dexted_dsp)
+    add_test(NAME native_precision COMMAND dexted_dsp_precision_tests)
 endif()
 install(TARGETS dexted_dsp EXPORT DextedDSPTargets
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}

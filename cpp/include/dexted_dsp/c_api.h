@@ -19,10 +19,16 @@ extern "C" {
    Batch callers own count*5 readable floats and count writable ints. */
 DEXTED_DSP_API int dexted_dsp_biquad_f32(const float *coefficients, double gamma);
 DEXTED_DSP_API void dexted_dsp_batch_f32(const float *rows, size_t count, double gamma, int *out);
+/* Binary64 coefficient counterparts; no implicit conversion to binary32. */
+DEXTED_DSP_API int dexted_dsp_biquad_f64(const double *coefficients, double gamma);
+DEXTED_DSP_API void dexted_dsp_batch_f64(const double *rows, size_t count, double gamma, int *out);
 /* Offline 1..32-section cascade, including exact integer Bernstein certificate
    predicate. This C ABI returns -3 for budget-limited UNKNOWN, never PASS.
    No serialized certificate is produced by the native predicate. */
 DEXTED_DSP_API int dexted_dsp_cascade_f32(const float *rows, size_t count,
+                                         double gamma, unsigned max_depth,
+                                         size_t max_nodes);
+DEXTED_DSP_API int dexted_dsp_cascade_f64(const double *rows, size_t count,
                                          double gamma, unsigned max_depth,
                                          size_t max_nodes);
 #ifdef __cplusplus
