@@ -1,0 +1,34 @@
+{
+  "schema": "dexted-dsp/theorem-review/v1",
+  "checked_date": "2026-11-29",
+  "review_provenance": "project-internal AI source review; not external mathematical approval",
+  "enabled_dependency": {
+    "authors": ["Michel Crouzeix", "Cesar Palencia"],
+    "title": "The numerical range as a spectral set",
+    "version": "arXiv:1702.00668v1",
+    "source": "https://arxiv.org/html/1702.00668v1",
+    "locator": "Theorem 6; introduction equation (3); complete extension after Theorem 6",
+    "source_authentication": "primary arXiv full text read",
+    "extraction": "complete numerical-range spectral-set bound with constant 1+sqrt(2)",
+    "application": "finite fixed matrices and matrix-valued polynomials; Euclidean tensor norm",
+    "implication_verdict": "verified",
+    "overlap": "known after translation of notation",
+    "full_text_retained": false,
+    "kernel_checked": false
+  },
+  "disabled_dependency": {
+    "title": "A direct proof of the complete Crouzeix inequality",
+    "repository": "openai/math",
+    "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+    "path": "preprints/A-direct-proof-of-the-complete-Crouzeix-inequality-September-26-2026/build/main.tex",
+    "source_blob_sha": "5976502d77febf477933f36f6205c6e1aa6370ae",
+    "locator": "thm:main, eq:main",
+    "source_authentication": "pinned repository source retrieved",
+    "extraction": "states a complete constant-two bound for arbitrary positive base/coefficient dimensions and polynomial degree",
+    "implication_verdict": "conditional",
+    "missing_gate": "independent proof review and required formal-artifact axiom/trust and kernel checks",
+    "enabled_in_code": false,
+    "full_text_retained": false,
+    "kernel_checked": false
+  }
+}

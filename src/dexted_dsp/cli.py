@@ -38,6 +38,10 @@ def main(argv=None):
     check.add_argument('--output',type=Path)
     check.add_argument('--max-depth',type=int,default=48)
     check.add_argument('--max-nodes',type=int,default=20000)
+    check.add_argument('--isolated',action='store_true',help='produce and independently verify in a supervised child')
+    check.add_argument('--timeout',type=float,help='whole isolated-request deadline in seconds (default 5)')
+    check.add_argument('--address-space-mib',type=int,
+                       help='Linux worker address-space cap in MiB (default 256); 0 explicitly disables it')
     verify=subs.add_parser('verify',help='recheck a PASS certificate against original input')
     verify.add_argument('input',type=Path)
     verify.add_argument('certificate',type=Path)
@@ -59,6 +63,27 @@ def main(argv=None):
             result=hidden_peak_demo(grid_size=args.grid)
             print(json.dumps(result,indent=2,allow_nan=False))
             return 0 if result['contradiction'] else 1
+        if args.command=='check' and args.isolated:
+            from .worker import WorkerLimits, run_isolated
+            if args.output is not None and _same_file(args.output,args.input):
+                raise ValueError('output must not overwrite input')
+            address_mib=256 if args.address_space_mib is None else args.address_space_mib
+            policy=WorkerLimits(wall_seconds=5.0 if args.timeout is None else args.timeout,
+                                address_space_bytes=None if address_mib==0 else address_mib*1024*1024,
+                                max_depth=args.max_depth,max_nodes=args.max_nodes)
+            result=run_isolated(read_bounded_file(args.input),policy)
+            if args.output is not None and result.decision is not None and result.decision.proof is not None:
+                args.output.write_text(json.dumps(result.decision.proof,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+            print(json.dumps(result.as_dict(),indent=2,allow_nan=False))
+            if result.verified:
+                return 0
+            if result.execution_status in ('timeout','resource_limited') or result.math_status=='unknown':
+                return 3 if result.execution_status!='internal_error' else 2
+            if result.execution_status=='completed' and result.math_status!='certified':
+                return 1
+            return 2
+        if args.command=='check' and (args.timeout is not None or args.address_space_mib is not None):
+            raise ValueError('--timeout and --address-space-mib require --isolated')
         request=parse_filter_request(read_bounded_file(args.input))
         kind,rows,gamma=request.kind,request.sections,request.max_gain
         precision=request.precision

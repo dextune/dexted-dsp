@@ -1,0 +1,114 @@
+# Experimental matrix enclosure contract
+
+## Claim and status
+
+For a fixed finite real/complex binary64 matrix A of dimension 1..4,
+`verify_numerical_range(proof, A)` accepts only an exact rational polygon
+containing W(A). For square coefficient matrices B_k of a common dimension
+1..4 and degree at most 16, `verify_matrix_certificate` additionally checks
+an upper bound for the Euclidean operator norm of `sum A^k tensor B_k`.
+The base space is the first tensor factor.
+
+**Mathematical dependency:** Crouzeix--Palencia, arXiv:1702.00668v1,
+Theorem 6 and its complete extension, with K=1+sqrt(2). The source statement
+and the finite-dimensional polynomial specialization were checked on
+2026-11-29. This is an application of an existing theorem, not a new theorem.
+[Primary text](https://arxiv.org/html/1702.00668v1).
+
+**Implementation status:** experimental, tested in the finite regression
+population. No Lean kernel check, formal verification of executable code,
+external mathematical signoff, or performance advantage is claimed.
+The pinned constant-two manuscript remains an unapproved dependency. Passing
+`theorem='complete-crouzeix-2'` does not enable it.
+
+## Dependency graph and obligations
+
+| Implication | Evidence | Status |
+|---|---|---|
+| Input values to exact complex rationals | IEEE values converted with Fraction; signed zeros retained in identity | implemented and tested |
+| Support bound h to half-plane containment | exact h I - H = L D L*, D >= 0 | checked without the producer's LDL solver |
+| Half-planes to bounded outer polygon | four cardinal normals, exact feasible pair intersections | internal argument and independent reconstruction |
+| Polygon to origin-centered disk | all vertices satisfy x²+y² <= r² | exact checker inequality |
+| Coefficient matrix to norm upper | Frobenius and induced 1/infinity inequalities | exact scalar witnesses checked |
+| Disk and coefficient norms to symbol upper | triangle inequality, r >= 0 | exact polynomial inequality |
+| Symbol upper to matrix-polynomial norm | complete Crouzeix--Palencia theorem | published external theorem; application reviewed internally |
+| Fixed-matrix transient bound | polynomial z^k, with k=0 handled as the identity | internal consequence under the same theorem |
+
+## Support certificates
+
+For an integer direction `(nx,ny)`, write u=nx+i ny. The Hermitian matrix
+`H=(conj(u) A + u A*)/2` satisfies
+`nx Re(v*Av)+ny Im(v*Av)=v*Hv` for every unit vector v. If the exact
+factorization `h I-H=L D L*` has real nonnegative diagonal D, then
+`v*Hv <= h`. The normal need not be a unit vector. No trigonometric rounding
+or sampled eigenvalue estimate is used.
+
+The producer starts with a conservative Gershgorin support upper bound and
+bisects using exact PSD decisions. A zero LDL pivot is accepted only when
+the remaining residual column is zero. The consumer never runs that search:
+it multiplies the supplied factors and checks every entry of the identity.
+This distinction prevents the producer's PSD decision from serving as its
+own independent proof check.
+
+Sixteen fixed integer directions include all four cardinal directions, so
+the intersection is bounded. Every feasible intersection of two nonparallel
+boundary lines is computed exactly. W(A) is nonempty and is contained in the
+intersection; every extreme point of this bounded planar polyhedron appears
+among those intersections, including point and line degeneracies. A convex
+norm reaches its maximum on the extreme points. The checker reconstructs
+the intersections and checks the squared radius inequality at all of them.
+
+## Symbol and theorem binding
+
+Each entry-magnitude witness a_ij is nonnegative with
+`a_ij² >= Re(B_ij)²+Im(B_ij)²`. Consequently the row/column sums bound the
+induced infinity/one norms. A coefficient norm bound t is accepted only if
+`t >= 0` and its square bounds either the exact squared Frobenius norm or
+the product of those induced-norm upper bounds.
+
+For z in the outer disk, triangle inequality gives
+`||sum B_k z^k|| <= sum t_k r^k`. The complete theorem therefore gives
+`||sum A^k tensor B_k|| <= K sum t_k r^k`. A tensor-order reversal in a
+source convention is unitarily equivalent and preserves the norm; the
+certificate nevertheless pins one explicit order. K is encoded as a rational
+upper bound and checked with `K >= 1` and `(K-1)² >= 2`.
+
+The current radial triangle bound can be loose, particularly with polynomial
+cancellation. It is not the adaptive complex subdivision or verified SVD
+engine envisioned in the full B03 work package. The fixed direction set is
+not the full adaptive B01 design. These work packages remain partial.
+
+For a fixed zero-input state transition, `||A^k|| <= K r^k`; k=0 has the exact
+upper bound 1. `r<1` is a sufficient decay condition, not a necessary stability
+test. Inputs, time-varying bases, runtime arithmetic, arbitrary rational
+transfer functions and nonlinear filters are outside this API.
+
+## Representation and resource checks
+
+Proof rationals are canonical signed hexadecimal numerator/positive
+denominator pairs. Python's global integer-string limit is unchanged.
+Stored rational numerators/denominators and checked arithmetic results are
+capped at 32,768 bits (bounded temporaries inside Fraction operations can be
+larger before reduction and checking);
+dimension, degree, refinement count and transient horizon have explicit
+caps. Resource exhaustion returns UNKNOWN and every checker rejects it.
+The object APIs accept trusted in-process data and are not a replacement
+for the separate byte-request worker boundary.
+
+Producer and consumer share only exact arithmetic and input primitives.
+They do not share support search, factorization verification, or polygon
+construction code. Shared primitives remain in the trusted computing base.
+Internal code review is not the master plan's external-review gate.
+
+## Reproduction
+
+```sh
+PYTHONPATH=src python -m unittest discover -s tests -p test_experimental_matrix.py -v
+PYTHONPATH=src python examples/experimental_matrix.py
+```
+
+Tests include zero/point/line ranges, complex entries, exact Rayleigh-quotient
+containment on fixed seeded cases, zero-pivot PSD boundaries, signed-zero
+identity, scalar and matrix coefficients, finite-horizon scope, and tampered
+factorizations, vertices, radii, theorem constants and coefficient identities.
+Those tests are finite evidence, not a universal implementation proof.

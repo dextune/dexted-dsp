@@ -42,3 +42,12 @@ throughout the request, even if the input path is subsequently changed.
 Output paths that already alias the input through a symbolic or hard link are
 rejected. This is file-input protection, not an atomic device deployment gate;
 another process can still change paths after they have been checked.
+
+## Supervised verification
+
+`dexted-dsp check input.json --isolated --timeout 5 --output proof.json` includes
+proof generation and independent verification in one disposable worker.
+The deadline covers the whole child request. Linux address-space enforcement
+defaults to 256 MiB; this is not a hard RSS quota. See the
+[worker contract](worker.md) for supported platforms, explicit wall-only mode,
+failure states, and the remaining industrial resource gates.

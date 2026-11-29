@@ -148,7 +148,7 @@ def parse_json_object(payload: bytes, *, max_bytes: int = MAX_INPUT_BYTES) -> di
 def parse_certificate_json(payload: bytes, *, max_bytes: int = MAX_PROOF_BYTES) -> dict:
     """Accept legacy layouts, but not duplicates, unknown schemas or overrun."""
     document = parse_json_object(payload, max_bytes=max_bytes)
-    if document.get('schema') not in KNOWN_SCHEMAS:
+    if type(document.get('schema')) is not str or document['schema'] not in KNOWN_SCHEMAS:
         raise ValueError('unsupported certificate schema')
     return document
 

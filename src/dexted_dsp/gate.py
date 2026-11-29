@@ -12,7 +12,8 @@ import json
 
 from .model import Biquad, positive_gamma
 from .cascade import certify_cascade, validate_sections
-from .verify import verify_cascade
+from .verify import verify_biquad, verify_cascade
+from .envelope import parse_certificate_json
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,18 +60,44 @@ def check_sos(sections, max_gain=1.0, *, max_depth=48, max_nodes=20000,
     if status != 'certified':
         return CheckResult(status, 'completed', 'not_run', digest,
                            result, result.get('reason',status))
+    return _verify_result(result, rows, gamma, digest, max_proof_bytes, verify_cascade)
+
+
+def _verify_result(result, expected, gamma, digest, max_proof_bytes, verifier):
+    """Check the serialized representation, rather than a parallel in-memory copy."""
     try:
-        proof_bytes = json.dumps(result,sort_keys=True,separators=(',',':'),
+        proof_bytes = json.dumps(result, sort_keys=True, separators=(',', ':'),
                                  allow_nan=False).encode('utf-8')
-    except (ValueError, TypeError, OverflowError, MemoryError):
+        if len(proof_bytes) > max_proof_bytes:
+            return CheckResult('certified', 'resource_limited', 'not_run', digest,
+                               None, 'proof exceeds byte budget')
+        parsed = parse_certificate_json(proof_bytes, max_bytes=max_proof_bytes)
+        valid = verifier(parsed, expected, gamma)
+    except MemoryError:
         return CheckResult('certified', 'resource_limited', 'not_run', digest,
-                           None, 'proof serialization failed')
-    if len(proof_bytes) > max_proof_bytes:
-        return CheckResult('certified', 'resource_limited', 'not_run', digest,
-                           None, 'proof exceeds byte budget')
-    try:
-        valid = verify_cascade(result, rows, gamma)
-    except (ValueError, TypeError, ArithmeticError, MemoryError):
-        valid = False
-    return CheckResult('certified','completed','valid' if valid else 'invalid',
-                       digest,result,'certified' if valid else 'proof verification failed')
+                           None, 'proof serialization/verification allocation failed')
+    except (ValueError, TypeError, ArithmeticError, RecursionError):
+        return CheckResult('certified', 'completed', 'invalid', digest,
+                           None, 'proof serialization or verification failed')
+    return CheckResult('certified', 'completed', 'valid' if valid else 'invalid',
+                       digest, parsed, 'certified' if valid else 'proof verification failed')
+
+
+def check_biquad(section: Biquad, max_gain=1.0, *,
+                  max_proof_bytes=4_194_304) -> CheckResult:
+    """Decision-only biquad producer plus independent serialized-proof check."""
+    from .biquad import certify
+    if type(max_proof_bytes) is not int or not 1 <= max_proof_bytes <= 4_194_304:
+        raise ValueError('max_proof_bytes must be 1..4194304')
+    if not isinstance(section, Biquad):
+        raise TypeError('check_biquad expects a Biquad')
+    gamma = positive_gamma(max_gain)
+    raw = json.dumps({'sections_hex': [section.hex_coefficients()],
+                      'gamma_hex': gamma.hex()}, sort_keys=True,
+                     separators=(',', ':')).encode()
+    digest = hashlib.sha256(raw).hexdigest()
+    result = certify(section, gamma).as_dict()
+    if result['status'] != 'certified':
+        return CheckResult(result['status'], 'completed', 'not_run', digest,
+                           result, result.get('reason', result['status']))
+    return _verify_result(result, section, gamma, digest, max_proof_bytes, verify_biquad)
