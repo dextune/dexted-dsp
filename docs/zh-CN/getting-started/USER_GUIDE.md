@@ -56,6 +56,7 @@ $$H(z)=\frac{b_0+b_1z^{-1}+b_2z^{-2}}{1+a_1z^{-1}+a_2z^{-2}}.$$
 | `Biquad(b=..., a=...)` | `(b0,b1,b2)` 与 `(1,a1,a2)` |
 | `from_sos()` | SciPy 的 `[b0,b1,b2,a0,a1,a2]`，必须 `a0==1` |
 | CLI `type="cascade"` | 每个 `sections` 行是**五个值**，不是 SciPy 的六个 |
+| CLI `type="sos"` | 每个 `sections` 行为 `[b0,b1,b2,a0,a1,a2]`，且 `a0 == 1`。参见[可运行示例](../../../examples/compensating_sos.json) |
 
 库不会自动归一化 `a0`。请在真实部署流水线中归一化和舍入，然后传入最终值。其他工具的分母符号约定可能不同，必须先确认。
 

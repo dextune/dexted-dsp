@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — CLI and public reproducibility (2026-11-29)
+
+- Read each JSON file once so one coefficient/metadata snapshot determines an inspection. Enforce the existing 1 MiB limit during reads and reject duplicate keys and invalid section shapes explicitly.
+- Accept standard six-column SciPy SOS JSON in `check`, `inspect` and `verify`, without silently normalizing coefficients or changing proof formats.
+- Add an executable SOS example and round-trip checks; document the public clone and the distinction between fresh and archived benchmark results.
+
 ## Unreleased — 9.5-plan implementation
 
 See [the source implementation changelog](HOOK_CHANGELOG.md). Historical v0.1.0 benchmarks remain frozen and do not measure this unreleased code revision.

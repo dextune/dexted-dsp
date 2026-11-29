@@ -58,6 +58,7 @@ $$H(z)=\frac{b_0+b_1z^{-1}+b_2z^{-2}}{1+a_1z^{-1}+a_2z^{-2}}.$$
 | `Biquad(b=..., a=...)` | numerator `(b0,b1,b2)` and denominator `(1,a1,a2)` |
 | `from_sos()` | SciPy layout `[b0,b1,b2,a0,a1,a2]`, with `a0==1` |
 | CLI `type="cascade"` | Each `sections` row has **five** values, not SciPy's six |
+| CLI `type="sos"` | Each `sections` row is `[b0,b1,b2,a0,a1,a2]` with `a0 == 1`; see the [runnable example](../../../examples/compensating_sos.json) |
 
 No automatic `a0` normalization is performed. Normalize in your actual deployment pipeline, round, then supply those resulting values. Using another tool's sign convention without conversion can describe a different filter.
 

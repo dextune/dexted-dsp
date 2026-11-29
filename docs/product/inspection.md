@@ -33,11 +33,21 @@ Existing `dexted-dsp/biquad/v1` and `dexted-dsp/cascade/v1` proofs remain suppor
 
 ```bash
 dexted-dsp demo hidden-peak
-dexted-dsp inspect examples/safe.json --output proof.json --report inspection.md
-dexted-dsp verify examples/safe.json proof.json
+dexted-dsp inspect examples/compensating_sos.json --output proof.json --report inspection.md
+dexted-dsp verify examples/compensating_sos.json proof.json
 ```
 
-CLI `inspect` reads the existing JSON schema (`type=biquad` or `type=cascade` containing five-element sections). `--peak-bits` controls gain-enclosure effort; `--region-bits` (biquad only) controls exact stationary-point isolation. JSON may supply `sample_rate_hz`, bound to the proof; `--max-depth` and `--max-nodes` control the SOS proof budget. Only `0` is a deployment PASS; reject `1`, invalid `2` and resource-limited `3` fail closed. `--report` writes human-readable Markdown in addition to full JSON. No network action is performed.
+The `check`, `inspect` and `verify` commands accept three JSON filter layouts:
+
+| `type` | Field | Layout |
+|---|---|---|
+| `biquad` | `coefficients` | One `[b0,b1,b2,a1,a2]` row |
+| `cascade` | `sections` | 1–32 rows of `[b0,b1,b2,a1,a2]` |
+| `sos` | `sections` | 1–32 SciPy-style rows of `[b0,b1,b2,a0,a1,a2]`, with `a0 == 1` |
+
+`sos` normalizes the **input layout**, not the coefficient values: nonunit `a0` is rejected before any binary32 rounding. `precision` defaults to `float64` for all three JSON layouts. Equivalent five- and six-column rows produce interchangeable certificates, including the same inspection digest when limit, precision and sample rate match. Each JSON file is limited to 1 MiB and must not repeat object keys.
+
+`--peak-bits` controls gain-enclosure effort; `--region-bits` (biquad only) controls exact stationary-point isolation. JSON may supply `sample_rate_hz`, bound to the inspection proof; `--max-depth` and `--max-nodes` control the SOS proof budget. Only `0` is a mathematical PASS; reject `1`, invalid `2` and resource-limited `3` fail closed. A mathematical PASS alone does not authorize deployment. `--report` writes human-readable Markdown in addition to full JSON. No network action is performed.
 
 ### Native C++20
 

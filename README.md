@@ -59,7 +59,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/competitive/run.py --
 python tools/audit_competitive.py validation/my-competitive-run.json
 ```
 
-The private repository requires GitHub access. The output directory must be unused.
+The repository is public. Use a fresh output filename; the benchmark will not overwrite a saved run. A new run measures your checkout and machine, not the archived timings above.
 
 ## 5. Verify your deployed filter
 
@@ -74,14 +74,16 @@ proof.save("proof.json")
 assert verify_inspection(proof.as_dict(), sos, precision="float32", fs=48_000, max_gain=1.01)
 ```
 
-Or enforce an offline deployment gate:
+Or inspect exported SciPy-style SOS rows without installing SciPy for the check:
 
 ```bash
-dexted-dsp inspect examples/safe.json --output proof.json --report report.md
-dexted-dsp verify examples/safe.json proof.json
+dexted-dsp inspect examples/compensating_sos.json --output proof.json --report report.md
+dexted-dsp verify examples/compensating_sos.json proof.json
 ```
 
-Only exit code **0** passes. Nonconforming inputs fail closed; resource-limited checks return `unknown` (exit **3**). Python has no required third-party runtime dependencies.
+Save `sos.tolist()` in the JSON `sections` field with `"type": "sos"`. Each row must have the order `[b0,b1,b2,1,a1,a2]`; nonunit `a0` is rejected, not normalized. For coefficients already represented as binary32, specify `"precision": "float32"`. The original five-column `"type": "cascade"` is still supported.
+
+Only exit code **0** passes the mathematical check. Nonconforming input exits **2**; an inconclusive resource-limited check returns `unknown` (exit **3**). Python has no required third-party runtime dependencies.
 
 **Available:** exact real-coefficient biquad gain/stability tests, SOS cascade proofs, independently rechecked Python certificates, C++20 predicates, JSON/Markdown reports and binary32 export inspection.
 

@@ -56,6 +56,7 @@ $$H(z)=\frac{b_0+b_1z^{-1}+b_2z^{-2}}{1+a_1z^{-1}+a_2z^{-2}}.$$
 | `Biquad(b=..., a=...)` | `(b0,b1,b2)` と `(1,a1,a2)` |
 | `from_sos()` | SciPy の `[b0,b1,b2,a0,a1,a2]`、`a0==1` 必須 |
 | CLI `type="cascade"` | `sections` の各行は **5 値**。SciPy の 6 値ではない |
+| CLI `type="sos"` | `sections` の各行は `[b0,b1,b2,a0,a1,a2]`、かつ `a0 == 1`。[実行例](../../../examples/compensating_sos.json) |
 
 `a0` の自動正規化はしません。実配備側で正規化・丸めを実施し、その結果を渡してください。他のツールの分母符号規約も確認してください。
 
