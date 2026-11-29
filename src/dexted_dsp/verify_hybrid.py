@@ -1,4 +1,4 @@
-"""Independent Fraction checker for v2 SOS claims.
+"""Independent exact checker for v2 SOS claims.
 
 No producer polynomial, prepared product, Bernstein split or Sturm helper is
 imported. The checker expands the caller's rational coefficients, uses a
@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from fractions import Fraction as F
 from hashlib import sha256
 import json
-from math import comb, isfinite
+from math import comb, gcd, isfinite
 from sys import float_info
 
 from .model import Biquad, positive_gamma
@@ -132,7 +132,7 @@ def _quadratic_extreme(p, budget, *, upper):
     return extreme
 
 
-def _factorized_upper(rows, budget):
+def _factorized_upper_uncached(rows, budget):
     upper = F(1)
     for row in rows:
         b0, b1, b2, a1, a2 = [budget.check(F(value)) for value in row.coefficients]
@@ -141,6 +141,56 @@ def _factorized_upper(rows, budget):
         if d_lo <= 0:
             return None
         upper = budget.multiply(upper, budget.divide(n_hi, d_lo))
+    return upper
+
+
+def _factorized_upper(rows, budget):
+    """Reuse independently derived ratios only inside this fixed-budget call."""
+    if (type(rows) not in (list, tuple) or len(rows) < 2
+            or any(type(row) is not Biquad for row in rows)):
+        return _factorized_upper_uncached(rows, budget)
+    try:
+        repeated = len(set(rows)) < len(rows)
+    except MemoryError:
+        return _factorized_upper_uncached(rows, budget)
+    if not repeated:
+        # A distinct-only request cannot reuse work. Keep its entire checked
+        # arithmetic on the original path, without retaining ratio receipts.
+        return _factorized_upper_uncached(rows, budget)
+    try:
+        cache = {}
+    except MemoryError:
+        return _factorized_upper_uncached(rows, budget)
+    upper = F(1)
+    for row in rows:
+        receipt = None
+        if cache is not None:
+            try:
+                receipt = cache.get(row)
+            except MemoryError:
+                cache = None
+        if receipt is None:
+            remaining = budget.remaining
+            b0, b1, b2, a1, a2 = [budget.check(F(value)) for value in row.coefficients]
+            n_hi = _quadratic_extreme(_square(b0, b1, b2, budget), budget, upper=True)
+            d_lo = _quadratic_extreme(_square(F(1), a1, a2, budget), budget, upper=False)
+            if d_lo <= 0:
+                return None
+            ratio = budget.divide(n_hi, d_lo)
+            if cache is not None:
+                try:
+                    cache[row] = ratio, remaining-budget.remaining
+                except MemoryError:
+                    cache = None
+        else:
+            ratio, steps = receipt
+            # Identical immutable coefficients passed every bit check under
+            # this same cap. Replay all their work, excluding the running
+            # product below. All original charges are one operation each.
+            if budget.remaining < steps:
+                budget.charge(budget.remaining)
+            budget.charge(steps)
+        upper = budget.multiply(upper, ratio)
     return upper
 
 
@@ -164,7 +214,7 @@ def _same(value, expected):
     return value == expected
 
 
-def _direct_quadratic(section, gamma, budget):
+def _direct_quadratic_fraction(section, gamma, budget):
     """Independently reconstruct a bounded single-section rational witness.
 
     The guard covers mixed huge/subnormal inputs and gamma. There are at most
@@ -198,6 +248,46 @@ def _direct_quadratic(section, gamma, budget):
     return degree, proof, 'certified' if passed else 'condition_failed'
 
 
+def _direct_quadratic(section, gamma, budget):
+    """Reconstruct the same witness with a consumer-owned integer scale.
+
+    Built-in binary64 coefficients share a power-of-two denominator D. With
+    gamma=p/q, the gap has positive common denominator q*q*D*D. Its integer
+    coefficients are below 2**6348 and its vertex expression below 2**12699,
+    including mixed largest/subnormal inputs. The existing 32768/64 admission
+    therefore also bounds this independent, unreduced integer calculation.
+    """
+    if type(section) is not Biquad or type(gamma) is not float:
+        return _direct_quadratic_fraction(section, gamma, budget)
+    values = section.coefficients
+    if (not _BINARY64_FLOATS or budget.bits < _DIRECT_QUADRATIC_BITS
+            or budget.remaining < _DIRECT_QUADRATIC_WORK
+            or len(values) != 5 or not isfinite(gamma)
+            or any(type(value) is not float or not isfinite(value) for value in values)):
+        return _direct_quadratic_fraction(section, gamma, budget)
+    # Reserve at the original point. There is no speculative compilation or
+    # retry after this debit; arithmetic allocation failures remain charged.
+    budget.charge(_DIRECT_QUADRATIC_WORK)
+    ratios = [value.as_integer_ratio() for value in values]
+    scale = max(denominator for _, denominator in ratios)
+    b0, b1, b2, a1, a2 = [numerator*(scale//denominator)
+                           for numerator, denominator in ratios]
+    def square(x, y, z):
+        return ((x-z)**2+y*y, 2*y*(x+z), 4*x*z)
+    numerator, denominator = square(b0, b1, b2), square(scale, a1, a2)
+    p, q = gamma.as_integer_ratio()
+    p2, q2 = p*p, q*q
+    c, b, a = [p2*d-q2*n for n, d in zip(numerator, denominator)]
+    degree = 2 if a else 1 if b else 0
+    minus, plus = a-b+c, a+b+c
+    interior = a > 0 and -2*a < b < 2*a
+    vg = _sign(4*a*c-b*b) if interior else None
+    proof = {'kind': 'quadratic', 'endpoint_signs': [_sign(minus), _sign(plus)],
+             'interior_required': interior, 'vertex_gap_sign': vg}
+    passed = minus > 0 and plus > 0 and (not interior or vg > 0)
+    return degree, proof, 'certified' if passed else 'condition_failed'
+
+
 def _bernstein(p, budget):
     n = len(p)-1
     power = []
@@ -215,7 +305,7 @@ def _bernstein(p, budget):
     return result
 
 
-def _split(coefficients, budget):
+def _split_fraction(coefficients, budget):
     level = coefficients[:]
     left, right = [level[0]], [level[-1]]
     while len(level) > 1:
@@ -223,6 +313,70 @@ def _split(coefficients, budget):
         left.append(level[0])
         right.append(level[-1])
     return left, right[::-1]
+
+
+def _split_integer(coefficients, bits):
+    """Independent midpoint triangle over one bounded common denominator.
+
+    At level k, its numerator has at most B+k bits and its denominator
+    divides D*2**k. The bounds below prove that every original operand,
+    result, sum-denominator estimate and multiplication by 1/2 would fit.
+    This helper never changes the caller's work budget.
+    """
+    degree = len(coefficients)-1
+    denominator_bits = min((bits+1)//2-degree+1, bits-degree)
+    numerator_bits = bits-degree
+    if bits < 2 or denominator_bits < 1 or numerator_bits < 0:
+        return None
+    denominator = 1
+    for value in coefficients:
+        if type(value) is not F:
+            return None
+        divisor = value.denominator
+        if divisor.bit_length() > denominator_bits:
+            return None
+        factor = divisor//gcd(denominator, divisor)
+        if denominator.bit_length()+factor.bit_length() > denominator_bits+1:
+            return None
+        denominator *= factor
+        if denominator.bit_length() > denominator_bits:
+            return None
+    level = []
+    for value in coefficients:
+        numerator, factor = value.numerator, denominator//value.denominator
+        if numerator and abs(numerator).bit_length()+factor.bit_length() > numerator_bits+1:
+            return None
+        scaled = numerator*factor
+        if abs(scaled).bit_length() > numerator_bits:
+            return None
+        level.append(scaled)
+    left, right = [coefficients[0]], [coefficients[-1]]
+    while len(level) > 1:
+        level = [a+b for a, b in zip(level, level[1:])]
+        denominator <<= 1
+        edge = F(level[0], denominator)
+        left.append(edge)
+        right.append(edge if len(level) == 1 else F(level[-1], denominator))
+    return left, right[::-1]
+
+
+def _split(coefficients, budget):
+    if type(coefficients) not in (list, tuple) or len(coefficients) < 3:
+        return _split_fraction(coefficients, budget)
+    degree = len(coefficients)-1
+    work = degree*(degree+1)
+    if budget.remaining < work:
+        return _split_fraction(coefficients, budget)
+    try:
+        result = _split_integer(coefficients, budget.bits)
+    except MemoryError:
+        result = None
+    if result is None:
+        return _split_fraction(coefficients, budget)
+    # All original bit checks are proved safe. Debit the same two unit
+    # operations per midpoint only after both output lists are complete.
+    budget.charge(work)
+    return result
 
 
 def _verify_cover(proof, p, resources, budget, max_nodes):

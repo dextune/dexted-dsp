@@ -398,3 +398,58 @@ A separate Intel N100 host with Python3.12.3 ran the unchanged full18 matrix pro
 R18b combines R17's reviewed split/factor changes with R18's independently scaled direct quadratic. Its comparator remains actual adopted R11. Run the integrated suite and two complete original37-case comparisons, retain every outcome and apply the unchanged gate. Only report composite performance. The direct helper keeps the original64-work debit and literal Fraction fallback for excluded types; it does not alter Jury or multi-section polynomial arithmetic.
 
 R20 combines R09/R10 producer norm work, R13 input Q factory, R15 independent norm checking, and R12/R16 binomial setup. Build from the actual R11 source map with exactly four matrix source files changed, merging only the R12 constant wrapper into R16's helper version and preserving R11 Horner. Run the integrated focused/full suite (including cap0, subnormals, caps1074/1075, rational recurrence and original arithmetic oracles), then two full original18 and two full supplement36 runs. Preserve cohorts separately and all first-proof checks with the old consumer. Gains belong to the bundle; failed R10a/R08 observations stay rejected. Any failure-driven ablation is a new source-pinned experiment. The frozen workload, timers, repeats and acceptance rule are unchanged.
+
+
+## R18b: accepted independent integer hybrid bundle
+
+R18b combines the separately reviewed splitter and duplicate-only factor receipts with independent direct-quadratic integer arithmetic. For exact Biquad and finite built-in float gamma, it scales the five binary64 coefficients and gamma to integers and constructs the same gap polynomial up to a strictly positive common denominator. Degree, endpoint signs and interior-vertex tests are unchanged. Conservative worst-case bounds fit the existing32768-bit policy. The original64-work debit remains before arithmetic; MemoryError after the debit propagates without retry. Excluded threshold types, subclasses and admission misses use the literal original Fraction helper. Jury is untouched and no producer helper/receipt supplies the consumer's result.
+
+**Adopted after independent source/evidence review.** Full integrated suite357 run,336 pass,21 optional environment skips; observed exit0. Both complete original37-case comparisons against adopted R11 pass exact canonical proof/decision agreement, first baseline-consumer audits, stable source/fixture/driver maps and observed exit0. Each retains10,064 roundtrips per lane. Direct Butter/iirpeak median reductions are22.39–26.34%, repeated-section19.45–64.57%, and major Bernstein targets6.85–43.26% across the two runs. These are bundle results; rejected R07b/R14/R17 records remain rejected.
+
+No protected case has repeated p95>5% or the previous near-threshold pattern. Isolated confirmation tails remain: butter4/.3+5.989% after initial−6.513%, compensating04+10.062% after+1.418%. The latter has adverse medians−1.173/−1.120%; tangent-above has−1.564/−3.148%. These are disclosed, not called zero overhead or universal nonregression. Tangent-below p95−7.936/+3.223% is empirically protected here but its multi-section arithmetic is unchanged. No further identical favorable-seeking run is planned.
+
+| Case | Initial paired reduction | Confirmation | Initial p95 change | Confirmation p95 change |
+|---|---:|---:|---:|---:|
+| hybrid/designed/butter-lowpass-2-0.02 | +24.04% | +25.46% | -21.75% | -25.73% |
+| hybrid/designed/butter-lowpass-2-0.12 | +25.08% | +24.49% | -26.58% | -23.73% |
+| hybrid/designed/butter-lowpass-2-0.3 | +26.34% | +25.33% | -23.97% | -27.73% |
+| hybrid/designed/butter-lowpass-4-0.02 | +4.05% | +4.20% | -0.99% | -2.72% |
+| hybrid/designed/butter-lowpass-4-0.12 | +4.31% | +3.46% | -0.49% | -6.84% |
+| hybrid/designed/butter-lowpass-4-0.3 | +4.60% | +2.71% | -6.51% | +5.99% |
+| hybrid/designed/butter-lowpass-8-0.02 | +33.54% | +32.64% | -29.66% | -42.29% |
+| hybrid/designed/butter-lowpass-8-0.12 | +18.00% | +18.06% | -17.37% | -10.76% |
+| hybrid/designed/butter-lowpass-8-0.3 | +8.59% | +6.85% | -17.40% | -7.80% |
+| hybrid/designed/butter-lowpass-12-0.02 | +42.99% | +43.26% | -41.22% | -41.61% |
+| hybrid/designed/butter-lowpass-12-0.12 | +28.52% | +28.30% | -25.31% | -25.64% |
+| hybrid/designed/butter-lowpass-12-0.3 | +18.03% | +16.90% | -15.22% | -6.62% |
+| hybrid/designed/cheby1-lowpass-4-0.05 | +27.83% | +25.82% | -24.82% | -21.52% |
+| hybrid/designed/cheby1-lowpass-4-0.2 | +24.02% | +20.45% | -27.23% | -21.74% |
+| hybrid/designed/cheby1-lowpass-8-0.05 | +43.13% | +42.40% | -43.97% | -44.12% |
+| hybrid/designed/cheby1-lowpass-8-0.2 | +37.47% | +37.11% | -37.10% | -34.51% |
+| hybrid/designed/ellip-lowpass-4 | +21.77% | +18.30% | -17.40% | -15.88% |
+| hybrid/designed/ellip-lowpass-8 | +41.87% | +41.19% | -39.62% | -35.14% |
+| hybrid/designed/iirpeak-0.01-100 | +25.68% | +24.34% | -28.05% | -17.87% |
+| hybrid/designed/iirpeak-0.49-100 | +24.66% | +22.39% | -24.22% | -29.23% |
+| hybrid/designed/iirpeak-0.01-10000 | +24.73% | +24.08% | -26.69% | -25.26% |
+| hybrid/designed/iirpeak-0.49-10000 | +24.15% | +24.19% | -0.23% | -26.82% |
+| hybrid/designed/hidden-peak-adversarial | +21.15% | +20.83% | -17.58% | -16.00% |
+| hybrid/designed/compensating-two-sections | -0.15% | -0.79% | -5.39% | +0.94% |
+| hybrid/designed/strict-unity-boundary | +17.82% | +17.81% | -17.32% | -17.55% |
+| hybrid/attenuation-01 | +20.75% | +19.73% | -19.22% | -23.36% |
+| hybrid/attenuation-02 | +20.26% | +19.45% | -21.69% | -16.02% |
+| hybrid/attenuation-04 | +38.44% | +37.47% | -41.38% | -36.56% |
+| hybrid/attenuation-08 | +51.66% | +51.40% | -52.38% | -50.63% |
+| hybrid/attenuation-16 | +59.47% | +59.50% | -57.93% | -59.56% |
+| hybrid/attenuation-32 | +64.57% | +64.36% | -64.18% | -62.48% |
+| hybrid/compensating-04 | -1.17% | -1.12% | +1.42% | +10.06% |
+| hybrid/tangent-equality | -1.59% | -0.68% | +3.73% | +2.36% |
+| hybrid/tangent-one-ulp-above | -1.56% | -3.15% | -0.51% | -2.01% |
+| hybrid/tangent-one-ulp-below | +1.54% | -0.72% | -7.94% | +3.22% |
+| hybrid/exact-unity | +19.90% | +20.41% | -21.08% | -17.25% |
+| hybrid/unstable-canceled | -2.35% | +0.85% | -6.43% | -2.92% |
+
+### R20 integration correction before performance timing
+
+The first R20 full suite ran385 tests and found one obsolete R04 optimization-admission assertion; its exit1 log is retained. With c=1/17,q=w+1/17,degree1 and cap8, all old checked intermediates fit, while R04's artificial denominator product caused an optional miss. R16's shared denominator17 safely admits the exact same result. The test is strengthened to prove the integer result equals the literal Fraction oracle and closed form at cap8, successful fallback at cap5, and actual old/wrapper budget refusal at cap4. The original actual32768-bit miss and intermediate-overflow sweeps remain. All four production source hashes are unchanged. The initial test version is preserved with its failure record.
+
+Before R20 timing, rebase its otherwise unmeasured clone onto now-adopted R18b by copying the exact hybrid source and three tests; no matrix source, workload or timing condition changes. R20 still has exactly four matrix source changes relative to this actual comparator, plus six new tests and the strengthened existing test. Repeat the integrated suite against this final composition. The prospective two original18 and two supplement36 runs now use R18b as baseline, with identical R11 matrix source. This adjustment prevents a future branch from dropping the accepted hybrid changes.

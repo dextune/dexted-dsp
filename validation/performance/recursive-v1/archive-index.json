@@ -1046,6 +1046,60 @@
         "candidate": 10064
       },
       "runtime_seconds": 23.925048495999363
+    },
+    {
+      "archive_bytes": 127031,
+      "archive_path": "validation/performance/recursive-v1/r18b-integer-hybrid-bundle.json.gz",
+      "archive_sha256": "32189cf770cd5c2dbeae15efd6a0224baaa13aa8a80db94a3d4b5bc2e7ee3f05",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "adopted",
+          "reason": "Full integrated357-test suite and both full37-case comparisons pass; independently reviewed exact source/evidence; no repeated protected p95 violation. Small adverse medians and isolated tails retained in ledger.",
+          "recorded_at": "2026-11-29T16:59:19.606309+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r18b-integer-hybrid-bundle.manifest.json",
+      "manifest_sha256": "d384dbbd42e48aca18d3cacd7132a05af9249e0fc5181adbf450dcacd622d942",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "adopted",
+      "raw_bytes": 3175443,
+      "raw_path": "validation/performance/recursive-v1/r18b-integer-hybrid-bundle.json",
+      "raw_sha256": "4830fca85dcb7bbd304efc7d3c6a22aaba85f0c3c77aac14a2dc9e148cddac8e",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 22.904832184000043
+    },
+    {
+      "archive_bytes": 126951,
+      "archive_path": "validation/performance/recursive-v1/r18b-confirm.json.gz",
+      "archive_sha256": "a0a4ff84d32bb79fdfdb0cd149ccd1ef1edcaa0219e2ab02e02a2a6e7024c8bc",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "adopted",
+          "reason": "Full integrated357-test suite and both full37-case comparisons pass; independently reviewed exact source/evidence; no repeated protected p95 violation. Small adverse medians and isolated tails retained in ledger.",
+          "recorded_at": "2026-11-29T16:59:19.787636+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r18b-confirm.manifest.json",
+      "manifest_sha256": "818bbdc95e0f42091f4c538c0b3fbb7f7510273bf8ea9f6aa1a2cc0db17cceaa",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "adopted",
+      "raw_bytes": 3175567,
+      "raw_path": "validation/performance/recursive-v1/r18b-confirm.json",
+      "raw_sha256": "2a50d292071066d46e7d0003ed51b9f10a056ea8a00802e138fd3b8fe1192046",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 22.52865168400058
     }
   ]
 }
