@@ -125,3 +125,65 @@ containment on fixed seeded cases, zero-pivot PSD boundaries, signed-zero
 identity, scalar and matrix coefficients, finite-horizon scope, and tampered
 factorizations, vertices, radii, theorem constants and coefficient identities.
 Those tests are finite evidence, not a universal implementation proof.
+
+## F03b: strict all-future decay tails
+
+`certify_decay_tail(A, N, gamma, method=...)` and
+`verify_decay_tail(proof,A,N,gamma)` have the distinct contract
+`||A^k||_2 < gamma for every integer k >= N`, for fixed represented
+binary64 complex matrices (dimension 1..4). N is bounded by 2^63-1 and
+gamma is strictly positive and finite. This is not a runtime soak or
+a bound on forced, nonlinear, rounded or time-varying dynamics.
+
+**Numerical-range route:** given the independently checked disk enclosure
+of W(A) with r<1, Crouzeix-Palencia gives ||A^k||<=K r^k for k>=1
+(and the same loose bound at k=0 because K>=1). Monotonicity yields
+||A^k||<=K r^N for all k>=N. K is the existing outward bound on
+1+sqrt(2); the conditional constant-two theorem is disabled.
+
+**Direct block comparator:** compute exact powers up to m<=32; let
+beta bound ||A^m||_2 and be strictly below one, and let M>=1 bound the
+norms of A^s for 0<=s<m. For k=qm+s, submultiplicativity gives
+||A^k||<=M beta^q<=M beta^floor(N/m) for k>=N. The producer tries blocks
+in increasing order and stops at the first sufficient proof. For 2x2
+powers the direct norm bound uses the largest eigenvalue formula of P*P,
+with outward square roots; the consumer independently checks the two
+diagonal and determinant inequalities of upper^2 I-P*P. For 1x1 it
+checks squared magnitude; for 3x3/4x4 it checks Frobenius or induced
+one/infinity bounds with outward entry magnitudes. This is a strong
+small-matrix comparator, not an exact spectral norm solver for every n.
+
+**Bounded power:** round the contractive base upward to a multiple of
+2^-b (b in 32..2048), and require the rounded base <1. Starting at one,
+scan the binary exponent left-to-right, squaring and optionally multiplying
+by the rounded base, rounding each product upward to the same grid.
+By induction every rounded intermediate majorizes the exact nonnegative
+product. At most 63 iterations are needed; intermediate integer products
+are at most 4097 bits before rounding. The checker reconstructs the
+recurrence using exact Fraction ceiling rather than the producer's
+integer shifts. Rounding floors may prevent very small targets from
+being certified; raising b is optional, not a completeness guarantee.
+All other exact matrix/rational operations retain the existing bit profile.
+An upper bound strictly below gamma is required, including at equality.
+No sufficient contraction witness or resource exhaustion returns UNKNOWN;
+this is not a diagnosis of instability.
+
+The certificate binds all represented input hex values (including signed
+zero), N, gamma and method. The direct consumer does not import the
+producer's matrix-power or norm routines. The range consumer rechecks the
+existing independent LDL* range proof. All supplied objects are trusted
+ordinary in-process data as with the existing experimental API.
+
+```python
+from dexted_dsp.experimental import certify_decay_tail, verify_decay_tail
+
+A = [[.5, 4.], [0., .5]]
+p = certify_decay_tail(A, 64, 1e-6, method='block-contraction')
+assert verify_decay_tail(p, A, 64, 1e-6)
+```
+
+F03b compares both methods on the same strict tail request, including
+noncontractive and equality controls. It is a separate experiment from the
+historical finite-power benchmark, which remains unmodified. Failure to beat
+direct block contraction is retained as counterevidence. External
+mathematical review and Lyapunov comparison remain open.

@@ -1,0 +1,419 @@
+{
+  "schema": "dexted-dsp/matrix-decay-tail-fixtures/v1",
+  "base": "d731f0f34133606f354b7f731e91901ff1c609b4",
+  "refinements": 12,
+  "power_bits": 128,
+  "max_block": 32,
+  "trials": 30,
+  "warmups": 5,
+  "historical_fixture_sha256": "9fb226a74192490c2443a914269c405ac7261ea75ac8079e83dfe158dd6a8e84",
+  "historical_requests": [
+    {
+      "matrix": "jordan_0p9",
+      "id": "jordan09-moderate",
+      "start": 64,
+      "limit": 0.2,
+      "expected": [
+        "certified",
+        "certified"
+      ]
+    },
+    {
+      "matrix": "jordan_0p9",
+      "id": "jordan09-billion",
+      "start": 1000000000,
+      "limit": 1e-20,
+      "expected": [
+        "certified",
+        "certified"
+      ]
+    },
+    {
+      "matrix": "jordan_4",
+      "id": "jordan4-moderate",
+      "start": 64,
+      "limit": 0.000001,
+      "expected": [
+        "unknown",
+        "certified"
+      ]
+    },
+    {
+      "matrix": "jordan_4",
+      "id": "jordan4-billion",
+      "start": 1000000000,
+      "limit": 1e-20,
+      "expected": [
+        "unknown",
+        "certified"
+      ]
+    },
+    {
+      "matrix": "diagonal_control",
+      "id": "diagonal-tight",
+      "start": 64,
+      "limit": 1e-15,
+      "expected": [
+        "certified",
+        "certified"
+      ]
+    },
+    {
+      "matrix": "diagonal_control",
+      "id": "diagonal-trillion",
+      "start": 1000000000000,
+      "limit": 1e-20,
+      "expected": [
+        "certified",
+        "certified"
+      ]
+    },
+    {
+      "matrix": "zero_control",
+      "id": "zero-equality",
+      "start": 0,
+      "limit": 1,
+      "expected": [
+        "unknown",
+        "unknown"
+      ]
+    },
+    {
+      "matrix": "zero_control",
+      "id": "zero-tiny",
+      "start": 1,
+      "limit": 1e-100,
+      "expected": [
+        "certified",
+        "certified"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "near-unit-scalar",
+      "matrix": [
+        [
+          [
+            0.999999,
+            0
+          ]
+        ]
+      ],
+      "start": 1000000000,
+      "limit": 1e-20,
+      "expected": [
+        "certified",
+        "certified"
+      ]
+    },
+    {
+      "id": "strict-scalar-equality",
+      "matrix": [
+        [
+          [
+            0.5,
+            0
+          ]
+        ]
+      ],
+      "start": 1,
+      "limit": 0.5,
+      "expected": [
+        "unknown",
+        "unknown"
+      ]
+    },
+    {
+      "id": "nilpotent",
+      "matrix": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "start": 2,
+      "limit": 1e-100,
+      "expected": [
+        "unknown",
+        "certified"
+      ]
+    },
+    {
+      "id": "rotation",
+      "matrix": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            -0.5,
+            0
+          ]
+        ],
+        [
+          [
+            0.5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "start": 1024,
+      "limit": 1e-20,
+      "expected": [
+        "certified",
+        "certified"
+      ]
+    },
+    {
+      "id": "complex-contraction",
+      "matrix": [
+        [
+          [
+            0.25,
+            0.125
+          ],
+          [
+            0,
+            0.125
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0.25,
+            -0.125
+          ]
+        ]
+      ],
+      "start": 64,
+      "limit": 0.01,
+      "expected": [
+        "certified",
+        "certified"
+      ]
+    },
+    {
+      "id": "dense3",
+      "matrix": [
+        [
+          [
+            0.25,
+            0
+          ],
+          [
+            0.125,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0.25,
+            0
+          ],
+          [
+            0.125,
+            0
+          ]
+        ],
+        [
+          [
+            0.125,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0.25,
+            0
+          ]
+        ]
+      ],
+      "start": 64,
+      "limit": 0.01,
+      "expected": [
+        "certified",
+        "certified"
+      ]
+    },
+    {
+      "id": "dense4-complex",
+      "matrix": [
+        [
+          [
+            0.25,
+            0
+          ],
+          [
+            0,
+            0.0625
+          ],
+          [
+            0,
+            0.0625
+          ],
+          [
+            0,
+            0.0625
+          ]
+        ],
+        [
+          [
+            0,
+            0.0625
+          ],
+          [
+            0.25,
+            0
+          ],
+          [
+            0,
+            0.0625
+          ],
+          [
+            0,
+            0.0625
+          ]
+        ],
+        [
+          [
+            0,
+            0.0625
+          ],
+          [
+            0,
+            0.0625
+          ],
+          [
+            0.25,
+            0
+          ],
+          [
+            0,
+            0.0625
+          ]
+        ],
+        [
+          [
+            0,
+            0.0625
+          ],
+          [
+            0,
+            0.0625
+          ],
+          [
+            0,
+            0.0625
+          ],
+          [
+            0.25,
+            0
+          ]
+        ]
+      ],
+      "start": 64,
+      "limit": 0.01,
+      "expected": [
+        "certified",
+        "certified"
+      ]
+    },
+    {
+      "id": "unstable-control",
+      "matrix": [
+        [
+          [
+            1.125,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            0
+          ]
+        ]
+      ],
+      "start": 1024,
+      "limit": 0.000001,
+      "expected": [
+        "unknown",
+        "unknown"
+      ]
+    },
+    {
+      "id": "unitary-control",
+      "matrix": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "start": 1024,
+      "limit": 0.000001,
+      "expected": [
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}
