@@ -62,9 +62,32 @@ qualification score remains unassigned. No gate is removed.
 
 | ID | State | Evidence |
 |---|---|---|
-| F01 | IMPLEMENTED, measurement pending | Exact endpoint/required-vertex rational extrema, independent consumer; tests and same-proof benchmark driver |
+| F01 | EXECUTED (internal pilot) | [Raw 47-case CI measurements](../../validation/factorized_checker/20261129-a0e0e9b.json); 15 factorized cases all faster, median case p50 speedup 1.4106x |
 | F02–F07 | PLANNED | Starting source and above criteria |
 
 F01 targets the factorized proof path, not general Bernstein/Sturm or native timing. F03 remains a research track, separate from
 product correctness. An externally qualified 9.5 score requires evidence beyond
 this session and cannot be guaranteed by code edits alone.
+
+## F01 result, 2026-11-29
+
+Measured engine source: `a0e0e9b949bb22583097869104f2e1701a069f0d`, [CI run](https://github.com/dextune/dexted-dsp/actions/runs/46250139108), Ubuntu/Python 3.13 job 141306292950.
+Same in-memory independent verifier, same producer proof and caller expectations;
+only the exact factor extrema function changes. The 37 frozen hybrid cases
+and ten analytic controls are all retained (2,820 timed calls, 30 per method
+per case, five warmups). This is a shared CI runner, not dedicated-hardware
+replication. All proof decisions matched the predeclared expected statuses.
+
+| Cohort | Cases | Median of per-case p50 speedup |
+|---|---:|---:|
+| Factorized proofs | 15 | 1.4106x |
+| Other proof kinds (unchanged calculation) | 32 | 1.0009x |
+
+All 15 factorized case p50 values improved. Examples: attenuation-32
+1.6168335 -> 1.0957925 ms; FP64 control-32 2.302192 -> 1.569707 ms.
+Other-path timing fluctuations are not claimed as an improvement.
+The new regression suite checks 1,010 rational quadratics against independent
+point evaluation, strict equality, proof tampering and budget exhaustion.
+This is a verification-only microbenchmark excluding proof generation,
+serialization, parsing, I/O, worker supervision and RSS. No overall M2/M3
+qualification or numeric score is awarded.
