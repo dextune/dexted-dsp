@@ -1,0 +1,12 @@
+test_bit_budget_outcomes_and_initial_failure_order (test_matrix_norm_square_reuse.MatrixNormSquareReuseTests.test_bit_budget_outcomes_and_initial_failure_order) ... ok
+test_block_tail_proofs_remain_identical_for_larger_matrices (test_matrix_norm_square_reuse.MatrixNormSquareReuseTests.test_block_tail_proofs_remain_identical_for_larger_matrices) ... ok
+test_first_pass_addition_order_and_final_sum_check_are_identical (test_matrix_norm_square_reuse.MatrixNormSquareReuseTests.test_first_pass_addition_order_and_final_sum_check_are_identical) ... ok
+test_full_quotient_proofs_for_three_and_four_dimensional_coefficients (test_matrix_norm_square_reuse.MatrixNormSquareReuseTests.test_full_quotient_proofs_for_three_and_four_dimensional_coefficients) ... ok
+test_general_rational_complex_values_match_original_expression (test_matrix_norm_square_reuse.MatrixNormSquareReuseTests.test_general_rational_complex_values_match_original_expression) ... ok
+test_induced_product_cap_is_checked_even_when_frobenius_is_smaller (test_matrix_norm_square_reuse.MatrixNormSquareReuseTests.test_induced_product_cap_is_checked_even_when_frobenius_is_smaller) ... ok
+test_one_square_per_entry_and_small_dimension_controls (test_matrix_norm_square_reuse.MatrixNormSquareReuseTests.test_one_square_per_entry_and_small_dimension_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.121s
+
+OK

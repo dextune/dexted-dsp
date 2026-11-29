@@ -453,3 +453,88 @@ No protected case has repeated p95>5% or the previous near-threshold pattern. Is
 The first R20 full suite ran385 tests and found one obsolete R04 optimization-admission assertion; its exit1 log is retained. With c=1/17,q=w+1/17,degree1 and cap8, all old checked intermediates fit, while R04's artificial denominator product caused an optional miss. R16's shared denominator17 safely admits the exact same result. The test is strengthened to prove the integer result equals the literal Fraction oracle and closed form at cap8, successful fallback at cap5, and actual old/wrapper budget refusal at cap4. The original actual32768-bit miss and intermediate-overflow sweeps remain. All four production source hashes are unchanged. The initial test version is preserved with its failure record.
 
 Before R20 timing, rebase its otherwise unmeasured clone onto now-adopted R18b by copying the exact hybrid source and three tests; no matrix source, workload or timing condition changes. R20 still has exactly four matrix source changes relative to this actual comparator, plus six new tests and the strengthened existing test. Repeat the integrated suite against this final composition. The prospective two original18 and two supplement36 runs now use R18b as baseline, with identical R11 matrix source. This adjustment prevents a future branch from dropping the accepted hybrid changes.
+
+
+## R20: reviewed matrix bundle — standalone rejected
+
+R20 combines producer norm-square reuse and integer2×2 Gram arithmetic, the input Q factory, independent consumer integer2×2 principal-minor checks, and constant/integer-power binomial setup. Each consumer transformation reconstructs its result independently. The final source map inherits adopted R18b hybrid code exactly and changes only four matrix source files. Six focused test modules plus the strengthened older admission test are included. Final integrated suite411 run,390 pass,21 optional skips, observed exit0; the earlier385-test failure and original test version remain recorded above.
+
+All four predeclared performance runs complete with equality/provenance checks passing and observed exit0: two original18-case runs and two separate supplement36-case runs. No workload or timer changed. General dense original medians improve20.94–28.87% initially and23.77–29.59% in confirmation. However, original constant/prepared128 has median−2.99/−0.43% and p95+6.06/+16.65%. **Reject the standalone bundle under the protected-case rule.** Do not retroactively adopt R10a, R13 or any component from these composite gains; do not add identical favorable-seeking runs.
+
+| Original workload | Initial paired reduction | Confirmation | Initial p95 change | Confirmation p95 change |
+|---|---:|---:|---:|---:|
+| matrix/scalar/one-shot/8 | +13.15% | +14.57% | -11.43% | -40.63% |
+| matrix/scalar/prepared/32 | +5.99% | +4.95% | -7.10% | -3.11% |
+| matrix/scalar/prepared/128 | +4.83% | +4.76% | -2.62% | -4.40% |
+| matrix/dense2/one-shot/8 | +23.52% | +23.89% | -21.90% | -23.07% |
+| matrix/dense2/prepared/32 | +24.34% | +24.37% | -24.13% | -24.22% |
+| matrix/dense2/prepared/128 | +25.42% | +24.85% | -27.15% | -24.68% |
+| matrix/dense3/one-shot/8 | +20.94% | +23.77% | -17.46% | -5.80% |
+| matrix/dense3/prepared/32 | +27.78% | +28.57% | -27.52% | -28.32% |
+| matrix/dense3/prepared/128 | +28.87% | +29.59% | -14.70% | -32.86% |
+| matrix/dense4/one-shot/8 | +24.34% | +24.30% | -25.83% | -29.84% |
+| matrix/dense4/prepared/32 | +27.27% | +26.60% | -24.69% | -27.00% |
+| matrix/dense4/prepared/128 | +27.28% | +28.24% | -25.53% | -26.61% |
+| matrix/constant/one-shot/8 | +6.28% | +3.85% | -7.72% | -11.31% |
+| matrix/constant/prepared/32 | -0.62% | +1.85% | +0.27% | +0.14% |
+| matrix/constant/prepared/128 | -2.99% | -0.43% | +6.06% | +16.65% |
+| matrix/zero/one-shot/8 | +18.32% | +18.10% | -12.40% | -19.54% |
+| matrix/zero/prepared/32 | +17.01% | +16.13% | -19.10% | -15.48% |
+| matrix/zero/prepared/128 | +17.51% | +18.56% | -15.39% | -18.66% |
+
+The full supplementary data are retained independently below. Initial repeat-tail-m4-d8 one-shot has an isolated p95+10.14%; all first-run supplement paired medians are positive (+0.03 to+28.73%). Regardless of supplementary outcomes, the repeated original constant gate blocks this candidate.
+
+| Supplement workload | Initial paired reduction | Confirmation | Initial p95 change | Confirmation p95 change |
+|---|---:|---:|---:|---:|
+| matrix/distinct-m1-d0/one-shot/8 | +4.76% | +4.60% | -3.85% | -4.92% |
+| matrix/distinct-m1-d0/prepared/32 | +1.06% | +1.76% | -2.14% | -2.64% |
+| matrix/distinct-m1-d0/prepared/128 | +1.51% | +2.14% | -1.09% | -3.28% |
+| matrix/distinct-m1-d1/one-shot/8 | +3.58% | +4.33% | -2.44% | -14.61% |
+| matrix/distinct-m1-d1/prepared/32 | +0.55% | +0.58% | -7.28% | -30.36% |
+| matrix/distinct-m1-d1/prepared/128 | +0.03% | +0.27% | -1.44% | -1.70% |
+| matrix/distinct-m2-d8/one-shot/8 | +26.40% | +25.41% | -25.43% | -9.95% |
+| matrix/distinct-m2-d8/prepared/32 | +28.73% | +29.40% | -31.67% | -32.90% |
+| matrix/distinct-m2-d8/prepared/128 | +28.26% | +29.97% | -29.14% | -32.54% |
+| matrix/distinct-m2-d16/one-shot/8 | +25.24% | +25.36% | -22.51% | -23.48% |
+| matrix/distinct-m2-d16/prepared/32 | +23.47% | +24.14% | -20.89% | -20.99% |
+| matrix/distinct-m2-d16/prepared/128 | +23.87% | +24.41% | -23.45% | -23.07% |
+| matrix/distinct-m3-d4/one-shot/8 | +9.28% | +9.84% | -10.12% | -7.62% |
+| matrix/distinct-m3-d4/prepared/32 | +8.47% | +10.34% | -19.77% | -11.61% |
+| matrix/distinct-m3-d4/prepared/128 | +8.23% | +8.19% | -7.32% | -13.71% |
+| matrix/distinct-m3-d8/one-shot/8 | +10.32% | +10.72% | -2.94% | -12.38% |
+| matrix/distinct-m3-d8/prepared/32 | +8.51% | +9.58% | -1.89% | -13.39% |
+| matrix/distinct-m3-d8/prepared/128 | +8.93% | +9.14% | -14.61% | -7.63% |
+| matrix/distinct-m4-d4/one-shot/8 | +10.18% | +9.22% | -11.80% | -1.51% |
+| matrix/distinct-m4-d4/prepared/32 | +7.62% | +8.20% | -6.38% | -15.79% |
+| matrix/distinct-m4-d4/prepared/128 | +8.30% | +8.60% | -10.92% | -7.03% |
+| matrix/distinct-m4-d8/one-shot/8 | +10.10% | +10.06% | -11.59% | -12.11% |
+| matrix/distinct-m4-d8/prepared/32 | +8.18% | +6.93% | -1.65% | -7.55% |
+| matrix/distinct-m4-d8/prepared/128 | +7.10% | +6.61% | -8.35% | -7.37% |
+| matrix/repeat-first-m2-d16/one-shot/8 | +23.63% | +25.03% | -25.37% | -23.01% |
+| matrix/repeat-first-m2-d16/prepared/32 | +23.36% | +25.02% | -31.22% | -19.49% |
+| matrix/repeat-first-m2-d16/prepared/128 | +24.72% | +24.75% | -25.30% | -23.41% |
+| matrix/repeat-tail-m2-d16/one-shot/8 | +19.33% | +20.61% | -21.58% | -21.41% |
+| matrix/repeat-tail-m2-d16/prepared/32 | +21.34% | +21.39% | -8.05% | -5.90% |
+| matrix/repeat-tail-m2-d16/prepared/128 | +20.34% | +19.47% | -27.45% | -16.83% |
+| matrix/repeat-first-m4-d8/one-shot/8 | +9.87% | +12.19% | -22.65% | -21.20% |
+| matrix/repeat-first-m4-d8/prepared/32 | +8.14% | +9.25% | -7.52% | -7.84% |
+| matrix/repeat-first-m4-d8/prepared/128 | +8.07% | +8.46% | -8.80% | -8.08% |
+| matrix/repeat-tail-m4-d8/one-shot/8 | +9.42% | +9.47% | +10.14% | +3.94% |
+| matrix/repeat-tail-m4-d8/prepared/32 | +6.61% | +8.17% | -6.39% | -13.19% |
+| matrix/repeat-tail-m4-d8/prepared/128 | +6.62% | +6.98% | -5.28% | -9.15% |
+
+### Prototype validation provenance
+
+Standalone R09/R10b/R12/R13/R15/R16/R18 source patches are retained as reviewed, unmeasured prototypes; they do not establish isolated speed effects. Their corresponding focused logs remain available. R13's earlier full349-test suite used provisional R10a+R11; it is not the R20 final composition. R16's private list-q compatibility issue was found and fixed during static review before its focused run; no timed result was discarded. R20's integration caught and strengthened the older conservative-admission assertion rather than suppressing a real arithmetic refusal. These pre-benchmark validation logs are not represented as pre/post-hashed performance manifests.
+
+### Next declared experiments
+
+R19 is an independent integer expansion of multi-section consumer polynomials, on adopted R18b. Exact built-in admission and sufficient cap/work guards prove all original prefix checks fit before entering the new route; sequential row order, trimmed lengths, zero-term work, final exact polynomial and Jury metadata are retained. Literal original Fraction fallback handles misses. After independent source review and the integrated suite, run two full37-case original comparisons against R18b under the unchanged gate. No component of the rejected R20 matrix bundle is included.
+
+R20b will test the input-factory hypothesis by restoring the exact adopted parser from R20 and omitting only its unadopted factory-specific test, retaining all other reviewed matrix improvements and original input tests. The original constant path also changes R12's once-per-batch setup, so this ablation does not presume that R13 caused every earlier tail. Use the actual adopted baseline, preserve exactly its unrelated hybrid changes, run the integrated suite and two full18 plus two full36 matrix comparisons, and attribute any gain to the resulting bundle. No performance threshold/population/timer change is planned.
+
+R21 raw coefficient design remains prospective: initial R20 dense4/prepared128 profile still spends0.135/0.389s (34.7%) parsing coefficients, while its input-Q factory accounts for only0.008s. Avoiding intermediate Fraction/Q objects may remove structural work; merely retuning bound checks has insufficient measured scope. Any implementation must preserve an owned snapshot and original accepted-value semantics when a later report hook mutates caller input or lowers caps, with independent producer/consumer scaling and original parser fallback. Degree0 requires final Q/Fraction values and will retain the original route. No R21 speedup is claimed from profiles.
+
+Adopted R18b main CI and additional audits completed successfully, including native/platform jobs: [CI](https://github.com/dextune/dexted-dsp/actions/runs/46287083519), [engineering audit](https://github.com/dextune/dexted-dsp/actions/runs/46287083463), [competitive reproducibility](https://github.com/dextune/dexted-dsp/actions/runs/46287083471). This is validation, not a new public superiority or release-qualification claim.
+
+R19 pre-benchmark validation completed: full365 tests,344 pass,21 optional skips, observed exit0. Independent source/test audit approved source `e95d8c8d93e9eebc40cab26a2764dc51619e8bed85c137de71c43f75d22aa88b`; exact original fallback and all other R18b definitions are retained. The candidate patch and suite log are archived before its timing.

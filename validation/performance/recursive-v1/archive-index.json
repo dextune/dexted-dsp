@@ -1100,6 +1100,114 @@
         "candidate": 10064
       },
       "runtime_seconds": 22.52865168400058
+    },
+    {
+      "archive_bytes": 132022,
+      "archive_path": "validation/performance/recursive-v1/r20-matrix-bundle.json.gz",
+      "archive_sha256": "cd73adca1ba9f2822d211e9ee6183e59dd4c8a05eb25bab4f48d5dd0cb53d2ed",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Original constant prepared128 p95 repeats +6.060/+16.650%; retain all original and promised supplement observations. See ledger; no standalone bundle adoption.",
+          "recorded_at": "2026-11-29T17:12:37.912635+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r20-matrix-bundle.manifest.json",
+      "manifest_sha256": "5109e8185970f5484f292eb044549f92ebcc1f24e078ec03b0a8f31a4ecdaa98",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7701884,
+      "raw_path": "validation/performance/recursive-v1/r20-matrix-bundle.json",
+      "raw_sha256": "c9f298a5ce0631d0b56f304ed4322799bf1727421938de7952d7be5e9a198435",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 32.656412902999364
+    },
+    {
+      "archive_bytes": 131887,
+      "archive_path": "validation/performance/recursive-v1/r20-matrix-confirm.json.gz",
+      "archive_sha256": "f94812e572b950a358096431e665be2a9c03bc7431cb41ca5fa628ce7977cccf",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Original constant prepared128 p95 repeats +6.060/+16.650%; retain all original and promised supplement observations. See ledger; no standalone bundle adoption.",
+          "recorded_at": "2026-11-29T17:12:38.157271+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r20-matrix-confirm.manifest.json",
+      "manifest_sha256": "2ac71cff900c673f01d229cfe3a1c1827b87de3cfcbe10e6e494069cefb827d6",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7701878,
+      "raw_path": "validation/performance/recursive-v1/r20-matrix-confirm.json",
+      "raw_sha256": "f5af85ceee117aa82a57ffa6fb596efdaefdc6107d9e6441c031d8e4dc54d44e",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 32.55856572599987
+    },
+    {
+      "archive_bytes": 286808,
+      "archive_path": "validation/performance/recursive-v1/r20-distinct-supplement.json.gz",
+      "archive_sha256": "a32fc08fc7becf735f6e1e70ecea1e130e6f68449ad7af539236c75e2408d265",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Original constant prepared128 p95 repeats +6.060/+16.650%; retain all original and promised supplement observations. See ledger; no standalone bundle adoption.",
+          "recorded_at": "2026-11-29T17:12:38.574408+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r20-distinct-supplement.manifest.json",
+      "manifest_sha256": "d1a62ae1f0793a01590bcfbd935019423efdc9e9d96ad57efb842452b3b6f51c",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15388434,
+      "raw_path": "validation/performance/recursive-v1/r20-distinct-supplement.json",
+      "raw_sha256": "07c04450dfcb70144f46a93ea9700e8d40c24ee81c5e04037e34bfd062590378",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 155.08680187699974
+    },
+    {
+      "archive_bytes": 286552,
+      "archive_path": "validation/performance/recursive-v1/r20-supplement-confirm.json.gz",
+      "archive_sha256": "864c70bc70cc7b65500e1b60d15df749116b09a2167aad7e36075838e6a48a6e",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Original constant prepared128 p95 repeats +6.060/+16.650%; retain all original and promised supplement observations. See ledger; no standalone bundle adoption.",
+          "recorded_at": "2026-11-29T17:12:38.922244+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r20-supplement-confirm.manifest.json",
+      "manifest_sha256": "173985b18394cb15c56dc6b0025c1ed166069608a094173f62aa27b8964aaf32",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15388376,
+      "raw_path": "validation/performance/recursive-v1/r20-supplement-confirm.json",
+      "raw_sha256": "dcc4f8805acb4b3953b5a573d4585e54cdbde8846e1b9d533151e400f3865a20",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 153.62086084800103
     }
   ]
 }
