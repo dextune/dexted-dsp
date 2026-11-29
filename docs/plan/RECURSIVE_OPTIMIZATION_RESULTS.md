@@ -302,3 +302,34 @@ Thirteen focused tests include general complex rational annihilators, true/false
 | matrix/zero/one-shot/8 | +28.43% | +29.18% | -38.20% | -29.76% |
 | matrix/zero/prepared/32 | +3.49% | +3.74% | -3.52% | -16.54% |
 | matrix/zero/prepared/128 | +0.59% | +1.02% | -3.29% | +6.81% |
+
+### R11 declared diagnostic closed: retain adoption
+
+Read-only inspection also found a dense4/prepared32 measured trial11 CPU-backed event of about+7.7ms in both initial runs. It was not called scheduling noise. The two additional runs were declared in advance at commitc591fd1: one R06/R06 null and one R11/R06 lane reversal, with the full18 cases and original conditions. Both complete exit0 with all equality/provenance checks passing.
+
+The identical-source null itself produces p95+15.75% for dense4/prepared32,+7.30% for prepared128,+32.61% for dense3 one-shot and+19.92% for constant one-shot. Source-normalized reversed R11 has no p95 regression above5% (maximum+3.50%). Its dense4/prepared32 p95 is−3.93%, and the earlier trial11 event does not follow R11: CPU35.399ms versusR06 37.045ms. Target one-shot improvements repeat: dense3/4+24.79/+30.05%, constant+21.50%, zero+29.52%.
+
+Under the predeclared source-following/null rule, retain R11 and close this finite diagnostic. The original CPU-backed events remain archived; this supports finite sampling/phase uncertainty, not a universal tail-safety or scheduler-only claim. No more identical reruns were selected to improve a summary. Reversed reductions were normalized per trial before the median.
+
+## R07b: duplicate-only consumer cache admission — rejected
+
+R07b adds an exact-built-in Biquad duplicate prepass. Unique rows immediately use the literal original factor routine; optional prepass allocation failure does likewise, without swallowing/retrying an arithmetic failure. The successful repeated-row loop is unchanged from R07. Ten focused tests and the full341-test suite (320pass,21optional skips) passed. Source comparison confirms the actual measurement baseline includes R11; no held matrix/parser candidates leaked into it.
+
+The first r07b-duplicate-admission run overlapped an unrelated focused test lasting under0.08s because the coordinator did not clearly close a runtime window. It is retained and excluded from adoption evidence. Two later quiet37-case runs, one predeclared identical-source null, and one predeclared lane reversal all completed exit0 with exact proof/consumer agreement and stable source/driver hashes.
+
+Repeat-section median gains remain substantial:19.50–65.40% in the quiet runs and20.06–64.43% reversed by source. The originally repeated butter2/0.3 p95+6.67/+7.00% becomes+1.82% reversed. However, other adverse tails recur by source without comparable null behavior, as shown below. **Reject R07b under the declared criterion; resolving just the original case is insufficient.** No more identical favorable-seeking runs are planned. The production verifier keeps its original factor routine.
+
+| Case, sample p95 change | Quiet initial | Quiet confirmation | Reversed by source | Identical-source null |
+|---|---:|---:|---:|---:|
+| butter4/0.12 | +6.48% | −0.55% | +12.45% | +0.97% |
+| butter12/0.3 | +17.63% | +3.36% | +11.87% | +0.36% |
+
+These near-neutral-median but adverse-tail results do not establish a particular GC mechanism. They fail the agreed adoption test and remain recorded alongside the rejected large duplicate gains. A new integer de Casteljau hypothesis targets the independently measured Bernstein subdivision cost; it will start from the clean accepted source without this cache.
+
+## R10a: integer 2×2 Gram norms — original-corpus gate passed, supplement pending
+
+R10a isolates the reviewed integer Gram helper and2×2 norm branch from the earlier R10 prototype; the3×3/4×4 branch is restored literally from R06, so unmeasured R09 changes are excluded. Its actual comparator is adopted R11. With common denominatorD, integer column square sumsX,Y and complex inner productWr+iWi, it computes exactly trace=(X+Y)/(2D²) and radicand=((X−Y)²+4(Wr²+Wi²))/(4D⁴). Guards4B+8<=current exact cap and4bits(D)+2<=cap cover the old checked prefixes; guard/compiler/allocation failure uses original Fraction arithmetic. Both128-bit upper square roots and the checked eigenvalue sum are unchanged.
+
+Two complete original18-case runs pass exact proof/consumer comparisons, source/driver stability and observed exit0. Dense prepared median reductions are9.05–15.30% then9.04–12.58%. All confirmation p95 changes are below5%; initial scalar one-shot+36.75% and dense2/prepared32+11.53% reverse to−3.37/−11.37%. Small adverse controls remain: confirmation scalar prepared128−0.49%, constant one-shot−1.14%. No every-case or tail guarantee is asserted. Eight focused tests and full339-test suite passed (318pass,21optional skips).
+
+**Not yet adopted:** the earlier prospective scope also promised the distinct-component/norm supplement. A draft archive-index decision was marked adopted before this outstanding scope was noticed; it was corrected to pending before publication, with history retained, and no R10a source was pushed. The already declared full36-workload supplement is now required before completion. Its result will be added without replacing these initial observations.
