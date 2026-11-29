@@ -113,3 +113,64 @@ to public APIs, proof schemas, exactness, interpreter/dependencies or benchmark
 workloads are separate projects and cannot silently supply this task's gains.
 
 Results and decisions are appended below as they are observed.
+
+## Initial baseline, observed 2026-11-30
+
+`r26-baseline-null` completes all 55 original workloads with identical R25
+source in both lanes. All decisions and canonical proof hashes agree; actual
+child exit is 0. The current host is AMD EPYC 9V74, Python 3.12.14, logical
+CPU 0. This is a new matched host experiment; older EPYC 9V45 or Intel N100
+measurements are not pooled with it.
+
+The identical-source control itself contains p95 variability: constant
+prepared32 +18.06% and attenuation02 +95.76%, with median paired effects
+-0.77% and +0.14% respectively. These observations do not excuse a new
+candidate's regression; they require the already declared finite diagnosis
+when an adverse effect repeats. The 55-case raw report and observed-exit
+receipt are retained losslessly.
+
+Baseline Python regression: 438 methods, 417 pass and 21 environment-dependent
+skips, actual exit 0. Candidate-specific tests are additional, not a replacement
+for this suite.
+
+## Further structural candidates, declared before timing
+
+### R28: exact common-denominator norm square
+
+The R25 supplementary profile shows material Fraction work in larger
+coefficient-matrix norms. When native real and imaginary Fraction components
+have the same denominator, compute `(r*r+i*i)/(d*d)` with one Fraction
+construction instead of two products and an addition. Keep the final bounded
+check and literal fallback for different denominators, subclasses and patched
+constructors/operators/accessors. This is a shared arithmetic primitive,
+not a shared certificate solver. The guard's cost on scalar and constant
+controls is a specific risk. Use two complete original18 and two complete
+supplement36 comparisons against the latest accepted production baseline.
+
+### R29: represented float32 membership without object reconstruction
+
+Investigate eliminating the producer and consumer's repeated Biquad
+reconstruction solely to confirm float32 identity. The producer can perform
+the original struct conversion; the consumer can independently inspect exact
+binary64 ratio precision and exponent constraints. Signed-zero wire binding,
+failure order and generic/instrumented construction remain unchanged. A native
+input-only capability check may be shared, as the original input model already
+is; the mathematical membership derivations remain independent. Use exactly
+two complete hybrid37 comparisons after correctness review.
+
+### R30: request-wide raw integer compilation
+
+R26's first original18 run shows no material repeatable gain yet. Its repeated
+per-column admission and power/shape scans are a concrete overhead hypothesis.
+The full declared R26 comparisons will finish and remain in the record.
+
+A materially different R30 candidate may admit the complete owned ratio input
+once, construct a request-wide dyadic common denominator and flat scaled input
+arrays, then reuse them in each output contraction. A conservative bound must
+prove all old per-column checks, including tight-cap refusals, before this
+representation change. Keep independent producer/consumer derivations and
+call-local ownership. Scalar coefficient blocks can retain the old compiler
+because a request-wide admission cannot amortize across multiple entries.
+Use two original18 and two supplement36 comparisons; no R26 observation
+qualifies R30. Exact candidate sources and admission policies must be frozen
+and reviewed before timing.

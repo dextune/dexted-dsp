@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-30",
+  "kind": "independent in-session agent source review; not external mathematical audit",
+  "reviewer": "correctness_review",
+  "baseline_commit": "d7013e0e28a69d31ab535c82272d9486ade2c860",
+  "candidates": [
+    {
+      "id": "R26",
+      "correctness_review": "no blocking finding in reviewed source",
+      "performance_adoption": "not decided by review",
+      "note": "Independent dyadic scales and sufficient prefix/product bounds; literal guarded-out fallback, mandatory refusal and dynamic cap order preserved.",
+      "files": [
+        {
+          "path": "src/dexted_dsp/experimental/matrix_quotient.py",
+          "sha256": "8e2bca1ed7e4f13c1d779e80664fbb49047cbbab1aeaaf8c4bfd20aaabd8b042"
+        },
+        {
+          "path": "src/dexted_dsp/experimental/matrix_quotient_verify.py",
+          "sha256": "aecabd8c010515aa47a0ddce8aefcfe31f60cc52bf41467a8675ba7002eb31d2"
+        },
+        {
+          "path": "tests/test_matrix_quotient_dyadic_scaling.py",
+          "sha256": "472b05290f3ec9e419744357213fe47c0c024676dcee1c3573845de98e2e7a86"
+        }
+      ]
+    },
+    {
+      "id": "R27",
+      "correctness_review": "no blocking finding in reviewed source",
+      "performance_adoption": "not decided by review",
+      "note": "Positive common scale preserves all Jury signs and first failed condition. Earlier-row protocol mutation issue fixed with whole-request native preflight; constructor and comparison hooks checked.",
+      "files": [
+        {
+          "path": "src/dexted_dsp/verify_hybrid.py",
+          "sha256": "270bad6cdeded0cbdfead76dd31185613c1bf6dcfa059929b53ed626215e4284"
+        },
+        {
+          "path": "tests/test_hybrid_integer_jury.py",
+          "sha256": "27ae4252063a2ae4d00a32c9b2656b116aa6dffe5d0bc0e5b4fc2ddca63da60c"
+        }
+      ]
+    },
+    {
+      "id": "R28",
+      "correctness_review": "no blocking finding in reviewed source",
+      "performance_adoption": "not decided by review",
+      "note": "Shared denominator identity exact. Original single final bounded check retained; native protocol admission and fallback preserve hooks. Performance risk: per-call guard overhead.",
+      "files": [
+        {
+          "path": "src/dexted_dsp/experimental/_matrix_exact.py",
+          "sha256": "60ce847f78a505aee37e1b35e304891ef4724632be2d231d9c265d7e40a7ad2a"
+        },
+        {
+          "path": "tests/test_matrix_norm_shared_denominator.py",
+          "sha256": "e8b0c55b07eaf210c05d04beb03f8c9f1e6874d06fd75861172aa6283962ebe9"
+        }
+      ]
+    }
+  ]
+}

@@ -2080,6 +2080,33 @@
         "candidate": 68544
       },
       "runtime_seconds": 138.1792195340022
+    },
+    {
+      "archive_bytes": 248957,
+      "archive_path": "validation/performance/recursive-v1/r26-baseline-null.json.gz",
+      "archive_sha256": "dfebb88b8055c95664afaa26d2c644480f390d073ca73e20aa950bbf806b9f69",
+      "canonical_roundtrips_per_lane": 44336,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "Identical accepted R25 source; current-host baseline only, no optimization.",
+          "recorded_at": "2026-11-29T22:47:39.251989+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r26-baseline-null.manifest.json",
+      "manifest_sha256": "69d04c1555bee94e1b37ded825227f702924561d905c2b15c88ff3fd0a1f044a",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "raw_bytes": 10860596,
+      "raw_path": "validation/performance/recursive-v1/r26-baseline-null.json",
+      "raw_sha256": "d35f233640a5c14e0c57bae7cac531b91c0893c4538f4c44fefac4b83f839d9d",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 44336,
+        "candidate": 44336
+      },
+      "runtime_seconds": 54.30628379500001
     }
   ]
 }
