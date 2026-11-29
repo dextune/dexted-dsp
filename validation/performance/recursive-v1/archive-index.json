@@ -36,6 +36,18 @@
       "passed_equality_and_completion": true,
       "performance_adoption": "rejected",
       "runtime_seconds": 62.02798601399991
+    },
+    {
+      "raw_path": "validation/performance/recursive-v1/r01c-constant-identity.json",
+      "archive_path": "validation/performance/recursive-v1/r01c-constant-identity.json.gz",
+      "raw_sha256": "3f97209a60bafb717a920345356c0550735bb6080b30e539f1c47a17f31ccd68",
+      "archive_sha256": "25bb59fd5493767e1a3d5dbff1fb37932cd26686dbddc0d76caa432f52497abf",
+      "raw_bytes": 7698485,
+      "archive_bytes": 131317,
+      "canonical_roundtrips_per_lane": 34272,
+      "passed_equality_and_completion": true,
+      "performance_adoption": "adopted",
+      "runtime_seconds": 59.63057683699981
     }
   ]
 }

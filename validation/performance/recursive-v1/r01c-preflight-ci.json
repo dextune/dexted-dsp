@@ -1,0 +1,74 @@
+{
+  "head_sha": "7d5b73a229705c84af9e5980781a2154ff2ef831",
+  "run_id": 46269367912,
+  "url": "https://github.com/dextune/dexted-dsp/actions/runs/46269367912",
+  "jobs": [
+    {
+      "id": 141366566965,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141366567080,
+      "name": "native consumer (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141366567134,
+      "name": "python (macos-latest, 3.10)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141366567164,
+      "name": "native consumer (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141366567179,
+      "name": "synthetic SOS benchmark audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141366567183,
+      "name": "python (ubuntu-latest, 3.13)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141366567190,
+      "name": "exact symbolic oracle vs deployed DSP (synthetic EQ)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141366567205,
+      "name": "python (ubuntu-latest, 3.10)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141366567213,
+      "name": "python (windows-latest, 3.13)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141366567239,
+      "name": "python (windows-latest, 3.10)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141366567264,
+      "name": "python (macos-latest, 3.13)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "source_scope": "Exact R01c consumer source/test; main adoption additionally includes evidence/docs only."
+}

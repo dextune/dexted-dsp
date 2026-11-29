@@ -1,0 +1,15 @@
+test_actual_bit_budget_scale_fallback (test_matrix_quotient_integer_consumer.IntegerQuotientConsumerTests.test_actual_bit_budget_scale_fallback) ... ok
+test_complex_sign_and_zero_columns (test_matrix_quotient_integer_consumer.IntegerQuotientConsumerTests.test_complex_sign_and_zero_columns) ... ok
+test_conservative_scale_miss_preserves_successful_cancellation (test_matrix_quotient_integer_consumer.IntegerQuotientConsumerTests.test_conservative_scale_miss_preserves_successful_cancellation) ... ok
+test_constant_and_zero_dispatch_preserve_weight_budget (test_matrix_quotient_integer_consumer.IntegerQuotientConsumerTests.test_constant_and_zero_dispatch_preserve_weight_budget) ... ok
+test_constant_remainder_retains_original_component_caps (test_matrix_quotient_integer_consumer.IntegerQuotientConsumerTests.test_constant_remainder_retains_original_component_caps) ... ok
+test_nondyadic_complex_remainders_against_fraction_prefixes (test_matrix_quotient_integer_consumer.IntegerQuotientConsumerTests.test_nondyadic_complex_remainders_against_fraction_prefixes) ... ok
+test_optimization_allocation_failure_uses_original_reducer (test_matrix_quotient_integer_consumer.IntegerQuotientConsumerTests.test_optimization_allocation_failure_uses_original_reducer) ... ok
+test_prefix_exhaustion_is_not_hidden_by_final_cancellation (test_matrix_quotient_integer_consumer.IntegerQuotientConsumerTests.test_prefix_exhaustion_is_not_hidden_by_final_cancellation) ... ok
+test_public_binary64_extremes_and_zero_polynomial (test_matrix_quotient_integer_consumer.IntegerQuotientConsumerTests.test_public_binary64_extremes_and_zero_polynomial) ... ok
+test_public_noncharacteristic_annihilator_and_tampering (test_matrix_quotient_integer_consumer.IntegerQuotientConsumerTests.test_public_noncharacteristic_annihilator_and_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.085s
+
+OK
