@@ -65,7 +65,7 @@ qualification score remains unassigned. No gate is removed.
 | F01 | EXECUTED (internal pilot) | [Raw 47-case CI measurements](../../validation/factorized_checker/20261129-a0e0e9b.json); 15 factorized cases all faster, median case p50 speedup 1.4106x |
 | F02 | EXECUTED (internal warm-path pilot, factorized only) | [Raw 15-case threshold sweep](../../validation/prepared_factor_checker/20261129-1052016.json); median per-case warm p50 speedup 60.72x |
 | F03a | EXECUTED (internal pilot) | [Raw 11-case measurements](../../validation/matrix_support/20261129-089a047.json); 9/9 small-matrix cases faster; median 1.3027x |
-| F03b | IMPLEMENTED, measurement pending | Strict infinite-tail certificates; independent numerical-range and direct block consumers, same-contract benchmark |
+| F03b | EXECUTED (internal pilot; adverse for Crouzeix) | [Raw 17-case comparison](../../validation/matrix_decay_tail/20261129-0255de7.json); range 10/17, direct 13/17; direct faster on all joint approvals |
 | F04–F07 | PLANNED | Starting source and above criteria |
 
 F01 targets the factorized proof path, not general Bernstein/Sturm or native timing. F03 remains a research track, separate from
@@ -193,3 +193,47 @@ production, canonical JSON serialization, parsing and the same independent
 consumer. This is a one-host internal measurement, not a comparison
 against external libraries or a reversal of the earlier finite-power
 counterevidence. The matrix performance and external review gates remain open.
+
+## F03b result, 2026-11-29
+
+Measured source `0255de7c13c778e0ee0eb08f10acd15f05871279`;
+[preflight CI](https://github.com/dextune/dexted-dsp/actions/runs/46253593584),
+Ubuntu/Python 3.13 job 141317117862. Seventeen preregistered requests;
+30 retained warm calls per method, 1,020 observations, with first calls
+and five warmups separated. Producer, canonical serialization, parsing
+and independent consumer are timed together. All predeclared outcomes
+matched, no UNKNOWN was accepted, and every repeated wire result matched.
+
+| Method | Strict tail certificates | UNKNOWN |
+|---|---:|---:|
+| Crouzeix numerical range | 10/17 | 7 |
+| Direct block contraction | 13/17 | 4 |
+
+For the ten jointly certified requests, the direct pipeline was faster
+in all ten. Median of case p50 range/direct time ratios: 43.5698x
+(range 18.8354x–57.6385x). The direct bounds were
+strictly tighter in 7 cases, the numerical-range bounds
+were tighter in 2, and 1 tied, by exact rational comparison.
+These are first sufficient certificates, not best possible norm bounds.
+
+| Request | Range p50 (ms) | Direct p50 (ms) |
+|---|---:|---:|
+| Jordan 0.9, N=64 | 14.180473 | 0.752862 |
+| Diagonal, N=10^12 | 10.438662 | 0.328625 |
+| Near-unit scalar, N=10^9 | 11.223336 | 0.231360 |
+
+The direct route additionally proved both Jordan-4 requests and the
+nilpotent request; the range route returned UNKNOWN. Unstable and unitary
+controls and strict equality controls are not approved by either route.
+N=10^12 is a mathematically quantified index, not executed samples or
+elapsed-time stability evidence. The directed exponentiation has at most
+63 iterations and finite dyadic rounding; it may be too conservative for
+arbitrarily small gamma. See the [proof contract](../research/proofs/matrix-enclosure.md).
+
+Disposition: retain both experimental APIs; prefer testing direct block
+contraction for this tail contract. Do not claim Crouzeix superiority or
+a qualified M4 score. The previous adverse finite-power evidence remains
+unchanged. Independent external review, stronger Lyapunov comparisons and
+broader matrix applications remain open. Further Crouzeix research should
+target cancellation-aware matrix-polynomial symbol bounds and reuse, rather
+than trying to beat the direct method on this demonstrated unfavorable tail cohort.

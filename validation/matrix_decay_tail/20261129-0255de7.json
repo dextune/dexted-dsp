@@ -1,0 +1,2479 @@
+{
+  "schema": "dexted-dsp/matrix-decay-tail-pilot/v1",
+  "source_sha": "0255de7c13c778e0ee0eb08f10acd15f05871279",
+  "fixture_sha256": "e0918d8f7482a8e32523119a1fa41142c44f4fbc2681a6ea6fde306902353fa0",
+  "old_fixture_sha256": "9fb226a74192490c2443a914269c405ac7261ea75ac8079e83dfe158dd6a8e84",
+  "driver_sha256": "9c0e657a33ae9e5f029d6b299735d4e76dc882ccb433ae9005d17f463ec9fef9",
+  "source_hashes": {
+    "matrix_tail.py": "1e778224560d6234a2b8012372740cd7531024597a39eadf736a8a25c55399f1",
+    "matrix_tail_verify.py": "9167890c7eafd75abb9b2686ac38d3039659969caee3beb34048a5610d1242d8",
+    "matrix.py": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08",
+    "matrix_verify.py": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1",
+    "_matrix_exact.py": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149"
+  },
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.13.18 (main, Oct 26 2026, 14:19:33) [GCC 15.2.0]",
+  "processor": "",
+  "cases": 17,
+  "trials": 30,
+  "warmups": 5,
+  "timed_observations": 1020,
+  "results": [
+    {
+      "id": "jordan09-moderate",
+      "matrix_hex": [
+        [
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.ccccccccccccdp-1",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 64,
+      "limit_hex": "0x1.999999999999ap-3",
+      "expected": [
+        "certified",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "certified",
+          "wire_bytes": 7489,
+          "wire_sha256": "466d976f0a7f797dcd243cbd1e2afc4a8bbf452c53a5184ae80abcbbb675c0ad",
+          "bound_upper": [
+            "0x114250d43c43a0775620a2c37f3e9377a25ed130b24f",
+            "0x80000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": null,
+          "radius_upper": [
+            "0x1e96e94b36db",
+            "0x200000000000"
+          ]
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 677,
+          "wire_sha256": "1c31de577bb7bcf14ae9cde0c4efeb823082c56743ff99bf564501b25b664b88",
+          "bound_upper": [
+            "0x13017bd1d50d68adaada54a1f4810c58eda1dbe8c6c5384f52339590220e6d",
+            "0x8000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 3,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 13723352,
+        "block-contraction": 728295
+      },
+      "samples_ns": {
+        "numerical-range": [
+          17481232,
+          16662402,
+          12867967,
+          12699536,
+          12791644,
+          15560279,
+          13069487,
+          14297307,
+          14041506,
+          12620929,
+          13431818,
+          20109880,
+          16422925,
+          13066783,
+          12219901,
+          13750683,
+          16841358,
+          17931934,
+          15134124,
+          13735781,
+          24076131,
+          18516705,
+          17688261,
+          13793447,
+          14061035,
+          15297528,
+          13210718,
+          21214846,
+          14063639,
+          17753488
+        ],
+        "block-contraction": [
+          608296,
+          742456,
+          788435,
+          635958,
+          598652,
+          558552,
+          1378275,
+          1001362,
+          1874172,
+          562468,
+          649848,
+          1231595,
+          584822,
+          477071,
+          891639,
+          654165,
+          1359467,
+          989304,
+          675527,
+          567245,
+          1160430,
+          1427787,
+          763268,
+          854894,
+          561998,
+          486746,
+          1169102,
+          908183,
+          949546,
+          665601
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 14.180473,
+          "p95_ms": 20.717611299999998,
+          "p99_ms": 23.24635835
+        },
+        "block-contraction": {
+          "p50_ms": 0.752862,
+          "p95_ms": 1.4055065999999998,
+          "p99_ms": 1.7447203500000004
+        }
+      }
+    },
+    {
+      "id": "jordan09-billion",
+      "matrix_hex": [
+        [
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.ccccccccccccdp-1",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 1000000000,
+      "limit_hex": "0x1.79ca10c924223p-67",
+      "expected": [
+        "certified",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "certified",
+          "wire_bytes": 7468,
+          "wire_sha256": "3ebbb762817f1520c26a572e170aa5b00cc679a740169caa358616ca5b733233",
+          "bound_upper": [
+            "0x26a09e667f3bd",
+            "0x100000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": null,
+          "radius_upper": [
+            "0x1e96e94b36db",
+            "0x200000000000"
+          ]
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 656,
+          "wire_sha256": "b579256c749786bec6a9756872ff3869f0c22b315068b98546bedb1ea3e4bb63",
+          "bound_upper": [
+            "0x8fb40483f8b574b7464c97e653dc9619",
+            "0x8000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 2,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 15926495,
+        "block-contraction": 676458
+      },
+      "samples_ns": {
+        "numerical-range": [
+          11976178,
+          11929899,
+          12296435,
+          11925522,
+          11931912,
+          11741538,
+          11971501,
+          11701068,
+          11861567,
+          11731593,
+          11854717,
+          11998131,
+          12006653,
+          11833205,
+          12137118,
+          11825173,
+          11894516,
+          11831028,
+          12012412,
+          11749831,
+          12003268,
+          11742940,
+          11998170,
+          11850010,
+          11917440,
+          11811973,
+          12004080,
+          11957050,
+          12339109,
+          11823630
+        ],
+        "block-contraction": [
+          552804,
+          485994,
+          601767,
+          459284,
+          535538,
+          457462,
+          519805,
+          491001,
+          525393,
+          456320,
+          534075,
+          459555,
+          530460,
+          464052,
+          552424,
+          473726,
+          530361,
+          476230,
+          523560,
+          475028,
+          538623,
+          455609,
+          535739,
+          469049,
+          523911,
+          493225,
+          534938,
+          467427,
+          551441,
+          485353
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 11.921481,
+          "p95_ms": 12.22474235,
+          "p99_ms": 12.32673354
+        },
+        "block-contraction": {
+          "p50_ms": 0.506515,
+          "p95_ms": 0.552633,
+          "p99_ms": 0.58756773
+        }
+      }
+    },
+    {
+      "id": "jordan4-moderate",
+      "matrix_hex": [
+        [
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p+2",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 64,
+      "limit_hex": "0x1.0c6f7a0b5ed8dp-20",
+      "expected": [
+        "unknown",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "unknown",
+          "wire_bytes": 363,
+          "wire_sha256": "54ee40fd6b106028d37acbdce87e248a6e78bd670c3e56f44f6bd4a4a398f149",
+          "bound_upper": null,
+          "candidate_upper": null,
+          "reason": "numerical range not strictly contractive",
+          "block_length": null,
+          "radius_upper": null
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 677,
+          "wire_sha256": "7efc084b7b8ad17bcf7369671ac52e8e05054e624d2cb74b512990d0819b3fdf",
+          "bound_upper": [
+            "0x7c10a2d272e6467496655c2b1c1605d44a5b7474016d2a398c49f1db9e3",
+            "0x8000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 10,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 5044958,
+        "block-contraction": 1356842
+      },
+      "samples_ns": {
+        "numerical-range": [
+          4930728,
+          4910328,
+          5007943,
+          5115153,
+          4909457,
+          5035855,
+          4943608,
+          4996717,
+          4896117,
+          4932501,
+          4967193,
+          4977348,
+          4912091,
+          4950047,
+          4898079,
+          4973993,
+          4871300,
+          4949125,
+          5021233,
+          4898109,
+          4976627,
+          4987143,
+          4968505,
+          4946361,
+          4872592,
+          4884188,
+          4981324,
+          4887474,
+          4910618,
+          4926662
+        ],
+        "block-contraction": [
+          1370903,
+          1372805,
+          1394358,
+          1328580,
+          1349502,
+          1309592,
+          1348519,
+          1321239,
+          1351965,
+          1306837,
+          1341279,
+          1384474,
+          1340638,
+          1307929,
+          1412925,
+          1327078,
+          1335521,
+          1306528,
+          1340638,
+          1304954,
+          1365886,
+          1317694,
+          1368229,
+          1316682,
+          1367408,
+          1303292,
+          1329872,
+          1319606,
+          1469000,
+          1315381
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 4.9449845,
+          "p95_ms": 5.0292750999999996,
+          "p99_ms": 5.09215658
+        },
+        "block-contraction": {
+          "p50_ms": 1.3380795,
+          "p95_ms": 1.40456985,
+          "p99_ms": 1.45273825
+        }
+      }
+    },
+    {
+      "id": "jordan4-billion",
+      "matrix_hex": [
+        [
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p+2",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 1000000000,
+      "limit_hex": "0x1.79ca10c924223p-67",
+      "expected": [
+        "unknown",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "unknown",
+          "wire_bytes": 371,
+          "wire_sha256": "f011b0d7da8e47608c3554001e5baac5305fe937eb8fae80411984298fb765cc",
+          "bound_upper": null,
+          "candidate_upper": null,
+          "reason": "numerical range not strictly contractive",
+          "block_length": null,
+          "radius_upper": null
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 658,
+          "wire_sha256": "8237d9bf9776eac4e6da95e7ab4015258693d09c30d3a6c90e961ca6df08313b",
+          "bound_upper": [
+            "0x207e0f66afed06f5ac8f119530a885d61",
+            "0x8000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 6,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 4986972,
+        "block-contraction": 969024
+      },
+      "samples_ns": {
+        "numerical-range": [
+          4925330,
+          4956066,
+          4958890,
+          4900373,
+          4852902,
+          5102855,
+          4892451,
+          4916217,
+          5260891,
+          5022975,
+          4973983,
+          4981434,
+          4931369,
+          4904309,
+          4903337,
+          4988194,
+          4938029,
+          4905992,
+          4848456,
+          4929146,
+          4906202,
+          5119489,
+          4903478,
+          4915365,
+          4992120,
+          4878941,
+          4851381,
+          5019481,
+          5020482,
+          4950017
+        ],
+        "block-contraction": [
+          924998,
+          906731,
+          933431,
+          902846,
+          932700,
+          935895,
+          957146,
+          894864,
+          1055473,
+          936375,
+          945089,
+          921724,
+          923517,
+          902085,
+          922324,
+          903666,
+          936175,
+          898950,
+          916226,
+          897488,
+          912059,
+          900863,
+          924738,
+          903577,
+          925800,
+          895494,
+          923887,
+          893131,
+          935183,
+          902184
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 4.9302575,
+          "p95_ms": 5.1120037,
+          "p99_ms": 5.21988442
+        },
+        "block-contraction": {
+          "p50_ms": 0.922024,
+          "p95_ms": 0.95172035,
+          "p99_ms": 1.0269581700000001
+        }
+      }
+    },
+    {
+      "id": "diagonal-tight",
+      "matrix_hex": [
+        [
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "-0x1.0000000000000p-2",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 64,
+      "limit_hex": "0x1.203af9ee75616p-50",
+      "expected": [
+        "certified",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "certified",
+          "wire_bytes": 4483,
+          "wire_sha256": "e3b36b69cf6b68e143686bfa6eaaf3625bfd245744023b57b0225b25beacf4d6",
+          "bound_upper": [
+            "0x26a09e667f3bd",
+            "0x10000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": null,
+          "radius_upper": [
+            "0x1",
+            "0x2"
+          ]
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 434,
+          "wire_sha256": "e3b0fd471417f99fffc9957e717a9783eb23a5913ea44a1b2fbecdfb4696f80c",
+          "bound_upper": [
+            "0x1",
+            "0x10000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 1,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 10443093,
+        "block-contraction": 245877
+      },
+      "samples_ns": {
+        "numerical-range": [
+          10439598,
+          10591124,
+          10457675,
+          10351376,
+          10342974,
+          11810421,
+          10691774,
+          10509132,
+          10480619,
+          10472537,
+          10420910,
+          10358768,
+          10306800,
+          10217968,
+          10731704,
+          10286570,
+          10361421,
+          10368703,
+          10444866,
+          10436884,
+          10381842,
+          10220211,
+          10283385,
+          10402572,
+          10369624,
+          10320891,
+          10304046,
+          10474250,
+          10445838,
+          10369053
+        ],
+        "block-contraction": [
+          245145,
+          207690,
+          248280,
+          204494,
+          256012,
+          206508,
+          268060,
+          205156,
+          249952,
+          212707,
+          247619,
+          206869,
+          273047,
+          220719,
+          264785,
+          212356,
+          248430,
+          301509,
+          242471,
+          199217,
+          247158,
+          204575,
+          241781,
+          200449,
+          250333,
+          205065,
+          245916,
+          211195,
+          266497,
+          215621
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 10.392207,
+          "p95_ms": 10.7137355,
+          "p99_ms": 11.49759307
+        },
+        "block-contraction": {
+          "p50_ms": 0.242126,
+          "p95_ms": 0.27080285,
+          "p99_ms": 0.29325502000000003
+        }
+      }
+    },
+    {
+      "id": "diagonal-trillion",
+      "matrix_hex": [
+        [
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "-0x1.0000000000000p-2",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 1000000000000,
+      "limit_hex": "0x1.79ca10c924223p-67",
+      "expected": [
+        "certified",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "certified",
+          "wire_bytes": 4510,
+          "wire_sha256": "16ee62232e0fbd992e3ad7acc53b39ce0d97697081c4774417ffc5e5ccd19aa6",
+          "bound_upper": [
+            "0x26a09e667f3bd",
+            "0x100000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": null,
+          "radius_upper": [
+            "0x1",
+            "0x2"
+          ]
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 461,
+          "wire_sha256": "71832b39991cd0764065771bbe7bd7c19917d8832ad1067189c06c0910766a72",
+          "bound_upper": [
+            "0x1",
+            "0x100000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 1,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 11644104,
+        "block-contraction": 359997
+      },
+      "samples_ns": {
+        "numerical-range": [
+          10354651,
+          10511806,
+          10437915,
+          10351076,
+          10444465,
+          10461140,
+          10377315,
+          10407660,
+          10557183,
+          10510804,
+          10413529,
+          10439408,
+          10450525,
+          10506468,
+          10430234,
+          10437135,
+          10497885,
+          10486358,
+          10634919,
+          10403374,
+          10377546,
+          10350986,
+          10323836,
+          10671604,
+          10518566,
+          10397826,
+          10458306,
+          10399358,
+          10592075,
+          10395743
+        ],
+        "block-contraction": [
+          341689,
+          296031,
+          342280,
+          300798,
+          333707,
+          295070,
+          336001,
+          324954,
+          340227,
+          298545,
+          356251,
+          298365,
+          348159,
+          310653,
+          357773,
+          301519,
+          343912,
+          310242,
+          362029,
+          315830,
+          348309,
+          298105,
+          338634,
+          293678,
+          346116,
+          302812,
+          347207,
+          305585,
+          332295,
+          295921
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 10.4386615,
+          "p95_ms": 10.615639199999999,
+          "p99_ms": 10.66096535
+        },
+        "block-contraction": {
+          "p50_ms": 0.3286245,
+          "p95_ms": 0.35708809999999996,
+          "p99_ms": 0.36079476
+        }
+      }
+    },
+    {
+      "id": "zero-equality",
+      "matrix_hex": [
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 0,
+      "limit_hex": "0x1.0000000000000p+0",
+      "expected": [
+        "unknown",
+        "unknown"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "unknown",
+          "wire_bytes": 380,
+          "wire_sha256": "d9d04a07e3a5f929d2fc88a4e16676ca0de3eb3fc3fd695a9aec3a39bcd23bff",
+          "bound_upper": null,
+          "candidate_upper": [
+            "0x26a09e667f3bd",
+            "0x1000000000000"
+          ],
+          "reason": "sufficient bound not below strict limit",
+          "block_length": null,
+          "radius_upper": null
+        },
+        "block-contraction": {
+          "status": "unknown",
+          "wire_bytes": 364,
+          "wire_sha256": "7a7540d04675eac4ca50632e73c97b973f35e3aeaf67222510ef91807f15584a",
+          "bound_upper": null,
+          "candidate_upper": [
+            "0x1",
+            "0x1"
+          ],
+          "reason": "no sufficient block contraction within budget",
+          "block_length": null,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 5504584,
+        "block-contraction": 2006290
+      },
+      "samples_ns": {
+        "numerical-range": [
+          5392316,
+          5539165,
+          5404954,
+          5463131,
+          5476812,
+          5475520,
+          5418074,
+          5562549,
+          5534798,
+          5507808,
+          5423963,
+          5440809,
+          5400369,
+          5459316,
+          5561348,
+          5427668,
+          5513267,
+          5456893,
+          5434829,
+          5423733,
+          5458635,
+          5470002,
+          5606355,
+          5450683,
+          5439717,
+          5435641,
+          5430614,
+          5569400,
+          5537682,
+          5631232
+        ],
+        "block-contraction": [
+          1892841,
+          1885389,
+          1888835,
+          1863688,
+          1887243,
+          2034902,
+          1888604,
+          1927893,
+          1930758,
+          1875295,
+          1903036,
+          1863066,
+          1891128,
+          1882175,
+          1890618,
+          1862897,
+          1938920,
+          1871049,
+          1892059,
+          1869717,
+          1908774,
+          1859671,
+          1911389,
+          1884649,
+          1893222,
+          1902545,
+          1899451,
+          1860193,
+          1905480,
+          1872521
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 5.4589755,
+          "p95_ms": 5.58972525,
+          "p99_ms": 5.62401767
+        },
+        "block-contraction": {
+          "p50_ms": 1.8897265,
+          "p95_ms": 1.9352471,
+          "p99_ms": 2.00706722
+        }
+      }
+    },
+    {
+      "id": "zero-tiny",
+      "matrix_hex": [
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 1,
+      "limit_hex": "0x1.bff2ee48e0530p-333",
+      "expected": [
+        "certified",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "certified",
+          "wire_bytes": 4362,
+          "wire_sha256": "25c3f935213ff5661bfb78642b54c4ca77b671b214f7801d4c9926e14a63d51f",
+          "bound_upper": [
+            "0x0",
+            "0x1"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": null,
+          "radius_upper": [
+            "0x0",
+            "0x1"
+          ]
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 393,
+          "wire_sha256": "f7d05c361d0afa9b3860026546c3660babe3d8b1f38bb44ce3b1c0291c2dd2cb",
+          "bound_upper": [
+            "0x0",
+            "0x1"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 1,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 11738524,
+        "block-contraction": 213869
+      },
+      "samples_ns": {
+        "numerical-range": [
+          11587238,
+          12957330,
+          11810290,
+          11589852,
+          11737573,
+          11837231,
+          11711093,
+          11745284,
+          11652346,
+          11662691,
+          11573458,
+          11395723,
+          11633878,
+          11747567,
+          11531465,
+          11635821,
+          11539277,
+          11534139,
+          11563714,
+          11493378,
+          11598776,
+          11698804,
+          11830501,
+          11629071,
+          11700287,
+          11708148,
+          11547289,
+          11622000,
+          11537184,
+          11511125
+        ],
+        "block-contraction": [
+          209101,
+          177704,
+          237294,
+          186428,
+          258495,
+          183514,
+          217834,
+          181250,
+          225656,
+          188431,
+          216623,
+          180719,
+          211285,
+          179298,
+          216683,
+          176734,
+          212236,
+          179127,
+          207739,
+          179988,
+          217144,
+          178586,
+          237254,
+          181341,
+          238175,
+          196072,
+          219317,
+          175642,
+          207529,
+          180579
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 11.6314745,
+          "p95_ms": 11.8342025,
+          "p99_ms": 12.63250129
+        },
+        "block-contraction": {
+          "p50_ms": 0.2018005,
+          "p95_ms": 0.23777854999999998,
+          "p99_ms": 0.2526022
+        }
+      }
+    },
+    {
+      "id": "near-unit-scalar",
+      "matrix_hex": [
+        [
+          [
+            "0x1.ffffde7210be9p-1",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 1000000000,
+      "limit_hex": "0x1.79ca10c924223p-67",
+      "expected": [
+        "certified",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "certified",
+          "wire_bytes": 3023,
+          "wire_sha256": "c6cc72b54915d1dd633928eafec37d999ab647e685af6aa99fc44a67c9598f75",
+          "bound_upper": [
+            "0x26a09e667f3bd",
+            "0x100000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": null,
+          "radius_upper": [
+            "0x7ffff79c843",
+            "0x80000000000"
+          ]
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 397,
+          "wire_sha256": "cacb9bd88f444922118b06599efe28a9d7645ff780d94532cfd1c1621bd5973d",
+          "bound_upper": [
+            "0x1",
+            "0x100000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 1,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 11168114,
+        "block-contraction": 256633
+      },
+      "samples_ns": {
+        "numerical-range": [
+          11166992,
+          11136216,
+          11119982,
+          11028816,
+          10966743,
+          11296916,
+          11630643,
+          11522542,
+          11577153,
+          11371506,
+          11416715,
+          11539777,
+          11421681,
+          11246170,
+          11173923,
+          11146611,
+          11080143,
+          11414381,
+          11672616,
+          11051961,
+          11176697,
+          11642731,
+          11205539,
+          11242785,
+          11241133,
+          11168554,
+          11299360,
+          11094144,
+          11055586,
+          11113783
+        ],
+        "block-contraction": [
+          259657,
+          210333,
+          251755,
+          215521,
+          230503,
+          203062,
+          253378,
+          225686,
+          259396,
+          218266,
+          251625,
+          221521,
+          254550,
+          212096,
+          261279,
+          210143,
+          236442,
+          203453,
+          255370,
+          232216,
+          249021,
+          209933,
+          247078,
+          214951,
+          248401,
+          207209,
+          248931,
+          210283,
+          241890,
+          217064
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 11.223336,
+          "p95_ms": 11.6372914,
+          "p99_ms": 11.66394935
+        },
+        "block-contraction": {
+          "p50_ms": 0.2313595,
+          "p95_ms": 0.25953955,
+          "p99_ms": 0.26080862
+        }
+      }
+    },
+    {
+      "id": "strict-scalar-equality",
+      "matrix_hex": [
+        [
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 1,
+      "limit_hex": "0x1.0000000000000p-1",
+      "expected": [
+        "unknown",
+        "unknown"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "unknown",
+          "wire_bytes": 318,
+          "wire_sha256": "d6028f9e33da0b783011fb18ea44cc53c082333722db23359256bdad4f80512b",
+          "bound_upper": null,
+          "candidate_upper": [
+            "0x26a09e667f3bd",
+            "0x2000000000000"
+          ],
+          "reason": "sufficient bound not below strict limit",
+          "block_length": null,
+          "radius_upper": null
+        },
+        "block-contraction": {
+          "status": "unknown",
+          "wire_bytes": 302,
+          "wire_sha256": "2e0df91a2b9d5c0aacbee88310788c2e3ffe75256e8c03f6908aef6f3eb569ac",
+          "bound_upper": null,
+          "candidate_upper": [
+            "0x1",
+            "0x2"
+          ],
+          "reason": "no sufficient block contraction within budget",
+          "block_length": null,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 4800214,
+        "block-contraction": 420587
+      },
+      "samples_ns": {
+        "numerical-range": [
+          4599455,
+          4655518,
+          4701787,
+          4692644,
+          4651632,
+          4650871,
+          4678282,
+          4689018,
+          4687456,
+          4672103,
+          4848215,
+          4650210,
+          4685623,
+          4648848,
+          4707386,
+          4666325,
+          4630100,
+          4652564,
+          4612845,
+          4694696,
+          4660025,
+          4648969,
+          4642058,
+          4701166,
+          4761195,
+          4719784,
+          4692493,
+          4669038,
+          4721416,
+          4739533
+        ],
+        "block-contraction": [
+          405013,
+          408499,
+          402099,
+          391803,
+          408559,
+          396521,
+          405364,
+          402620,
+          398664,
+          392906,
+          407577,
+          404192,
+          407808,
+          398674,
+          411724,
+          401348,
+          414238,
+          389160,
+          409821,
+          393206,
+          402209,
+          392815,
+          399045,
+          400907,
+          409190,
+          441979,
+          411824,
+          393266,
+          413085,
+          393667
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 4.6751925,
+          "p95_ms": 4.7514471,
+          "p99_ms": 4.8229792
+        },
+        "block-contraction": {
+          "p50_ms": 0.4024145,
+          "p95_ms": 0.41371915000000004,
+          "p99_ms": 0.43393411000000004
+        }
+      }
+    },
+    {
+      "id": "nilpotent",
+      "matrix_hex": [
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 2,
+      "limit_hex": "0x1.bff2ee48e0530p-333",
+      "expected": [
+        "unknown",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "unknown",
+          "wire_bytes": 440,
+          "wire_sha256": "c78f45681e9159b1c51b044e0599c4029825c67665affa81b3a54b9eb57d5840",
+          "bound_upper": null,
+          "candidate_upper": [
+            "0x28c7c46f3af034661e60784e0098f7785c7d",
+            "0x400000000000000000000000000000000000"
+          ],
+          "reason": "sufficient bound not below strict limit",
+          "block_length": null,
+          "radius_upper": null
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 405,
+          "wire_sha256": "2d26f14eafe768c55ea4f800bf2735481a0b71a319b1b7fa1306160416a6f66f",
+          "bound_upper": [
+            "0x0",
+            "0x1"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 2,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 5127241,
+        "block-contraction": 321349
+      },
+      "samples_ns": {
+        "numerical-range": [
+          4956497,
+          4905971,
+          4980433,
+          4987423,
+          4937788,
+          4947223,
+          5096065,
+          5027963,
+          5043506,
+          4933653,
+          4884850,
+          4981304,
+          4908655,
+          5139249,
+          4957348,
+          5002725,
+          4942376,
+          5022695,
+          4952411,
+          4936227,
+          5004528,
+          5084146,
+          4915776,
+          4950137,
+          4936857,
+          4948564,
+          4979942,
+          4945781,
+          4917228,
+          4971439
+        ],
+        "block-contraction": [
+          320238,
+          306928,
+          320879,
+          293247,
+          319656,
+          312987,
+          337122,
+          311825,
+          339315,
+          302060,
+          306256,
+          294419,
+          315109,
+          306337,
+          308871,
+          306627,
+          305886,
+          292426,
+          319877,
+          292265,
+          312215,
+          291405,
+          312155,
+          293538,
+          309421,
+          290303,
+          317222,
+          293858,
+          309121,
+          292076
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 4.954454,
+          "p95_ms": 5.09070145,
+          "p99_ms": 5.12672564
+        },
+        "block-contraction": {
+          "p50_ms": 0.3078995,
+          "p95_ms": 0.32981265,
+          "p99_ms": 0.33867903000000005
+        }
+      }
+    },
+    {
+      "id": "rotation",
+      "matrix_hex": [
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "-0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 1024,
+      "limit_hex": "0x1.79ca10c924223p-67",
+      "expected": [
+        "certified",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "certified",
+          "wire_bytes": 4508,
+          "wire_sha256": "ce5c59e6fefa79f16da86440d8e0cb9f610d833626b2800a2afe26ea899e5860",
+          "bound_upper": [
+            "0x26a09e667f3bd",
+            "0x100000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": null,
+          "radius_upper": [
+            "0x1",
+            "0x2"
+          ]
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 452,
+          "wire_sha256": "4bacf2252fb4dc8fc827579c06363991d1770ab7b6a4ae197e09f58713497eb5",
+          "bound_upper": [
+            "0x1",
+            "0x100000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 1,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 10919563,
+        "block-contraction": 253437
+      },
+      "samples_ns": {
+        "numerical-range": [
+          10746455,
+          10901696,
+          10747658,
+          10813215,
+          10782659,
+          10901767,
+          10885663,
+          11035046,
+          10834066,
+          11005031,
+          10822709,
+          10830831,
+          10886143,
+          10850621,
+          11064099,
+          10695679,
+          10758473,
+          10888086,
+          10942237,
+          10894246,
+          10852593,
+          10640758,
+          10890840,
+          10806525,
+          10873875,
+          10734678,
+          10791302,
+          10946133,
+          10871752,
+          10805524
+        ],
+        "block-contraction": [
+          268911,
+          215752,
+          265105,
+          221460,
+          259877,
+          224064,
+          278485,
+          217995,
+          270292,
+          231295,
+          259517,
+          220769,
+          268770,
+          219167,
+          271986,
+          213708,
+          266407,
+          222712,
+          262110,
+          216072,
+          280778,
+          212717,
+          276573,
+          226588,
+          269071,
+          213638,
+          278785,
+          217574,
+          264324,
+          217183
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 10.851607,
+          "p95_ms": 11.02153925,
+          "p99_ms": 11.055673630000001
+        },
+        "block-contraction": {
+          "p50_ms": 0.245406,
+          "p95_ms": 0.27865,
+          "p99_ms": 0.28020003000000004
+        }
+      }
+    },
+    {
+      "id": "complex-contraction",
+      "matrix_hex": [
+        [
+          [
+            "0x1.0000000000000p-2",
+            "0x1.0000000000000p-3"
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-3"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p-2",
+            "-0x1.0000000000000p-3"
+          ]
+        ]
+      ],
+      "start": 64,
+      "limit_hex": "0x1.47ae147ae147bp-7",
+      "expected": [
+        "certified",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "certified",
+          "wire_bytes": 5619,
+          "wire_sha256": "c229d0173818ba6d9b7fc5402073581a43de60797e398b7908accc1dd69457e3",
+          "bound_upper": [
+            "0xce1f61867837740b5b",
+            "0x100000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": null,
+          "radius_upper": [
+            "0x5195f9eba709",
+            "0x1000000000000"
+          ]
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 553,
+          "wire_sha256": "dad749c5b2bf7fa8e723ac5e20ec2da2b18ffc5a6a4635b7ac357a45f38c4a8d",
+          "bound_upper": [
+            "0xdbba7e1",
+            "0x20000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 1,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 10264326,
+        "block-contraction": 273487
+      },
+      "samples_ns": {
+        "numerical-range": [
+          10410575,
+          10163717,
+          10215344,
+          10293611,
+          10370505,
+          10268573,
+          10379669,
+          10164828,
+          10144759,
+          10049677,
+          11126561,
+          10320280,
+          10362844,
+          10438987,
+          10275594,
+          10394671,
+          10483774,
+          10547389,
+          10357926,
+          10254623,
+          10281182,
+          10226080,
+          10468651,
+          10305718,
+          10298508,
+          10258398,
+          10265539,
+          10212460,
+          10365197,
+          10273020
+        ],
+        "block-contraction": [
+          312256,
+          240258,
+          294670,
+          254109,
+          306497,
+          231164,
+          300398,
+          229703,
+          299376,
+          244735,
+          282641,
+          238646,
+          331073,
+          232897,
+          293137,
+          228040,
+          324784,
+          239577,
+          316912,
+          227649,
+          298215,
+          230804,
+          298285,
+          230494,
+          287629,
+          231004,
+          276903,
+          234009,
+          293597,
+          242181
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 10.2960595,
+          "p95_ms": 10.51876225,
+          "p99_ms": 10.95860112
+        },
+        "block-contraction": {
+          "p50_ms": 0.265506,
+          "p95_ms": 0.32124159999999996,
+          "p99_ms": 0.32924919
+        }
+      }
+    },
+    {
+      "id": "dense3",
+      "matrix_hex": [
+        [
+          [
+            "0x1.0000000000000p-2",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p-3",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p-2",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p-3",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x1.0000000000000p-3",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p-2",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 64,
+      "limit_hex": "0x1.47ae147ae147bp-7",
+      "expected": [
+        "certified",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "certified",
+          "wire_bytes": 8586,
+          "wire_sha256": "9e94ac770601f2e0032ed3f674224658718354e992d1d563b4fdf3e832bbdcdd",
+          "bound_upper": [
+            "0x68a14a7ee814c9009b4d5",
+            "0x10000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": null,
+          "radius_upper": [
+            "0x3",
+            "0x8"
+          ]
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 625,
+          "wire_sha256": "a89b9d614e80a232cc2ab70e16381a7cf8af48d440f3dfc3bfb1630534062b37",
+          "bound_upper": [
+            "0x2b56d4af9",
+            "0x10000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 1,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 25906909,
+        "block-contraction": 537451
+      },
+      "samples_ns": {
+        "numerical-range": [
+          25339703,
+          25515306,
+          25477840,
+          25595374,
+          25303219,
+          25835973,
+          25836284,
+          25420844,
+          25563437,
+          25421245,
+          25792179,
+          25607943,
+          25833390,
+          25660692,
+          25604669,
+          25509667,
+          25465772,
+          25338672,
+          25374696,
+          25806900,
+          25482918,
+          25350690,
+          25529937,
+          25498150,
+          25671148,
+          25292753,
+          25470619,
+          26770075,
+          25721593,
+          25323029
+        ],
+        "block-contraction": [
+          535588,
+          453376,
+          567966,
+          449379,
+          525964,
+          439085,
+          609068,
+          498263,
+          554967,
+          436190,
+          539714,
+          449891,
+          532234,
+          446696,
+          555228,
+          442359,
+          623229,
+          472073,
+          537511,
+          438223,
+          539334,
+          438324,
+          570961,
+          441348,
+          527737,
+          434027,
+          578162,
+          446685,
+          563450,
+          447057
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 25.5124865,
+          "p95_ms": 25.83614405,
+          "p99_ms": 26.499275609999998
+        },
+        "block-contraction": {
+          "p50_ms": 0.5121135,
+          "p95_ms": 0.5951603,
+          "p99_ms": 0.6191223100000001
+        }
+      }
+    },
+    {
+      "id": "dense4-complex",
+      "matrix_hex": [
+        [
+          [
+            "0x1.0000000000000p-2",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ],
+          [
+            "0x1.0000000000000p-2",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ],
+          [
+            "0x1.0000000000000p-2",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4"
+          ],
+          [
+            "0x1.0000000000000p-2",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 64,
+      "limit_hex": "0x1.47ae147ae147bp-7",
+      "expected": [
+        "certified",
+        "certified"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "certified",
+          "wire_bytes": 12209,
+          "wire_sha256": "adffbab58b62aa8e22efafea555ccbc6b27335c09f74e089ac9980aeac990c3e",
+          "bound_upper": [
+            "0xeabec140021e3c87d",
+            "0x40000000000000000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": null,
+          "radius_upper": [
+            "0x5",
+            "0x10"
+          ]
+        },
+        "block-contraction": {
+          "status": "certified",
+          "wire_bytes": 921,
+          "wire_sha256": "c8a15e1761d591d3be27e2dcbdc045d4b1ca0a776c9ebb409e48d059ed53d5cc",
+          "bound_upper": [
+            "0xcbc21fe4561c9",
+            "0x100000000000000000000000000000000"
+          ],
+          "candidate_upper": null,
+          "reason": null,
+          "block_length": 1,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 42849278,
+        "block-contraction": 909886
+      },
+      "samples_ns": {
+        "numerical-range": [
+          42807997,
+          42219269,
+          42553307,
+          42479597,
+          42137758,
+          43144488,
+          42430904,
+          42658333,
+          42699515,
+          42511194,
+          42637923,
+          42845482,
+          42771722,
+          42456537,
+          42690048,
+          42315069,
+          42751179,
+          42114500,
+          43508077,
+          42653864,
+          43049614,
+          42586914,
+          42577920,
+          42486585,
+          42941753,
+          42855334,
+          42850087,
+          43374307,
+          42142261,
+          42498532
+        ],
+        "block-contraction": [
+          999921,
+          840703,
+          1044447,
+          891649,
+          1035423,
+          846472,
+          993581,
+          848564,
+          987081,
+          841394,
+          992349,
+          870046,
+          993681,
+          845971,
+          1006270,
+          854444,
+          1002945,
+          850047,
+          1068152,
+          894243,
+          1017557,
+          851188,
+          988784,
+          844619,
+          993731,
+          865370,
+          1028173,
+          851879,
+          959130,
+          855455
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 42.6458935,
+          "p95_ms": 43.27088845,
+          "p99_ms": 43.469283700000005
+        },
+        "block-contraction": {
+          "p50_ms": 0.9266865,
+          "p95_ms": 1.0403862,
+          "p99_ms": 1.06127755
+        }
+      }
+    },
+    {
+      "id": "unstable-control",
+      "matrix_hex": [
+        [
+          [
+            "0x1.2000000000000p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 1024,
+      "limit_hex": "0x1.0c6f7a0b5ed8dp-20",
+      "expected": [
+        "unknown",
+        "unknown"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "unknown",
+          "wire_bytes": 353,
+          "wire_sha256": "d7ae2f61f2e428e343263710902354f211dd91d29681fbfc856011659e675517",
+          "bound_upper": null,
+          "candidate_upper": null,
+          "reason": "numerical range not strictly contractive",
+          "block_length": null,
+          "radius_upper": null
+        },
+        "block-contraction": {
+          "status": "unknown",
+          "wire_bytes": 360,
+          "wire_sha256": "bb48ab67f59b8a71c264752a77283b4f35a44e8df277e579babfbcf75a9d2715",
+          "bound_upper": null,
+          "candidate_upper": null,
+          "reason": "no sufficient block contraction within budget",
+          "block_length": null,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 5038089,
+        "block-contraction": 2175563
+      },
+      "samples_ns": {
+        "numerical-range": [
+          4896298,
+          4879472,
+          5043647,
+          5132229,
+          4929548,
+          4869948,
+          4886243,
+          4913854,
+          4848477,
+          4924339,
+          4825702,
+          4930028,
+          4881446,
+          4895086,
+          5059661,
+          5065530,
+          4936447,
+          4963227,
+          4986932,
+          4946773,
+          4861646,
+          4873985,
+          4830019,
+          4881886,
+          4887334,
+          4966703,
+          5091969,
+          5111088,
+          5190046,
+          4891461
+        ],
+        "block-contraction": [
+          2159649,
+          2155673,
+          2195322,
+          2113931,
+          2180020,
+          2126470,
+          2318606,
+          2202753,
+          2192218,
+          2138958,
+          2196123,
+          2164726,
+          2176995,
+          2127401,
+          2193980,
+          2329472,
+          2181231,
+          2163384,
+          2197776,
+          2145648,
+          2153440,
+          2109053,
+          2164346,
+          2128262,
+          2153921,
+          2123214,
+          2170234,
+          2144146,
+          2185778,
+          2136034
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 4.9190965,
+          "p95_ms": 5.12271555,
+          "p99_ms": 5.17327907
+        },
+        "block-contraction": {
+          "p50_ms": 2.163865,
+          "p95_ms": 2.2664721499999994,
+          "p99_ms": 2.32632086
+        }
+      }
+    },
+    {
+      "id": "unitary-control",
+      "matrix_hex": [
+        [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "-0x1.0000000000000p+0",
+            "0x0.0p+0"
+          ]
+        ],
+        [
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0"
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ]
+        ]
+      ],
+      "start": 1024,
+      "limit_hex": "0x1.0c6f7a0b5ed8dp-20",
+      "expected": [
+        "unknown",
+        "unknown"
+      ],
+      "outputs": {
+        "numerical-range": {
+          "status": "unknown",
+          "wire_bytes": 354,
+          "wire_sha256": "0c9feacd6fa731e6ad077c8c5c8d19fea0e1b2814e38f207f347275972699aae",
+          "bound_upper": null,
+          "candidate_upper": null,
+          "reason": "numerical range not strictly contractive",
+          "block_length": null,
+          "radius_upper": null
+        },
+        "block-contraction": {
+          "status": "unknown",
+          "wire_bytes": 361,
+          "wire_sha256": "5b59c23107bc1531b33556cb47f2ddf73ffc8ae5521add7d033c38c2c6b72cad",
+          "bound_upper": null,
+          "candidate_upper": null,
+          "reason": "no sufficient block contraction within budget",
+          "block_length": null,
+          "radius_upper": null
+        }
+      },
+      "first_ns": {
+        "numerical-range": 5312738,
+        "block-contraction": 1817819
+      },
+      "samples_ns": {
+        "numerical-range": [
+          5188603,
+          5612476,
+          5229083,
+          5238228,
+          5226690,
+          5384966,
+          5329133,
+          5305007,
+          5268032,
+          5271797,
+          5553768,
+          5282113,
+          5243585,
+          5292088,
+          5225228,
+          5318927,
+          5274612,
+          5357085,
+          5320680,
+          5257706,
+          5235123,
+          5258338,
+          5311627,
+          5266409,
+          5643081,
+          5321972,
+          5324796,
+          5325858,
+          5443724,
+          5297266
+        ],
+        "block-contraction": [
+          1810469,
+          1814544,
+          1829146,
+          1861084,
+          1896948,
+          1925150,
+          1861074,
+          1808956,
+          1821144,
+          1809507,
+          1831319,
+          1819963,
+          1810379,
+          1803778,
+          1846943,
+          1807364,
+          1810058,
+          1808616,
+          1850448,
+          1800274,
+          1815086,
+          1797379,
+          1813253,
+          1802486,
+          1854304,
+          1860053,
+          1819972,
+          1794945,
+          1880683,
+          1890377
+        ]
+      },
+      "summary": {
+        "numerical-range": {
+          "p50_ms": 5.294677,
+          "p95_ms": 5.5860574,
+          "p99_ms": 5.63420555
+        },
+        "block-contraction": {
+          "p50_ms": 1.8175245,
+          "p95_ms": 1.8939910500000001,
+          "p99_ms": 1.9169714199999999
+        }
+      }
+    }
+  ],
+  "scope": "Same strict all-future fixed-matrix norm assertion. Producer+canonical serialize/parse+independent verify. UNKNOWN is not a successful proof. Shared CI host, no RSS/external hardware or Lyapunov baseline."
+}
