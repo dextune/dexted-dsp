@@ -545,3 +545,52 @@ R19 pre-benchmark validation completed: full365 tests,344 pass,21 optional skips
 Both full37 runs pass equality/provenance and observed exit0. Compensating-two median reductions are32.909/31.049%, compensating04 41.133/39.857%, tangent-equality17.134/16.073%, tangent-above13.358/14.061%, tangent-below13.795/13.188%. The unchanged direct iirpeak .49/100 path nevertheless has wall p95+18.361/+27.424% and CPU p95+18.381/+28.724%, with medians+1.886/−2.338%. The largest extra CPU shifts from trial4 (+2.055ms) to trial19 (+1.302ms); both lanes have12,034 profile calls. This does not establish a scheduler/GC cause or a stable arithmetic slowdown. Keep R19 pending for the exact finite full37 null/reversal declared in the protocol before timing. Inspect every case, preserve all observations, and close afterward without extra identical attempts.
 
 R20b pre-benchmark suite401 run,380 pass,21 optional skips completed with observed exit0. Relative to R18b it has exactly three matrix source changes, five new tests and the strengthened existing guard test. Its input parser is the exact adopted original. This tests the input-factory hypothesis without asserting sole causality: R12 also changes constant setup, and the norm functions' surrounding local-frame sizes differ even where n1 arithmetic is unchanged. The candidate patch and suite are retained before any performance timing.
+
+
+### R19 finite diagnostic closed: adopted
+
+Both declared full37 diagnostic runs complete with equality/provenance checks passing and observed exit0. The earlier iirpeak .49/100 concern does not follow the source in reversal: wall p95+0.197%, CPU+0.209%, versus null+0.799%, after original+18.361/+27.424%. None of the original/confirmation cases above5% remains above5% in source-normalized reversal. All six null tails above5% and the isolated reverse tails remain: butter2/.12+5.006% (null+4.231%) and iirpeak .01/100+9.405% (null−3.826%, median−3.642%). This is finite phase/sampling evidence; no scheduler-only cause or universal tail guarantee is asserted.
+
+**Adopt R19** under the predeclared source-following/null rule, following independent source/evidence review and full365-test validation (344pass,21optional skips). Close this diagnostic with no further identical runs. Multi-section targets retain approximately13–41% median reductions in the two original comparisons; all source-normalized reverse paired reductions below are computed trial by trial before taking their median. Small adverse untouched controls remain visible. Existing R18b changes are preserved; the rejected R20 matrix bundle remains excluded.
+
+| Case | Initial median reduction | Confirmation | Reversed by source | Initial p95 change | Confirmation p95 change | Reversed p95 change |
+|---|---:|---:|---:|---:|---:|---:|
+| hybrid/designed/butter-lowpass-2-0.02 | +0.31% | -0.94% | +2.90% | -7.22% | +8.15% | -2.53% |
+| hybrid/designed/butter-lowpass-2-0.12 | +0.03% | -1.55% | +0.10% | +3.43% | -1.73% | +5.01% |
+| hybrid/designed/butter-lowpass-2-0.3 | +1.47% | -0.22% | +1.84% | -0.95% | +2.60% | +0.44% |
+| hybrid/designed/butter-lowpass-4-0.02 | +25.53% | +24.13% | +24.67% | -22.86% | -21.10% | -15.19% |
+| hybrid/designed/butter-lowpass-4-0.12 | +23.39% | +24.45% | +25.42% | -24.01% | -28.75% | -23.72% |
+| hybrid/designed/butter-lowpass-4-0.3 | +25.25% | +23.29% | +24.98% | -26.93% | -21.89% | -21.24% |
+| hybrid/designed/butter-lowpass-8-0.02 | +21.76% | +21.08% | +22.71% | -25.23% | -23.78% | -20.33% |
+| hybrid/designed/butter-lowpass-8-0.12 | +25.53% | +26.47% | +27.74% | -26.46% | -29.33% | -24.57% |
+| hybrid/designed/butter-lowpass-8-0.3 | +28.70% | +28.31% | +30.23% | -30.91% | -28.73% | -30.02% |
+| hybrid/designed/butter-lowpass-12-0.02 | +23.38% | +24.03% | +24.71% | -21.94% | -18.33% | -22.69% |
+| hybrid/designed/butter-lowpass-12-0.12 | +27.91% | +28.83% | +28.21% | -26.69% | -30.28% | -27.31% |
+| hybrid/designed/butter-lowpass-12-0.3 | +29.42% | +30.14% | +31.10% | -27.87% | -26.14% | -28.81% |
+| hybrid/designed/cheby1-lowpass-4-0.05 | +14.35% | +18.29% | +16.94% | +3.79% | -23.89% | -16.28% |
+| hybrid/designed/cheby1-lowpass-4-0.2 | +17.41% | +19.09% | +17.95% | -0.31% | -18.43% | -2.30% |
+| hybrid/designed/cheby1-lowpass-8-0.05 | +18.99% | +17.96% | +19.29% | -19.30% | -17.71% | -18.32% |
+| hybrid/designed/cheby1-lowpass-8-0.2 | +21.28% | +21.05% | +21.34% | -29.51% | -20.65% | -12.17% |
+| hybrid/designed/ellip-lowpass-4 | +20.46% | +19.87% | +21.27% | -30.42% | -16.61% | -20.88% |
+| hybrid/designed/ellip-lowpass-8 | +20.20% | +20.63% | +21.16% | -10.95% | -20.51% | -16.81% |
+| hybrid/designed/iirpeak-0.01-100 | +0.20% | +2.27% | -3.64% | +2.19% | -4.72% | +9.40% |
+| hybrid/designed/iirpeak-0.49-100 | +1.89% | -2.34% | +1.01% | +18.36% | +27.42% | +0.20% |
+| hybrid/designed/iirpeak-0.01-10000 | -0.70% | +0.27% | +0.23% | -0.11% | -0.21% | -1.51% |
+| hybrid/designed/iirpeak-0.49-10000 | +0.87% | -1.62% | +0.41% | -3.32% | +2.57% | +0.36% |
+| hybrid/designed/hidden-peak-adversarial | +0.36% | -1.54% | +0.36% | -7.38% | -1.20% | -0.37% |
+| hybrid/designed/compensating-two-sections | +32.91% | +31.05% | +33.30% | -32.92% | -31.64% | -35.00% |
+| hybrid/designed/strict-unity-boundary | +2.05% | +0.26% | +4.09% | -5.00% | -1.33% | -4.63% |
+| hybrid/attenuation-01 | -3.28% | +0.14% | -1.06% | -4.50% | +6.79% | +0.44% |
+| hybrid/attenuation-02 | -0.96% | -1.43% | +0.49% | -1.06% | -1.43% | -3.64% |
+| hybrid/attenuation-04 | -1.48% | -0.24% | +0.34% | -0.07% | +12.23% | -0.21% |
+| hybrid/attenuation-08 | +0.54% | +1.19% | +1.57% | -3.06% | -5.31% | -0.38% |
+| hybrid/attenuation-16 | -1.61% | -0.58% | +1.56% | -1.71% | -3.09% | -0.92% |
+| hybrid/attenuation-32 | +0.13% | +0.12% | +0.25% | -1.73% | +1.31% | +0.41% |
+| hybrid/compensating-04 | +41.13% | +39.86% | +40.46% | -42.45% | -40.96% | -40.51% |
+| hybrid/tangent-equality | +17.13% | +16.07% | +17.47% | -17.02% | -15.37% | -17.01% |
+| hybrid/tangent-one-ulp-above | +13.36% | +14.06% | +15.01% | -16.03% | -11.11% | -14.43% |
+| hybrid/tangent-one-ulp-below | +13.80% | +13.19% | +16.87% | -15.15% | -11.26% | -17.87% |
+| hybrid/exact-unity | -2.46% | -1.43% | -0.30% | -3.33% | +7.06% | -0.95% |
+| hybrid/unstable-canceled | -0.24% | -0.84% | +5.55% | +2.46% | +0.17% | -20.07% |
+
+Before the as-yet unmeasured R20b matrix ablation, integrate the exact newly adopted R19 hybrid source/test into a new candidate snapshot, preserving the original R18b-based prototype and401-test log. Repeat the integrated suite. Its actual comparator will be R19, with unchanged matrix source relative to the earlier R18b comparator; only the same three reviewed matrix files and their tests differ. The predeclared two original18/two supplement36 workloads, timers and acceptance rule remain unchanged.

@@ -1219,13 +1219,18 @@
           "decision": "pending",
           "reason": "Repeated CPU-backed unchanged direct-path tail; finite null/reversal predeclared before adoption decision.",
           "recorded_at": "2026-11-29T17:23:20.570422+00:00"
+        },
+        {
+          "decision": "adopted",
+          "reason": "Finite predeclared all-case null/reversal resolves source-following tail concern; independent source/evidence audit supports R19 adoption. All adverse observations retained.",
+          "recorded_at": "2026-11-29T17:28:05.183758+00:00"
         }
       ],
       "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
       "manifest_path": "validation/performance/recursive-v1/r19-integer-polynomial.manifest.json",
       "manifest_sha256": "aab25f877043a78b5e4eeebc0607514ec1b755359bdbc1b17975f06d3548a31f",
       "passed_equality_and_completion": true,
-      "performance_adoption": "pending",
+      "performance_adoption": "adopted",
       "raw_bytes": 3176141,
       "raw_path": "validation/performance/recursive-v1/r19-integer-polynomial.json",
       "raw_sha256": "48d54897f60d88455206d1e7ef9a69590e75ec1948dd93224a24a51282d5ccaf",
@@ -1246,13 +1251,18 @@
           "decision": "pending",
           "reason": "Repeated CPU-backed unchanged direct-path tail; finite null/reversal predeclared before adoption decision.",
           "recorded_at": "2026-11-29T17:23:20.794856+00:00"
+        },
+        {
+          "decision": "adopted",
+          "reason": "Finite predeclared all-case null/reversal resolves source-following tail concern; independent source/evidence audit supports R19 adoption. All adverse observations retained.",
+          "recorded_at": "2026-11-29T17:28:05.321674+00:00"
         }
       ],
       "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
       "manifest_path": "validation/performance/recursive-v1/r19-confirm.manifest.json",
       "manifest_sha256": "fdad9e1972cdfb0207c101635d08668b8342c2b972867d6f3a4fc50d7e7b9883",
       "passed_equality_and_completion": true,
-      "performance_adoption": "pending",
+      "performance_adoption": "adopted",
       "raw_bytes": 3176119,
       "raw_path": "validation/performance/recursive-v1/r19-confirm.json",
       "raw_sha256": "12e9b7591c81c989480c4d10e8ba5d1b6c5903e8ab7c779128a875fd8a5504e9",
@@ -1262,6 +1272,60 @@
         "candidate": 10064
       },
       "runtime_seconds": 16.364196990998607
+    },
+    {
+      "archive_bytes": 122417,
+      "archive_path": "validation/performance/recursive-v1/r19-null-identical-source.json.gz",
+      "archive_sha256": "5176e65ced69ffa2f47d1f4e064aa74775f7e1ad9c8c14403b01057826ecfc16",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "Finite predeclared all-case null/reversal resolves source-following tail concern; independent source/evidence audit supports R19 adoption. All adverse observations retained.",
+          "recorded_at": "2026-11-29T17:28:05.507269+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r19-null-identical-source.manifest.json",
+      "manifest_sha256": "b92f21b6649590b0286428a70c2a4812fde17bc8e21833c143f0e212c50d7831",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "raw_bytes": 3177148,
+      "raw_path": "validation/performance/recursive-v1/r19-null-identical-source.json",
+      "raw_sha256": "7cdb4383af85b5626567ed2f1a061753079259994f7b958ed0e1afdf8696cbfa",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 18.705324939999628
+    },
+    {
+      "archive_bytes": 124923,
+      "archive_path": "validation/performance/recursive-v1/r19-reversed-lanes.json.gz",
+      "archive_sha256": "9f0aaad36ff040fac77df8a8f8f2eb05597b9a2589bdeef8adb3dd07bc938be6",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "Finite predeclared all-case null/reversal resolves source-following tail concern; independent source/evidence audit supports R19 adoption. All adverse observations retained.",
+          "recorded_at": "2026-11-29T17:28:05.651158+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r19-reversed-lanes.manifest.json",
+      "manifest_sha256": "21869c742343805a19fd7dc3dbef9199a6c79c8bcb39311ba15c397d87f53e25",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "raw_bytes": 3176448,
+      "raw_path": "validation/performance/recursive-v1/r19-reversed-lanes.json",
+      "raw_sha256": "3d2b2952e12d1233ec04a7d508afe979852c51a74f07a4e18310c88d7d45388c",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 16.408913389999725
     }
   ]
 }

@@ -92,7 +92,7 @@ def _square(x, y, z, budget):
             budget.multiply(F(4), budget.multiply(x, z))]
 
 
-def _polynomial(rows, gamma, budget):
+def _polynomial_fraction(rows, gamma, budget):
     num, den, jury = [F(1)], [F(1)], []
     for section in rows:
         b0, b1, b2, a1, a2 = [budget.check(F(value)) for value in section.coefficients]
@@ -104,6 +104,82 @@ def _polynomial(rows, gamma, budget):
     gap = [budget.add(budget.multiply(g2, den[i] if i < len(den) else F(0)),
                       -(num[i] if i < len(num) else F(0))) for i in range(n)]
     return _trim(gap), jury
+
+
+def _polynomial_integer(rows, gamma):
+    """Construct independently scaled dyadic products without touching a budget.
+
+    A factor coefficient has magnitude below 2**4199. After j sections every
+    integer convolution prefix is below 2**(1+4201*j), and its denominator
+    divides 2**(2148*j). Each output sums at most three factor terms. The
+    final gap has positive common denominator q*q*product(D_i*D_i).
+    """
+    if any(type(row) is not Biquad for row in rows):
+        return None
+    coefficients = [row.coefficients for row in rows]
+    if any(len(values) != 5 or any(type(value) is not float or not isfinite(value)
+                                  for value in values) for values in coefficients):
+        return None
+
+    def square(x, y, z):
+        return [(x-z)**2+y*y, 2*y*(x+z), 4*x*z]
+
+    def multiply(a, b):
+        out = [0]*(len(a)+len(b)-1)
+        for i, x in enumerate(a):
+            for j, y in enumerate(b):
+                out[i+j] += x*y
+        return _trim(out)
+
+    num, den, jury = [1], [1], []
+    denominator, work = 1, 0
+    for values in coefficients:
+        ratios = [value.as_integer_ratio() for value in values]
+        scale = max(divisor for _, divisor in ratios)
+        b0, b1, b2, a1, a2 = [numerator*(scale//divisor)
+                               for numerator, divisor in ratios]
+        jury.append((F(scale-abs(a2), scale), F(scale+a1+a2, scale),
+                     F(scale-a1+a2, scale)))
+        # Both factors retain all three entries, including trailing zeros.
+        # Their original squares charge nine operations each, and each
+        # convolution charges a multiply and add for every original pair.
+        work += 18+6*(len(num)+len(den))
+        num = multiply(num, square(b0, b1, b2))
+        den = multiply(den, square(scale, a1, a2))
+        denominator *= scale*scale
+    p, q = gamma.as_integer_ratio()
+    p2, q2 = p*p, q*q
+    length = max(len(num), len(den))
+    gap = [p2*(den[i] if i < len(den) else 0)-q2*(num[i] if i < len(num) else 0)
+           for i in range(length)]
+    work += 1+2*length
+    denominator *= q2
+    return [F(value, denominator) for value in _trim(gap)], jury, work
+
+
+def _polynomial(rows, gamma, budget):
+    if (type(rows) not in (list, tuple) or type(budget) is not _Budget
+            or not 2 <= len(rows) <= 32 or not _BINARY64_FLOATS
+            or type(gamma) is not float or not isfinite(gamma)
+            or type(budget.bits) is not int or type(budget.remaining) is not int):
+        return _polynomial_fraction(rows, gamma, budget)
+    count = len(rows)
+    # This proves every original coefficient/result check and denominator
+    # estimate, including a cancelling final sum. The full work upper bound
+    # is admitted before any optional expansion; trims determine the exact
+    # debit afterward. Guard misses preserve the original partial failures.
+    if (budget.bits < 4296*count+2149
+            or budget.remaining < 12*count*count+22*count+3):
+        return _polynomial_fraction(rows, gamma, budget)
+    try:
+        result = _polynomial_integer(rows, gamma)
+    except MemoryError:
+        result = None
+    if result is None:
+        return _polynomial_fraction(rows, gamma, budget)
+    gap, jury, work = result
+    budget.charge(work)
+    return gap, jury
 
 
 def _evaluate(p, x, budget):
