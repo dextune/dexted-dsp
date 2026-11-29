@@ -320,3 +320,53 @@ and F03b adverse evidence is retained. F03 next research candidate is
 verified range reuse across many coefficient polynomials, with both cold
 and warm direct FLINT comparisons and no selective removal of cases.
 M4 remains not approved; no numeric qualification score is assigned.
+
+## Next qualification wave: competitiveness and stability (2026-11-29)
+
+The owner requests continuing work until competitiveness and stability each
+reach at least 9/10. Do not convert a pilot or internal review into an approved
+score. The existing M2/M4/M5 and industrial gates remain binding.
+Use the following preregistered engineering exit conditions, not a replacement
+for the official qualification rubric:
+
+| Track | Near-term engineering objective | Evidence still required for >=9/10 |
+|---|---|---|
+| F03d / competitiveness | Exact centered numerical-radius disk without the 16-support polygon, bounded coefficient translation, small certificate | Same tensor norm-bound contract vs pinned radial, centered and exact FLINT direct pipelines; report every case, tightness, latency, proof bytes, first/warm and resource failure; representative holdout, independent hosts and external theorem/application review |
+| F06a / stability | Separate disposable verifier for worker PASS claims; caller-byte identity, exact proof cap and policy binding | Fault injections for forged/swapped proof, wrong digest/schema/precision, verifier crash/deadline, recovery; cross-platform CI |
+| F04 / stability | Seeded multi-section exact-oracle and transport tamper campaigns | Retained unique cases, exact independent results, no false approvals, shrinkable failures, native/sanitizer and parser coverage |
+| F06b / stability | Enforce available OS memory policies and run bounded long-duration recovery tests | Hard RSS/OS resource evidence with honest semantics, 24h x3 and 72h x1 actual wall-clock runs, independent hosts |
+
+### F03d mathematical hypothesis
+
+For c=tr(A)/n, B=A-cI is traceless. For each unit complex u, the
+Hermitian H=(conj(u)B+u B*)/2 has trace zero. If lambda is one of its real
+eigenvalues, Cauchy-Schwarz on the remaining n-1 gives
+lambda^2 <= (n-1)/n tr(H^2). Also
+tr(H^2)=(||B||_F^2+Re(conj(u)^2 tr(B^2)))/2.
+Hence for n>=2 a centered numerical-range disk has radius squared at most
+(n-1)/(2n) (||B||_F^2+|tr(B^2)|). For n=2 this bound is sharp in exact
+arithmetic because a traceless Hermitian pair has eigenvalues +/-lambda
+and a direction aligns the complex trace term. For n=1 radius is zero.
+Use outward rational square roots, exact translation of P(c+w), the
+published complete Crouzeix-Palencia constant, and a separately reconstructed
+checker. Do not require or claim a full polygon from this disk-only schema.
+
+Evaluate the nine already frozen F03c polynomial cases, including all
+controls, against the existing radial and centered proofs and the same
+python-flint 0.9.0 direct baseline. Predeclare one new lane, no case
+selection after results. Compare full producer + serialization + parsing
++ independent checking with 30 untrimmed warm trials, first/warmup separate;
+also report tightness/bytes, exact Gram PSD checks and any UNKNOWN.
+Do not assume the direct baseline can be beaten on small matrices.
+
+### F06a fault containment
+
+The prior worker's terminal envelope validates a claimed PASS shape, but
+trusts the first process's proof-status receipt. Recheck that proof in a
+separate disposable process with the *same remaining whole-request deadline*
+and the caller-owned memory policy. A positive second receipt must bind the
+immutable caller request bytes, exact serialized proof bytes and mathematical
+identity. Validate the expected schema and proof byte cap before approval.
+On failure or timeout, block approval and retain diagnostics. This is fault
+containment for trusted code and malformed results, not protection against
+arbitrary malicious same-UID execution or a hard RSS claim.
