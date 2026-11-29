@@ -1,22 +1,55 @@
 """File-only offline checks, human-oriented inspection, and deterministic demos."""
 from __future__ import annotations
 import argparse
+from dataclasses import dataclass
 import json
 from pathlib import Path
 import sys
 from . import Biquad, certify, certify_cascade, verify_biquad, verify_cascade, __version__
 from .model import positive_gamma
 
+_MAX_JSON_BYTES = 1024 * 1024
+
+
+def _unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f'duplicate JSON key: {key!r}')
+        result[key] = value
+    return result
+
 
 def load_json(path):
-    data = Path(path).read_bytes()
-    if len(data) > 1024*1024:
-        raise ValueError('JSON input exceeds 1 MiB; use Python API for larger trusted objects')
+    with Path(path).open('rb') as source:
+        data = source.read(_MAX_JSON_BYTES + 1)
+    if len(data) > _MAX_JSON_BYTES:
+        raise ValueError('JSON file exceeds 1 MiB; use Python API for larger trusted objects')
+
     def bad_constant(x):
         raise ValueError(f'invalid JSON number: {x}')
-    value = json.loads(data,parse_constant=bad_constant)
-    if not isinstance(value,dict):
+
+    try:
+        value = json.loads(data, parse_constant=bad_constant, object_pairs_hook=_unique_keys)
+    except RecursionError as exc:
+        raise ValueError('JSON nesting is too deep') from exc
+    if not isinstance(value, dict):
         raise ValueError('JSON root must be an object')
+    return value
+
+
+@dataclass(frozen=True, slots=True)
+class FilterInput:
+    kind: str
+    rows: tuple[Biquad, ...]
+    max_gain: float
+    precision: str
+    sample_rate_hz: float | None
+
+
+def _array(value, field):
+    if not isinstance(value, list):
+        raise ValueError(f'{field} must be a JSON array')
     return value
 
 
@@ -25,14 +58,18 @@ def load_filter(path):
     kind = obj.get('type')
     precision = obj.get('precision','float64')
     gamma = positive_gamma(obj.get('max_gain',1.0))
-    if kind=='biquad':
-        rows = (Biquad.from_coefficients(obj['coefficients'],precision=precision),)
-    elif kind=='cascade':
-        rows = tuple(Biquad.from_coefficients(r,precision=precision) for r in obj['sections'])
-        if not 1<=len(rows)<=32:raise ValueError('one to 32 sections are required')
+    if kind == 'biquad':
+        coefficients = _array(obj.get('coefficients'), 'coefficients')
+        rows = (Biquad.from_coefficients(coefficients, precision=precision),)
+    elif kind == 'cascade':
+        sections = _array(obj.get('sections'), 'sections')
+        if not 1 <= len(sections) <= 32:
+            raise ValueError('one to 32 sections are required')
+        rows = tuple(Biquad.from_coefficients(_array(row, 'section'), precision=precision)
+                     for row in sections)
     else:
         raise ValueError('type must be biquad or cascade; .dsp/ONNX/native plugins are not parsed')
-    return kind,rows,gamma
+    return FilterInput(kind, rows, gamma, precision, obj.get('sample_rate_hz'))
 
 
 def main(argv=None):
@@ -65,15 +102,14 @@ def main(argv=None):
             result=hidden_peak_demo(grid_size=args.grid)
             print(json.dumps(result,indent=2,allow_nan=False))
             return 0 if result['contradiction'] else 1
-        kind,rows,gamma=load_filter(args.input)
-        precision=load_json(args.input).get('precision','float64') if args.command=='inspect' else 'float64'
+        source = load_filter(args.input)
+        kind, rows, gamma = source.kind, source.rows, source.max_gain
         if args.command=='verify':
             certificate=load_json(args.certificate)
             if certificate.get('schema') in ('dexted-dsp/inspection/v1','dexted-dsp/inspection/v2'):
                 from .inspection import verify_inspection
                 ok=verify_inspection(certificate,rows[0] if kind=='biquad' else rows,
-                                     precision=load_json(args.input).get('precision','float64'),max_gain=gamma,
-                                     fs=load_json(args.input).get('sample_rate_hz'))
+                                     precision=source.precision,max_gain=gamma,fs=source.sample_rate_hz)
             else:
                 ok=(verify_biquad(certificate,rows[0],gamma) if kind=='biquad'
                     else verify_cascade(certificate,rows,gamma))
@@ -87,10 +123,9 @@ def main(argv=None):
                 raise ValueError('report must not overwrite input')
             if args.output is not None and args.report is not None and args.output.resolve()==args.report.resolve():
                 raise ValueError('report and JSON output must be different paths')
-            sample_rate=load_json(args.input).get('sample_rate_hz')
-            report=(inspect_biquad(rows[0],max_gain=gamma,precision=precision,peak_bits=args.peak_bits,
-                   region_bits=args.region_bits,fs=sample_rate)
-                if kind=='biquad' else inspect_cascade(rows,max_gain=gamma,precision=precision,fs=sample_rate,
+            report=(inspect_biquad(rows[0],max_gain=gamma,precision=source.precision,peak_bits=args.peak_bits,
+                   region_bits=args.region_bits,fs=source.sample_rate_hz)
+                if kind=='biquad' else inspect_cascade(rows,max_gain=gamma,precision=source.precision,fs=source.sample_rate_hz,
                     peak_bits=args.peak_bits,max_depth=args.max_depth,max_nodes=args.max_nodes))
             text=json.dumps(report.as_dict(),indent=2,ensure_ascii=False,allow_nan=False)+'\n'
             if args.output:args.output.write_text(text,encoding='utf-8')
