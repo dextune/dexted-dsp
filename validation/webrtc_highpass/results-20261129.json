@@ -1,0 +1,75 @@
+{
+  "schema": "dexted-dsp/webrtc-highpass-result/v1",
+  "scope": "upstream source-derived offline check; no browser, hardware, or deployment test",
+  "dexted_test_base_commit": "9ccbdd329312cf45ad1f4bc9b69b363893e7caff",
+  "upstream_source_bytes_verified": true,
+  "case_sha256": "6c66a77e25e02bab0411d70aa5e8f8dc31b4082e81e56e5e3c035696094e3b1f",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0"
+  },
+  "results": [
+    {
+      "sample_rate_hz": 16000,
+      "oracle": "certified",
+      "dexted_producer": "certified",
+      "pass_envelope_reverified": true,
+      "grids": {
+        "1024": {
+          "max_sampled_gain": 0.9999838927672358,
+          "frequency_hz_approx": 320.62561094819154,
+          "sample_estimate_below_one": true
+        },
+        "65537": {
+          "max_sampled_gain": 0.9999878427006192,
+          "frequency_hz_approx": 322.26562499999994,
+          "sample_estimate_below_one": true
+        }
+      }
+    },
+    {
+      "sample_rate_hz": 32000,
+      "oracle": "gain_limit_not_met",
+      "dexted_producer": "condition_failed",
+      "pass_envelope_reverified": null,
+      "grids": {
+        "1024": {
+          "max_sampled_gain": 0.9999487008023865,
+          "frequency_hz_approx": 328.4457478005865,
+          "sample_estimate_below_one": true
+        },
+        "65537": {
+          "max_sampled_gain": 1.000031116235541,
+          "frequency_hz_approx": 122.314453125,
+          "sample_estimate_below_one": false
+        }
+      },
+      "exact_witness": {
+        "cosine": "1999423/2000000",
+        "gain_squared_exact": "19622527209541735639947578987888355670507639616517120/19621297714572760468914012912486177195534180668389937",
+        "greater_than_one": true,
+        "linear_gain_approx": 1.0000313301323653,
+        "frequency_hz_approx": 122.33999495572944
+      }
+    },
+    {
+      "sample_rate_hz": 48000,
+      "oracle": "certified",
+      "dexted_producer": "certified",
+      "pass_envelope_reverified": true,
+      "grids": {
+        "1024": {
+          "max_sampled_gain": 0.99990289453155,
+          "frequency_hz_approx": 328.4457478005865,
+          "sample_estimate_below_one": true
+        },
+        "65537": {
+          "max_sampled_gain": 0.9999540055932977,
+          "frequency_hz_approx": 322.6318359375,
+          "sample_estimate_below_one": true
+        }
+      }
+    }
+  ]
+}
