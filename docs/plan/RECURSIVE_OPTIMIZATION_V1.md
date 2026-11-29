@@ -136,3 +136,20 @@ by source afterward. An adverse unchanged-path effect is classed as lane/noise
 only if comparable null bias occurs and it does not follow candidate source
 when lanes reverse. If it follows candidate source over5%, keep R02 unadopted
 until resolved. No threshold, observation, workload or timer is changed.
+
+## R11 finite tail diagnosis
+
+After both R11 runs passed the predeclared aggregate adoption gate, read-only
+inspection found same-position CPU-backed candidate spikes, most clearly
+dense4/prepared32 trial11 (about7.7ms extra in each run). This is not attributed
+to scheduling and does not itself redefine the aggregate gate. Before further
+diagnostic timing, declare exactly one full18-case R06-vs-R06 null and one
+full18-case lane-reversed R11-vs-R06 run, with the frozen driver,30pairs,
+CPU/population and all setup unchanged. Retain every observation.
+
+Normalize reversed effects trial-by-trial by source before taking their median.
+Inspect whether adverse p95>5% follows R11 source rather than lane and whether
+the null exhibits comparable fixed-position CPU/tail effects. If source-linked
+adverse tails recur without comparable null behavior, investigate/fix/revert.
+Otherwise retain the sampling/phase uncertainty and make no tail-safety claim.
+Do not add identical reruns solely to obtain favorable sampled p95 values.
