@@ -1,0 +1,607 @@
+{
+  "schema_version": 2,
+  "claim_id": "R01b-confirm",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/e7f98dce2926/dexted-dsp/tools/benchmark_recursive_optimization.py",
+    "--baseline",
+    "/workspace/scratch/e7f98dce2926/dexted-baseline-4ecbace",
+    "--candidate",
+    "/workspace/scratch/e7f98dce2926/dexted-r01b",
+    "--family",
+    "matrix",
+    "--output",
+    "/workspace/scratch/e7f98dce2926/dexted-dsp/validation/performance/recursive-v1/r01b-confirm/observations.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+      },
+      {
+        "name": "benchmark driver",
+        "version": "recursive-optimization/v1"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Old/new canonical exact certificate bytes and independent consumer acceptance agree on the frozen matrix corpus; matched unprofiled runtime comparison.",
+    "coefficient_domain": "Represented complex binary64 dyadics, exact Gaussian rational arithmetic",
+    "conventions": "Ascending coefficient order, base-space-first tensor convention; same fixed seeded corpus; all preparation included.",
+    "inputs": [
+      "Frozen matrix corpus seed20261130; constant requests intentionally retained with duplicates."
+    ],
+    "bounds": {
+      "base_dimension": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "coefficient_dimension": [
+        1,
+        2
+      ],
+      "degree": [
+        0,
+        6,
+        8,
+        16
+      ],
+      "batch_sizes": [
+        8,
+        32,
+        128
+      ],
+      "measured_pairs": 30,
+      "worker_address_space_bytes": 2147483648
+    },
+    "non_claims": [
+      "Finite workload agreement is not a universal proof.",
+      "No external-library comparison, score, tail confidence, release qualification or global optimality."
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "random.Random",
+    "seed": 20261130
+  },
+  "run": {
+    "started_at": "2026-11-29T13:43:52.567557+00:00",
+    "runtime_seconds": 62.204637,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 2400.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "dexted-dsp/tools/benchmark_recursive_optimization.py",
+    "dexted-dsp/benchmarks/suites/fixtures/hybrid_pilot_v1.json",
+    "dexted-baseline-4ecbace/src/dexted_dsp/__init__.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/__main__.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/_exact_poly.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/_worker_process.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/_worker_verify_process.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/artifact.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/biquad.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/cascade.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/cli.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/compact.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/demo.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/envelope.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/__init__.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/_matrix_exact.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_centered.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_centered_verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_disk.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_disk_verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_quotient.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_tail.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_tail_verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/gate.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/hybrid.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/inspection.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/model.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/native.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/peak.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/peak_region.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/prepared.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/reference.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/request.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/verify_hybrid.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/worker.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/worker_cgroup.py",
+    "dexted-r01b/src/dexted_dsp/__init__.py",
+    "dexted-r01b/src/dexted_dsp/__main__.py",
+    "dexted-r01b/src/dexted_dsp/_exact_poly.py",
+    "dexted-r01b/src/dexted_dsp/_worker_process.py",
+    "dexted-r01b/src/dexted_dsp/_worker_verify_process.py",
+    "dexted-r01b/src/dexted_dsp/artifact.py",
+    "dexted-r01b/src/dexted_dsp/biquad.py",
+    "dexted-r01b/src/dexted_dsp/cascade.py",
+    "dexted-r01b/src/dexted_dsp/cli.py",
+    "dexted-r01b/src/dexted_dsp/compact.py",
+    "dexted-r01b/src/dexted_dsp/demo.py",
+    "dexted-r01b/src/dexted_dsp/envelope.py",
+    "dexted-r01b/src/dexted_dsp/experimental/__init__.py",
+    "dexted-r01b/src/dexted_dsp/experimental/_matrix_exact.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_centered.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_centered_verify.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_disk.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_disk_verify.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_quotient.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_tail.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_tail_verify.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_verify.py",
+    "dexted-r01b/src/dexted_dsp/gate.py",
+    "dexted-r01b/src/dexted_dsp/hybrid.py",
+    "dexted-r01b/src/dexted_dsp/inspection.py",
+    "dexted-r01b/src/dexted_dsp/model.py",
+    "dexted-r01b/src/dexted_dsp/native.py",
+    "dexted-r01b/src/dexted_dsp/peak.py",
+    "dexted-r01b/src/dexted_dsp/peak_region.py",
+    "dexted-r01b/src/dexted_dsp/prepared.py",
+    "dexted-r01b/src/dexted_dsp/reference.py",
+    "dexted-r01b/src/dexted_dsp/request.py",
+    "dexted-r01b/src/dexted_dsp/verify.py",
+    "dexted-r01b/src/dexted_dsp/verify_hybrid.py",
+    "dexted-r01b/src/dexted_dsp/worker.py",
+    "dexted-r01b/src/dexted_dsp/worker_cgroup.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "dexted-dsp/tools/benchmark_recursive_optimization.py",
+      "sha256": "086294ac7bcc8fdd7c9139a91648b4339eb5416d3a2afc844f1342aec92d9bc5",
+      "sha256_after": "086294ac7bcc8fdd7c9139a91648b4339eb5416d3a2afc844f1342aec92d9bc5"
+    },
+    {
+      "path": "dexted-dsp/benchmarks/suites/fixtures/hybrid_pilot_v1.json",
+      "sha256": "500d2e106af784e28b777ce896d4d8d50ab8309d688235dabf2936cd516cf5a3",
+      "sha256_after": "500d2e106af784e28b777ce896d4d8d50ab8309d688235dabf2936cd516cf5a3"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/__init__.py",
+      "sha256": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857",
+      "sha256_after": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/__main__.py",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "sha256_after": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/_exact_poly.py",
+      "sha256": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7",
+      "sha256_after": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/_worker_process.py",
+      "sha256": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93",
+      "sha256_after": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/_worker_verify_process.py",
+      "sha256": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f",
+      "sha256_after": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/artifact.py",
+      "sha256": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e",
+      "sha256_after": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/biquad.py",
+      "sha256": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24",
+      "sha256_after": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/cascade.py",
+      "sha256": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490",
+      "sha256_after": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/cli.py",
+      "sha256": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6",
+      "sha256_after": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/compact.py",
+      "sha256": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af",
+      "sha256_after": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/demo.py",
+      "sha256": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c",
+      "sha256_after": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/envelope.py",
+      "sha256": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6",
+      "sha256_after": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/__init__.py",
+      "sha256": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67",
+      "sha256_after": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/_matrix_exact.py",
+      "sha256": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149",
+      "sha256_after": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix.py",
+      "sha256": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08",
+      "sha256_after": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_centered.py",
+      "sha256": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83",
+      "sha256_after": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_centered_verify.py",
+      "sha256": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b",
+      "sha256_after": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_disk.py",
+      "sha256": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb",
+      "sha256_after": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_disk_verify.py",
+      "sha256": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9",
+      "sha256_after": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_quotient.py",
+      "sha256": "4694f2490e633329d437746f600190e5f34c6a0e7e5a62873ae8cfda0ce6d096",
+      "sha256_after": "4694f2490e633329d437746f600190e5f34c6a0e7e5a62873ae8cfda0ce6d096"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+      "sha256": "14c18aa58cd485191a3fcf6562c1b8dd94fc3e0010e801dfdb85ba0411e8f3d4",
+      "sha256_after": "14c18aa58cd485191a3fcf6562c1b8dd94fc3e0010e801dfdb85ba0411e8f3d4"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_tail.py",
+      "sha256": "1e778224560d6234a2b8012372740cd7531024597a39eadf736a8a25c55399f1",
+      "sha256_after": "1e778224560d6234a2b8012372740cd7531024597a39eadf736a8a25c55399f1"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_tail_verify.py",
+      "sha256": "9167890c7eafd75abb9b2686ac38d3039659969caee3beb34048a5610d1242d8",
+      "sha256_after": "9167890c7eafd75abb9b2686ac38d3039659969caee3beb34048a5610d1242d8"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_verify.py",
+      "sha256": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1",
+      "sha256_after": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/gate.py",
+      "sha256": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c",
+      "sha256_after": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/hybrid.py",
+      "sha256": "7b7f5e360d92da95f434ae1e1fe4414ca7c717ee195034b61d9999414b1bba61",
+      "sha256_after": "7b7f5e360d92da95f434ae1e1fe4414ca7c717ee195034b61d9999414b1bba61"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/inspection.py",
+      "sha256": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b",
+      "sha256_after": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/model.py",
+      "sha256": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5",
+      "sha256_after": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/native.py",
+      "sha256": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc",
+      "sha256_after": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/peak.py",
+      "sha256": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e",
+      "sha256_after": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/peak_region.py",
+      "sha256": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff",
+      "sha256_after": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/prepared.py",
+      "sha256": "afb4d37617763b42c9d516fd3acca3c6d8ee37c4709af781f93a72b2f72d6d5e",
+      "sha256_after": "afb4d37617763b42c9d516fd3acca3c6d8ee37c4709af781f93a72b2f72d6d5e"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/reference.py",
+      "sha256": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1",
+      "sha256_after": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/request.py",
+      "sha256": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd",
+      "sha256_after": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/verify.py",
+      "sha256": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f",
+      "sha256_after": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/verify_hybrid.py",
+      "sha256": "5fd5ee9393d984393d8a715bf637ea47d13c5396e5c3c011aceaa30dbc64b5e5",
+      "sha256_after": "5fd5ee9393d984393d8a715bf637ea47d13c5396e5c3c011aceaa30dbc64b5e5"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/worker.py",
+      "sha256": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf",
+      "sha256_after": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf"
+    },
+    {
+      "path": "dexted-baseline-4ecbace/src/dexted_dsp/worker_cgroup.py",
+      "sha256": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6",
+      "sha256_after": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/__init__.py",
+      "sha256": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857",
+      "sha256_after": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/__main__.py",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "sha256_after": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/_exact_poly.py",
+      "sha256": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7",
+      "sha256_after": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/_worker_process.py",
+      "sha256": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93",
+      "sha256_after": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/_worker_verify_process.py",
+      "sha256": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f",
+      "sha256_after": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/artifact.py",
+      "sha256": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e",
+      "sha256_after": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/biquad.py",
+      "sha256": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24",
+      "sha256_after": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/cascade.py",
+      "sha256": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490",
+      "sha256_after": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/cli.py",
+      "sha256": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6",
+      "sha256_after": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/compact.py",
+      "sha256": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af",
+      "sha256_after": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/demo.py",
+      "sha256": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c",
+      "sha256_after": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/envelope.py",
+      "sha256": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6",
+      "sha256_after": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/__init__.py",
+      "sha256": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67",
+      "sha256_after": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/_matrix_exact.py",
+      "sha256": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149",
+      "sha256_after": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/matrix.py",
+      "sha256": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08",
+      "sha256_after": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/matrix_centered.py",
+      "sha256": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83",
+      "sha256_after": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/matrix_centered_verify.py",
+      "sha256": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b",
+      "sha256_after": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/matrix_disk.py",
+      "sha256": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb",
+      "sha256_after": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/matrix_disk_verify.py",
+      "sha256": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9",
+      "sha256_after": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/matrix_quotient.py",
+      "sha256": "4694f2490e633329d437746f600190e5f34c6a0e7e5a62873ae8cfda0ce6d096",
+      "sha256_after": "4694f2490e633329d437746f600190e5f34c6a0e7e5a62873ae8cfda0ce6d096"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+      "sha256": "5871ee4b55dbf2c8d668413fbb14ede10baa4ece05a756ae671fbfc7b9b66e5a",
+      "sha256_after": "5871ee4b55dbf2c8d668413fbb14ede10baa4ece05a756ae671fbfc7b9b66e5a"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/matrix_tail.py",
+      "sha256": "1e778224560d6234a2b8012372740cd7531024597a39eadf736a8a25c55399f1",
+      "sha256_after": "1e778224560d6234a2b8012372740cd7531024597a39eadf736a8a25c55399f1"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/matrix_tail_verify.py",
+      "sha256": "9167890c7eafd75abb9b2686ac38d3039659969caee3beb34048a5610d1242d8",
+      "sha256_after": "9167890c7eafd75abb9b2686ac38d3039659969caee3beb34048a5610d1242d8"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/experimental/matrix_verify.py",
+      "sha256": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1",
+      "sha256_after": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/gate.py",
+      "sha256": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c",
+      "sha256_after": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/hybrid.py",
+      "sha256": "7b7f5e360d92da95f434ae1e1fe4414ca7c717ee195034b61d9999414b1bba61",
+      "sha256_after": "7b7f5e360d92da95f434ae1e1fe4414ca7c717ee195034b61d9999414b1bba61"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/inspection.py",
+      "sha256": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b",
+      "sha256_after": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/model.py",
+      "sha256": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5",
+      "sha256_after": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/native.py",
+      "sha256": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc",
+      "sha256_after": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/peak.py",
+      "sha256": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e",
+      "sha256_after": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/peak_region.py",
+      "sha256": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff",
+      "sha256_after": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/prepared.py",
+      "sha256": "afb4d37617763b42c9d516fd3acca3c6d8ee37c4709af781f93a72b2f72d6d5e",
+      "sha256_after": "afb4d37617763b42c9d516fd3acca3c6d8ee37c4709af781f93a72b2f72d6d5e"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/reference.py",
+      "sha256": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1",
+      "sha256_after": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/request.py",
+      "sha256": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd",
+      "sha256_after": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/verify.py",
+      "sha256": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f",
+      "sha256_after": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/verify_hybrid.py",
+      "sha256": "5fd5ee9393d984393d8a715bf637ea47d13c5396e5c3c011aceaa30dbc64b5e5",
+      "sha256_after": "5fd5ee9393d984393d8a715bf637ea47d13c5396e5c3c011aceaa30dbc64b5e5"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/worker.py",
+      "sha256": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf",
+      "sha256_after": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf"
+    },
+    {
+      "path": "dexted-r01b/src/dexted_dsp/worker_cgroup.py",
+      "sha256": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6",
+      "sha256_after": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6"
+    }
+  ],
+  "output_directory": "dexted-dsp/validation/performance/recursive-v1/r01b-confirm",
+  "declared_results": [
+    "dexted-dsp/validation/performance/recursive-v1/r01b-confirm/observations.json"
+  ],
+  "outputs": [
+    {
+      "path": "dexted-dsp/validation/performance/recursive-v1/r01b-confirm/stdout.txt",
+      "sha256": "b095ba5407d0e22ab9a4adc20c1adc51eaf9cd6579225791735a06aa0d60494f",
+      "kind": "log"
+    },
+    {
+      "path": "dexted-dsp/validation/performance/recursive-v1/r01b-confirm/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "dexted-dsp/validation/performance/recursive-v1/r01b-confirm/observations.json",
+      "sha256": "c43c3298000f14dbe76a5d9ba1948a46e4f291d5ddb941d94d9257d2a2a6c1d7",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

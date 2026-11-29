@@ -89,3 +89,11 @@ Document remaining measured bottlenecks and each materially different explored
 strategy, including overhead and rejected paths. Claim practical exhaustion
 only for a clearly bounded candidate set with retained negative experiments;
 do not claim global or mathematical optimality.
+
+## Population wording correction (after R01; generator unchanged)
+
+“Distinct” above means seeded requests, not enforced uniqueness. The constant
+control has only81 possible inputs and contains7/28/66 unique requests in its
+first8/32/128 elements; zero deliberately repeats. Every observation is retained.
+See [the evidence ledger](RECURSIVE_OPTIMIZATION_RESULTS.md) for all failed and
+accepted cycles. No workload, timer, repetition or adoption rule is changed.

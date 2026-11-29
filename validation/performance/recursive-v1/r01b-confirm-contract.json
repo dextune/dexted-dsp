@@ -1,0 +1,135 @@
+{
+  "claim_id": "R01b-confirm",
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+    },
+    {
+      "name": "benchmark driver",
+      "version": "recursive-optimization/v1"
+    }
+  ],
+  "mathematics": {
+    "assertion_tested": "Old/new canonical exact certificate bytes and independent consumer acceptance agree on the frozen matrix corpus; matched unprofiled runtime comparison.",
+    "coefficient_domain": "Represented complex binary64 dyadics, exact Gaussian rational arithmetic",
+    "conventions": "Ascending coefficient order, base-space-first tensor convention; same fixed seeded corpus; all preparation included.",
+    "inputs": [
+      "Frozen matrix corpus seed20261130; constant requests intentionally retained with duplicates."
+    ],
+    "bounds": {
+      "base_dimension": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "coefficient_dimension": [
+        1,
+        2
+      ],
+      "degree": [
+        0,
+        6,
+        8,
+        16
+      ],
+      "batch_sizes": [
+        8,
+        32,
+        128
+      ],
+      "measured_pairs": 30,
+      "worker_address_space_bytes": 2147483648
+    },
+    "non_claims": [
+      "Finite workload agreement is not a universal proof.",
+      "No external-library comparison, score, tail confidence, release qualification or global optimality."
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "random.Random",
+    "seed": 20261130
+  },
+  "execution_artifacts": [
+    "dexted-dsp/tools/benchmark_recursive_optimization.py",
+    "dexted-dsp/benchmarks/suites/fixtures/hybrid_pilot_v1.json",
+    "dexted-baseline-4ecbace/src/dexted_dsp/__init__.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/__main__.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/_exact_poly.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/_worker_process.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/_worker_verify_process.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/artifact.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/biquad.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/cascade.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/cli.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/compact.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/demo.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/envelope.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/__init__.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/_matrix_exact.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_centered.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_centered_verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_disk.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_disk_verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_quotient.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_tail.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_tail_verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/experimental/matrix_verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/gate.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/hybrid.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/inspection.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/model.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/native.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/peak.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/peak_region.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/prepared.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/reference.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/request.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/verify.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/verify_hybrid.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/worker.py",
+    "dexted-baseline-4ecbace/src/dexted_dsp/worker_cgroup.py",
+    "dexted-r01b/src/dexted_dsp/__init__.py",
+    "dexted-r01b/src/dexted_dsp/__main__.py",
+    "dexted-r01b/src/dexted_dsp/_exact_poly.py",
+    "dexted-r01b/src/dexted_dsp/_worker_process.py",
+    "dexted-r01b/src/dexted_dsp/_worker_verify_process.py",
+    "dexted-r01b/src/dexted_dsp/artifact.py",
+    "dexted-r01b/src/dexted_dsp/biquad.py",
+    "dexted-r01b/src/dexted_dsp/cascade.py",
+    "dexted-r01b/src/dexted_dsp/cli.py",
+    "dexted-r01b/src/dexted_dsp/compact.py",
+    "dexted-r01b/src/dexted_dsp/demo.py",
+    "dexted-r01b/src/dexted_dsp/envelope.py",
+    "dexted-r01b/src/dexted_dsp/experimental/__init__.py",
+    "dexted-r01b/src/dexted_dsp/experimental/_matrix_exact.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_centered.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_centered_verify.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_disk.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_disk_verify.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_quotient.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_tail.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_tail_verify.py",
+    "dexted-r01b/src/dexted_dsp/experimental/matrix_verify.py",
+    "dexted-r01b/src/dexted_dsp/gate.py",
+    "dexted-r01b/src/dexted_dsp/hybrid.py",
+    "dexted-r01b/src/dexted_dsp/inspection.py",
+    "dexted-r01b/src/dexted_dsp/model.py",
+    "dexted-r01b/src/dexted_dsp/native.py",
+    "dexted-r01b/src/dexted_dsp/peak.py",
+    "dexted-r01b/src/dexted_dsp/peak_region.py",
+    "dexted-r01b/src/dexted_dsp/prepared.py",
+    "dexted-r01b/src/dexted_dsp/reference.py",
+    "dexted-r01b/src/dexted_dsp/request.py",
+    "dexted-r01b/src/dexted_dsp/verify.py",
+    "dexted-r01b/src/dexted_dsp/verify_hybrid.py",
+    "dexted-r01b/src/dexted_dsp/worker.py",
+    "dexted-r01b/src/dexted_dsp/worker_cgroup.py"
+  ]
+}

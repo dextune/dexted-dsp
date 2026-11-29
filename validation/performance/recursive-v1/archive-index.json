@@ -1,0 +1,41 @@
+{
+  "compression": "gzip, mtime=0; lossless original JSON retained",
+  "runs": [
+    {
+      "raw_path": "validation/performance/recursive-v1/r01-integer-consumer.json",
+      "archive_path": "validation/performance/recursive-v1/r01-integer-consumer.json.gz",
+      "raw_sha256": "430b7186e9c25a0c43870af60d087f2dec71c5cfce808967531bef3dffa90ca8",
+      "archive_sha256": "060ec52668b044fcfd02ed6897bb03bbc2272d4ffea044484765227b9fd9a700",
+      "raw_bytes": 7698635,
+      "archive_bytes": 131211,
+      "canonical_roundtrips_per_lane": 34272,
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "runtime_seconds": 59.97804118300007
+    },
+    {
+      "raw_path": "validation/performance/recursive-v1/r01b-control-dispatch.json",
+      "archive_path": "validation/performance/recursive-v1/r01b-control-dispatch.json.gz",
+      "raw_sha256": "6defbecf3aafe2496a7060c0830d6a71c7651fed3fc21471f9a4ce326c089486",
+      "archive_sha256": "336a72b76bc38c87d79c6ec0546908a3955de4fde85f2ba99aa9b2db6b4d9e92",
+      "raw_bytes": 7698546,
+      "archive_bytes": 130846,
+      "canonical_roundtrips_per_lane": 34272,
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "runtime_seconds": 59.98735474199998
+    },
+    {
+      "raw_path": "validation/performance/recursive-v1/r01b-confirm/observations.json",
+      "archive_path": "validation/performance/recursive-v1/r01b-confirm/observations.json.gz",
+      "raw_sha256": "c43c3298000f14dbe76a5d9ba1948a46e4f291d5ddb941d94d9257d2a2a6c1d7",
+      "archive_sha256": "a4243697f926463425f88e67907ca64ec8bacce54abf87b6595f6f5bb570973a",
+      "raw_bytes": 7698714,
+      "archive_bytes": 131327,
+      "canonical_roundtrips_per_lane": 34272,
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "runtime_seconds": 62.02798601399991
+    }
+  ]
+}
