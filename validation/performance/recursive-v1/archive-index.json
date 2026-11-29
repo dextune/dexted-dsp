@@ -1898,6 +1898,114 @@
         "candidate": 10064
       },
       "runtime_seconds": 15.001629525999306
+    },
+    {
+      "archive_bytes": 133056,
+      "archive_path": "validation/performance/recursive-v1/r25-constant-identity.json.gz",
+      "archive_sha256": "900ab8519a97d22632ae0c5735a160c83773278713761ca0489450126f9e30b5",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "First original18 R25 composite comparison complete; require original confirmation and both full supplements.",
+          "recorded_at": "2026-11-29T18:58:25.077553+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r25-constant-identity.manifest.json",
+      "manifest_sha256": "86dd7071771f5dd23e068b8e05f62dc3e9ad21ab5e4a9b2787af9373a357b093",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "pending",
+      "raw_bytes": 7702882,
+      "raw_path": "validation/performance/recursive-v1/r25-constant-identity.json",
+      "raw_sha256": "e640353570ee02b31b855c57b8f58bd78c868f7c36f124e76ad6343d98e3226b",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 30.081229624000116
+    },
+    {
+      "archive_bytes": 132941,
+      "archive_path": "validation/performance/recursive-v1/r25-matrix-confirm.json.gz",
+      "archive_sha256": "e7ff832b82f58e8968eb0cfb8d0758775a520fbea7a974167012de8addd9bfa8",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "Both original18 comparisons complete; both supplementary36 comparisons remain required.",
+          "recorded_at": "2026-11-29T19:00:49.096092+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r25-matrix-confirm.manifest.json",
+      "manifest_sha256": "dfba1feeacdc73584c86eb0deacb80ce4dc31384513c017901386db2a26a4f07",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "pending",
+      "raw_bytes": 7702973,
+      "raw_path": "validation/performance/recursive-v1/r25-matrix-confirm.json",
+      "raw_sha256": "e3014567b2c46a6849da71c2b428c56064b44e51964bca765ca1d95c76598cdc",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 30.27749215899894
+    },
+    {
+      "archive_bytes": 288489,
+      "archive_path": "validation/performance/recursive-v1/r25-distinct-supplement.json.gz",
+      "archive_sha256": "2d9bf40eaa004e82fe536b7f8ae047900d05cd5ceaabe84f52633dd2927fd874",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "First full supplementary36 comparison complete; require predeclared confirmation and all-case gate. Supplement argv appends --family matrix as before.",
+          "recorded_at": "2026-11-29T19:04:03.688304+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r25-distinct-supplement.manifest.json",
+      "manifest_sha256": "3f1fe2a1eb440002c3aa7c012e460f54a9a98c881066c31dee0264b962014e17",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "pending",
+      "raw_bytes": 15390984,
+      "raw_path": "validation/performance/recursive-v1/r25-distinct-supplement.json",
+      "raw_sha256": "e261c87d721718d0b7cc14e44d7b2a430b4d67ead8f5615d4072e41efb59a27f",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 140.1087927490007
+    },
+    {
+      "archive_bytes": 288845,
+      "archive_path": "validation/performance/recursive-v1/r25-supplement-confirm.json.gz",
+      "archive_sha256": "5189ef98b3138b82b9fca19d0dbe3cdfcf379c57cf51affef800e7c4d9063fda",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "pending",
+          "reason": "All four predeclared comparisons complete; final independent full-population adoption audit pending.",
+          "recorded_at": "2026-11-29T19:06:41.947839+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/e7f98dce2926",
+      "manifest_path": "validation/performance/recursive-v1/r25-supplement-confirm.manifest.json",
+      "manifest_sha256": "9507ced04a6bce728738efcb6c9111fbf9ba5a148122105d2a8a5641fbf4c045",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "pending",
+      "raw_bytes": 15391076,
+      "raw_path": "validation/performance/recursive-v1/r25-supplement-confirm.json",
+      "raw_sha256": "784694a4e3bca28bedebb1047ffb4c19afe582dd250bcd86cbec18d6c4cdd7d8",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 141.42018909799663
     }
   ]
 }

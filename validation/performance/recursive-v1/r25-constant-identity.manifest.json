@@ -1,0 +1,1049 @@
+{
+  "checks": [
+    {
+      "check": "raw result matches original captured --output declaration",
+      "passed": true
+    },
+    {
+      "check": "current executed inputs match captured after hashes",
+      "passed": true
+    },
+    {
+      "check": "raw bytes retained losslessly in gzip archival replica",
+      "passed": true
+    },
+    {
+      "check": "benchmark equality/completion gate",
+      "passed": true
+    },
+    {
+      "check": "recorded source hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "recorded driver hashes unchanged",
+      "passed": true
+    }
+  ],
+  "claim_id": "r25-constant-identity",
+  "command": [
+    "python3",
+    "tools/benchmark_recursive_optimization.py",
+    "--baseline",
+    "/workspace/scratch/e7f98dce2926/dexted-r19",
+    "--candidate",
+    "/workspace/scratch/e7f98dce2926/dexted-r25",
+    "--family",
+    "matrix",
+    "--output",
+    "validation/performance/recursive-v1/r25-constant-identity.json"
+  ],
+  "declared_results": [
+    "dexted-dsp/validation/performance/recursive-v1/r25-constant-identity.json"
+  ],
+  "environment": {
+    "hardware": "AMD EPYC 9V45 96-Core Processor",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "selected_worker_cpu": 0,
+    "software": [
+      {
+        "name": "benchmark Python",
+        "version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+      },
+      {
+        "name": "benchmark schema",
+        "version": "dexted-dsp/recursive-optimization/v1"
+      }
+    ]
+  },
+  "execution_artifacts": [
+    "dexted-dsp/tools/benchmark_recursive_optimization.py",
+    "dexted-r19/src/dexted_dsp/__init__.py",
+    "dexted-r19/src/dexted_dsp/__main__.py",
+    "dexted-r19/src/dexted_dsp/_exact_poly.py",
+    "dexted-r19/src/dexted_dsp/_worker_process.py",
+    "dexted-r19/src/dexted_dsp/_worker_verify_process.py",
+    "dexted-r19/src/dexted_dsp/artifact.py",
+    "dexted-r19/src/dexted_dsp/biquad.py",
+    "dexted-r19/src/dexted_dsp/cascade.py",
+    "dexted-r19/src/dexted_dsp/cli.py",
+    "dexted-r19/src/dexted_dsp/compact.py",
+    "dexted-r19/src/dexted_dsp/demo.py",
+    "dexted-r19/src/dexted_dsp/envelope.py",
+    "dexted-r19/src/dexted_dsp/experimental/__init__.py",
+    "dexted-r19/src/dexted_dsp/experimental/_matrix_exact.py",
+    "dexted-r19/src/dexted_dsp/experimental/matrix.py",
+    "dexted-r19/src/dexted_dsp/experimental/matrix_centered.py",
+    "dexted-r19/src/dexted_dsp/experimental/matrix_centered_verify.py",
+    "dexted-r19/src/dexted_dsp/experimental/matrix_disk.py",
+    "dexted-r19/src/dexted_dsp/experimental/matrix_disk_verify.py",
+    "dexted-r19/src/dexted_dsp/experimental/matrix_quotient.py",
+    "dexted-r19/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+    "dexted-r19/src/dexted_dsp/experimental/matrix_tail.py",
+    "dexted-r19/src/dexted_dsp/experimental/matrix_tail_verify.py",
+    "dexted-r19/src/dexted_dsp/experimental/matrix_verify.py",
+    "dexted-r19/src/dexted_dsp/gate.py",
+    "dexted-r19/src/dexted_dsp/hybrid.py",
+    "dexted-r19/src/dexted_dsp/inspection.py",
+    "dexted-r19/src/dexted_dsp/model.py",
+    "dexted-r19/src/dexted_dsp/native.py",
+    "dexted-r19/src/dexted_dsp/peak.py",
+    "dexted-r19/src/dexted_dsp/peak_region.py",
+    "dexted-r19/src/dexted_dsp/prepared.py",
+    "dexted-r19/src/dexted_dsp/reference.py",
+    "dexted-r19/src/dexted_dsp/request.py",
+    "dexted-r19/src/dexted_dsp/verify.py",
+    "dexted-r19/src/dexted_dsp/verify_hybrid.py",
+    "dexted-r19/src/dexted_dsp/worker.py",
+    "dexted-r19/src/dexted_dsp/worker_cgroup.py",
+    "dexted-r25/src/dexted_dsp/__init__.py",
+    "dexted-r25/src/dexted_dsp/__main__.py",
+    "dexted-r25/src/dexted_dsp/_exact_poly.py",
+    "dexted-r25/src/dexted_dsp/_worker_process.py",
+    "dexted-r25/src/dexted_dsp/_worker_verify_process.py",
+    "dexted-r25/src/dexted_dsp/artifact.py",
+    "dexted-r25/src/dexted_dsp/biquad.py",
+    "dexted-r25/src/dexted_dsp/cascade.py",
+    "dexted-r25/src/dexted_dsp/cli.py",
+    "dexted-r25/src/dexted_dsp/compact.py",
+    "dexted-r25/src/dexted_dsp/demo.py",
+    "dexted-r25/src/dexted_dsp/envelope.py",
+    "dexted-r25/src/dexted_dsp/experimental/__init__.py",
+    "dexted-r25/src/dexted_dsp/experimental/_matrix_exact.py",
+    "dexted-r25/src/dexted_dsp/experimental/matrix.py",
+    "dexted-r25/src/dexted_dsp/experimental/matrix_centered.py",
+    "dexted-r25/src/dexted_dsp/experimental/matrix_centered_verify.py",
+    "dexted-r25/src/dexted_dsp/experimental/matrix_disk.py",
+    "dexted-r25/src/dexted_dsp/experimental/matrix_disk_verify.py",
+    "dexted-r25/src/dexted_dsp/experimental/matrix_quotient.py",
+    "dexted-r25/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+    "dexted-r25/src/dexted_dsp/experimental/matrix_tail.py",
+    "dexted-r25/src/dexted_dsp/experimental/matrix_tail_verify.py",
+    "dexted-r25/src/dexted_dsp/experimental/matrix_verify.py",
+    "dexted-r25/src/dexted_dsp/gate.py",
+    "dexted-r25/src/dexted_dsp/hybrid.py",
+    "dexted-r25/src/dexted_dsp/inspection.py",
+    "dexted-r25/src/dexted_dsp/model.py",
+    "dexted-r25/src/dexted_dsp/native.py",
+    "dexted-r25/src/dexted_dsp/peak.py",
+    "dexted-r25/src/dexted_dsp/peak_region.py",
+    "dexted-r25/src/dexted_dsp/prepared.py",
+    "dexted-r25/src/dexted_dsp/reference.py",
+    "dexted-r25/src/dexted_dsp/request.py",
+    "dexted-r25/src/dexted_dsp/verify.py",
+    "dexted-r25/src/dexted_dsp/verify_hybrid.py",
+    "dexted-r25/src/dexted_dsp/worker.py",
+    "dexted-r25/src/dexted_dsp/worker_cgroup.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "dexted-dsp/tools/benchmark_recursive_optimization.py",
+      "roles": [
+        "benchmark driver"
+      ],
+      "sha256": "086294ac7bcc8fdd7c9139a91648b4339eb5416d3a2afc844f1342aec92d9bc5",
+      "sha256_after": "086294ac7bcc8fdd7c9139a91648b4339eb5416d3a2afc844f1342aec92d9bc5"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/__init__.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857",
+      "sha256_after": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/__main__.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "sha256_after": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/_exact_poly.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7",
+      "sha256_after": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/_worker_process.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93",
+      "sha256_after": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/_worker_verify_process.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f",
+      "sha256_after": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/artifact.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e",
+      "sha256_after": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/biquad.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24",
+      "sha256_after": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/cascade.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490",
+      "sha256_after": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/cli.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6",
+      "sha256_after": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/compact.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af",
+      "sha256_after": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/demo.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c",
+      "sha256_after": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/envelope.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6",
+      "sha256_after": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/__init__.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67",
+      "sha256_after": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/_matrix_exact.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149",
+      "sha256_after": "12a5b8f496fe4df81c9b40e6c646d285d1e22889cb4940daec737c564e00b149"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/matrix.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08",
+      "sha256_after": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/matrix_centered.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83",
+      "sha256_after": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/matrix_centered_verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b",
+      "sha256_after": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/matrix_disk.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb",
+      "sha256_after": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/matrix_disk_verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9",
+      "sha256_after": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/matrix_quotient.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "140ecc59955d5ad3ffd65f2cf6007d4205450d1396b32c9043be2ca66c26d780",
+      "sha256_after": "140ecc59955d5ad3ffd65f2cf6007d4205450d1396b32c9043be2ca66c26d780"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "76a907c82a51a61db412ffe3f36645df58ec23bcc1908f196d74cf1abe18bbce",
+      "sha256_after": "76a907c82a51a61db412ffe3f36645df58ec23bcc1908f196d74cf1abe18bbce"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/matrix_tail.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "1e778224560d6234a2b8012372740cd7531024597a39eadf736a8a25c55399f1",
+      "sha256_after": "1e778224560d6234a2b8012372740cd7531024597a39eadf736a8a25c55399f1"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/matrix_tail_verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "9167890c7eafd75abb9b2686ac38d3039659969caee3beb34048a5610d1242d8",
+      "sha256_after": "9167890c7eafd75abb9b2686ac38d3039659969caee3beb34048a5610d1242d8"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/experimental/matrix_verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1",
+      "sha256_after": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/gate.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c",
+      "sha256_after": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/hybrid.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "b6d7e7e46440af321f0e44146ee8dc994f9e5dfcd8845ac4da69ad5b2f13fbce",
+      "sha256_after": "b6d7e7e46440af321f0e44146ee8dc994f9e5dfcd8845ac4da69ad5b2f13fbce"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/inspection.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b",
+      "sha256_after": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/model.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5",
+      "sha256_after": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/native.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc",
+      "sha256_after": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/peak.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e",
+      "sha256_after": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/peak_region.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff",
+      "sha256_after": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/prepared.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "06c2cd0ad51218ba1d81f24faca28ded66653fd03d88ad1862342443cadbac89",
+      "sha256_after": "06c2cd0ad51218ba1d81f24faca28ded66653fd03d88ad1862342443cadbac89"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/reference.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1",
+      "sha256_after": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/request.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd",
+      "sha256_after": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/verify.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f",
+      "sha256_after": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/verify_hybrid.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "e95d8c8d93e9eebc40cab26a2764dc51619e8bed85c137de71c43f75d22aa88b",
+      "sha256_after": "e95d8c8d93e9eebc40cab26a2764dc51619e8bed85c137de71c43f75d22aa88b"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/worker.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf",
+      "sha256_after": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf"
+    },
+    {
+      "path": "dexted-r19/src/dexted_dsp/worker_cgroup.py",
+      "roles": [
+        "baseline executed source"
+      ],
+      "sha256": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6",
+      "sha256_after": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/__init__.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857",
+      "sha256_after": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/__main__.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "sha256_after": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/_exact_poly.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7",
+      "sha256_after": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/_worker_process.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93",
+      "sha256_after": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/_worker_verify_process.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f",
+      "sha256_after": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/artifact.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e",
+      "sha256_after": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/biquad.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24",
+      "sha256_after": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/cascade.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490",
+      "sha256_after": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/cli.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6",
+      "sha256_after": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/compact.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af",
+      "sha256_after": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/demo.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c",
+      "sha256_after": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/envelope.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6",
+      "sha256_after": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/__init__.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67",
+      "sha256_after": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/_matrix_exact.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "f239ca33549cd6a51f152b8cc153ab3a4f7d360a04283dbdea5f777f89873937",
+      "sha256_after": "f239ca33549cd6a51f152b8cc153ab3a4f7d360a04283dbdea5f777f89873937"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/matrix.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08",
+      "sha256_after": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/matrix_centered.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83",
+      "sha256_after": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/matrix_centered_verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b",
+      "sha256_after": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/matrix_disk.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb",
+      "sha256_after": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/matrix_disk_verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9",
+      "sha256_after": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/matrix_quotient.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "d5bbfbddfd48842dc8ab89d3aa16b982f996849a4262ef104002ab57e8fa0e19",
+      "sha256_after": "d5bbfbddfd48842dc8ab89d3aa16b982f996849a4262ef104002ab57e8fa0e19"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "e0175acd4e7c990c80856f621456280b538e31596c8249c367bf0c7e28b6d1c4",
+      "sha256_after": "e0175acd4e7c990c80856f621456280b538e31596c8249c367bf0c7e28b6d1c4"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/matrix_tail.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "2a0f05cca64bb8840a2406a9a170936779504621aeeb5344cf89a211fb91d65a",
+      "sha256_after": "2a0f05cca64bb8840a2406a9a170936779504621aeeb5344cf89a211fb91d65a"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/matrix_tail_verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "88faa00df516292fb68f8f42f26f90e578b49e8828a65c97ee54593524bbf0e6",
+      "sha256_after": "88faa00df516292fb68f8f42f26f90e578b49e8828a65c97ee54593524bbf0e6"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/experimental/matrix_verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1",
+      "sha256_after": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/gate.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c",
+      "sha256_after": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/hybrid.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "b6d7e7e46440af321f0e44146ee8dc994f9e5dfcd8845ac4da69ad5b2f13fbce",
+      "sha256_after": "b6d7e7e46440af321f0e44146ee8dc994f9e5dfcd8845ac4da69ad5b2f13fbce"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/inspection.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b",
+      "sha256_after": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/model.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5",
+      "sha256_after": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/native.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc",
+      "sha256_after": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/peak.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e",
+      "sha256_after": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/peak_region.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff",
+      "sha256_after": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/prepared.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "06c2cd0ad51218ba1d81f24faca28ded66653fd03d88ad1862342443cadbac89",
+      "sha256_after": "06c2cd0ad51218ba1d81f24faca28ded66653fd03d88ad1862342443cadbac89"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/reference.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1",
+      "sha256_after": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/request.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd",
+      "sha256_after": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/verify.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f",
+      "sha256_after": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/verify_hybrid.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "e95d8c8d93e9eebc40cab26a2764dc51619e8bed85c137de71c43f75d22aa88b",
+      "sha256_after": "e95d8c8d93e9eebc40cab26a2764dc51619e8bed85c137de71c43f75d22aa88b"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/worker.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf",
+      "sha256_after": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf"
+    },
+    {
+      "path": "dexted-r25/src/dexted_dsp/worker_cgroup.py",
+      "roles": [
+        "candidate executed source"
+      ],
+      "sha256": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6",
+      "sha256_after": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6"
+    }
+  ],
+  "manual_adapter": {
+    "archive": "gzip mtime=0; lossless post-run replica, not a previously declared result",
+    "generated_after_run": true,
+    "generated_at": "2026-11-29T18:58:25.012662+00:00",
+    "kind": "post-run manual adapter",
+    "operator_observations": {
+      "exit_status": 0,
+      "launcher": "python3",
+      "run_cwd": "/workspace/scratch/e7f98dce2926/dexted-dsp"
+    },
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "raw_sha256": "e640353570ee02b31b855c57b8f58bd78c868f7c36f124e76ad6343d98e3226b",
+    "script_sha256": "60071ae98bfa78cc79ba70cf0262a7d8310c218ffdecd6de0dc7f0738444ab16",
+    "validator": {
+      "path": "/home/agent/.codex/plugins/cache/openai-curated-remote/mathbox/4.0.0/skills/computation-audit/scripts/validate_manifest.py",
+      "sha256": "fda9d340735b02a649038cc9c023da33d049ee1ae69d9c6ab06dd93b4d683e4e"
+    },
+    "zlib_version": "1.3.2"
+  },
+  "mathematics": {
+    "assertion_tested": "For the recorded finite workloads, compare baseline/candidate canonical certificate hashes and independent consumer acceptance, retaining matched complete-roundtrip timings.",
+    "bounds": {
+      "families": [
+        "matrix"
+      ],
+      "observed_phases_by_lane": {
+        "baseline": {
+          "first": 18,
+          "measured": 540,
+          "warmup": 54
+        },
+        "candidate": {
+          "first": 18,
+          "measured": 540,
+          "warmup": 54
+        }
+      },
+      "record_count": 18,
+      "recorded_roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "roundtrip_count_scope": "reported first/warmup/measured batches; excludes extra profiles and audits",
+      "trials_declared": 30,
+      "warmups_declared": 3
+    },
+    "coefficient_domain": "Represented binary64 inputs and exact rational proof arithmetic; timings are observations.",
+    "conventions": "Canonical sorted JSON; matrix coefficients in ascending order and base-space-first tensor order; all preparation included.",
+    "inputs": [
+      {
+        "batch_size": 8,
+        "case": "scalar",
+        "family": "matrix",
+        "id": "matrix/scalar/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "scalar",
+        "family": "matrix",
+        "id": "matrix/scalar/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "scalar",
+        "family": "matrix",
+        "id": "matrix/scalar/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "dense2",
+        "family": "matrix",
+        "id": "matrix/dense2/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "dense2",
+        "family": "matrix",
+        "id": "matrix/dense2/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "dense2",
+        "family": "matrix",
+        "id": "matrix/dense2/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "dense3",
+        "family": "matrix",
+        "id": "matrix/dense3/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "dense3",
+        "family": "matrix",
+        "id": "matrix/dense3/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "dense3",
+        "family": "matrix",
+        "id": "matrix/dense3/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "dense4",
+        "family": "matrix",
+        "id": "matrix/dense4/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "dense4",
+        "family": "matrix",
+        "id": "matrix/dense4/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "dense4",
+        "family": "matrix",
+        "id": "matrix/dense4/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "constant",
+        "family": "matrix",
+        "id": "matrix/constant/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "constant",
+        "family": "matrix",
+        "id": "matrix/constant/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "constant",
+        "family": "matrix",
+        "id": "matrix/constant/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "zero",
+        "family": "matrix",
+        "id": "matrix/zero/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "zero",
+        "family": "matrix",
+        "id": "matrix/zero/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "zero",
+        "family": "matrix",
+        "id": "matrix/zero/prepared/128",
+        "mode": "prepared"
+      }
+    ],
+    "non_claims": [
+      "Finite agreement is not a universal correctness proof or global optimality.",
+      "No external-library superiority, public score or release qualification is asserted.",
+      "Performance adoption is an explicit index decision, not inferred from the benchmark passed flag."
+    ]
+  },
+  "outputs": [
+    {
+      "kind": "result",
+      "path": "dexted-dsp/validation/performance/recursive-v1/r25-constant-identity.json",
+      "sha256": "e640353570ee02b31b855c57b8f58bd78c868f7c36f124e76ad6343d98e3226b"
+    },
+    {
+      "generated_after_run": true,
+      "path": "dexted-dsp/validation/performance/recursive-v1/r25-constant-identity.json.gz",
+      "role": "archival replica of the raw result",
+      "sha256": "900ab8519a97d22632ae0c5735a160c83773278713761ca0489450126f9e30b5"
+    },
+    {
+      "kind": "log",
+      "path": "dexted-dsp/validation/performance/recursive-v1/r25-constant-identity.baseline.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "path": "dexted-dsp/validation/performance/recursive-v1/r25-constant-identity.candidate.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "path": "dexted-dsp/validation/performance/recursive-v1/r25-constant-identity.log",
+      "sha256": "f5de44443342a7af7a7700d1f93d463ffe6b7b943546be8cfa99b6d8ef713490"
+    },
+    {
+      "kind": "log",
+      "path": "dexted-dsp/validation/performance/recursive-v1/r25-constant-identity.launcher.json",
+      "sha256": "61bee2c7d7c625687c234587340e4903b20a8295ce557edc59c03fc251a18135"
+    }
+  ],
+  "randomness": {
+    "generator": "random.Random",
+    "scope": "matrix corpus; hybrid inputs are frozen fixture cases",
+    "seed": 20261130,
+    "used": true
+  },
+  "repository": {
+    "commit": "b0e86cce8153ff423ab0e4584fed9de4810c2821",
+    "dirty": true,
+    "lanes": {
+      "baseline": {
+        "after": {
+          "commit": "b0e86cce8153ff423ab0e4584fed9de4810c2821",
+          "status": "M src/dexted_dsp/experimental/matrix_quotient_verify.py\n M src/dexted_dsp/verify_hybrid.py\n?? tests/test_hybrid_consumer_leaf_reuse.py\n?? tests/test_hybrid_integer_polynomial.py\n?? tests/test_hybrid_integer_quadratic.py\n?? tests/test_hybrid_integer_split.py\n?? tests/test_matrix_quotient_integer_annihilator.py"
+        },
+        "before": {
+          "commit": "b0e86cce8153ff423ab0e4584fed9de4810c2821",
+          "status": "M src/dexted_dsp/experimental/matrix_quotient_verify.py\n M src/dexted_dsp/verify_hybrid.py\n?? tests/test_hybrid_consumer_leaf_reuse.py\n?? tests/test_hybrid_integer_polynomial.py\n?? tests/test_hybrid_integer_quadratic.py\n?? tests/test_hybrid_integer_split.py\n?? tests/test_matrix_quotient_integer_annihilator.py"
+        },
+        "path": "dexted-r19"
+      },
+      "candidate": {
+        "after": {
+          "commit": "b0e86cce8153ff423ab0e4584fed9de4810c2821",
+          "status": "M src/dexted_dsp/experimental/_matrix_exact.py\n M src/dexted_dsp/experimental/matrix_quotient.py\n M src/dexted_dsp/experimental/matrix_quotient_verify.py\n M src/dexted_dsp/experimental/matrix_tail.py\n M src/dexted_dsp/experimental/matrix_tail_verify.py\n M src/dexted_dsp/verify_hybrid.py\n M tests/test_matrix_quotient_integer_weights.py\n?? tests/test_hybrid_consumer_leaf_reuse.py\n?? tests/test_hybrid_integer_polynomial.py\n?? tests/test_hybrid_integer_quadratic.py\n?? tests/test_hybrid_integer_split.py\n?? tests/test_matrix_norm_integer_gram.py\n?? tests/test_matrix_norm_integer_verify.py\n?? tests/test_matrix_norm_square_reuse.py\n?? tests/test_matrix_quotient_constant_producer.py\n?? tests/test_matrix_quotient_constant_weights.py\n?? tests/test_matrix_quotient_integer_annihilator.py\n?? tests/test_matrix_quotient_integer_power_weights.py\n?? tests/test_matrix_quotient_raw_input.py"
+        },
+        "before": {
+          "commit": "b0e86cce8153ff423ab0e4584fed9de4810c2821",
+          "status": "M src/dexted_dsp/experimental/_matrix_exact.py\n M src/dexted_dsp/experimental/matrix_quotient.py\n M src/dexted_dsp/experimental/matrix_quotient_verify.py\n M src/dexted_dsp/experimental/matrix_tail.py\n M src/dexted_dsp/experimental/matrix_tail_verify.py\n M src/dexted_dsp/verify_hybrid.py\n M tests/test_matrix_quotient_integer_weights.py\n?? tests/test_hybrid_consumer_leaf_reuse.py\n?? tests/test_hybrid_integer_polynomial.py\n?? tests/test_hybrid_integer_quadratic.py\n?? tests/test_hybrid_integer_split.py\n?? tests/test_matrix_norm_integer_gram.py\n?? tests/test_matrix_norm_integer_verify.py\n?? tests/test_matrix_norm_square_reuse.py\n?? tests/test_matrix_quotient_constant_producer.py\n?? tests/test_matrix_quotient_constant_weights.py\n?? tests/test_matrix_quotient_integer_annihilator.py\n?? tests/test_matrix_quotient_integer_power_weights.py\n?? tests/test_matrix_quotient_raw_input.py"
+        },
+        "path": "dexted-r25"
+      }
+    },
+    "scope": "candidate executed clone; both captured lane identities follow"
+  },
+  "residual_risks": [
+    "This manifest was generated after the run; it is not bounded-runner capture.",
+    "The launcher name/CWD/OS exit status are explicit operator observations, not fields captured in raw JSON.",
+    "Only captured source/driver hashes are pinned; external dependency closure is not established.",
+    "fixture_sha256 in the raw driver record is an expected SOS digest, not separate observed before/after fixture hashes; it is unused by matrix-only workloads.",
+    "Thread environment variables can be ignored by libraries and are not OS thread limits.",
+    "The gzip replica was created after execution; only the original --output raw JSON was declared beforehand."
+  ],
+  "result": "Benchmark reports passed=True; launcher exit=0. All original observations are retained; interpretation requires review.",
+  "run": {
+    "benchmark_passed": true,
+    "completed_at": "2026-11-29T18:57:11.164548+00:00",
+    "exit_status": 0,
+    "exit_status_source": "explicit observed launcher status supplied to manual adapter",
+    "resource_limits": {
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null,
+      "memory_bytes": null
+    },
+    "resource_limits_scope": "coordinator limits were not captured; null is not an assertion of unlimited resources",
+    "runtime_seconds": 30.081229624000116,
+    "started_at": "2026-11-29T18:56:41.083324+00:00",
+    "status": "completed",
+    "worker_policy": {
+      "address_space_bytes": 2147483648,
+      "cpu_seconds": null,
+      "hash_environment": {
+        "PYTHONHASHSEED": "0"
+      },
+      "logical_cpu_count": 1,
+      "scope": "pinned driver policy for initialized workers, not coordinator caps or independent OS telemetry",
+      "selected_cpu": 0,
+      "thread_environment": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "thread_limit_is_os_enforced": false
+    }
+  },
+  "schema_version": 2,
+  "working_directory": "dexted-dsp"
+}
