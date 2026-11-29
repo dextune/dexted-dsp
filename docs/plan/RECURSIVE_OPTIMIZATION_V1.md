@@ -187,3 +187,23 @@ comparable null effects, reject the standalone candidate. No more identical
 favorable-seeking runs are planned. A separately measured composite with
 duplicate-factor receipts would be a substantive algorithmic change to this
 adverse factor workload, not evidence supplied by these diagnostic runs.
+
+## R17 finite composite diagnosis
+
+The separately measured R14+R07b composite passes all equality and source
+checks in two full 37-case runs. No case has p95 above 5% in both runs, but
+compensating-04 has p95 +4.457/+5.216%, with CPU-backed absolute excess
+225.06/246.37 microseconds per batch and paired medians -2.707/-0.153%.
+Its polynomial path is unchanged. Keep the candidate pending; do not use
+rounding across the threshold to certify nonregression.
+
+Before further timing, declare exactly one full 37-case R11/R11 null and
+one full R17/R11 lane reversal under the frozen driver, 30 pairs, CPU,
+resources and inputs. Preserve every observation and normalize reversed
+effects trial by trial by source. Inspect every case under the established
+source-following adverse-tail and comparable-null rule. Reject or revise
+the candidate if source-linked adverse effects persist without comparable
+null behavior. No third identical run or favorable-result stopping is
+planned. High-Q 0.49/10000 p95 +4.35/+4.28% and near-neutral medians remain
+disclosed even though below the threshold. This is a finite diagnostic,
+not a population-tail guarantee.
