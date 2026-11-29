@@ -385,14 +385,29 @@ def run_isolated(payload: bytes, limits: WorkerLimits | None = None, *,
         except (OSError, ValueError, KeyError, MemoryError):
             return failure('internal_error', 'cgroup policy receipt or cleanup failed')
         elapsed = time.monotonic()-start
+        # A successful worker decision does not bypass receipt integrity.
+        if (type(receipt) is not CgroupReceipt or
+                any(type(getattr(receipt, name)) is not int or getattr(receipt, name) < 0
+                    for name in ('memory_limit_bytes', 'memory_peak_bytes',
+                                 'memory_limit_events', 'oom_events', 'oom_kills',
+                                 'pids_limit_events', 'pids_limit', 'swap_limit_bytes')) or
+                type(receipt.policy_intact) is not bool or
+                type(receipt.residual_processes) is not bool):
+            return failure('internal_error', 'invalid cgroup policy receipt')
         result = replace(result, elapsed_seconds=elapsed, cgroup_receipt=receipt)
-        if not receipt.policy_intact or receipt.residual_processes:
+        if (not receipt.policy_intact or receipt.residual_processes or
+                receipt.memory_limit_bytes != cgroup_policy.max_memory_bytes or
+                receipt.pids_limit != cgroup_policy.max_processes or
+                receipt.swap_limit_bytes != 0):
             return replace(result, execution_status='internal_error', decision=None,
-                           reason='cgroup policy changed or residual processes required cleanup')
-        if (receipt.oom_events or receipt.oom_kills or receipt.pids_limit_events
-                or receipt.memory_peak_bytes > receipt.memory_limit_bytes):
+                           reason='cgroup policy mismatch or residual processes required cleanup')
+        # memory.events:max means a charge encountered memory.max. Even
+        # if reclaim succeeded and no OOM occurred, strict policy blocks PASS.
+        if (receipt.memory_limit_events or receipt.oom_events or receipt.oom_kills
+                or receipt.pids_limit_events or
+                receipt.memory_peak_bytes > receipt.memory_limit_bytes):
             return replace(result, execution_status='resource_limited', decision=None,
-                           reason='cgroup resource limit was exceeded')
+                           reason='cgroup resource limit was encountered or exceeded')
         if elapsed >= limits.wall_seconds and result.execution_status == 'completed':
             return replace(result, execution_status='timeout', decision=None,
                            reason='deadline exhausted during cgroup cleanup')

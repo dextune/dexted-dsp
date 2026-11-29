@@ -4,13 +4,14 @@ Actual kernel cases run only when the test harness creates an explicitly
 delegated private cgroup parent. Ordinary unit tests prove fail-closed behavior.
 """
 import os
+from dataclasses import replace
 from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-from dexted_dsp import CgroupMemoryPolicy,WorkerLimits,run_isolated
+from dexted_dsp import CgroupMemoryPolicy,CgroupReceipt,WorkerLimits,run_isolated
 
 
 PAYLOAD=b'{"type":"biquad","coefficients":[0.25,0,0,-0.5,0]}'
@@ -46,6 +47,42 @@ class CgroupPolicyTests(unittest.TestCase):
             self.assertEqual(r.execution_status,'invalid_input')
             self.assertEqual(r.request_digest,'')
             self.assertEqual(list(Path(parent).iterdir()),[])
+
+    def test_receipt_faults_block_actual_valid_worker_result(self):
+        # The mock injects receipt faults only: real disposable workers
+        # still produce and independently verify the safe proof.
+        policy=CgroupMemoryPolicy(str(Path(tempfile.gettempdir()).resolve()/'mock-delegated'),64*1024**2,8)
+        good=CgroupReceipt(64*1024**2,12*1024**2,0,0,0,0,8,0,True,False)
+        cases=[
+            (good,'completed'),
+            (replace(good,memory_limit_events=1),'resource_limited'),
+            (replace(good,oom_events=1),'resource_limited'),
+            (replace(good,oom_kills=1),'resource_limited'),
+            (replace(good,pids_limit_events=1),'resource_limited'),
+            (replace(good,memory_peak_bytes=64*1024**2+1),'resource_limited'),
+            (replace(good,memory_limit_bytes=32*1024**2),'internal_error'),
+            (replace(good,pids_limit=7),'internal_error'),
+            (replace(good,swap_limit_bytes=1),'internal_error'),
+            (replace(good,policy_intact=False),'internal_error'),
+            (replace(good,residual_processes=True),'internal_error'),
+            (replace(good,memory_limit_events=-1),'internal_error'),
+            (replace(good,oom_events=True),'internal_error'),
+            (replace(good,policy_intact=1),'internal_error'),
+            (None,'internal_error'),
+        ]
+        for receipt,expected in cases:
+            with self.subTest(receipt=receipt):
+                group=Mock()
+                group.closed=True
+                group.wrap.side_effect=lambda command: command
+                group.finish.return_value=receipt
+                with patch('dexted_dsp.worker._CgroupSession',return_value=group):
+                    result=run_isolated(PAYLOAD,limits(),cgroup_policy=policy)
+                group.finish.assert_called_once()
+                self.assertEqual(result.execution_status,expected,result.as_dict())
+                self.assertEqual(result.verified,expected=='completed')
+                if expected!='completed':
+                    self.assertIsNone(result.decision)
 
     def test_types_and_legacy_serialization(self):
         for p,mem,n in [('relative',64*1024**2,8),('/',True,8),

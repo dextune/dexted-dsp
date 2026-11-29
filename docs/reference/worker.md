@@ -148,7 +148,10 @@ caller process is outside the charge boundary.
 Before returning approval, the supervisor kills any residual group processes,
 checks the policy and memory/pids event receipts, and removes the leaf.
 A residual process or policy change blocks approval even if cleanup succeeds.
-OOM/pids-limit events or peak charge above the requested cap block approval.
+Receipt type, counters and caller-owned memory/pids/swap limits must agree.
+A memory.max event (including successful reclaim), OOM/pids-limit event,
+or peak charge above the requested cap blocks approval. A max event is not
+by itself proof of OOM or measured overshoot.
 A missing kernel interface, delegation failure or unavailable OS returns
 unsupported; there is no unlimited fallback. The same request deadline covers
 creation, both worker stages and cleanup. The cleanup time is an operational
