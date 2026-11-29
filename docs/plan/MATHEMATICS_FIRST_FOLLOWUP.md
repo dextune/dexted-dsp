@@ -371,6 +371,56 @@ On failure or timeout, block approval and retain diagnostics. This is fault
 containment for trusted code and malformed results, not protection against
 arbitrary malicious same-UID execution or a hard RSS claim.
 
-F03d implementation: direct trace-centered disk, integer Horner and independent binomial consumer are under preflight. Raw comparative evidence is pending.
+F03d EXECUTED: direct trace-centered disk, integer Horner and independent binomial consumer. [All nine raw comparison cases](../../validation/matrix_disk/20261129-e23c9b3.json).
 
-F06a implementation: a separate disposable proof-checking process binds original caller bytes, proof bytes and caller policy under the same deadline. Fault-injection and cross-platform preflight are pending. Existing hard-RSS and long-duration gates remain unmet.
+F06a EXECUTED: separate disposable proof checker; seven new fault/recovery tests, [preflight CI](https://github.com/dextune/dexted-dsp/actions/runs/46258976233) and [main CI](https://github.com/dextune/dexted-dsp/actions/runs/46259283622) 11/11. Existing hard-RSS and long-duration gates remain unmet.
+
+## F03d evidence and scope
+
+Pinned source `e23c9b3c452cc706c47d4c5349cb59cd55f14e18`;
+[preflight CI](https://github.com/dextune/dexted-dsp/actions/runs/46258731671),
+job 141333275975. All 36 case/method exact Gram audits passed. All 9 disk
+cases were faster than the centered-polygon lane, median per-case p50
+speedup 17.7949x. Aggregate disk proof bytes were 67.39%
+smaller than the centered-polygon format. Against direct FLINT, the disk
+lane was faster in 4/9, and its bounds were equal in 2/9, looser in 7/9.
+Only the zero control was both faster and equal in that cohort.
+Do not describe all four faster cases as equal-quality wins. The direct
+comparison is a rigorous upper-bound contract, not a fixed-tightness
+threshold, and all unfavorable cases are retained.
+
+## Engineering-only 9+ scope (owner request)
+
+Actual project adoption / M6 is excluded from the current engineering
+improvement target, not from the original 9.5+ qualification or release
+gate. This is a 90-point subtotal across the other six categories. Aim
+for **more than 90% in each category**, not merely a high weighted average.
+Do not change previous evidence or assign points for unexecuted tests.
+
+| Category | 9+ evidence target |
+|---|---|
+| Mathematics / correctness | Exact oracles for broad SOS and matrices, extreme bit patterns, strict equality; no observed false approval/rejection and independent review |
+| Core performance | Representative same-contract p95/p99 wins, repeated and one-shot paths, frozen controls and independent CPU-family reproduction |
+| Crouzeix | Practical rigorous upper-bound advantage versus strong public direct baselines at comparable tightness or a predeclared strict threshold, with external theorem/application review |
+| Proof engine | Backwards-compatible, bounded serialization and independent recheck, adversarial forgery/tamper, measured proof bytes and verification cost |
+| Stability | Fail-closed quotas, cross-platform fault recovery, exact producer/checker stress, actual 24h/72h wall-clock soak; hard memory policy semantics verified |
+| Productization | Clean install, stable documented contract, reproducible package artifacts, SBOM and source provenance; formal release signoff remains separate |
+
+### Next bounded engineering checkpoints
+
+F03e: Cayley-Hamilton reduction of matrix-polynomial symbols before
+certification. Compute a monic annihilator using exact centered matrix
+arithmetic and reduce the coefficient polynomial modulo it. Independently
+check annihilation and reconstruct the reduction via a distinct recurrence.
+Compare the same nine F03c cases against F03d and FLINT with full
+producer/consumer cost, including quality. A constant reduced symbol may
+use its direct coefficient norm (identity tensor), avoiding Crouzeix's
+factor only in that mathematically justified case. Retain all results.
+
+F04: broaden exact synthetic SOS and certificate transport fault campaigns;
+publish unique-case and attempt counts separately, preserve invalid and
+UNKNOWN outcomes. F06: improve resource-policy implementation and add a
+reproducible soak harness with actual elapsed-time accounting. F07
+engineering-only: deterministic package audit, build provenance and
+compatibility evidence, not third-party adoption. No external gates are
+waived and no automatic release is authorized by this amendment.
