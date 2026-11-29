@@ -223,12 +223,14 @@ B08은 admissible matrix-valued polynomial과 지원되는 matrix DSP 구조에 
 | 반복 filter/threshold 검증 | 10배 이상 |
 | proof 재검증 | 기존 대비 3배 이상 |
 | peak RSS | 기존 대비 50% 감소 |
-| 평균 proof bytes | 기존 대비 70% 감소 |
+| 평균 proof bytes (동등한 검증 계약) | 최소 20% 감소, 40% 이상 권장 |
 | 8코어 batch throughput | 단일 코어 대비 5배 이상 |
 | ordinary UNKNOWN | 0.01% 이하 |
 | exact oracle 대비 거짓 승인/거부 | 평가 모집단에서 0건 |
 
 SLICOT의 수치적 estimate와 Dexted의 proof pipeline은 동등한 산출물이 아니다. 서로 다른 계약의 비용과 품질을 별도로 표시한다. 같은 proof/정확 판정 계약이 있는 비교군을 성능 우위의 핵심 기준으로 사용한다. 목표를 맞추기 위해 verifier, error path, slow cases, required serialization을 제외하지 않는다.
+
+**2026-11-29 목표 개정 — proof bytes.** 70% 감소는 과거 동결 실험의 stretch 목표로만 보존하며 필수 조건에서 제외한다. 최소 20% 감소를 합격 검토 기준으로, 40% 이상을 권장 성능 목표로 한다. 40% 초과 성과도 그대로 보고한다. 동일한 증명 정보·입력 바인딩·검증 정확성·오류/UNKNOWN 처리·크기 제한을 보존하고, framing을 포함한 전체 wire bytes의 합계 비율로 평가한다. 먼저 기존 공개 Dexted canonical JSON과 비교하고, 별도로 동등한 계약을 제공하는 공개 증명서 구현 및 표준 codec을 가능한 경우 강한 비교군으로 고정한다. 공개 비교군에 동등한 산출물이 없으면 그 사실을 기록하며, JSON 대비 절감만으로 외부 우위라고 주장하지 않는다. 압축/해제/독립 검증의 p50/p95/p99와 RSS를 함께 보고하고, 기존 운영 SLO를 위반하지 않는지 검토한다. 압축은 선택 경로로 유지한다. 이미 측정한 pilot의 70% 미달 판정 및 원자료는 수정하지 않으며, 향후 독립 재현·대표 holdout에서 개정 기준을 검증한다. 수학적 정확성, 검증 보안, M0–M7 및 기타 성능 목표는 변경하지 않는다.
 
 ### 5.2 절대 Native verified pipeline 목표
 

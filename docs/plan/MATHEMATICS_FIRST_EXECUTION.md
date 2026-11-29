@@ -111,7 +111,7 @@ run internally on one shared virtual host. They are not independent replication.
   results are preserved. See the [full hybrid tables](../../validation/hybrid/README.md).
 - **Compact v2 transport:** 37 cases × two methods × 30 trials = 2,220 timed
   observations. Aggregate bytes fell from 37,969 to 19,529 (**48.5659%**).
-  The 70% target is not established. Compact had higher case p50 in all 37
+  The original 70% stretch target was not established. Compact had higher case p50 in all 37
   cases; the median of per-case compact/JSON ratios was 1.4145. This measures
   serialization/transport/consumer work, with producer and I/O excluded from
   both lanes. See [all transport results](../../validation/proof_transport_v1/README.md).
@@ -125,9 +125,28 @@ run internally on one shared virtual host. They are not independent replication.
   experimental. See [all matrix counterevidence](../../validation/matrix_transient_v1/README.md).
 
 Native per-size p95 stretch goals, 10× repeated-filter verification, 50% RSS
-reduction, 70% average proof-byte reduction, 8-core scaling and independent
+reduction, the historical 70% proof-byte stretch, 8-core scaling and independent
 hardware reproduction are **not established**. No result was removed to improve
 the conclusion. The matrix pilot does not earn M4 practical-advantage approval.
+
+## 2026-11-29 — revised proof-byte target
+
+At the project owner's direction, the master plan now uses a minimum 20%
+reduction and a preferred 40% or greater reduction, rather than requiring the
+historical 70% stretch. The 37-case pilot already exceeds both revised
+thresholds against its own canonical JSON baseline (48.5659% aggregate,
+including the frame). This is a retrospective comparison to the revised
+target, not a new trial or approval of M2/M3. The original frozen protocol,
+raw samples and 70% non-attainment remain unchanged.
+
+External same-contract proof/codec comparisons and representative independent
+replication are outstanding. Standard zlib compression alone is not a novel
+algebraic algorithm or evidence of superiority over other published compressed
+formats. Compact p50 was higher in every measured case (median case ratio
+1.4145); prioritize bounded encode/decode and checker cost before pursuing
+more compression. Continue to offer canonical JSON as the low-overhead path.
+Do not weaken binding, strict mathematical acceptance, resource limits or
+fail-closed behavior. No score or release gate is awarded by this amendment.
 
 ## Qualification gates and next work
 

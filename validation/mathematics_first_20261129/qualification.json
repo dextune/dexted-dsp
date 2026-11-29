@@ -87,10 +87,30 @@
         "Per-cohort native p95 targets",
         "Repeated-check and checker targets",
         "50% peak RSS reduction",
-        "70% mean proof-byte reduction",
+        "Reproduce >=20% mean proof-byte reduction (>=40% preferred) against comparable baselines on representative independent workloads; verify transport/checker cost and external comparison where available",
         "Eight-core scaling",
         "Independent hardware reproduction"
-      ]
+      ],
+      "proof_bytes": {
+        "policy_revision_date": "2026-11-29",
+        "minimum_reduction": 0.2,
+        "preferred_reduction": 0.4,
+        "historical_stretch": 0.7,
+        "historical_stretch_met": false,
+        "internal_json_pilot": {
+          "cases": 37,
+          "json_bytes": 37969,
+          "compact_bytes": 19529,
+          "aggregate_reduction": 0.48565935368326796,
+          "meets_revised_size_threshold": true,
+          "comparison_kind": "retrospective assessment of frozen pilot, not a new measurement",
+          "compact_slower_case_p50": 37,
+          "median_case_p50_ratio": 1.4144970674348285
+        },
+        "external_same_contract_advantage_established": false,
+        "independent_reproduction_established": false,
+        "gate_approved": false
+      }
     },
     {
       "id": "M3",
