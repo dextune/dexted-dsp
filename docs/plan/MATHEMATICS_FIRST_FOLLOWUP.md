@@ -64,7 +64,8 @@ qualification score remains unassigned. No gate is removed.
 |---|---|---|
 | F01 | EXECUTED (internal pilot) | [Raw 47-case CI measurements](../../validation/factorized_checker/20261129-a0e0e9b.json); 15 factorized cases all faster, median case p50 speedup 1.4106x |
 | F02 | EXECUTED (internal warm-path pilot, factorized only) | [Raw 15-case threshold sweep](../../validation/prepared_factor_checker/20261129-1052016.json); median per-case warm p50 speedup 60.72x |
-| F03 | PLANNED | F03a exact 1x1/2x2 support search; F03b all-future fixed-matrix decay contract and exact block contraction comparator |
+| F03a | IMPLEMENTED, measurements pending | Exact 1x1/2x2 support predicate; byte-identity regression and complete pipeline pilot |
+| F03b | PLANNED | All-future fixed-matrix decay and exact block contraction comparator |
 | F04–F07 | PLANNED | Starting source and above criteria |
 
 F01 targets the factorized proof path, not general Bernstein/Sturm or native timing. F03 remains a research track, separate from

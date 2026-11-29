@@ -50,6 +50,19 @@ it multiplies the supplied factors and checks every entry of the identity.
 This distinction prevents the producer's PSD decision from serving as its
 own independent proof check.
 
+F03a specializes only the support search for dimension <=2. For a Hermitian
+2x2 matrix B with real diagonals d0,d1 and complex off-diagonal w, B is PSD
+iff d0>=0, d1>=0 and d0*d1>=|w|^2 (the nonnegative principal-minor
+criterion). Apply this to B=hI-H at each old bisection midpoint. The
+Gershgorin bracket and midpoint decisions are mathematically identical
+where both resource-bounded searches finish; one final deterministic LDL*
+factorization still generates the same wire witness. In dimension one
+the initial lower and upper coincide. Equal brackets need no search.
+Larger dimensions keep the original LDL search. Bounded intermediate
+rational sizes are checked; a resource failure cannot certify a matrix.
+The independent consumer and schema remain unchanged. This is an exact
+algebraic optimization, not a new Crouzeix theorem or a change to K.
+
 Sixteen fixed integer directions include all four cardinal directions, so
 the intersection is bounded. Every feasible intersection of two nonparallel
 boundary lines is computed exactly. W(A) is nonempty and is contained in the

@@ -59,16 +59,37 @@ def _support_certificate(matrix, direction, refinements):
     lower = max(h[i][i].real for i in range(len(h)))
     upper = max(h[i][i].real + sum((abs(h[i][j].real) + abs(h[i][j].imag)
                     for j in range(len(h)) if j != i), F(0)) for i in range(len(h)))
-    factor = _ldl_psd(_shift(h, upper))
+    if len(h) <= 2:
+        # For Hermitian 2x2 B, PSD iff both diagonal entries and det(B)
+        # are nonnegative. This also handles singular/zero-pivot cases.
+        # H is Hermitian by construction; no approximate eigenvalue is used.
+        if len(h) == 2 and lower < upper:
+            off2 = h[0][1].norm_squared()
+            for _ in range(refinements):
+                if lower == upper:
+                    break
+                middle = bounded((lower + upper) / 2)
+                d0 = bounded(middle - h[0][0].real)
+                d1 = bounded(middle - h[1][1].real)
+                if d0 >= 0 and d1 >= 0 and bounded(d0*d1) >= off2:
+                    upper = middle
+                else:
+                    lower = middle
+        # Same final upper and deterministic LDL* wire witness as before.
+        factor = _ldl_psd(_shift(h, upper))
+    else:
+        factor = _ldl_psd(_shift(h, upper))
+        if factor is None:
+            raise ArithmeticError('Gershgorin upper bound failed exact PSD check')
+        for _ in range(refinements):
+            middle = (lower + upper) / 2
+            trial = _ldl_psd(_shift(h, middle))
+            if trial is None:
+                lower = middle
+            else:
+                upper, factor = middle, trial
     if factor is None:
-        raise ArithmeticError('Gershgorin upper bound failed exact PSD check')
-    for _ in range(refinements):
-        middle = (lower + upper) / 2
-        trial = _ldl_psd(_shift(h, middle))
-        if trial is None:
-            lower = middle
-        else:
-            upper, factor = middle, trial
+        raise ArithmeticError('support bound failed exact PSD factorization')
     l, d = factor
     return {'normal': list(direction), 'upper': pack(upper),
             'lower_factor': [[pack_q(x) for x in row] for row in l],
