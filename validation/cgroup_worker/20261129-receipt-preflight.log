@@ -1,0 +1,11 @@
+test_kernel_oom_blocks_and_recovers (test_cgroup_worker.CgroupKernelTests.test_kernel_oom_blocks_and_recovers) ... skipped 'requires explicit delegated Linux cgroup-v2 parent'
+test_residual_descendant_is_killed_before_approval (test_cgroup_worker.CgroupKernelTests.test_residual_descendant_is_killed_before_approval) ... skipped 'requires explicit delegated Linux cgroup-v2 parent'
+test_valid_both_workers_and_policy_receipt (test_cgroup_worker.CgroupKernelTests.test_valid_both_workers_and_policy_receipt) ... skipped 'requires explicit delegated Linux cgroup-v2 parent'
+test_receipt_faults_block_actual_valid_worker_result (test_cgroup_worker.CgroupPolicyTests.test_receipt_faults_block_actual_valid_worker_result) ... ok
+test_types_and_legacy_serialization (test_cgroup_worker.CgroupPolicyTests.test_types_and_legacy_serialization) ... ok
+test_unavailable_policy_never_launches (test_cgroup_worker.CgroupPolicyTests.test_unavailable_policy_never_launches) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.692s
+
+OK (skipped=3)
