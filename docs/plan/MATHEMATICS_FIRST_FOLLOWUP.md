@@ -63,7 +63,7 @@ qualification score remains unassigned. No gate is removed.
 | ID | State | Evidence |
 |---|---|---|
 | F01 | EXECUTED (internal pilot) | [Raw 47-case CI measurements](../../validation/factorized_checker/20261129-a0e0e9b.json); 15 factorized cases all faster, median case p50 speedup 1.4106x |
-| F02 | IMPLEMENTED, measurement pending | Caller-owned independent prepared factor verifier; narrow factorized-only API and same-proof threshold pilot |
+| F02 | EXECUTED (internal warm-path pilot, factorized only) | [Raw 15-case threshold sweep](../../validation/prepared_factor_checker/20261129-1052016.json); median per-case warm p50 speedup 60.72x |
 | F03–F07 | PLANNED | Starting source and above criteria |
 
 F01 targets the factorized proof path, not general Bernstein/Sturm or native timing. F03 remains a research track, separate from
@@ -92,3 +92,41 @@ point evaluation, strict equality, proof tampering and budget exhaustion.
 This is a verification-only microbenchmark excluding proof generation,
 serialization, parsing, I/O, worker supervision and RSS. No overall M2/M3
 qualification or numeric score is awarded.
+
+## F02 result, 2026-11-29
+
+The first preflight ([run 46250658165](https://github.com/dextune/dexted-dsp/actions/runs/46250658165))
+caught an undefined local variable on the existing Bernstein-cover path
+during metadata refactoring. That source was never promoted to main.
+The fix restored the validated resource metadata binding and was rerun.
+
+Measured source: `10520167825166505092e81aa0156d3c49ca25d7`,
+[corrected preflight](https://github.com/dextune/dexted-dsp/actions/runs/46250735254),
+Ubuntu/Python 3.13 job 141308150528.
+The 15 factorized inputs are the five frozen attenuation controls and ten
+FP32/FP64 analytic controls. Four caller thresholds, 30 timed trials per
+method and threshold, five warmups, 3,600 warm verification observations
+and 450 separate preparation observations. The same proof and caller
+expectations are used for both lanes. Preparation is charged separately;
+the baseline is the **same-revision unprepared checker**, not a competing
+external library.
+
+| Example | Unprepared p50 (ms) | Warm prepared p50 (ms) | Preparation p50 (ms) |
+|---|---:|---:|---:|
+| attenuation-02 | 0.144955 | 0.010766 | 0.171875 |
+| attenuation-32 | 2.020255 | 0.016695 | 2.648106 |
+| FP64 control-32 | 2.978571 | 0.016585 | 3.454051 |
+
+Median of case p50 speedups: 60.7214x; range 13.4641x–216.3377x.
+All prepared and unprepared calls returned the expected strict PASS.
+The preparation cost means this is not a single-call speedup. Summing the
+reported p50 values suggests amortization at 2–2 checks for these cases,
+but that is a descriptive calculation, not a measured break-even distribution.
+The shared CI runner, fixed synthetic factorized cohort, and in-memory
+verification boundary exclude producer, JSON parsing, serialization, I/O,
+worker and RSS costs. Non-factorized witnesses are unsupported by this
+optional API and still require the ordinary verifier. M2 overall, the
+general prepared pipeline and external qualification remain unapproved.
+
+Raw samples and source fingerprints are retained. No source or prior
+benchmark artifacts are overwritten by this evidence commit.
