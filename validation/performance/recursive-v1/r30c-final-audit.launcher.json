@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r30c-final-audit.py"
+  ],
+  "completed_at": "2026-11-30T01:56:40.573969+00:00",
+  "cwd": "/workspace/scratch/784914aa7981/dexted-dsp",
+  "exit_status": 0,
+  "launcher_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "log_sha256": "2b22c2d08a7628f1c8c7917452bffe2fe36c63c652083717f0f70315d872c9c1",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T01:56:39.721829+00:00",
+  "status": "finished",
+  "wrapper": "/workspace/scratch/784914aa7981/dexted-dsp/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

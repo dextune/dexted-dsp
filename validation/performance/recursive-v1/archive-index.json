@@ -2226,13 +2226,18 @@
           "decision": "adopted",
           "reason": "Material repeated target gains, all proof bytes equal, no repeated adverse median or >5% p95; retain isolated tails and subthreshold increases.",
           "recorded_at": "2026-11-29T23:13:02.002032+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Original R27 adoption withdrawn by r27-withdrawal.json after actual named-protocol counterexamples and failed repaired-source nonregression. Initial adoption decision/manifests and Git history preserved; original raw measurements and compressed bytes unchanged. Current production excludes R27.",
+          "recorded_at": "2026-11-30T02:00:33.867584+00:00"
         }
       ],
       "manifest_experiment_root": "/workspace/scratch/784914aa7981",
       "manifest_path": "validation/performance/recursive-v1/r27-integer-jury.manifest.json",
       "manifest_sha256": "6771237e5a2944c993f2b2528e209f692fb7d4e5cd580a89268139b5b572e0f2",
       "passed_equality_and_completion": true,
-      "performance_adoption": "adopted",
+      "performance_adoption": "rejected",
       "raw_bytes": 3176393,
       "raw_path": "validation/performance/recursive-v1/r27-integer-jury.json",
       "raw_sha256": "30a8f46d1f4dc28c3ebe0418640f1617142aa35b684577fb0501db36bb65d948",
@@ -2253,13 +2258,18 @@
           "decision": "adopted",
           "reason": "Material repeated target gains, all proof bytes equal, no repeated adverse median or >5% p95; retain isolated tails and subthreshold increases.",
           "recorded_at": "2026-11-29T23:13:02.295752+00:00"
+        },
+        {
+          "decision": "rejected",
+          "reason": "Original R27 adoption withdrawn by r27-withdrawal.json after actual named-protocol counterexamples and failed repaired-source nonregression. Initial adoption decision/manifests and Git history preserved; original raw measurements and compressed bytes unchanged. Current production excludes R27.",
+          "recorded_at": "2026-11-30T02:00:34.084844+00:00"
         }
       ],
       "manifest_experiment_root": "/workspace/scratch/784914aa7981",
       "manifest_path": "validation/performance/recursive-v1/r27-hybrid-confirm.manifest.json",
       "manifest_sha256": "3bd0d664c7a5ebc1c88c0c98ab653a5054b61843a6e24859eaf02c61b99db817",
       "passed_equality_and_completion": true,
-      "performance_adoption": "adopted",
+      "performance_adoption": "rejected",
       "raw_bytes": 3176177,
       "raw_path": "validation/performance/recursive-v1/r27-hybrid-confirm.json",
       "raw_sha256": "52b09968c7bd00645053c3a7ba22aa0b7a4824ccdc5467238ce0d44a67c9aaaa",
@@ -3153,6 +3163,222 @@
         "candidate": 68544
       },
       "runtime_seconds": 163.33829987900026
+    },
+    {
+      "archive_bytes": 129720,
+      "archive_path": "validation/performance/recursive-v1/r30c-large-dyadic.json.gz",
+      "archive_sha256": "39938f51e7490be5d03e7d33e9b47eca4c0767e589904c18a09417bc5fb584af",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "R30c finite diagnosis under declared rule: five repeated adverse primary p95 cases unresolved; dense4/prepared32 and m3d4/one-shot source-normalized reversal still >5%. Nine repeated material m4d8 gains retained but do not override nonregression. In reversed runs rejection refers to R30c baseline-lane source; null runs are controls only. No additional reruns.",
+          "recorded_at": "2026-11-30T01:56:47.911305+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30c-large-dyadic.manifest.json",
+      "manifest_sha256": "092b09b8dbaed3c59b83c6f8e8da546e92d737ac6fe11990da1a694d8b1f1dda",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7703060,
+      "raw_path": "validation/performance/recursive-v1/r30c-large-dyadic.json",
+      "raw_sha256": "06c41c3b34f6ba64165cc8251bb08c0d4ca36dc3ccb0c557ce5d2021f40e2f5f",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 33.155117938998956
+    },
+    {
+      "archive_bytes": 129606,
+      "archive_path": "validation/performance/recursive-v1/r30c-matrix-confirm.json.gz",
+      "archive_sha256": "8516c6b49e5de25ab2848cf3d9c536c899c8c8d3ead06a8050a561db3d7eab0b",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "R30c finite diagnosis under declared rule: five repeated adverse primary p95 cases unresolved; dense4/prepared32 and m3d4/one-shot source-normalized reversal still >5%. Nine repeated material m4d8 gains retained but do not override nonregression. In reversed runs rejection refers to R30c baseline-lane source; null runs are controls only. No additional reruns.",
+          "recorded_at": "2026-11-30T01:56:48.162431+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30c-matrix-confirm.manifest.json",
+      "manifest_sha256": "9ee71e8814a9999b29299d71d814d64e70c5cc040425c6193a33be9dce4b2981",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7703084,
+      "raw_path": "validation/performance/recursive-v1/r30c-matrix-confirm.json",
+      "raw_sha256": "0cf34235c0e9ebbf5dfc5df8a2fc4f162b0d7533b03418e68eb615199aae2faf",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 32.698459800998535
+    },
+    {
+      "archive_bytes": 282425,
+      "archive_path": "validation/performance/recursive-v1/r30c-distinct-supplement.json.gz",
+      "archive_sha256": "6490d512247d94b7a63af8a2dcb6ee2381743f477fc7d2b3221c14a904d0f590",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "R30c finite diagnosis under declared rule: five repeated adverse primary p95 cases unresolved; dense4/prepared32 and m3d4/one-shot source-normalized reversal still >5%. Nine repeated material m4d8 gains retained but do not override nonregression. In reversed runs rejection refers to R30c baseline-lane source; null runs are controls only. No additional reruns.",
+          "recorded_at": "2026-11-30T01:56:48.737674+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30c-distinct-supplement.manifest.json",
+      "manifest_sha256": "ac29ee8ee231dc32f41a5c8a528a3edb1781ce956f50260288541aeb6aef6622",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15393904,
+      "raw_path": "validation/performance/recursive-v1/r30c-distinct-supplement.json",
+      "raw_sha256": "4e3ccd455d9afaffa1864e561addccc2702c9b6e79d41275d6d7b76b718dc902",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 159.80596922699988
+    },
+    {
+      "archive_bytes": 281750,
+      "archive_path": "validation/performance/recursive-v1/r30c-supplement-confirm.json.gz",
+      "archive_sha256": "803a22fb59749c3a7ddc86a9c8df3dc5f26d57189dedb2783aa3a8a524eadec6",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "R30c finite diagnosis under declared rule: five repeated adverse primary p95 cases unresolved; dense4/prepared32 and m3d4/one-shot source-normalized reversal still >5%. Nine repeated material m4d8 gains retained but do not override nonregression. In reversed runs rejection refers to R30c baseline-lane source; null runs are controls only. No additional reruns.",
+          "recorded_at": "2026-11-30T01:56:49.149238+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30c-supplement-confirm.manifest.json",
+      "manifest_sha256": "d05e5b183b89fe6d8d58f5dd169f21fbf998cfc66a27243c31342190d034607c",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15393904,
+      "raw_path": "validation/performance/recursive-v1/r30c-supplement-confirm.json",
+      "raw_sha256": "da5511e95d1a3ae1921f9b903fbb24738fe33932e1a5dd77bab176ccc4f84218",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 158.42056501600018
+    },
+    {
+      "archive_bytes": 129261,
+      "archive_path": "validation/performance/recursive-v1/r30c-original-null.json.gz",
+      "archive_sha256": "5f5d748b8ec275ef6780fc74a8327b40254865d88bb7e683321b49166605172a",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "R30c finite diagnosis under declared rule: five repeated adverse primary p95 cases unresolved; dense4/prepared32 and m3d4/one-shot source-normalized reversal still >5%. Nine repeated material m4d8 gains retained but do not override nonregression. In reversed runs rejection refers to R30c baseline-lane source; null runs are controls only. No additional reruns.",
+          "recorded_at": "2026-11-30T01:56:49.484981+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30c-original-null.manifest.json",
+      "manifest_sha256": "01f8c104acfbb17270ed6ec04ece545c3d24bee0b3407e37e0685b8c423e5656",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "raw_bytes": 7702873,
+      "raw_path": "validation/performance/recursive-v1/r30c-original-null.json",
+      "raw_sha256": "ef92f879b981b8845afd04ed0f060b35755de61cffff27d48f319ca9db035164",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 34.09202148000077
+    },
+    {
+      "archive_bytes": 130286,
+      "archive_path": "validation/performance/recursive-v1/r30c-original-reversed.json.gz",
+      "archive_sha256": "cfb95557bf87a9636a0366b7deb4515822458ccc4cd3ff29d1d92f64fa6c32b3",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "R30c finite diagnosis under declared rule: five repeated adverse primary p95 cases unresolved; dense4/prepared32 and m3d4/one-shot source-normalized reversal still >5%. Nine repeated material m4d8 gains retained but do not override nonregression. In reversed runs rejection refers to R30c baseline-lane source; null runs are controls only. No additional reruns.",
+          "recorded_at": "2026-11-30T01:56:49.726505+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30c-original-reversed.manifest.json",
+      "manifest_sha256": "50de5ea9b720af5b56a20a7db5104be32bdb94f7a87fd4f3c6f112d4911c5ed3",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7703487,
+      "raw_path": "validation/performance/recursive-v1/r30c-original-reversed.json",
+      "raw_sha256": "0632f968ec958ade06c454cd060cc7f607acfa8033875a132660423cd841bad8",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 34.235122580999814
+    },
+    {
+      "archive_bytes": 280151,
+      "archive_path": "validation/performance/recursive-v1/r30c-supplement-null.json.gz",
+      "archive_sha256": "ea6b4cf2ff11b89807a09eb35fe41e203189801d4fa4fb560b21df9880b93445",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "R30c finite diagnosis under declared rule: five repeated adverse primary p95 cases unresolved; dense4/prepared32 and m3d4/one-shot source-normalized reversal still >5%. Nine repeated material m4d8 gains retained but do not override nonregression. In reversed runs rejection refers to R30c baseline-lane source; null runs are controls only. No additional reruns.",
+          "recorded_at": "2026-11-30T01:56:50.151732+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30c-supplement-null.manifest.json",
+      "manifest_sha256": "a1b2652b695d6cff30438054554be87b100e3e13662994e4978ed45804c44dc5",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "raw_bytes": 15393535,
+      "raw_path": "validation/performance/recursive-v1/r30c-supplement-null.json",
+      "raw_sha256": "15fa56b95fb3da205680b551263791b3a82a65d42c1c24995999835f8a5a9c50",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 164.55131295499996
+    },
+    {
+      "archive_bytes": 282993,
+      "archive_path": "validation/performance/recursive-v1/r30c-supplement-reversed.json.gz",
+      "archive_sha256": "4e6ef7bf8dc9845e51f8b726539c05a5234aa5376f26d891fa12581833f95826",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "R30c finite diagnosis under declared rule: five repeated adverse primary p95 cases unresolved; dense4/prepared32 and m3d4/one-shot source-normalized reversal still >5%. Nine repeated material m4d8 gains retained but do not override nonregression. In reversed runs rejection refers to R30c baseline-lane source; null runs are controls only. No additional reruns.",
+          "recorded_at": "2026-11-30T01:56:50.523336+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30c-supplement-reversed.manifest.json",
+      "manifest_sha256": "a115b2994a146ae0be33016b681b717d5c2f3325d35fa2cda0461a208ad75423",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15394288,
+      "raw_path": "validation/performance/recursive-v1/r30c-supplement-reversed.json",
+      "raw_sha256": "24a44adb68bac4f1089942da7689f260c94bcb960153e5f508233b5fae746c8a",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 160.65825940800096
     }
   ]
 }

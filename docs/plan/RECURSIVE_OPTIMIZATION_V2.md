@@ -678,3 +678,64 @@ retain the diagnostic scope. The earlier post-suite audit path typo and
 actual exit 2 remain preserved alongside the corrected exit-0 check.
 R32 remains the production baseline; a different strategy requires separate
 qualification.
+
+## R30c primary comparisons and finite tail diagnosis
+
+All four fixed comparisons preserve exact proofs/status/source and exit 0.
+Nine m4d8 supplemental cases improve by at least 5% twice, while original18
+has no repeated material gain. Five literal-path controls have repeated p95
+increases: dense4/prepared32 +8.757%/+9.451%; distinct-m1-d1/one-shot8
++5.371%/+10.810%; distinct-m3-d4/one-shot8 +22.568%/+8.632%;
+distinct-m3-d8/prepared128 +12.567%/+9.805%; distinct-m4-d4/prepared32
++14.540%/+12.235%. Near-zero or positive medians do not dismiss these tails.
+
+Before additional timing, declare exactly one full original18 null and one
+full source-reversed original18 comparison, plus exactly one full supplement36
+null and one full source-reversed supplement36 comparison. Keep all conditions
+and source hashes fixed. Every adverse case must show comparable >5% null
+bias and no >5% source-normalized reversed adverse p95 to meet the declared
+lane/noise criterion. Any unresolved or source-following case rejects R30c;
+no further identical reruns are allowed. The exact pre-execution contract is
+`r30c-finite-diagnosis-predeclared.json`. This source is not adopted.
+
+
+## R30c final decision: reject after the declared finite diagnosis
+
+Reject unchanged producer `6dd74787`, consumer `6d98280c` and test
+`c71a2dc3` on R32 baseline `84d0fc5`. The fixed large-request admission
+produces nine repeated >=5% paired median improvements, all supplementary
+4-by-4 degree-eight variants, with reductions spanning 6.31% to 9.65%.
+Those gains remain recorded. Five other cases have repeated >5% adverse
+p95 and must satisfy both predeclared diagnostic conditions individually.
+
+Exactly the four authorized controls completed: one full18 null and source
+reversal, then one full36 null and source reversal. Independent audit checks
+all eight reports and 216 case observations, source/driver/receipt hashes,
+unchanged first/three-warmup/thirty-pair cadence, exact proof bytes/statuses,
+paired medians and p50/p95/p99. Every launcher has actual exit 0.
+
+| Workload | Primary p95 increase, initial / confirmation | Null p95 increase | Source-reversed p95 increase |
+|---|---:|---:|---:|
+| dense4, prepared 32 | +8.757% / +9.451% | -16.829% | +10.706% |
+| distinct-m1-d1, one-shot 8 | +5.371% / +10.810% | -15.600% | -3.573% |
+| distinct-m3-d4, one-shot 8 | +22.568% / +8.632% | +23.758% | +6.062% |
+| distinct-m3-d8, prepared 128 | +12.567% / +9.805% | +2.133% | +4.498% |
+| distinct-m4-d4, prepared 32 | +14.540% / +12.235% | +2.238% | -8.016% |
+
+No case passes the required AND condition. Dense4 retains an adverse
+optimized-source tail after reversal, with a -4.250% source-normalized paired
+median reduction. Distinct-m3-d4 has >5% null bias but also a >5% reversed
+optimized-source tail. The remaining cases lack comparable >5% null bias.
+Reversal uses matched source samples and optimized-source p95 divided by
+reference-source p95; it does not negate an aggregate. No scheduling, GC or
+other noise cause is asserted. Run no further identical R30c comparisons.
+
+`r30c-initial-decision.json` and `r30c-pending-decision.json` preserve their
+original bytes. `r30c-decision.json` and the actual exit-0
+`r30c-final-audit.py` receipt retain all gains, negative medians, isolated
+tails and finite controls. Six comparisons are rejected; the two identical
+source nulls are diagnostic. Native correctness remains 478 methods,
+475 pass and three explicit cgroup skips, actual exit 0. R32 remains the
+production baseline. Any further optimization must use a materially different
+strategy with a new source identity and qualification; these finite results
+do not establish global performance exhaustion.

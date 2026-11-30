@@ -21,7 +21,7 @@ Current qualification checkpoint:
 | R32 | Adopted and published in commit `84d0fc5`. Two hybrid37 comparisons show at least 5% paired median reduction in both runs on 16 cases, with the largest reductions approximately 35–37%; no repeated p95 increase over 5% was observed. | These are measurements of the isolated basis transform, not of any route below. Negative medians and isolated adverse tails remain in the complete decision record. Follow V2 for the current baseline. |
 | R30b | Rejected after all four declared comparisons on R32: no repeated material gain on original18, repeated dense2/3 prepared slowdowns of approximately 10–17%, and nine repeated m4d8 supplementary gains. | Keep all improvements and regressions. No null/reversal or favorable rerun is used to rescue these material slowdowns. |
 | R31 | Rejected after all four matrix comparisons: no workload has a repeated median reduction of at least 5%, and no repeated p95 increase over 5% was observed. The R32-context native suite passes 483 tests with three explicit cgroup skips. | Preserve the exact source, supported-version evidence, all gains and losses. A source-asserted activation/profile diagnostic distinguishes actual native work from admission attempts; it is not another performance trial. |
-| R30c | Separate revision with native 4×4, degree at least8 admission before costly global compiler guards; 478-test native suite passes with three explicit cgroup skips. Exact policy and four comparisons were declared before implementation; measurements are pending. | Addresses R30b setup non-amortization using input shape, without fixture-specific selection. R31 was rejected, so the production baseline remains accepted R32. No earlier timings count. |
+| R30c | Rejected after four primary comparisons and four predeclared null/reversal diagnostics. Nine m4d8 gains remain, but none of five repeated adverse p95 cases meets the declared exemption; two source-normalized reversal tails remain above 5%. Native suite: 478 tests, three explicit cgroup skips. | No more identical reruns or another threshold-only rescue of this source. The accepted production baseline remains R32. A future candidate must address a materially different mechanism and receive fresh qualification. |
 
 The R32 observations are in the
 [first comparison](../../validation/performance/recursive-v1/r32-integer-bernstein.json.gz)
@@ -42,7 +42,7 @@ hashes are in the
 [transfer manifest](../../validation/performance/recursive-v1/r31-evidence-transfer.json).
 This transfer did not integrate R31 production code.
 
-## First action after the active decisions
+## First action for the next cycle
 
 Reprofile the actual accepted source before choosing a new implementation.
 Use separate diagnostic records for allocation counts, operand sizes and
@@ -54,7 +54,7 @@ R25 dense4/prepared128 producer ratio reduction at 0.088 s and consumer input
 vector construction at 0.034 s within a 0.307 s profiled batch. The earlier
 [results ledger](RECURSIVE_OPTIMIZATION_RESULTS.md) records R19 tangent
 remainder and endpoint costs and a substantial Bernstein conversion share.
-Those sources, paths and baselines differ from the pending candidates.
+Those sources, paths and baselines differ across the recent candidates.
 Do not pool their times or assume the same bottleneck survives acceptance.
 
 For the next baseline, retain at least these diagnostic questions:

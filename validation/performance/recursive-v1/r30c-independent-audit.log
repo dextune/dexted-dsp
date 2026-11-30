@@ -1,0 +1,231 @@
+{
+  "decision": "not qualified by the primary comparisons",
+  "groups": {
+    "original18": {
+      "repeated_adverse_p95_over_5pct": [
+        {
+          "id": "matrix/dense4/prepared/32",
+          "median_paired_reduction_pct": [
+            -0.1992545806190682,
+            1.5635028401125295
+          ],
+          "p95_increase_pct": [
+            8.757357836877876,
+            9.450539739311647
+          ]
+        }
+      ],
+      "repeated_gains_at_least_5pct": [],
+      "repeated_negative_medians": [
+        {
+          "id": "matrix/scalar/one-shot/8",
+          "median_paired_reduction_pct": [
+            -1.2416616288522198,
+            -2.53738015708751
+          ],
+          "p95_increase_pct": [
+            23.187278645728227,
+            -20.244090119058143
+          ]
+        }
+      ]
+    },
+    "supplement36": {
+      "repeated_adverse_p95_over_5pct": [
+        {
+          "id": "matrix/distinct-m1-d1/one-shot/8",
+          "median_paired_reduction_pct": [
+            1.3980982835679834,
+            0.542318551948695
+          ],
+          "p95_increase_pct": [
+            5.3705298990824435,
+            10.809674262515866
+          ]
+        },
+        {
+          "id": "matrix/distinct-m3-d4/one-shot/8",
+          "median_paired_reduction_pct": [
+            1.3861013102749897,
+            0.39603708129527515
+          ],
+          "p95_increase_pct": [
+            22.568496344907942,
+            8.63191620951218
+          ]
+        },
+        {
+          "id": "matrix/distinct-m3-d8/prepared/128",
+          "median_paired_reduction_pct": [
+            1.6952169236750858,
+            -1.044012758158952
+          ],
+          "p95_increase_pct": [
+            12.56701558890807,
+            9.804798476987987
+          ]
+        },
+        {
+          "id": "matrix/distinct-m4-d4/prepared/32",
+          "median_paired_reduction_pct": [
+            2.6120551858726584,
+            -0.30141626186058756
+          ],
+          "p95_increase_pct": [
+            14.540462132672749,
+            12.23521704612538
+          ]
+        }
+      ],
+      "repeated_gains_at_least_5pct": [
+        {
+          "id": "matrix/distinct-m4-d8/one-shot/8",
+          "median_paired_reduction_pct": [
+            6.903384603732543,
+            7.103385629668163
+          ],
+          "p95_increase_pct": [
+            -10.555231813190991,
+            -5.710755059913408
+          ]
+        },
+        {
+          "id": "matrix/distinct-m4-d8/prepared/32",
+          "median_paired_reduction_pct": [
+            9.646704092990104,
+            8.2128659836608
+          ],
+          "p95_increase_pct": [
+            -9.816876095823568,
+            11.298706586127771
+          ]
+        },
+        {
+          "id": "matrix/distinct-m4-d8/prepared/128",
+          "median_paired_reduction_pct": [
+            9.19690415139004,
+            8.50190290503875
+          ],
+          "p95_increase_pct": [
+            -12.348865022980416,
+            -4.665724895694767
+          ]
+        },
+        {
+          "id": "matrix/repeat-first-m4-d8/one-shot/8",
+          "median_paired_reduction_pct": [
+            7.376774332106207,
+            7.277242094032216
+          ],
+          "p95_increase_pct": [
+            -4.997104246495409,
+            4.000710226983273
+          ]
+        },
+        {
+          "id": "matrix/repeat-first-m4-d8/prepared/32",
+          "median_paired_reduction_pct": [
+            8.118192217728604,
+            7.861280511932106
+          ],
+          "p95_increase_pct": [
+            -12.593039923910986,
+            -11.295512206715108
+          ]
+        },
+        {
+          "id": "matrix/repeat-first-m4-d8/prepared/128",
+          "median_paired_reduction_pct": [
+            9.209855678571271,
+            7.569581582966284
+          ],
+          "p95_increase_pct": [
+            -9.176803186821958,
+            -3.266759662790719
+          ]
+        },
+        {
+          "id": "matrix/repeat-tail-m4-d8/one-shot/8",
+          "median_paired_reduction_pct": [
+            6.7155777344041105,
+            6.3492663078107245
+          ],
+          "p95_increase_pct": [
+            -10.827577406551859,
+            -7.013973335657708
+          ]
+        },
+        {
+          "id": "matrix/repeat-tail-m4-d8/prepared/32",
+          "median_paired_reduction_pct": [
+            8.07714873625614,
+            6.312096288222974
+          ],
+          "p95_increase_pct": [
+            -15.703035009602006,
+            -13.983580755775982
+          ]
+        },
+        {
+          "id": "matrix/repeat-tail-m4-d8/prepared/128",
+          "median_paired_reduction_pct": [
+            9.04379274654145,
+            6.974747861721154
+          ],
+          "p95_increase_pct": [
+            -10.976829658252207,
+            -5.525472254131014
+          ]
+        }
+      ],
+      "repeated_negative_medians": [
+        {
+          "id": "matrix/distinct-m1-d1/prepared/128",
+          "median_paired_reduction_pct": [
+            -0.38350761005024325,
+            -0.7505645824937957
+          ],
+          "p95_increase_pct": [
+            4.657222847893228,
+            1.3849321272479287
+          ]
+        },
+        {
+          "id": "matrix/repeat-tail-m2-d16/prepared/128",
+          "median_paired_reduction_pct": [
+            -0.49675279806132844,
+            -0.11026005469511602
+          ],
+          "p95_increase_pct": [
+            4.494340874261971,
+            -0.7685189599535569
+          ]
+        }
+      ]
+    }
+  },
+  "isolated_adverse_p95_counts": [
+    3,
+    3,
+    5,
+    6
+  ],
+  "median_ranges_pct": [
+    [
+      -2.412758288589456,
+      6.789043754418378
+    ],
+    [
+      -2.53738015708751,
+      4.053138829027808
+    ],
+    [
+      -1.9184392271455741,
+      9.646704092990104
+    ],
+    [
+      -1.267912490544787,
+      8.50190290503875
+    ]
+  ]
+}
