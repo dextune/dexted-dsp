@@ -607,3 +607,7 @@ FLINT-ground baselines, as already specified. No exhaustion.
 ### 2026-12-01 04:23 KST checkpoint: stronger SymPy FLINT ground
 
 [Decision and evidence](../../validation/competitive-exact/ground-20261201-c613/decision.md) preserve a separate exact SOS comparator cohort and all adverse outcomes. Production unchanged. Previous documentation-fix CI 11/11 passed. Next: six strict Crouzeix matched targets and fraction-free FLINT SOS comparator. No exhaustion or favorable reruns.
+
+### 2026-12-01 primitive comparator checkpoint
+
+[Decision and evidence](../../validation/competitive-exact/primitive-20261201-a829/decision.md). Production unchanged; next strict Crouzeix targets. No favorable reruns.

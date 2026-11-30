@@ -124,3 +124,7 @@ adapters, and not audio throughput. [Full results and limitations](../../validat
 ### Stronger SymPy FLINT-ground comparator
 
 [Separate exact SOS results](../../validation/competitive-exact/ground-20261201-c613/decision.md) compare Dexted's verified portable proof against both SymPy ground backends and a FLINT rational decision adapter. See complete outcome and latency distributions, including losses; no equivalent portable external witness or audio throughput claim.
+
+### Primitive integer Sturm comparator
+
+[Separate exact SOS evidence](../../validation/competitive-exact/primitive-20261201-a829/decision.md) compares a locally composed FLINT primitive pseudo-remainder decision, rational FLINT, SymPy, and Dexted portable proof. All outcomes retained; not a portable witness equivalence claim.
