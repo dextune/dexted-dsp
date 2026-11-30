@@ -18,6 +18,8 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+DRIVER = Path(__file__).resolve()
+SCHEMA = "dexted-dsp/exact-competitive/v1"
 FIXTURE = ROOT / "benchmarks/suites/fixtures/designed_sos_pilot_v1.json"
 FIX_SHA = "ddf123b7bcd6176629b29fd1ce287656de9dcad9662b4ccd3527b8b9d9b7a8a3"
 METHODS = ("dexted_proof", "sympy_decision", "flint_decision", "sympy_flint_checked")
@@ -220,7 +222,7 @@ def process_snapshot():
 def observe_child(method, idx, block):
     env = dict(os.environ, SYMPY_GROUND_TYPES="python", OPENBLAS_NUM_THREADS="1",
                OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", PYTHONHASHSEED="0")
-    argv = ["taskset","-c",str(CPU),sys.executable,str(Path(__file__).resolve()),
+    argv = ["taskset","-c",str(CPU),sys.executable,str(DRIVER),
             "--worker",method,str(idx)]
     before = process_snapshot()
     if before:
@@ -294,9 +296,9 @@ def parent(out):
             f.write(json.dumps(record,sort_keys=True,allow_nan=False)+"\n")
             f.flush()
             os.fsync(f.fileno())
-        write(dict(event="header",schema="dexted-dsp/exact-competitive/v1",environment=environment(),
+        write(dict(event="header",schema=SCHEMA,environment=environment(),
                    source=identity,commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
-                   fixture_sha256=FIX_SHA,driver_sha256=file_sha(__file__),cases=rows,
+                   fixture_sha256=FIX_SHA,driver_sha256=file_sha(DRIVER),cases=rows,
                    methods=METHODS,repeat=REPEAT,limits=[MEMORY,CPU_SECONDS,WALL_SECONDS],
                    expected_children=len(rows)*len(METHODS)*2))
         stopped=False
