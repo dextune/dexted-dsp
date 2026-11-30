@@ -985,3 +985,24 @@ and the [predeclared experiment](../../validation/performance/recursive-v1/r33-1
 No new production change, paired timing, supported-version qualification,
 or native qualification is asserted. The accepted R32 repair remains
 the baseline; do not rerun the rejected candidate.
+
+## R34-1323: native predicate batch context — rejected
+
+Fresh native N100 baseline, separate status-only scope: 18 fixtures,
+73,728 rows, zero Fraction-oracle mismatches. Implemented and froze
+batch-local gamma squared-integer reuse/decode/width context at
+64ff75f1514be34e8f846a5d9104f997d5bf4cc2. Exact gate, CTest 5/5, finite
+allocation fault tests and native-enabled Python 3.12.3 (456/460, four
+explicit environment/optional skips) passed. Two complete declared
+54-case comparisons; all 7,344 sample rows and original bytes audited.
+Twelve minimum-subnormal gamma batch cases improved repeatedly, but
+three protected p95 cases exceeded 5% in both comparisons (including
+24.79%/33.15%) and ordinary-gamma kernel regressions persisted.
+**Reject R34 v1; no production changes.** See the
+[decision](../../validation/performance/recursive-v1/r34-1323-v1-decision.md)
+and [machine-readable ledger](../../validation/performance/recursive-v1/r34-1323-decision.json).
+No candidate supported-version/CI/full proof qualification claimed after
+rejection. No extra identical comparisons or threshold-only rescue.
+The separate predicate scope does not replace frozen proof timing.
+P3 signed fraction-free Sturm, P1 and native proof/other structural
+paths remain open; no performance exhaustion established.

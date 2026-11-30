@@ -1,0 +1,203 @@
+{
+  "decision": "rejected",
+  "files": {
+    "r34-1323-audit.launcher.json": {
+      "bytes": 754,
+      "sha256": "68f394feb84b92dad9edf624b03a91749bb4918ddf9bed7a4c38058bcadd9922"
+    },
+    "r34-1323-audit.log": {
+      "bytes": 7263,
+      "sha256": "ebbfa3b804cd11adca706068b2a2bcffe01b2c9cfcf2b593b5e24876ffdafe08"
+    },
+    "r34-1323-audit.py": {
+      "bytes": 6626,
+      "sha256": "b0d442d6c43ea8591bae5ea3941cd253b3e79299120c7cec1809329863ffc504"
+    },
+    "r34-1323-candidate-build.launcher.json": {
+      "bytes": 761,
+      "sha256": "b3d29067a5cdac6a3ed0ea673e29eb8bc8ba702fd8bcf9f77fa9fe7765c3070d"
+    },
+    "r34-1323-candidate-build.log": {
+      "bytes": 2897,
+      "sha256": "a07245a1964027ec6fd1bac3d91c00147034b3e0a080c94f80814483562c50ec"
+    },
+    "r34-1323-candidate-build.sh": {
+      "bytes": 436,
+      "sha256": "0ef18f1ab1070280759bdda7e91200f851151fb3f58d3aad16a39e62abfa8980"
+    },
+    "r34-1323-candidate-plan.md": {
+      "bytes": 3340,
+      "sha256": "48d58e6b61886e8e89805e11d03a647838f35e4d9dd5142ff7507d86707c6353"
+    },
+    "r34-1323-compile-paths.launcher.json": {
+      "bytes": 759,
+      "sha256": "5b4baa2bfa73d41bbfd1416fdedaec1e27a40811d96accadd09485be41a0623b"
+    },
+    "r34-1323-compile-paths.log": {
+      "bytes": 183,
+      "sha256": "82b474c27617587f5225306a04d303560ec991d7791ee91c6dfb1e0ccbf63645"
+    },
+    "r34-1323-compile-paths.sh": {
+      "bytes": 258,
+      "sha256": "a0b5f6a948e25661a757784fc1376e8fd3b30bbc67dfde44fe3eac8618d15601"
+    },
+    "r34-1323-decision.json": {
+      "bytes": 31933,
+      "sha256": "0ec9f1a9bdb36a727d57a447819ffea17849537f5a96ea9f51eca0f560fc3174"
+    },
+    "r34-1323-diagnostic-evidence-map.json": {
+      "bytes": 2241,
+      "sha256": "4bdc65d73dfd8db7831a6a049e2815656e8be11e71e27e93d9f62a1ccf082429"
+    },
+    "r34-1323-exact-gate.json": {
+      "bytes": 12196,
+      "sha256": "72d2def6865db7eb267d2f8efd3b6c03e3a512724b66e0d50f7825924e2f722e"
+    },
+    "r34-1323-exact-gate.launcher.json": {
+      "bytes": 777,
+      "sha256": "cd7042ffe00fdf1e9905db6f0c8cdef2bcf8663fab390a4c0c2ec3f728555ae7"
+    },
+    "r34-1323-exact-gate.log": {
+      "bytes": 77,
+      "sha256": "81b0abba780aab11d846fc9d95d4aad1719db3f6b6513d28e216f989cbd84153"
+    },
+    "r34-1323-exact-gate.py": {
+      "bytes": 2552,
+      "sha256": "092d61c767181661d0e4fb5e367134f56ceafcd2d40c8db556e09b05f20b08f5"
+    },
+    "r34-1323-fault.cpp": {
+      "bytes": 2777,
+      "sha256": "8ab896c74085889d16b6335eab868a0f822babcfb6046839f055da778958449b"
+    },
+    "r34-1323-fault.launcher.json": {
+      "bytes": 751,
+      "sha256": "72de1d605c5471517389648bcc185b1004403340444ef9acab01db5e3588b198"
+    },
+    "r34-1323-fault.log": {
+      "bytes": 11568,
+      "sha256": "536fdaea5f9a8c9e114422efa058e5e92ae670afc208736cd7ceb79d58322b54"
+    },
+    "r34-1323-fault.sh": {
+      "bytes": 377,
+      "sha256": "999a4ce61aa7bdc373fa21ce0649541dc473e5604c5b288582d05683060e7e90"
+    },
+    "r34-1323-native-diagnostic-plan.md": {
+      "bytes": 2260,
+      "sha256": "944c6f338300d35fe95c6644cf9e2fecc718207ef388b2a916ed582b2475b401"
+    },
+    "r34-1323-native-paths.cpp": {
+      "bytes": 1715,
+      "sha256": "f4a8b71d7cbe4a65d7e9a56fc75290a34634afd7063387f99203ba8c8427a1cc"
+    },
+    "r34-1323-native-profile.json.gz": {
+      "bytes": 986257,
+      "sha256": "311c030c792f1885514de9b86546c2040dadce451d8c71e84e7b3f3839f3935e"
+    },
+    "r34-1323-native-profile.launcher.json": {
+      "bytes": 781,
+      "sha256": "32c6a886d50fe117d1ed51d3e532e0a429089f9831abde6bb120fe66af6a9d8b"
+    },
+    "r34-1323-native-profile.log": {
+      "bytes": 9394,
+      "sha256": "11df9d13910651ed7c0d797e025f12be3c1d7a3359108934df2a8a6a1871a6d2"
+    },
+    "r34-1323-native-profile.py": {
+      "bytes": 4890,
+      "sha256": "5f6dd66409ca776c2126ec2fb5229202df651966f19c9fdf601a7bcf22d740ad"
+    },
+    "r34-1323-pair-a.baseline.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r34-1323-pair-a.candidate.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r34-1323-pair-a.json.gz": {
+      "bytes": 99166,
+      "sha256": "8397416c6aa79bc11adeb84652b5fbf4e8fbc67e229b8198665bac522f93c9ee"
+    },
+    "r34-1323-pair-a.launcher.json": {
+      "bytes": 787,
+      "sha256": "1325adbafe74818832037d9710e55bcd8749ecf1bfc4dde9cb793e613666bcf7"
+    },
+    "r34-1323-pair-a.log": {
+      "bytes": 140,
+      "sha256": "2361b4cc17f1bfc3c39505d937e5fcc00eb2128a5efa611e465e2a1838ee720d"
+    },
+    "r34-1323-pair-b.baseline.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r34-1323-pair-b.candidate.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r34-1323-pair-b.json.gz": {
+      "bytes": 101678,
+      "sha256": "4fe1058a505f677d8e4c034e4f300498b88f75df2d71d4417399b1f65ca93f98"
+    },
+    "r34-1323-pair-b.launcher.json": {
+      "bytes": 787,
+      "sha256": "61d4951d0fa9f387430007466e41f08abb200fecd9a3ade9dc88c22568f6ef99"
+    },
+    "r34-1323-pair-b.log": {
+      "bytes": 140,
+      "sha256": "0c10e4f7c84ce1be50a31a9fa6e853441618008b88bc815fd72344271b68ccff"
+    },
+    "r34-1323-paired.py": {
+      "bytes": 8950,
+      "sha256": "9c3944b26b8f29490080458a8f62d2906c79cab59971f0e5dc5ff75a1f563827"
+    },
+    "r34-1323-python-gate.launcher.json": {
+      "bytes": 757,
+      "sha256": "314f64db7124b3c2b732bb0a3de55780dfa71e3f01910cd8b38bb682a330aea6"
+    },
+    "r34-1323-python-gate.log": {
+      "bytes": 71161,
+      "sha256": "94e585a1ce85e76f702c54ce39359a7f63bce5840ffd0bf304277e10ec273713"
+    },
+    "r34-1323-python-gate.sh": {
+      "bytes": 296,
+      "sha256": "be778d29250c98ee90c564df269e6b2aad7823075aa068288b6bebfb806f8ef0"
+    },
+    "r34-1323-setup.launcher.json": {
+      "bytes": 751,
+      "sha256": "3380946635e7c26d28545bb35a5a88079f3810621745aafe3288cd8703ee29c5"
+    },
+    "r34-1323-setup.log": {
+      "bytes": 3347,
+      "sha256": "a7a421319564299f3ef370c445d72e1ee523ecc91807cb7295426c4ec85e83f5"
+    },
+    "r34-1323-setup.sh": {
+      "bytes": 649,
+      "sha256": "cd58bad4b6568dd08ffc95186976632df026e00efb46b9d1810997172e37489e"
+    },
+    "r34-1323-v1-decision.md": {
+      "bytes": 4708,
+      "sha256": "f3411b053a3d48889e64125e228d9659bdc54372aae624857f598d15b165b79c"
+    },
+    "r34-1323-v1.patch": {
+      "bytes": 12675,
+      "sha256": "7e02c285eeb7d92206b5c2eec6b897dd4bbafbcfc6d39a092330230479c28fc9"
+    },
+    "r34-1323-v1.sha256": {
+      "bytes": 286,
+      "sha256": "3411a94c1d9bf1257323d357b02bc97ce59af4147ac16a5c157595678a2a7672"
+    }
+  },
+  "schema": "r34-native-predicate-evidence/v1",
+  "scope": "separate predicate schema, not frozen proof archive",
+  "virtual_raw": {
+    "pair-a": {
+      "gzip_sha256": "8397416c6aa79bc11adeb84652b5fbf4e8fbc67e229b8198665bac522f93c9ee",
+      "raw_bytes": 1033314,
+      "raw_sha256": "fa090e804d5cc47172528286b5f86f5e774015d4c72bb6c08020a1ae2f47a31d"
+    },
+    "pair-b": {
+      "gzip_sha256": "4fe1058a505f677d8e4c034e4f300498b88f75df2d71d4417399b1f65ca93f98",
+      "raw_bytes": 1034885,
+      "raw_sha256": "21b3a87fd5fcad59e36d0724e7e9c3f7df69ca3f29b580e30015224590365809"
+    }
+  }
+}

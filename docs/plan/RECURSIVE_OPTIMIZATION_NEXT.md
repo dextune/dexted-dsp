@@ -381,3 +381,18 @@ end-to-end speedup. See the [diagnostic declaration](../../validation/performanc
 and [pre-implementation candidate plan](../../validation/performance/recursive-v1/r34-1323-candidate-plan.md).
 Candidate R34 v1 is not adopted or measured yet; independent batch-local
 gamma context to be frozen and tested. P1/P3 and native proof coverage remain open.
+
+### 2026-11-30 13:35 KST checkpoint: R34 v1 rejected
+
+R34 was implemented, frozen and tested in a separate checkout.
+[Decision and resume](../../validation/performance/recursive-v1/r34-1323-v1-decision.md):
+two finite comparisons, 12 repeated target gains, three repeated
+protected p95 failures; reject without further timing. All raw records,
+source patch, hashes, actual exits and correctness failures/limitations
+are retained. The pre-merge qualification snapshot and historical archive
+index are unchanged; the later append-only ledger records R33/R34.
+Production remains repaired R32 plus earlier accepted changes.
+Next: reprofile tangent workloads and derive P3 signed fraction-free
+Sturm chain with exact rejection/callback invariants, or select P1 /
+distinct native proof allocation path if the admission proof fails.
+Read fresh main and owner before execution. No exhaustion finding.
