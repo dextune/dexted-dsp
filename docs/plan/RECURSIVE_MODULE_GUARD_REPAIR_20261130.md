@@ -56,15 +56,21 @@ favorable-result search. Any finite additional diagnosis must be declared before
 execution. The 5% improvement threshold for adopting a performance proposal
 does not turn a necessary correctness repair into a claimed optimization.
 
-## Decision: accept the R32 module guard correctness repair
+## Decision: R32 module guard correctness repair adopted and published
 
-Accept the exact repaired source and test hashes above for main integration.
+The exact repaired source and test hashes above are accepted and published.
 The original failing diagnostic exits 1; the same diagnostic after repair
 exits 0 and preserves literal values, errors, callback traces and partial
 work budgets. Independent static review confirms that the integer and
 Fraction formulas, admission shapes, bounds and work charges are unchanged.
-The published main commit containing this repair becomes the next comparator.
-Publication of that commit is separate from the completed qualification below.
+The repair is published in main commit
+`25c759214edc89628bb991cc476f4d470d26f53d`, which is the comparator for
+R30d. All three GitHub workflows for that exact commit completed successfully:
+CI, Core engineering specification audit, and Competitive reproducibility
+(SciPy + python-control). The
+[observed CI record](../../validation/performance/recursive-v1/r32-module-guard-ci-observed.json)
+retains their run identifiers, URLs and conclusions. These workflow results
+do not extend the finite performance claims below.
 
 | Validation | Recorded result | Evidence |
 |---|---|---|
@@ -152,9 +158,9 @@ suite, including three explicit cgroup skips, belongs to the frozen R30c
 source and remains historical evidence. It is not R30d validation. Static
 review of R30d confirms that the compiler arithmetic and literal fallbacks
 are unchanged, with module identity/type checks preceding raw namespace
-inspection in both independently owned implementations. R30d requires its
-own recorded correctness gate and performance comparisons before adoption;
-it is not performance-qualified at this checkpoint.
+inspection in both independently owned implementations. The independent
+correctness gate and four predeclared comparisons have now completed; their
+final rejection is recorded below. No R30d production code is merged.
 
 R30d preserves the already-declared shape policy: only native 4x4 coefficient
 matrices of degree at least eight enter request-wide dyadic compilation. It
@@ -163,12 +169,71 @@ bit estimates, producer/consumer independence or corpus selection. Verify
 forwarding/raising module objects, import-time hooks, and tight-cap refusal
 order before freezing its exact source map.
 
-After the repaired R32 is published, pin that accepted baseline and run the
-full native-enabled R30d suite. Predeclare exactly two original18 and two
-supplement36 comparisons with the same frozen v1/v2 conditions and unchanged
-5% repeatable median / repeated adverse-tail gate. Preserve all observations
-and reject failures; no unbounded identical reruns. Source hashes and actual
-commands will be recorded before starting those comparisons.
+The retained pre-execution declaration required the published repaired R32
+baseline, a separate full native-enabled R30d gate, and exactly two original18
+and two supplement36 comparisons with frozen v1/v2 conditions and the
+unchanged 5% repeatable median / repeated adverse-tail gate. Source hashes
+and actual commands had to be recorded before timing, with every adverse
+observation preserved and no unbounded identical reruns. The results below
+close that declared experiment.
+
+## R30d final decision: rejected after all four declared comparisons
+
+Reject the frozen R30d source on accepted baseline
+`25c759214edc89628bb991cc476f4d470d26f53d`. All four comparisons complete
+with matching proofs/statuses and actual exit 0. Independent audit checks
+all 108 case observations, 7,344 batch rows and 411,264 proof hashes, all
+source identities, launcher/log hashes and timing statistics. The unchanged
+protected-tail gate nevertheless fails for `matrix/constant/prepared/32`.
+
+| Protected control | Initial | Confirmation |
+|---|---:|---:|
+| Paired median reduction | -1.034424% | -0.325371% |
+| p95 increase | +6.512447% | +5.375624% |
+
+The three eligible supplementary workloads with repeated >=5% paired median
+improvements are retained in full; they do not override that failed control:
+
+| Supplementary workload | Initial reduction | Confirmation reduction |
+|---|---:|---:|
+| distinct-m4-d8 / prepared128 | +6.835904% | +5.348820% |
+| repeat-first-m4-d8 / prepared32 | +7.790425% | +6.116378% |
+| repeat-first-m4-d8 / prepared128 | +7.220027% | +6.367701% |
+
+| Corpus | Initial paired median range | Confirmation range | Negative medians, initial / confirmation | Repeated negative medians | Single-run >5% p95 increases, initial / confirmation |
+|---|---:|---:|---:|---:|---:|
+| Original18 | -1.819027% to +0.636154% | -1.156613% to +1.460778% | 12 / 3 | 3 | 3 / 3 |
+| Supplement36 | -1.705528% to +7.790425% | -2.394157% to +6.367701% | 15 / 19 | 12 | 5 / 2 |
+
+The supplement has no repeated >5% adverse p95. All its gains and losses,
+and every original control observation, remain in the
+[independent audit](../../validation/performance/recursive-v1/r30d-v1-independent-audit.json).
+No scheduler/GC cause is inferred from either the tail observations or
+unchanged control-path arithmetic. No additional null, lane reversal or
+identical retry was run or is authorized by this decision. This source is
+closed as rejected; accepted production remains the repaired R32 baseline.
+
+R30d's separate correctness evidence passes: 25 focused tests; 485 methods
+in the full native-enabled suite, with 482 passes and three explicit cgroup
+skips; actual exit 0 for both. The gate's recorded `fd6c3a2` metadata revision
+is retained. All 139 source/test/tool/native/configuration hashes agree
+before/after that gate and with the actual R30d measurement integration on
+`25c7592`; the native binary hash also agrees. Earlier R30c tests are not
+substituted for these repaired-source results. Correctness passing does not
+override the failed performance gate.
+
+The exact rejected
+[producer snapshot](../../validation/performance/recursive-v1/r30d-v1-matrix_quotient.py),
+[consumer snapshot](../../validation/performance/recursive-v1/r30d-v1-matrix_quotient_verify.py),
+[test snapshot](../../validation/performance/recursive-v1/r30d-v1-test_matrix_quotient_global_dyadic.py),
+[production patch](../../validation/performance/recursive-v1/r30d-v1-production.patch)
+and [static review](../../validation/performance/recursive-v1/r30d-v1-static-review.json)
+remain archived. The
+[audit script](../../validation/performance/recursive-v1/r30d-v1-independent-audit.py)
+and [archive index](../../validation/performance/recursive-v1/r30d-v1-archive-index.json)
+preserve the reproducible checks, four rejected comparisons, lossless
+reports, source maps and execution receipts. No candidate source is copied
+into the production `src` tree.
 
 These finite routes do not establish repository-wide performance exhaustion.
 The broader structural and native coverage questions remain in

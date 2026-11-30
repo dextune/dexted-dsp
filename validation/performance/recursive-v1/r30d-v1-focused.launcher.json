@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "env",
+    "PYTHONPATH=src",
+    "/home/dextune/project/dexted-dsp-continue-20261130/_build/qa-venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_matrix_quotient_global_dyadic.py",
+    "-v"
+  ],
+  "completed_at": "2026-11-30T01:43:20.510990+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-r30d-20261130",
+  "exit_status": 0,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "fd7239c09bc5ff026f830277d6dba7fb91311372091d75926c48ec670f5b4bc6",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T01:43:19.759909+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-r30d-20261130/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

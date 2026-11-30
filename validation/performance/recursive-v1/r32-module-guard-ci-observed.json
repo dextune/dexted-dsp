@@ -1,0 +1,43 @@
+{
+  "schema": "dexted-dsp/published-ci-observation/v1",
+  "observed_at_utc": "2026-11-30 01:55:28 UTC",
+  "commit": "25c759214edc89628bb991cc476f4d470d26f53d",
+  "tree": "8bd4cb43dfe6ad16311795f5a851347a788c6b91",
+  "source": "https://api.github.com/repos/dextune/dexted-dsp/actions/runs?head_sha=25c759214edc89628bb991cc476f4d470d26f53d",
+  "runs": [
+    {
+      "id": 46337284945,
+      "name": "Core engineering specification audit",
+      "event": "push",
+      "head_sha": "25c759214edc89628bb991cc476f4d470d26f53d",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/dextune/dexted-dsp/actions/runs/46337284945",
+      "created_at": "2026-11-30T01:50:52Z",
+      "updated_at": "2026-11-30T01:51:08Z"
+    },
+    {
+      "id": 46337284900,
+      "name": "Competitive reproducibility (SciPy + python-control)",
+      "event": "push",
+      "head_sha": "25c759214edc89628bb991cc476f4d470d26f53d",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/dextune/dexted-dsp/actions/runs/46337284900",
+      "created_at": "2026-11-30T01:50:52Z",
+      "updated_at": "2026-11-30T01:52:44Z"
+    },
+    {
+      "id": 46337284942,
+      "name": "CI",
+      "event": "push",
+      "head_sha": "25c759214edc89628bb991cc476f4d470d26f53d",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/dextune/dexted-dsp/actions/runs/46337284942",
+      "created_at": "2026-11-30T01:50:52Z",
+      "updated_at": "2026-11-30T01:54:02Z"
+    }
+  ],
+  "scope": "Observed GitHub workflow conclusions for the published correctness repair. Performance claims remain scoped to the retained comparisons."
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "dexted-dsp/recursive-optimization-static-review/v1",
+  "candidate": "R30d-v1",
+  "created_utc": "2026-11-30T01:47:03.456007+00:00",
+  "scope": "Guard repair of frozen R30c; independent producer and consumer; static review only.",
+  "reviewer_provenance": {
+    "implementation_agent": "/root/r30c_prepare",
+    "independent_review_agent": "/root/recover_context",
+    "independent_review_result": "No blocker found by read-only source/AST review of the exact three hashes recorded here.",
+    "independent_review_method": "Compared frozen R30c with repaired sources, checked module identity/type gating before raw namespace reads, and checked unchanged integer arithmetic and literal dispatch paths.",
+    "execution": "No tests, benchmarks, or timing workloads were executed by either reviewer for this review."
+  },
+  "accepted_matrix_source_baseline": {
+    "local_base_commit": "0221839cc2439d56c9c204b01403564b4258bc6a",
+    "observed_parent_commit": "fd6c3a249a2c7892b69b2c9b91cbe67c0815960f",
+    "scope": "Only the two matrix implementation files; later R32 guard adoption is independent and must be present in the benchmark baseline.",
+    "same_matrix_source_bytes_at_both_commits": true
+  },
+  "admission_policy": {
+    "coefficient_matrix_dimension": 4,
+    "minimum_degree": 8,
+    "producer_condition": "type(m) is int and m == 4 and type(d) is int and d >= 8",
+    "consumer_condition": "type(m) is int and m == 4 and type(count) is int and count >= 9 and _global_ratio_access_supported()",
+    "supported_degree_ceiling": 16,
+    "private_helper_domain": "Unchanged from R30c: coefficient dimensions 2..4 and coefficient counts 3..17; public dispatch narrows admission to dimension 4 and degree >= 8."
+  },
+  "guard_repair": [
+    "Capture dependency module identities independently in each implementation.",
+    "Require identity match and exact ModuleType before reading any optional module namespace.",
+    "Read module dictionaries through ModuleType.__getattribute__, and check fractions.math identity before obtaining gcd from the native math dictionary.",
+    "Use raw module dictionaries for native capability snapshots, hot protocol checks, speculative bit caps and helper identities.",
+    "Decline changed module dependencies before the consumer additional receipt _parts read.",
+    "Retain existing literal-path observations, including the producer preexisting _CONSTANT_BOUNDED import read and the consumer first _exact.MAX_BITS read."
+  ],
+  "mathematical_obligations": {
+    "integer_formulas_changed_from_r30c": false,
+    "producer_limit": "N + bits(D) - 1 + 2*P + W + (2*count-1).bit_length() <= disk MAX_BITS",
+    "consumer_limits": [
+      "N + bits(D) - 1 + W + (2*count-1).bit_length() <= exact MAX_BITS",
+      "bits(D) + weight_den_bits <= exact MAX_BITS"
+    ],
+    "interpretation": "All scaling, dyadic denominator selection, exact contractions, old literal fallbacks, constructor results and public admission remain unchanged. Only safe dependency acquisition and admission refusal change."
+  },
+  "files": [
+    {
+      "source_path": "src/dexted_dsp/experimental/matrix_quotient.py",
+      "snapshot_path": "validation/performance/recursive-v1/r30d-v1-matrix_quotient.py",
+      "sha256": "11af66ce8ae56934cffb449d50b45e2d0b4e22c04661c6fdfd6fa37bbdfc335d",
+      "bytes": 30375,
+      "frozen_r30c_path": "validation/performance/recursive-v1/r30c-v1-matrix_quotient.py",
+      "frozen_r30c_sha256": "6dd7478749785d9bfb772016ee1cf06333176903346b4b99947f5ebf6fe45ccc",
+      "accepted_production_sha256": "d5bbfbddfd48842dc8ab89d3aa16b982f996849a4262ef104002ab57e8fa0e19",
+      "static_comparison": {
+        "unchanged_functions": [
+          "_add",
+          "_sub",
+          "_product",
+          "_scale",
+          "_integral",
+          "_powers",
+          "_matmul",
+          "_characteristic",
+          "_quotient_weights",
+          "_quotient_columns",
+          "_constant_identity_supported",
+          "_quotient_coefficients",
+          "_quotient_coefficients_ratios",
+          "_report",
+          "_prepared_witness",
+          "_certify",
+          "bound_quotient_matrix_polynomial",
+          "prepare_quotient_matrix"
+        ],
+        "changed_existing_functions": [
+          "_global_initial_capability",
+          "_global_dyadic_protocol",
+          "_global_dyadic_inputs"
+        ],
+        "added_functions": [
+          "_global_module_states"
+        ],
+        "compiler_arithmetic_suffix_byte_identical": true,
+        "literal_and_public_dispatch_ast_identical": true
+      }
+    },
+    {
+      "source_path": "src/dexted_dsp/experimental/matrix_quotient_verify.py",
+      "snapshot_path": "validation/performance/recursive-v1/r30d-v1-matrix_quotient_verify.py",
+      "sha256": "1ccba132ee7306afced430b591bf3e638866b40b32ce2fb2fccf1e155ec127ec",
+      "bytes": 36926,
+      "frozen_r30c_path": "validation/performance/recursive-v1/r30c-v1-matrix_quotient_verify.py",
+      "frozen_r30c_sha256": "6d98280ceed45a48fe530fa89bbc2067a3ce0d56c72923471794ad470ab85905",
+      "accepted_production_sha256": "e0175acd4e7c990c80856f621456280b538e31596c8249c367bf0c7e28b6d1c4",
+      "static_comparison": {
+        "unchanged_functions": [
+          "_times",
+          "_sum",
+          "_annihilates_fraction",
+          "_integer_annihilates",
+          "_annihilates",
+          "_binomial_weights_fraction",
+          "_integer_binomial_weights",
+          "_binomial_weights",
+          "_fraction_reduce",
+          "_integer_vector",
+          "_integer_columns",
+          "_integer_reduce",
+          "_integer_reduce_vectors",
+          "_integer_ratio_vector",
+          "_integer_reduce_ratios",
+          "_reduce_ratios",
+          "_reduce",
+          "_header_valid",
+          "_base_witness",
+          "_check_norms",
+          "verify_quotient_matrix_certificate",
+          "_canonical_witness",
+          "_wire_fraction_matches",
+          "_wire_complex_matches",
+          "_canonical_witness_matches",
+          "prepare_quotient_verifier"
+        ],
+        "changed_existing_functions": [
+          "_global_initial_capability",
+          "_global_dyadic_protocol",
+          "_global_ratio_access_supported",
+          "_global_dyadic_vectors"
+        ],
+        "added_functions": [
+          "_global_module_states"
+        ],
+        "compiler_arithmetic_suffix_byte_identical": true,
+        "literal_and_public_dispatch_ast_identical": true
+      }
+    },
+    {
+      "source_path": "tests/test_matrix_quotient_global_dyadic.py",
+      "snapshot_path": "validation/performance/recursive-v1/r30d-v1-test_matrix_quotient_global_dyadic.py",
+      "sha256": "234930d7e9de244c2be227aebeaa38c636f2aff485b0ef31bb3e065d98de6163",
+      "bytes": 46491,
+      "frozen_r30c_path": "validation/performance/recursive-v1/r30c-v1-test_matrix_quotient_global_dyadic.py",
+      "frozen_r30c_sha256": "c71a2dc3ca30621cd3a6c53b68f3d3dd159619a673c57883562a150847658efc",
+      "accepted_production_sha256": null,
+      "test_method_count": 25
+    }
+  ],
+  "regression_additions": [
+    "test_foreign_fraction_math_preserves_literal_calls_and_tight_cap",
+    "test_module_replacement_and_subclass_preserve_literal_dependency_reads",
+    "test_foreign_module_dependencies_disable_cold_capability_without_speculative_lookup"
+  ],
+  "qualification": "Candidate source identity only. R30c historical measurements do not qualify R30d; fresh R30d execution and paired performance evidence are required.",
+  "patches": [
+    {
+      "path": "validation/performance/recursive-v1/r30d-v1-module-guard.patch",
+      "sha256": "3b20521ab8efa8c13be3a9f7cd3ad7ff4fadce5959297e9ed899c9c45269a1cb",
+      "bytes": 28065
+    },
+    {
+      "path": "validation/performance/recursive-v1/r30d-v1-production.patch",
+      "sha256": "e1c2408bb89fbd36d1921073912c907ec8f7201060e3a528ff6b89f1123f604d",
+      "bytes": 79154
+    }
+  ]
+}

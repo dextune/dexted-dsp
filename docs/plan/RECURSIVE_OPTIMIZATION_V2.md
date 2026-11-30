@@ -680,7 +680,7 @@ R32 remains the production baseline; a different strategy requires separate
 qualification.
 
 
-## R32 module guard repair: correctness accepted for main integration
+## R32 module guard repair: correctness adopted and published
 
 The continuation independently reproduced an admission-order defect in the
 accepted R32 source: a foreign `fractions.math.gcd` accessor ran before the
@@ -701,6 +701,13 @@ baseline is `0221839cc2439d56c9c204b01403564b4258bc6a`; incoming
 and `tools` and adds the earlier workflow's R31/R30c evidence. Its history
 is retained. Use the published main containing the repair for subsequent
 candidate comparisons.
+
+The repair is now published as
+`25c759214edc89628bb991cc476f4d470d26f53d`. Its CI, Core engineering
+specification audit and Competitive reproducibility workflows all completed
+successfully; the exact run identifiers and conclusions are retained in
+[the published CI observation](../../validation/performance/recursive-v1/r32-module-guard-ci-observed.json).
+This is the actual accepted comparator used for the R30d measurements below.
 
 Qualification on Intel N100 / logical CPU 0 / Python 3.12.3 passes all 22
 focused tests and all five CTest entries. The native-enabled Python suite
@@ -728,7 +735,7 @@ The [initial comparison](../../validation/performance/recursive-v1/r32-module-gu
 and [archive index](../../validation/performance/recursive-v1/r32-module-guard-archive-index.json)
 retain the complete observations and provenance.
 
-### R31 remains closed; R30c is superseded by the unqualified R30d revision
+### R31 remains closed; R30c is superseded by the separately tested R30d revision
 
 The upstream R31 rejection above already closes its four declared runs.
 This continuation's independent audit agrees with that result and reuses the
@@ -742,13 +749,65 @@ lookup defect. Preserve their source and the earlier 478-method native suite
 R30d. R30d changes module guard compatibility while preserving independent
 producer/consumer arithmetic, every integer bound, literal fallback and the
 native 4x4 / degree-at-least-eight dispatch policy. Independent static review
-finds no arithmetic change. Its correctness evidence must identify the
-repaired source, and performance qualification remains pending at this
-checkpoint; R30c evidence does not qualify it.
+finds no arithmetic change. Its own correctness evidence and all four
+comparisons now exist; the final performance rejection below closes this
+revision. R30c evidence does not qualify it.
 
-After the R32 repair is published, pin that accepted source, freeze R30d's
-source map, run its focused and full native-enabled correctness gates, and
-then run the predeclared two original18 and two supplement36 comparisons.
-Keep the v1/v2 conditions, proof equality, repeated >=5% median target gain
-and adverse-tail rule unchanged. No previous candidate gain is credited to
-this separate source identity.
+The pre-execution declaration required the published R32 repair as comparator,
+a frozen R30d source map, focused and full native-enabled correctness gates,
+and the two original18 and two supplement36 comparisons. The v1/v2 conditions,
+proof equality, repeated >=5% median target gain and adverse-tail rule remain
+unchanged. No previous candidate gain is credited to this separate identity;
+the following decision closes its declared experiment.
+
+## R30d decision: reject after repeated adverse p95 on a protected control
+
+Reject R30d on the published repaired-R32 baseline
+`25c759214edc89628bb991cc476f4d470d26f53d`. All four declared comparisons
+pass proof/status equality and execution/provenance checks with actual
+exit 0. Independent audit verifies 108 case observations, 7,344 recorded
+batch rows and 411,264 proof hashes. The protected control
+`matrix/constant/prepared/32` nevertheless has repeated >5% adverse p95:
+
+| Workload | Paired median reduction, initial / confirmation | p95 increase, initial / confirmation |
+|---|---:|---:|
+| constant / prepared32 | -1.034424% / -0.325371% | +6.512447% / +5.375624% |
+
+Three eligible supplementary targets have repeated >=5% gains. Keep them
+alongside the failed control; none overrides the unchanged nonregression gate.
+
+| Workload | Paired median reduction, initial / confirmation |
+|---|---:|
+| distinct-m4-d8 / prepared128 | +6.835904% / +5.348820% |
+| repeat-first-m4-d8 / prepared32 | +7.790425% / +6.116378% |
+| repeat-first-m4-d8 / prepared128 | +7.220027% / +6.367701% |
+
+Original18 paired median ranges are -1.819027..+0.636154% and
+-1.156613..+1.460778%, with 12/3 negative medians and three repeated
+negative cases. Supplement36 ranges are -1.705528..+7.790425% and
+-2.394157..+6.367701%, with 15/19 negative medians and 12 repeated negative
+cases. The supplement has no repeated >5% adverse p95. Single-run >5% p95
+counts are 3/3 for original18 and 5/2 for supplement36. Every case, including
+all favorable results and isolated adverse tails, is retained in the
+[independent audit](../../validation/performance/recursive-v1/r30d-v1-independent-audit.json).
+
+The repaired source separately passes all 25 focused tests and the full
+native-enabled suite: 485 methods, 482 passes and three explicit cgroup
+skips, actual exit 0. All 139 gate source/test/tool/native/configuration
+hashes agree before/after and with the timed integration. The gate's actual
+`fd6c3a2` metadata revision and the measurement's actual `25c7592` revision
+are retained, with identical relevant candidate bytes; neither receipt is
+relabeled. The native binary hash agrees. These correctness results do not
+overrule the measured performance rejection.
+
+No extra null, lane reversal or identical favorable-result retry was run or
+is authorized for this closed identity. No scheduler/GC cause is asserted.
+All four runs are retained as rejected in the
+[archive index](../../validation/performance/recursive-v1/r30d-v1-archive-index.json).
+The [complete decision](RECURSIVE_MODULE_GUARD_REPAIR_20261130.md),
+[source patch](../../validation/performance/recursive-v1/r30d-v1-production.patch)
+and [static review](../../validation/performance/recursive-v1/r30d-v1-static-review.json)
+identify the archived candidate and validation. No R30d production change
+is merged; repaired R32 remains the accepted source. P1/P2/P3 and native
+qualification routes remain unmeasured, so this finite rejection establishes
+no repository-wide performance exhaustion.

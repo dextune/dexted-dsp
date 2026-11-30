@@ -1,4 +1,4 @@
-# Bounded continuation after R29/R30b/R31/R32
+# Bounded continuation after R29/R30b/R31/R32/R30d
 
 Date: 2026-11-30 UTC. This is a source review and next-cycle backlog, not a
 performance result or an optimization-exhaustion finding. It changes no
@@ -18,11 +18,11 @@ Current qualification checkpoint:
 |---|---|---|
 | R27 | Withdrawn after correctness repairs and failed finite performance qualification; production was restored byte-for-byte to R25. | Integer Jury gains are historical, not retained production gains. A larger row threshold alone is not a new structural strategy. |
 | R29 | Rejected after the two primary hybrid comparisons and the predeclared null/reversal. | The reviewed float32 implementation is preserved as evidence, not adopted. The source-following tangent tail and other failed exemption conditions remain adverse results. |
-| R32 | The isolated transform was adopted in `84d0fc5`. Its subsequent module guard correctness repair is accepted for main integration after 22 focused tests, five CTest entries, the 460-method native-enabled suite (three cgroup skips), and two complete hybrid37 comparisons without repeated >5% adverse p95. | Use the published main containing the guard repair as the next baseline. The original transform's 16 repeated >=5% gains and approximately 35–37% largest gains remain historical measurements of that experiment. The repair claims no new speedup; seven small repeated negative medians and two isolated adverse tails are retained. |
+| R32 | The isolated transform was adopted in `84d0fc5`; its module guard repair is published in `25c759214edc89628bb991cc476f4d470d26f53d`. Qualification passes 22 focused tests, five CTest entries, the 460-method native-enabled suite (three cgroup skips), two hybrid37 comparisons and all three published GitHub workflows. | This repaired production source remains the baseline after R30d rejection. The original transform's 16 repeated >=5% gains and approximately 35–37% largest gains remain historical measurements of that experiment. The repair claims no new speedup; seven small repeated negative medians and two isolated adverse tails are retained. |
 | R30b | Rejected after all four declared comparisons on R32: no repeated material gain on original18, repeated dense2/3 prepared slowdowns of approximately 10–17%, and nine repeated m4d8 supplementary gains. | Keep all improvements and regressions. No null/reversal or favorable rerun is used to rescue these material slowdowns. |
 | R31 | Rejected after all four matrix comparisons: no workload has a repeated median reduction of at least 5%, and no repeated p95 increase over 5% was observed. The R32-context native suite passes 483 tests with three explicit cgroup skips. | Preserve the exact source, supported-version evidence, all gains and losses. A source-asserted activation/profile diagnostic distinguishes actual native work from admission attempts; it is not another performance trial. |
 | R30c | Superseded for new execution after the same foreign-module admission defect was identified. Its frozen source and 478-method native suite with three explicit cgroup skips remain historical evidence. | Do not use R30c's correctness evidence or any earlier candidate timing to qualify the repaired successor. The native 4×4, degree-at-least-eight policy is preserved in R30d. |
-| R30d | Separate module guard repair of R30c, independently reviewed for unchanged integer arithmetic, resource bounds, literal fallbacks and large-request dispatch. Performance qualification remains pending at this checkpoint. | Pin the published repaired R32 baseline; freeze the exact R30d source and its own focused/full native correctness evidence, then run the declared two original18 and two supplement36 comparisons under unchanged v1/v2 conditions. |
+| R30d | Rejected after all four declared comparisons: constant/prepared32 p95 increases +6.512447% / +5.375624% despite three supplementary targets with repeated >=5% median gains. Its own 25 focused tests and 485-method native-enabled suite pass with three cgroup skips; all 139 gate hashes match the timed integration. | Keep all gains, losses, raw reports and the frozen source archive. No production merge, null/reversal or further timing of this closed identity. Correctness passing does not override the failed protected control; repaired R32 remains accepted. |
 
 The R32 observations are in the
 [first comparison](../../validation/performance/recursive-v1/r32-integer-bernstein.json.gz)
@@ -32,7 +32,8 @@ Its accepted correctness repair and separate N100 qualification are in
 and [independent audit](../../validation/performance/recursive-v1/r32-module-guard-audit.json).
 The measured repair comparator is `0221839`; the incoming `fd6c3a2` checkpoint
 has identical production, test and tool sources and adds prior-workflow
-evidence. After publication, use the actual main containing the repair.
+evidence. The repair is now published in `25c7592`, the actual R30d comparator;
+[all three GitHub workflows passed](../../validation/performance/recursive-v1/r32-module-guard-ci-observed.json).
 R29's complete disposition is in its
 [decision record](../../validation/performance/recursive-v1/r29-decision.json)
 and V2. R30b's reviewed source is identified by its
@@ -56,6 +57,16 @@ confirms the same original observations; the
 [deduplication record](../../validation/performance/recursive-v1/r31-module-review-20261130-deduplication.json)
 identifies the reused byte-identical upstream files. No R31 comparison was
 repeated or replaced.
+
+R30d is likewise closed, with all 108 case observations, 7,344 batch rows
+and 411,264 proof hashes checked in its
+[independent audit](../../validation/performance/recursive-v1/r30d-v1-independent-audit.json).
+The [archive index](../../validation/performance/recursive-v1/r30d-v1-archive-index.json)
+retains the four rejected comparisons. Its three qualifying supplementary
+gains and failed protected control are tabulated in
+[the final decision](RECURSIVE_MODULE_GUARD_REPAIR_20261130.md).
+No R30d source is merged into production, and no further timing is authorized
+by this closed decision. The unmeasured routes below remain a separate backlog.
 
 ## First action after the active decisions
 
@@ -264,8 +275,8 @@ The cost of preserving compatibility belongs in the measured candidate.
 
 ## Finite execution and stopping statements
 
-Publish the accepted R32 correctness repair and complete the separately
-qualified R30d decision; R30b and R31 are already rejected. Then
+The R32 correctness repair is published; R30b, R31 and R30d are rejected,
+and R30c is superseded. For a separately declared next cycle,
 record a new baseline profile and choose at most one of P1, P2, P3 or the N1
 qualification task for the next cycle. Before implementation, record its
 target, expected eliminated work, guard/fallback scope, exactness and
