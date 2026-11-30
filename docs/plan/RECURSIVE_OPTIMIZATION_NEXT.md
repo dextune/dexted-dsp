@@ -396,3 +396,20 @@ Next: reprofile tangent workloads and derive P3 signed fraction-free
 Sturm chain with exact rejection/callback invariants, or select P1 /
 distinct native proof allocation path if the admission proof fails.
 Read fresh main and owner before execution. No exhaustion finding.
+
+### 2026-11-30 14:27 KST checkpoint: R35 arithmetic screen passed
+
+P3 has a distinct standalone signed primitive integer-chain implementation
+and a successful finite arithmetic/resource feasibility screen. See the
+[declaration](../../validation/performance/recursive-v1/r35-1420-plan.md),
+[decision](../../validation/performance/recursive-v1/r35-1420-decision.md)
+and [evidence map](../../validation/performance/recursive-v1/r35-1420-evidence-map.json).
+No production integration or paired performance timing yet. Latest accepted
+production remains repaired R32 plus earlier retained work. Next checkpoint:
+prove a conservative side-effect-free Fraction/budget/ABC admission (or
+retain literal control operations with a separately derived debit proof)
+before freezing an integrated P3 candidate. Account for its cost on the
+three actual degree-four tangent cases and all controls. If compatibility
+cannot be defended, switch to P1 or distinct native proof allocation paths.
+Do not rerun the standalone screen for favorable outcomes. Read fresh main
+and active owner first. No exhaustion claim.

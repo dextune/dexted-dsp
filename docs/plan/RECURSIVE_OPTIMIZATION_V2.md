@@ -1006,3 +1006,20 @@ rejection. No extra identical comparisons or threshold-only rescue.
 The separate predicate scope does not replace frozen proof timing.
 P3 signed fraction-free Sturm, P1 and native proof/other structural
 paths remain open; no performance exhaustion established.
+
+## R35-1420: complete signed primitive Sturm feasibility — pending integration
+
+Fresh repaired-R32 N100/CPython3.12.3 CPU0 profile, all 37 hybrid batches:
+three tangent cases spend 0.015/0.017/0.018 s cumulative in the independent
+Sturm checker within 0.036/0.040/0.041 s instrumented roundtrips.
+Frozen standalone signed primitive PRS kernel eb09335, declared before
+implementation. One finite screen passes: 246 polynomials and 6,395
+comparisons, 1,552 admitted integer claim/debit equalities and 4,843
+declines (literal replay, not independent candidate execution), all 37
+unchanged canonical fixture roundtrips and all three actual Sturm claims.
+Actual profile, screen and read-only audit exits 0; lossless evidence
+preserved. See [R35 decision and next admission task](../../validation/performance/recursive-v1/r35-1420-decision.md)
+and [evidence map](../../validation/performance/recursive-v1/r35-1420-evidence-map.json).
+No production dispatch or paired performance comparison; callback/ABC
+admission, full integration gates and two frozen comparisons remain open.
+No new adoption or exhaustion finding.
