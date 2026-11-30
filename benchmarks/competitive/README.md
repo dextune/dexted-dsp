@@ -120,3 +120,7 @@ FLINT recomputation workflow. The median case speed ratios were 2.205x,
 0.227x and 2.757x respectively; FLINT decision is usually faster.
 These are different proof-transport contracts, locally composed external
 adapters, and not audio throughput. [Full results and limitations](../../validation/competitive-exact/sos-20261201-b73c/decision.md).
+
+### Stronger SymPy FLINT-ground comparator
+
+[Separate exact SOS results](../../validation/competitive-exact/ground-20261201-c613/decision.md) compare Dexted's verified portable proof against both SymPy ground backends and a FLINT rational decision adapter. See complete outcome and latency distributions, including losses; no equivalent portable external witness or audio throughput claim.

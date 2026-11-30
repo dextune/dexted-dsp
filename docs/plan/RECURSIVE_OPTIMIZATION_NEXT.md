@@ -603,3 +603,7 @@ timing, local regression or native build is launched. New commit CI is
 separate and must be checked before further claims. Next: six strict
 Crouzeix target unknowns, stronger fraction-free FLINT SOS and SymPy
 FLINT-ground baselines, as already specified. No exhaustion.
+
+### 2026-12-01 04:23 KST checkpoint: stronger SymPy FLINT ground
+
+[Decision and evidence](../../validation/competitive-exact/ground-20261201-c613/decision.md) preserve a separate exact SOS comparator cohort and all adverse outcomes. Production unchanged. Previous documentation-fix CI 11/11 passed. Next: six strict Crouzeix matched targets and fraction-free FLINT SOS comparator. No exhaustion or favorable reruns.
