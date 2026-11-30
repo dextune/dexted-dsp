@@ -1,0 +1,2 @@
+valid evidence record (run status: completed); mathematical interpretation requires review
+{"archive_sha256": "5fc636113cbb3d9aa8412f3b5b3d7cb4760daae2b2f153e720ad71f1805a38fe", "decision": "adopted", "manifest": "/home/dextune/project/dexted-dsp-continue-20261130/validation/performance/recursive-v1/r32-module-guard-compare.manifest.json", "raw_sha256": "caac5ee56a974da40cc91b87c00ef3a460b3474b6fb7b2ecb846f633b1fb2185", "run_status": "completed"}

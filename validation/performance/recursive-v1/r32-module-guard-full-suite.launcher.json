@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "env",
+    "PYTHONPATH=src",
+    "DEXTED_DSP_NATIVE_LIBRARY=/home/dextune/project/dexted-dsp-continue-20261130/_build/native/libdexted_dsp.so",
+    "_build/qa-venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "completed_at": "2026-11-30T01:32:04.348113+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-continue-20261130",
+  "exit_status": 0,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "fd29f35e7324be7c2cee748d013389af62c58292cc3e9ca98a3a8c53881b5284",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T01:31:28.257162+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-continue-20261130/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

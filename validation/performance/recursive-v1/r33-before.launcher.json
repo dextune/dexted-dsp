@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "validation/performance/recursive-v1/r33-foreign-module-diagnostic.py",
+    "--source",
+    "/home/dextune/project/dexted-dsp-continue-20261130"
+  ],
+  "completed_at": "2026-11-30T01:22:09.793903+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-continue-20261130",
+  "exit_status": 1,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "b263a258ba2db1861f6ea28ab19c9f68b17d1231ef6c7ba4c5a8b9c55a0d6a45",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T01:22:09.551247+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-continue-20261130/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

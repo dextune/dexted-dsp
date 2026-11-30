@@ -12,10 +12,12 @@ import fractions as _fractions
 from fractions import Fraction as F
 from hashlib import sha256
 import json
+import math as _math
 from math import comb, gcd, isfinite
 from sys import float_info
 from types import (BuiltinFunctionType as _BuiltinFunctionType,
-                   FunctionType as _FunctionType, MemberDescriptorType as _MemberDescriptorType)
+                   FunctionType as _FunctionType, MemberDescriptorType as _MemberDescriptorType,
+                   ModuleType as _ModuleType)
 
 from .model import Biquad, positive_gamma
 from .request import bounded_take
@@ -408,12 +410,24 @@ _BERNSTEIN_BUDGET_PROTOCOL = tuple(
     (name, type.__getattribute__(_Budget, '__dict__').get(name, _BERNSTEIN_MISSING))
     for name in ('check', 'charge', 'multiply', 'add', '__dict__',
                  '__getattribute__', '__setattr__', '__getattr__', 'bits', 'remaining'))
-_BERNSTEIN_ARITHMETIC = (comb, gcd, abs, max, _fractions.math, _fractions.math.gcd)
+_BERNSTEIN_MODULES = (_fractions, _math)
+_BERNSTEIN_ARITHMETIC = (comb, gcd, abs, max)
 
 
 def _bernstein_initial_capability():
     """Do not treat callbacks installed before import as native arithmetic."""
     try:
+        # Module subclasses can instrument even __dict__ or gcd lookup. A
+        # foreign fractions.math must be declined without observing it at
+        # import time, before the original arithmetic would touch it.
+        if type(_fractions) is not _ModuleType or type(_math) is not _ModuleType:
+            return False
+        fraction_state = _ModuleType.__getattribute__(_fractions, '__dict__')
+        if fraction_state.get('math', _BERNSTEIN_MISSING) is not _math:
+            return False
+        math_state = _ModuleType.__getattribute__(_math, '__dict__')
+        if math_state.get('gcd', _BERNSTEIN_MISSING) is not gcd:
+            return False
         if (_BERNSTEIN_META_PROTOCOL[0][1] is not type.__dict__['__call__']
                 or _BERNSTEIN_META_PROTOCOL[1][1] is not type.__dict__['__getattribute__']
                 or _BERNSTEIN_META_PROTOCOL[2][1] is not _BERNSTEIN_MISSING):
@@ -426,12 +440,12 @@ def _bernstein_initial_capability():
             if type(function) in (staticmethod, classmethod):
                 function = function.__func__
             if (type(function) is not _FunctionType or function.__module__ != 'fractions'
-                    or function.__globals__ is not _fractions.__dict__):
+                    or function.__globals__ is not fraction_state):
                 return False
         for name in ('numerator', 'denominator'):
             descriptor = protocol[name]
             if (type(descriptor) is not property or type(descriptor.fget) is not _FunctionType
-                    or descriptor.fget.__globals__ is not _fractions.__dict__
+                    or descriptor.fget.__globals__ is not fraction_state
                     or descriptor.fset is not None or descriptor.fdel is not None):
                 return False
         for name in ('_numerator', '_denominator'):
@@ -448,8 +462,7 @@ def _bernstein_initial_capability():
                    and function.__module__ == module and function.__name__ == name
                    for function, module, name in (
                        (comb, 'math', 'comb'), (gcd, 'math', 'gcd'),
-                       (abs, 'builtins', 'abs'), (max, 'builtins', 'max'),
-                       (_fractions.math.gcd, 'math', 'gcd')))
+                       (abs, 'builtins', 'abs'), (max, 'builtins', 'max')))
     except (AttributeError, TypeError, MemoryError):
         return False
 
@@ -460,7 +473,18 @@ _BERNSTEIN_NATIVE_CAPABILITY = _bernstein_initial_capability()
 def _bernstein_native_protocol(budget):
     """Keep callbacks and per-instance overrides on the literal old path."""
     if (not _BERNSTEIN_NATIVE_CAPABILITY
-            or F is not _BERNSTEIN_FRACTION or F is not _fractions.Fraction
+            or _fractions is not _BERNSTEIN_MODULES[0] or _math is not _BERNSTEIN_MODULES[1]
+            or type(_fractions) is not _ModuleType or type(_math) is not _ModuleType):
+        return False
+    # Check module identity/type before raw namespace access: both module
+    # replacement and a later __class__ change must preserve literal calls.
+    fraction_state = _ModuleType.__getattribute__(_fractions, '__dict__')
+    if fraction_state.get('math', _BERNSTEIN_MISSING) is not _math:
+        return False
+    math_state = _ModuleType.__getattribute__(_math, '__dict__')
+    if (math_state.get('gcd', _BERNSTEIN_MISSING) is not gcd
+            or F is not _BERNSTEIN_FRACTION
+            or F is not fraction_state.get('Fraction', _BERNSTEIN_MISSING)
             or _Budget is not _BERNSTEIN_BUDGET
             or type(budget) is not _Budget
             or type(F) is not _BERNSTEIN_FRACTION_META
@@ -489,7 +513,7 @@ def _bernstein_native_protocol(budget):
     if any(type.__getattribute__(_Budget, '__dict__').get(name, _BERNSTEIN_MISSING) is not original
            for name, original in _BERNSTEIN_BUDGET_PROTOCOL):
         return False
-    arithmetic = (comb, gcd, abs, max, _fractions.math, _fractions.math.gcd)
+    arithmetic = (comb, gcd, abs, max)
     if any(current is not original for current, original in zip(
             arithmetic, _BERNSTEIN_ARITHMETIC)):
         return False

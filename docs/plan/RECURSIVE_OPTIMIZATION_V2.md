@@ -678,3 +678,77 @@ retain the diagnostic scope. The earlier post-suite audit path typo and
 actual exit 2 remain preserved alongside the corrected exit-0 check.
 R32 remains the production baseline; a different strategy requires separate
 qualification.
+
+
+## R32 module guard repair: correctness accepted for main integration
+
+The continuation independently reproduced an admission-order defect in the
+accepted R32 source: a foreign `fractions.math.gcd` accessor ran before the
+old arithmetic's first debit. Forwarding yielded 71 lookups instead of 70;
+a raising property left 1000 work units instead of 999. The original exit-1
+diagnostic is preserved. The repaired guard checks exact module types and
+identities before raw namespace inspection; the repeated diagnostic exits 0
+with equal outcomes, callback traces and budget state. No integer/Fraction
+formula, work charge, degree policy or resource bound changes.
+
+Accept source SHA-256
+`da0ed302ce6dfffe4edc5029dc2cb909f7ddaf0857c48a1068bcf98ef54a426a`
+and regression-test SHA-256
+`cc111fdc41b5d76a02dbb9c33d15a0c9d23d0b0592203e2bbae97246f758c2c5`
+as a correctness repair for the next main checkpoint. The actual measured
+baseline is `0221839cc2439d56c9c204b01403564b4258bc6a`; incoming
+`fd6c3a249a2c7892b69b2c9b91cbe67c0815960f` has identical `src`, `tests`
+and `tools` and adds the earlier workflow's R31/R30c evidence. Its history
+is retained. Use the published main containing the repair for subsequent
+candidate comparisons.
+
+Qualification on Intel N100 / logical CPU 0 / Python 3.12.3 passes all 22
+focused tests and all five CTest entries. The native-enabled Python suite
+runs 460 methods: 457 pass, three explicit cgroup skips, actual exit 0.
+The exact before/after source maps are unchanged. The two declared hybrid37
+comparisons retain all canonical proofs/statuses, 5,032 batch observations
+and 40,256 proof hashes. Both comparisons and their archive validation exit 0.
+
+Paired median reduction ranges are -0.774248..+1.678463% and
+-2.681552..+1.887634%. Seven cases have negative paired medians in both runs;
+none has a repeated median regression above 5% or a repeated p95 increase
+above 5%. Initial-run p95 has no >5% increase. Confirmation-only increases
+are `butter-lowpass-12-0.02` (+6.411761%) and `hidden-peak-adversarial`
+(+6.048717%). Every unfavorable observation is retained. No null, lane
+reversal, additional favorable-result retry, scheduler/GC attribution or new
+speedup claim is made. This repair's finite nonregression qualification is
+separate from the original R32 performance proposal and its EPYC results.
+
+The complete decision, all seven repeated negative cases, validation receipts
+and source identities are in
+[the module guard repair record](RECURSIVE_MODULE_GUARD_REPAIR_20261130.md).
+The [initial comparison](../../validation/performance/recursive-v1/r32-module-guard-compare.json.gz),
+[confirmation](../../validation/performance/recursive-v1/r32-module-guard-confirm.json.gz),
+[independent audit](../../validation/performance/recursive-v1/r32-module-guard-audit.json)
+and [archive index](../../validation/performance/recursive-v1/r32-module-guard-archive-index.json)
+retain the complete observations and provenance.
+
+### R31 remains closed; R30c is superseded by the unqualified R30d revision
+
+The upstream R31 rejection above already closes its four declared runs.
+This continuation's independent audit agrees with that result and reuses the
+byte-identical upstream evidence, with the correspondence preserved in
+`r31-module-review-20261130-deduplication.json`. It does not create another
+R31 timing campaign or rescue the rejected identity.
+
+The frozen R30c producer and consumer contain the analogous optional module
+lookup defect. Preserve their source and the earlier 478-method native suite
+(three explicit cgroup skips), but supersede R30c for new execution with
+R30d. R30d changes module guard compatibility while preserving independent
+producer/consumer arithmetic, every integer bound, literal fallback and the
+native 4x4 / degree-at-least-eight dispatch policy. Independent static review
+finds no arithmetic change. Its correctness evidence must identify the
+repaired source, and performance qualification remains pending at this
+checkpoint; R30c evidence does not qualify it.
+
+After the R32 repair is published, pin that accepted source, freeze R30d's
+source map, run its focused and full native-enabled correctness gates, and
+then run the predeclared two original18 and two supplement36 comparisons.
+Keep the v1/v2 conditions, proof equality, repeated >=5% median target gain
+and adverse-tail rule unchanged. No previous candidate gain is credited to
+this separate source identity.
