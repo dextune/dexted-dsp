@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/home/dextune/project/dexted-dsp-competitive-2224-7fa2/_build/external-venv/bin/python",
+    "benchmarks/competitive/audit_exact_sos.py",
+    "validation/competitive-exact/sos-20261201-b73c"
+  ],
+  "completed_at": "2026-11-30T17:29:03.185007+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-sos-0224-b73c",
+  "exit_status": 1,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "b327b09cbbe6edb624aa6041a1a535522aa55a924eeff12b76fc4aaeaa598ce4",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T17:29:03.061185+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-sos-0224-b73c/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

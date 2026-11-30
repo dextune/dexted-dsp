@@ -68,6 +68,17 @@ original and 8/14 relaxed targets. Large relaxed-target speed ratios
 do not establish equally tight bounds, general FLINT superiority, or
 audio throughput. [Protocol, complete observations and limitations](validation/competitive-exact/matched-20261201-e91a/decision.md).
 
+**Exact SOS decision comparison (separate scope):** on the same N100
+single-core class, Dexted's portable proof plus independent verification
+agreed with the exact SymPy and FLINT adapters on all 33 fixed cases
+(including one invalid). On the 32 valid cases, Dexted met the predeclared
+two-block speed/p95 gate on 30 versus SymPy Python-ground decision, 7
+versus FLINT rational Sturm decision, and 31 versus a SymPy + independent
+FLINT recomputation workflow. The median case speed ratios were 2.205x,
+0.227x and 2.757x respectively; FLINT decision is usually faster.
+These are different proof-transport contracts, locally composed external
+adapters, and not audio throughput. [Full results and limitations](validation/competitive-exact/sos-20261201-b73c/decision.md).
+
 ## 4. Reproduce the evidence
 
 Use **Python 3.13** for this pinned third-party benchmark (the Dexted core supports Python 3.10+). Copy the commands below; installation and full benchmark execution take longer than 30 seconds:

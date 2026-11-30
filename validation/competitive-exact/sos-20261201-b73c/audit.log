@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/dextune/project/dexted-dsp-sos-0224-b73c/benchmarks/competitive/audit_exact_sos.py", line 133, in <module>
+    main(Path(sys.argv[1]))
+  File "/home/dextune/project/dexted-dsp-sos-0224-b73c/benchmarks/competitive/audit_exact_sos.py", line 26, in main
+    assert r["status"] == "finished"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

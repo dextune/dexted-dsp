@@ -570,3 +570,21 @@ targets. Fresh regression blocked by Papercraft lock, no test child.
 Next complete regression/CI and existing exact SOS comparison; investigate
 target-aware tighter proofs for six unknowns separately. Recheck owner
 and remote main first; no exhaustion or audio throughput claim.
+
+### 2026-12-01 02:30 KST checkpoint: exact SOS public comparison
+
+[Decision](../../validation/competitive-exact/sos-20261201-b73c/decision.md):
+frozen 33 cases, 4 methods, 264/264 children exit zero, 3960 timed samples.
+All exact decisions agree, 32 valid Dexted proofs/rejections verified,
+one invalid. Dexted speed/p95 gate wins 30/32 vs SymPy Python-ground
+decision, 7/32 vs FLINT rational Sturm decision, 31/32 vs checked
+SymPy+FLINT decision; median case speed ratios 2.205x, 0.227x, 2.757x.
+FLINT decision faster on 24/32 aggregate p50s. No portable external
+witness equivalence or audio throughput claim. Fresh local Python
+regression 456 pass/4 skips with reused unchanged native build;
+starting commit CI 11/11 passed, new CI pending. Initial audit
+self-receipt bug retained, corrected audit passes; no timing rerun.
+Production unchanged. Next prioritize six strict Crouzeix target
+unknowns, then stronger fraction-free FLINT and SymPy FLINT-ground
+SOS baselines in separately declared scopes. Recheck owner/main;
+no exhaustion.
