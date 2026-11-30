@@ -1070,3 +1070,14 @@ Measured incremental reductions versus R19: original dense matrices26.43–43.54
 | matrix/repeat-tail-m4-d8/one-shot/8 | +28.64% | -42.16% | +1.56% |
 | matrix/repeat-tail-m4-d8/prepared/32 | +29.68% | -37.01% | -2.83% |
 | matrix/repeat-tail-m4-d8/prepared/128 | +31.06% | -31.99% | -2.91% |
+
+## R35b-1522 — admission correctness diagnostic (not latency)
+
+The R35 arithmetic screen is retained separately. R35b frozen standalone
+admission passed the initial 17-group comparison, including the 37
+unchanged canonical roundtrips, but independent superclass constructor
+review found two callback/exception mismatches. No paired p50/p95/p99,
+CPU/RSS timing qualification or new speedup claim. Production unchanged.
+The [decision](../../validation/performance/recursive-v1/r35b-1522-decision.md)
+links the observed exits and raw evidence. Earlier R25/R32 measurements
+remain attached to their own source/host cohorts.

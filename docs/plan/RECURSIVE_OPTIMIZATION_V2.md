@@ -1023,3 +1023,20 @@ and [evidence map](../../validation/performance/recursive-v1/r35-1420-evidence-m
 No production dispatch or paired performance comparison; callback/ABC
 admission, full integration gates and two frozen comparisons remain open.
 No new adoption or exhaustion finding.
+
+## R35b-1522: standalone signed-PRS reference admission — rejected
+
+On the same repaired-R32 N100/Python3.12.3 production source, froze
+standalone reference-attestation admission 2299033. Its initial finite
+screen matched 17 groups (four synthetic admissions, twelve literal
+declines, 37 canonical fixture roundtrips and three tangent admissions).
+All 35 child exits and initial launcher exit 0. Independent review of
+the same frozen gate, declared separately and frozen at a28f8da, observed
+six child exits 0 but launcher exit 1: inherited Rational.__new__
+forwarding lost all 86 callbacks, and a raising constructor changed
+ArithmeticError at remaining 100000 into a root claim at remaining 99951.
+Reject the admission despite initial equality. R35 arithmetic feasibility
+is still independent; no new production dispatch or performance
+qualification. Read-only evidence audit exit 0, lossless raw/gzip records
+retained. See [decision](../../validation/performance/recursive-v1/r35b-1522-decision.md).
+P1 and distinct native routes remain open. No exhaustion finding.

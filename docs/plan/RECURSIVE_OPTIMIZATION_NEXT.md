@@ -413,3 +413,20 @@ three actual degree-four tangent cases and all controls. If compatibility
 cannot be defended, switch to P1 or distinct native proof allocation paths.
 Do not rerun the standalone screen for favorable outcomes. Read fresh main
 and active owner first. No exhaustion claim.
+
+### 2026-11-30 15:35 KST checkpoint: R35b admission rejected
+
+The standalone R35 signed integer arithmetic result is retained, not
+repeated. R35b reference-attestation prototype 2299033 initially passed
+17 case groups, all 37 fixture roundtrips and admitted the three actual
+tangent cases. Independent inherited-constructor review of the unchanged
+gate then found two decisive compatibility failures: 86 literal callbacks
+were elided, and a raising constructor was changed to a successful claim
+with a 49-unit debit. **Reject R35b**, no production change or paired timing.
+See [decision](../../validation/performance/recursive-v1/r35b-1522-decision.md)
+and [lossless evidence map](../../validation/performance/recursive-v1/r35b-1522-evidence-map.json).
+Next: full raw MRO/super and nested-code dependency closure, including
+trusted cold attestation, with a distinct compiled identity-check mechanism
+if defensible; otherwise reprofile P1 or distinct native proof allocation.
+Do not reuse this rejected admission or claim exhaustion. Read main and owner
+before further work.

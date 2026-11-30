@@ -1,0 +1,151 @@
+{
+  "archive": {
+    "review": {
+      "archive": "r35b-1522-review.json.gz",
+      "gzip_bytes": 3989,
+      "gzip_sha256": "5b1a8db47ebc4c19de83ac7cb31b0d93ee07bd8a39b50dd5767e4012cf305d46",
+      "raw_bytes": 26395,
+      "raw_sha256": "e54210439007d37bd24e8eed80a5a372c56c90ca915180d61f3fafa566eaefab"
+    },
+    "screen": {
+      "archive": "r35b-1522-screen.json.gz",
+      "gzip_bytes": 29430,
+      "gzip_sha256": "cfc54d8dc4641af9121e09f94f5764330eb9cc67e52b20d386acd2b92260e0eb",
+      "raw_bytes": 303569,
+      "raw_sha256": "789fcdb327efc6e54b287e7f77005849bc0432837ef9a38c9d867c0fc5d2e227"
+    }
+  },
+  "artifacts": {
+    "r35b-1522-admission.py": {
+      "bytes": 10274,
+      "sha256": "b591f2b43195eafa8af34005473cf9c611a4ffe158556b6d1f86f5d03964d8c6"
+    },
+    "r35b-1522-audit.py": {
+      "bytes": 5117,
+      "sha256": "e9351ccb4ac87fb90ca6e4af01a5109fda64b6fcef8d7c58aa07d714ab68d9f9"
+    },
+    "r35b-1522-plan.md": {
+      "bytes": 3052,
+      "sha256": "7a6f89b1a321e31d8b8db4f3c0bcb7ce1212355ca9137ef7052ec4ac3c0c80b0"
+    },
+    "r35b-1522-review-plan.md": {
+      "bytes": 1268,
+      "sha256": "74ec69387a9f1ca45d67b19170a0744895a532c5d72bf0a65e105b59cca5280e"
+    },
+    "r35b-1522-review.json.gz": {
+      "bytes": 3989,
+      "sha256": "5b1a8db47ebc4c19de83ac7cb31b0d93ee07bd8a39b50dd5767e4012cf305d46"
+    },
+    "r35b-1522-review.launcher.json": {
+      "bytes": 758,
+      "sha256": "2ba180251e0eba9490c3e5a8403bac1c2e8dc28aa711239de33fcda680da6f0d"
+    },
+    "r35b-1522-review.log": {
+      "bytes": 151,
+      "sha256": "677ef0e24c7933fbf966481a7a38b2454f00d005ff2824e1d917cdc54b7c423b"
+    },
+    "r35b-1522-review.py": {
+      "bytes": 4517,
+      "sha256": "b4d568df3ccddf52fe3066438f5330e2e2f030680335e5c21c6cc536aa056777"
+    },
+    "r35b-1522-screen.json.gz": {
+      "bytes": 29430,
+      "sha256": "cfc54d8dc4641af9121e09f94f5764330eb9cc67e52b20d386acd2b92260e0eb"
+    },
+    "r35b-1522-screen.launcher.json": {
+      "bytes": 758,
+      "sha256": "f32dba7eea76ef7685cfc5ae8f9ab0270d459d5f94ac5b82ca4db1ad0c68dba6"
+    },
+    "r35b-1522-screen.log": {
+      "bytes": 54,
+      "sha256": "9ec56dd99319a49ea7015dd3ac93209563e3c5078a25f2343ccd950d9e13994b"
+    },
+    "r35b-1522-screen.py": {
+      "bytes": 9775,
+      "sha256": "66229466ac072c59fe35bf3dbf1802bbcc743259e3ae0d7470ca168a94d4bd8d"
+    }
+  },
+  "fixtures": 37,
+  "launcher_exits": {
+    "review": 1,
+    "screen": 0
+  },
+  "passed": true,
+  "review_failures": {
+    "forward": {
+      "candidate": {
+        "claim": {
+          "kind": "sturm",
+          "roots_open_interval": 1,
+          "sign_at_zero": 1,
+          "variations_minus": 1,
+          "variations_plus": 0
+        },
+        "kind": "value",
+        "remaining": 99951
+      },
+      "candidate_callbacks": 0,
+      "literal": {
+        "claim": {
+          "kind": "sturm",
+          "roots_open_interval": 1,
+          "sign_at_zero": 1,
+          "variations_minus": 1,
+          "variations_plus": 0
+        },
+        "kind": "value",
+        "remaining": 99951
+      },
+      "literal_callbacks": 86
+    },
+    "raise": {
+      "candidate": {
+        "claim": {
+          "kind": "sturm",
+          "roots_open_interval": 1,
+          "sign_at_zero": 1,
+          "variations_minus": 1,
+          "variations_plus": 0
+        },
+        "kind": "value",
+        "remaining": 99951
+      },
+      "candidate_callbacks": 0,
+      "literal": {
+        "kind": "error",
+        "message": "inherited constructor hook",
+        "remaining": 100000,
+        "type": "ArithmeticError"
+      },
+      "literal_callbacks": 1
+    }
+  },
+  "schema": "dexted-dsp/r35b-protocol-evidence-map/v1",
+  "scope": "evidence integrity only; admission rejected after independent review",
+  "synthetic_counts": {
+    "admitted": 4,
+    "declined": 12
+  },
+  "tangents": {
+    "tangent-equality": {
+      "proof_sha256": "b0700a654efbe32bb32764e67b5c4357c86c535b850f44506a704caba5334d92",
+      "work": 136
+    },
+    "tangent-one-ulp-above": {
+      "proof_sha256": "b4457c5c329e8156f1c606ecccf80a6a7b20a2d14cdec7036055cf4ed4db3ed6",
+      "work": 147
+    },
+    "tangent-one-ulp-below": {
+      "proof_sha256": "7043667def6ceba3756194e1f05c72cac6af21b92ab53d48528848591fd9d9cb",
+      "work": 147
+    }
+  },
+  "worker_exit_counts": {
+    "review": {
+      "0": 6
+    },
+    "screen": {
+      "0": 35
+    }
+  }
+}
