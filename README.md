@@ -46,38 +46,9 @@ Dexted adds mathematical verification, **not speed**. Figures come from **30 tim
 
 [Raw observations, p95 and environment](benchmarks/competitive/results/run-20261008.json) · [Full protocol and limitations](benchmarks/competitive/README.md) · [Python-allocation chart](benchmarks/competitive/figures/memory.svg)
 
-### Separate exact matrix-polynomial comparison (2026-11-30)
+### Exact competitive verification (separate scopes)
 
-On one Intel N100 core, Python 3.12.3, FLINT 3.6.0 (python-flint 0.9.0),
-the experimental Quotient certificate workflow met a predeclared latency
-and no-looser-norm-upper gate on **5/14** synthetic cases against the
-FLINT-direct adapter and **2/14** against an independently checked FLINT
-adapter. For complex-matrix-power6, p50 was 1.921 ms vs 3.128 / 2.019 ms,
-with a 19.48% smaller verified upper. Other cases were slower or gave looser
-bounds; two Disk lanes did not finish external Gram audit within the CPU cap.
-These are not uniform superiority, audio throughput or independently
-reproduced claims. [Full matrix results and reproducible protocol](validation/competitive-exact/external-20261130-7fa2/decision.md).
-
-### Fixed norm target feasibility (2026-12-01)
-
-A separate single-core N100 comparison used 14 original matrix fixtures and
-two fixed targets per fixture. Quotient proved 8/14 original FLINT upper
-targets and all 14 relaxed targets; the custom FLINT checked decision
-proved all 28. Quotient passed the predeclared speed/p95 gate on 2/14
-original and 8/14 relaxed targets. Large relaxed-target speed ratios
-do not establish equally tight bounds, general FLINT superiority, or
-audio throughput. [Protocol, complete observations and limitations](validation/competitive-exact/matched-20261201-e91a/decision.md).
-
-**Exact SOS decision comparison (separate scope):** on the same N100
-single-core class, Dexted's portable proof plus independent verification
-agreed with the exact SymPy and FLINT adapters on all 33 fixed cases
-(including one invalid). On the 32 valid cases, Dexted met the predeclared
-two-block speed/p95 gate on 30 versus SymPy Python-ground decision, 7
-versus FLINT rational Sturm decision, and 31 versus a SymPy + independent
-FLINT recomputation workflow. The median case speed ratios were 2.205x,
-0.227x and 2.757x respectively; FLINT decision is usually faster.
-These are different proof-transport contracts, locally composed external
-adapters, and not audio throughput. [Full results and limitations](validation/competitive-exact/sos-20261201-b73c/decision.md).
+On Intel N100, Dexted met the declared speed/quality gate on 5/14 matrix cases vs FLINT direct; strict matched targets: 2/14 speed wins, 8/14 proved vs FLINT's 14/14. On 32 valid SOS cases it met the speed gate on 30 vs SymPy, 7 vs FLINT, and 31 vs checked SymPy+FLINT. FLINT decision was usually faster; proof contracts differ. [Full results, protocols and limitations](benchmarks/competitive/README.md).
 
 ## 4. Reproduce the evidence
 

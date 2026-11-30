@@ -588,3 +588,18 @@ Production unchanged. Next prioritize six strict Crouzeix target
 unknowns, then stronger fraction-free FLINT and SymPy FLINT-ground
 SOS baselines in separately declared scopes. Recheck owner/main;
 no exhaustion.
+
+### 2026-12-01 03:28 KST checkpoint: documentation-only CI repair
+
+Main 8f0e9ab CI run [46474105244](https://github.com/dextune/dexted-dsp/actions/runs/46474105244)
+failed all six Python jobs at the repository layout check: README 8716 bytes,
+above the existing 8000-byte limit. Five other jobs passed; competitive
+reproducibility and engineering specification workflows passed. Preserve
+the failed run. Move detailed competitive summaries to the benchmark
+README, retain concise root results and links, do not alter layout limits,
+production, drivers, fixtures or archived measurements. Papercraft r10
+held the shared host exclusion lock and was actively rendering; no new
+timing, local regression or native build is launched. New commit CI is
+separate and must be checked before further claims. Next: six strict
+Crouzeix target unknowns, stronger fraction-free FLINT SOS and SymPy
+FLINT-ground baselines, as already specified. No exhaustion.

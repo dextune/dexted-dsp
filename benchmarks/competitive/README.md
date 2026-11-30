@@ -84,5 +84,39 @@ The [public exact matrix protocol](matrix-external-protocol-v1.md) and
 [complete local result](../../validation/competitive-exact/external-20261130-7fa2/decision.md)
 compare full producer, canonical JSON and independently checked ideal tensor
 norm bounds with actual FLINT arithmetic. The original frequency sampling
-benchmark above is not pooled with these measurements. The exact SOS
-[separate protocol](exact-protocol-v1.md) and draft driver are not yet qualified.
+benchmark above is not pooled with these measurements. The exact SOS [separate protocol](exact-protocol-v1.md) was subsequently executed; see the evidence below.
+
+## Exact competitive results: matrix, matched target and SOS
+
+### Separate exact matrix-polynomial comparison (2026-11-30)
+
+On one Intel N100 core, Python 3.12.3, FLINT 3.6.0 (python-flint 0.9.0),
+the experimental Quotient certificate workflow met a predeclared latency
+and no-looser-norm-upper gate on **5/14** synthetic cases against the
+FLINT-direct adapter and **2/14** against an independently checked FLINT
+adapter. For complex-matrix-power6, p50 was 1.921 ms vs 3.128 / 2.019 ms,
+with a 19.48% smaller verified upper. Other cases were slower or gave looser
+bounds; two Disk lanes did not finish external Gram audit within the CPU cap.
+These are not uniform superiority, audio throughput or independently
+reproduced claims. [Full matrix results and reproducible protocol](../../validation/competitive-exact/external-20261130-7fa2/decision.md).
+
+### Fixed norm target feasibility (2026-12-01)
+
+A separate single-core N100 comparison used 14 original matrix fixtures and
+two fixed targets per fixture. Quotient proved 8/14 original FLINT upper
+targets and all 14 relaxed targets; the custom FLINT checked decision
+proved all 28. Quotient passed the predeclared speed/p95 gate on 2/14
+original and 8/14 relaxed targets. Large relaxed-target speed ratios
+do not establish equally tight bounds, general FLINT superiority, or
+audio throughput. [Protocol, complete observations and limitations](../../validation/competitive-exact/matched-20261201-e91a/decision.md).
+
+**Exact SOS decision comparison (separate scope):** on the same N100
+single-core class, Dexted's portable proof plus independent verification
+agreed with the exact SymPy and FLINT adapters on all 33 fixed cases
+(including one invalid). On the 32 valid cases, Dexted met the predeclared
+two-block speed/p95 gate on 30 versus SymPy Python-ground decision, 7
+versus FLINT rational Sturm decision, and 31 versus a SymPy + independent
+FLINT recomputation workflow. The median case speed ratios were 2.205x,
+0.227x and 2.757x respectively; FLINT decision is usually faster.
+These are different proof-transport contracts, locally composed external
+adapters, and not audio throughput. [Full results and limitations](../../validation/competitive-exact/sos-20261201-b73c/decision.md).
