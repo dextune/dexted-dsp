@@ -1,0 +1,7 @@
+cases 66 passed True
+float32 dense-8 {'prepare': 0.153, 'producer': 0.367, 'parse': 0.088, 'native': 1.023, 'python': 3.72}
+float32 dense-16 {'prepare': 0.358, 'producer': 1.123, 'parse': 0.149, 'native': 3.849, 'python': 12.137}
+float32 dense-32 {'prepare': 0.631, 'producer': 2.355, 'parse': 0.229, 'native': 18.078, 'python': 58.682}
+float64 dense-8 {'prepare': 0.164, 'producer': 0.457, 'parse': 0.109, 'native': 1.13, 'python': 3.756}
+float64 dense-16 {'prepare': 0.309, 'producer': 0.96, 'parse': 0.166, 'native': 4.234, 'python': 13.94}
+float64 dense-32 {'prepare': 0.62, 'producer': 2.403, 'parse': 0.229, 'native': 16.208, 'python': 53.37}
