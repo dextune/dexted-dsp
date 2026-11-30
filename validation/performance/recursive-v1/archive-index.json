@@ -2883,6 +2883,60 @@
         "candidate": 10064
       },
       "runtime_seconds": 19.854970395000237
+    },
+    {
+      "archive_bytes": 126420,
+      "archive_path": "validation/performance/recursive-v1/r32-integer-bernstein.json.gz",
+      "archive_sha256": "5345ec77c3ac44427a7371a8074eb80d3599c388eadea95b94f4e116c2bc6863",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "adopted",
+          "reason": "Adopt exact restored-context R32 source de78c1e7: two fixed full37 comparisons preserve exact proof/status and show16 repeated >=5% median gains with no repeated >5% adverse p95. Native456 suite passes453 with3cgroup skips. All isolated adverse tails and four repeated negative medians remain in r32-decision.json; no universal nonregression or public score is claimed.",
+          "recorded_at": "2026-11-30T00:52:28.345200+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r32-integer-bernstein.manifest.json",
+      "manifest_sha256": "590cd26385203939715bac2540376ab678c824f7009c2e2292a4315d05048353",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "adopted",
+      "raw_bytes": 3176183,
+      "raw_path": "validation/performance/recursive-v1/r32-integer-bernstein.json",
+      "raw_sha256": "127e754b929dd718064f3fb1b995cf05676910b4ef6fbb8279b03540e0644319",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 18.85151335200044
+    },
+    {
+      "archive_bytes": 126850,
+      "archive_path": "validation/performance/recursive-v1/r32-integer-bernstein-confirm.json.gz",
+      "archive_sha256": "ebb57ba1e53eab4afd06fb36f0f756cf400627d38205429a0916452a07094c37",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "adopted",
+          "reason": "Adopt exact restored-context R32 source de78c1e7: two fixed full37 comparisons preserve exact proof/status and show16 repeated >=5% median gains with no repeated >5% adverse p95. Native456 suite passes453 with3cgroup skips. All isolated adverse tails and four repeated negative medians remain in r32-decision.json; no universal nonregression or public score is claimed.",
+          "recorded_at": "2026-11-30T00:52:28.583111+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r32-integer-bernstein-confirm.manifest.json",
+      "manifest_sha256": "8e3efef4e5f64a8fd40b8760b18786a61dcd1397948c86b91a19f7c1964a2bba",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "adopted",
+      "raw_bytes": 3176277,
+      "raw_path": "validation/performance/recursive-v1/r32-integer-bernstein-confirm.json",
+      "raw_sha256": "e844a8ed6dcf55e1d6e198c029866f1ae7e5fccfcc01f83ff7e8185ffe91b9b5",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 18.63994805600032
     }
   ]
 }

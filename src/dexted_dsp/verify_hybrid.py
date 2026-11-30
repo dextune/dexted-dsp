@@ -8,11 +8,14 @@ This is implementation diversity inside the project, not an external audit.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import fractions as _fractions
 from fractions import Fraction as F
 from hashlib import sha256
 import json
 from math import comb, gcd, isfinite
 from sys import float_info
+from types import (BuiltinFunctionType as _BuiltinFunctionType,
+                   FunctionType as _FunctionType, MemberDescriptorType as _MemberDescriptorType)
 
 from .model import Biquad, positive_gamma
 from .request import bounded_take
@@ -364,7 +367,7 @@ def _direct_quadratic(section, gamma, budget):
     return degree, proof, 'certified' if passed else 'condition_failed'
 
 
-def _bernstein(p, budget):
+def _bernstein_fraction(p, budget):
     n = len(p)-1
     power = []
     for k in range(n+1):
@@ -378,6 +381,231 @@ def _bernstein(p, budget):
         for k in range(i+1):
             value = budget.add(value, budget.multiply(power[k], F(comb(i, k), comb(n, k))))
         result.append(value)
+    return result
+
+
+_BERNSTEIN_FRACTION = F
+_BERNSTEIN_MISSING = object()
+_BERNSTEIN_FRACTION_META = type(F)
+_BERNSTEIN_META_MRO = type.__getattribute__(_BERNSTEIN_FRACTION_META, '__mro__')
+_BERNSTEIN_META_PROTOCOL = tuple(
+    (name, next((type.__getattribute__(base, '__dict__')[name]
+                for base in _BERNSTEIN_META_MRO
+                if name in type.__getattribute__(base, '__dict__')), _BERNSTEIN_MISSING))
+    for name in ('__call__', '__getattribute__', '__getattr__', '__instancecheck__'))
+_BERNSTEIN_FRACTION_MRO = type.__getattribute__(F, '__mro__')
+_BERNSTEIN_FRACTION_PROTOCOL = tuple(
+    (name, next((type.__getattribute__(base, '__dict__')[name]
+                for base in _BERNSTEIN_FRACTION_MRO
+                if name in type.__getattribute__(base, '__dict__')), _BERNSTEIN_MISSING))
+    for name in ('__new__', '__init__', '__getattribute__', '__setattr__',
+                 'numerator', 'denominator', '_numerator', '_denominator',
+                 '__add__', '__mul__', '_from_coprime_ints', '__getattr__', '__del__'))
+_BERNSTEIN_BUDGET = _Budget
+_BERNSTEIN_BUDGET_META = type(_Budget)
+_BERNSTEIN_BUDGET_MRO = type.__getattribute__(_Budget, '__mro__')
+_BERNSTEIN_BUDGET_PROTOCOL = tuple(
+    (name, type.__getattribute__(_Budget, '__dict__').get(name, _BERNSTEIN_MISSING))
+    for name in ('check', 'charge', 'multiply', 'add', '__dict__',
+                 '__getattribute__', '__setattr__', '__getattr__', 'bits', 'remaining'))
+_BERNSTEIN_ARITHMETIC = (comb, gcd, abs, max, _fractions.math, _fractions.math.gcd)
+
+
+def _bernstein_initial_capability():
+    """Do not treat callbacks installed before import as native arithmetic."""
+    try:
+        if (_BERNSTEIN_META_PROTOCOL[0][1] is not type.__dict__['__call__']
+                or _BERNSTEIN_META_PROTOCOL[1][1] is not type.__dict__['__getattribute__']
+                or _BERNSTEIN_META_PROTOCOL[2][1] is not _BERNSTEIN_MISSING):
+            return False
+        protocol = dict(_BERNSTEIN_FRACTION_PROTOCOL)
+        for name in ('__new__', '__add__', '__mul__', '_from_coprime_ints'):
+            function = protocol[name]
+            if name == '_from_coprime_ints' and function is _BERNSTEIN_MISSING:
+                continue
+            if type(function) in (staticmethod, classmethod):
+                function = function.__func__
+            if (type(function) is not _FunctionType or function.__module__ != 'fractions'
+                    or function.__globals__ is not _fractions.__dict__):
+                return False
+        for name in ('numerator', 'denominator'):
+            descriptor = protocol[name]
+            if (type(descriptor) is not property or type(descriptor.fget) is not _FunctionType
+                    or descriptor.fget.__globals__ is not _fractions.__dict__
+                    or descriptor.fset is not None or descriptor.fdel is not None):
+                return False
+        for name in ('_numerator', '_denominator'):
+            descriptor = protocol[name]
+            if (type(descriptor) is not _MemberDescriptorType or descriptor.__objclass__ is not F
+                    or descriptor.__name__ != name):
+                return False
+        for name in ('__init__', '__getattribute__', '__setattr__'):
+            if protocol[name] is not object.__dict__[name]:
+                return False
+        if any(protocol[name] is not _BERNSTEIN_MISSING for name in ('__getattr__', '__del__')):
+            return False
+        return all(type(function) is _BuiltinFunctionType
+                   and function.__module__ == module and function.__name__ == name
+                   for function, module, name in (
+                       (comb, 'math', 'comb'), (gcd, 'math', 'gcd'),
+                       (abs, 'builtins', 'abs'), (max, 'builtins', 'max'),
+                       (_fractions.math.gcd, 'math', 'gcd')))
+    except (AttributeError, TypeError, MemoryError):
+        return False
+
+
+_BERNSTEIN_NATIVE_CAPABILITY = _bernstein_initial_capability()
+
+
+def _bernstein_native_protocol(budget):
+    """Keep callbacks and per-instance overrides on the literal old path."""
+    if (not _BERNSTEIN_NATIVE_CAPABILITY
+            or F is not _BERNSTEIN_FRACTION or F is not _fractions.Fraction
+            or _Budget is not _BERNSTEIN_BUDGET
+            or type(budget) is not _Budget
+            or type(F) is not _BERNSTEIN_FRACTION_META
+            or type(_Budget) is not _BERNSTEIN_BUDGET_META
+            or type.__getattribute__(_BERNSTEIN_FRACTION_META, '__mro__') is not _BERNSTEIN_META_MRO
+            or type.__getattribute__(F, '__mro__') is not _BERNSTEIN_FRACTION_MRO
+            or type.__getattribute__(_Budget, '__mro__') is not _BERNSTEIN_BUDGET_MRO):
+        return False
+    # Fraction's mutable ABCMeta can instrument construction or even metadata
+    # lookup. Inspect its slots through type directly before any arithmetic.
+    for name, original in _BERNSTEIN_META_PROTOCOL:
+        current = next((type.__getattribute__(base, '__dict__')[name]
+                        for base in _BERNSTEIN_META_MRO
+                        if name in type.__getattribute__(base, '__dict__')), _BERNSTEIN_MISSING)
+        if current is not original:
+            return False
+    # Read raw descriptors: looking up F.numerator or Budget.check on the
+    # class itself could execute a newly installed descriptor before the
+    # original first debit. Inherited callbacks must also cause fallback.
+    for name, original in _BERNSTEIN_FRACTION_PROTOCOL:
+        current = next((type.__getattribute__(base, '__dict__')[name]
+                        for base in _BERNSTEIN_FRACTION_MRO
+                        if name in type.__getattribute__(base, '__dict__')), _BERNSTEIN_MISSING)
+        if current is not original:
+            return False
+    if any(type.__getattribute__(_Budget, '__dict__').get(name, _BERNSTEIN_MISSING) is not original
+           for name, original in _BERNSTEIN_BUDGET_PROTOCOL):
+        return False
+    arithmetic = (comb, gcd, abs, max, _fractions.math, _fractions.math.gcd)
+    if any(current is not original for current, original in zip(
+            arithmetic, _BERNSTEIN_ARITHMETIC)):
+        return False
+    state = budget.__dict__
+    return (type(state) is dict and len(state) == 2
+            and all(type(key) is str for key in state)
+            and 'bits' in state and 'remaining' in state
+            and type(state['bits']) is int and type(state['remaining']) is int)
+
+
+def _bernstein_integer_coefficients(polynomial, denominator_bits, numerator_bits):
+    """Clear exact Fraction denominators within proved compiler sublimits."""
+    if denominator_bits < 1 or numerator_bits < 0:
+        return None
+    denominator = 1
+    for value in polynomial:
+        if type(value) is not F:
+            return None
+        numerator, divisor = value.numerator, value.denominator
+        if (type(divisor) is not int or divisor <= 0
+                or type(numerator) is not int):
+            return None
+        if (divisor.bit_length() > denominator_bits
+                or abs(numerator).bit_length() > numerator_bits):
+            return None
+        # Native instances can still have forged slots. The old arithmetic
+        # can preserve a noncanonical ratio such as 2/4; compiling it would
+        # normalize its representation and change later cap/callback inputs.
+        if gcd(numerator, divisor) != 1:
+            return None
+        factor = divisor//gcd(denominator, divisor)
+        if denominator.bit_length()+factor.bit_length() > denominator_bits+1:
+            return None
+        denominator *= factor
+        if denominator.bit_length() > denominator_bits:
+            return None
+    coefficients = []
+    for value in polynomial:
+        numerator, factor = value.numerator, denominator//value.denominator
+        if numerator and abs(numerator).bit_length()+factor.bit_length() > numerator_bits+1:
+            return None
+        scaled = numerator*factor
+        if abs(scaled).bit_length() > numerator_bits:
+            return None
+        coefficients.append(scaled)
+    return coefficients, denominator
+
+
+def _bernstein_integer(p, bits):
+    """Reconstruct both rational basis triangles with bounded integer scales.
+
+    For degree n, clear p=A/D and let M=lcm(comb(n,k)), ell=bits(M),
+    c=ceil(log2(n+1)). First-triangle prefixes fit B+2*n+c bits. Since
+    comb(i,k)*(M//comb(n,k)) <= M, second prefixes fit B+2*n+ell+2*c.
+    Every second-triangle denominator divides D*M; its bit bound also
+    proves the original sum-denominator estimates before cancellation.
+    """
+    n = len(p)-1
+    growth = n.bit_length()
+    lcm_bits = min((bits+1)//2-1, bits-2*n-2*growth)
+    if lcm_bits < 1:
+        return None
+    choose = [comb(n, k) for k in range(n+1)]
+    multiple = 1
+    for value in choose:
+        if value.bit_length() > lcm_bits:
+            return None
+        factor = value//gcd(multiple, value)
+        if multiple.bit_length()+factor.bit_length() > lcm_bits+1:
+            return None
+        multiple *= factor
+        if multiple.bit_length() > lcm_bits:
+            return None
+    scale_bits = multiple.bit_length()
+    compiled = _bernstein_integer_coefficients(p, (bits+1)//2-scale_bits,
+                                              bits-2*n-scale_bits-2*growth)
+    if compiled is None:
+        return None
+    coefficients, denominator = compiled
+    power = []
+    for k in range(n+1):
+        value = 0
+        for j in range(k, n+1):
+            value += coefficients[j]*comb(j, k)*(1 << k)*(-1)**(j-k)
+        power.append(value)
+    result = []
+    denominator *= multiple
+    for i in range(n+1):
+        value = 0
+        for k in range(i+1):
+            value += power[k]*comb(i, k)*(multiple//choose[k])
+        result.append(F(value, denominator))
+    return result
+
+
+def _bernstein(p, budget):
+    if type(p) not in (list, tuple) or not 4 <= len(p) <= 65:
+        return _bernstein_fraction(p, budget)
+    try:
+        native = _bernstein_native_protocol(budget)
+    except (AttributeError, MemoryError):
+        native = False
+    if not native:
+        return _bernstein_fraction(p, budget)
+    work = 2*len(p)*(len(p)+1)
+    if budget.remaining < work:
+        return _bernstein_fraction(p, budget)
+    try:
+        result = _bernstein_integer(p, budget.bits)
+    except (AttributeError, MemoryError):
+        result = None
+    if result is None:
+        return _bernstein_fraction(p, budget)
+    # The lcm guard implies cap>2*n, bounding every old integer factor even
+    # when multiplied by zero. Debit every original operation outside retry.
+    budget.charge(work)
     return result
 
 

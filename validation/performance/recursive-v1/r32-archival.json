@@ -1,0 +1,71 @@
+{
+  "archive_script_sha256": "60071ae98bfa78cc79ba70cf0262a7d8310c218ffdecd6de0dc7f0738444ab16",
+  "both_archived": true,
+  "runs": [
+    {
+      "actual_archive_exit_status": 0,
+      "archival_log": "r32-integer-bernstein.archive.log",
+      "archival_log_sha256": "265fcdcd73ed60e6b3dace62ac0d495e99c9782c8db6dbc3ac01e7884f77298c",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/784914aa7981/dexted-dsp/tools/archive_recursive_evidence.py",
+        "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r32-integer-bernstein.json",
+        "--decision",
+        "adopted",
+        "--reason",
+        "Adopt exact restored-context R32 source de78c1e7: two fixed full37 comparisons preserve exact proof/status and show16 repeated >=5% median gains with no repeated >5% adverse p95. Native456 suite passes453 with3cgroup skips. All isolated adverse tails and four repeated negative medians remain in r32-decision.json; no universal nonregression or public score is claimed.",
+        "--experiment-root",
+        "/workspace/scratch/784914aa7981",
+        "--run-cwd",
+        "/workspace/scratch/784914aa7981/dexted-dsp",
+        "--launcher",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "--exit-status",
+        "0",
+        "--validator",
+        "/home/agent/.codex/plugins/cache/openai-curated-remote/mathbox/4.0.0/skills/computation-audit/scripts/validate_manifest.py",
+        "--log",
+        "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r32-integer-bernstein.log",
+        "--log",
+        "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r32-integer-bernstein.launcher.json"
+      ],
+      "decision": "adopted",
+      "report": "r32-integer-bernstein.json"
+    },
+    {
+      "actual_archive_exit_status": 0,
+      "archival_log": "r32-integer-bernstein-confirm.archive.log",
+      "archival_log_sha256": "aa33d65c3a62350d79721211e15de66118550a4e3faa03dc139eaaf811afe5aa",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/784914aa7981/dexted-dsp/tools/archive_recursive_evidence.py",
+        "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r32-integer-bernstein-confirm.json",
+        "--decision",
+        "adopted",
+        "--reason",
+        "Adopt exact restored-context R32 source de78c1e7: two fixed full37 comparisons preserve exact proof/status and show16 repeated >=5% median gains with no repeated >5% adverse p95. Native456 suite passes453 with3cgroup skips. All isolated adverse tails and four repeated negative medians remain in r32-decision.json; no universal nonregression or public score is claimed.",
+        "--experiment-root",
+        "/workspace/scratch/784914aa7981",
+        "--run-cwd",
+        "/workspace/scratch/784914aa7981/dexted-dsp",
+        "--launcher",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "--exit-status",
+        "0",
+        "--validator",
+        "/home/agent/.codex/plugins/cache/openai-curated-remote/mathbox/4.0.0/skills/computation-audit/scripts/validate_manifest.py",
+        "--log",
+        "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r32-integer-bernstein-confirm.log",
+        "--log",
+        "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r32-integer-bernstein-confirm.launcher.json"
+      ],
+      "decision": "adopted",
+      "report": "r32-integer-bernstein-confirm.json"
+    }
+  ],
+  "schema": "dexted-dsp/observed-archival/v1",
+  "validator": {
+    "path": "/home/agent/.codex/plugins/cache/openai-curated-remote/mathbox/4.0.0/skills/computation-audit/scripts/validate_manifest.py",
+    "sha256": "fda9d340735b02a649038cc9c023da33d049ee1ae69d9c6ab06dd93b4d683e4e"
+  }
+}

@@ -500,3 +500,79 @@ validation. No performance benefit is claimed for those fallback contexts.
 Production remains R25. A different future strategy requires separate
 justification and qualification; this rejection does not establish global
 performance exhaustion.
+
+
+## R32 decision: adopt the independent integer Bernstein transform
+
+Adopt the exact restored-baseline consumer source
+`de78c1e7f558c539eb97c8dde90d45b778432253f4e8218a9f021fb3c1839c99`
+with focused test source
+`cdd3da76d3f95e5e05798abfbe0f653c62fa16bc0e763decbc510861c2342a29`.
+The baseline is commit `1293085`, whose production bytes equal R25
+`d7013e0`. Neither withdrawn R27 nor rejected R29 is included.
+
+The consumer clears canonical rational coefficients to an owned integer
+representation and performs both Bernstein basis transforms without the old
+per-term Fraction arithmetic. Sufficient bounds prove every original
+intermediate estimate and logical work charge before admission; unsupported
+protocols, inputs and budgets retain the original checked Fraction path.
+The producer derivation is not imported. AST review confirms that only the
+existing `_bernstein` definition changes, its literal fallback matches the
+original exactly, and Horner/evaluation, remainder, Sturm and the public Jury
+loop remain unchanged. This is the Bernstein-only candidate, not the earlier
+R22/R23 combined bundle.
+
+Both predeclared full37 comparisons preserve all certificate bytes/statuses
+and have actual launcher exit 0. Independent review verifies source and
+receipt hashes, the fixed first/three-warmup/thirty-pair cadence, and every
+paired median and p50/p95/p99. Sixteen cases improve at least 5% in both
+runs. Representative paired median reductions are:
+
+| Workload | Initial | Confirmation |
+|---|---:|---:|
+| butter-lowpass-4-0.02 | +17.84% | +19.57% |
+| butter-lowpass-8-0.3 | +29.54% | +30.31% |
+| butter-lowpass-12-0.12 | +32.96% | +32.90% |
+| butter-lowpass-12-0.3 | +36.73% | +35.65% |
+| cheby1-lowpass-4-0.05 | +8.85% | +9.31% |
+| cheby1-lowpass-8-0.2 | +19.21% | +20.52% |
+| ellip-lowpass-8 | +17.95% | +17.47% |
+| compensating-04 | +15.64% | +15.21% |
+
+No case has a >5% p95 increase in both runs, satisfying the unchanged finite
+adoption gate. Unfavorable observations remain part of the decision. Overall
+paired median ranges are -2.456..36.727% and -4.885..35.648%. Four cases have
+negative paired medians in both runs:
+
+| Workload | Initial | Confirmation |
+|---|---:|---:|
+| iirpeak-0.49-100 | -1.220% | -0.389% |
+| attenuation-08 | -1.458% | -3.497% |
+| tangent-equality | -0.270% | -0.037% |
+| unstable-canceled | -2.284% | -1.191% |
+
+Initial-only >5% p95 increases occur for hidden-peak-adversarial (+9.221%),
+tangent-equality (+10.267%) and exact-unity (+8.228%). Confirmation-only
+increases occur for butter-lowpass-2-0.3 (+10.260%), iirpeak-0.01-100
+(+22.361%), attenuation-01 (+8.237%), attenuation-08 (+5.471%) and
+unstable-canceled (+14.174%). No noise cause or universal nonregression is
+asserted. Every case, p99 and adverse median/tail is retained in
+`r32-decision.json`, with the audit in `r32-independent-audit.py`.
+
+The restored native-enabled full suite has 456 methods: 453 pass and 3
+explicit cgroup skips, actual exit 0. The native library is recorded in the
+launcher argv. The approved arithmetic helpers also retain the earlier
+Python 3.10/3.12/3.13 focused validation; the absent coprime helper on 3.10
+has its explicit instrumentation skip. Initial failed revisions, actual
+protocol counterexamples and their corrections remain archived. Both final
+runs are indexed as adopted with unchanged raw reports, lossless gzip
+replicas, validated manifests and actual receipts. `r32-archival.json`
+records the successful archival commands. No extra null, reversal or
+favorable-run search was needed.
+
+R32 becomes the production baseline for subsequent candidates. Its admission
+is restricted to the examined native protocols, canonical coefficients,
+bounded degree and sufficient budgets. These are internal exact-proof
+roundtrip observations on the recorded host and finite corpus, not an
+external comparator score, release qualification, universal speed guarantee
+or evidence of global performance exhaustion.
