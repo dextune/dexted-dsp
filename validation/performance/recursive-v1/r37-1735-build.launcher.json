@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "bash",
+    "-c",
+    "cmake -S . -B _build -DCMAKE_BUILD_TYPE=Release && cmake --build _build -j2 && ctest --test-dir _build --output-on-failure"
+  ],
+  "completed_at": "2026-11-30T08:37:18.606049+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-r37-1735-f82a",
+  "exit_status": 127,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "84f634703fbedd004748be14eaa46e64fc7522ce3741563315a3c131b669078a",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T08:37:18.603547+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-r37-1735-f82a/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}
