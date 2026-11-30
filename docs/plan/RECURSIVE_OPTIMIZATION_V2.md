@@ -1040,3 +1040,22 @@ is still independent; no new production dispatch or performance
 qualification. Read-only evidence audit exit 0, lossless raw/gzip records
 retained. See [decision](../../validation/performance/recursive-v1/r35b-1522-decision.md).
 P1 and distinct native routes remain open. No exhaustion finding.
+
+## R36-1628: raw quotient-to-norm arithmetic feasibility — integration ineligible
+
+Fresh repaired-R32 N100/CPython3.12.3 CPU0 matrix profile covers all 54
+original/supplementary cases. Standalone producer representation frozen
+at 7cf3250 carries raw integer quotient values through the norm boundary;
+the independent consumer is unchanged. The finite screen matches all
+3,024 proof observations (2,688 raw-input, 336 literal-input), 792
+synthetic norm comparisons and 480 independent late-cap comparisons.
+Independent review frozen at 0948d00 finds three hook mismatches: bounded
+forwarding 41 versus 14 calls, norm forwarding 9 versus zero, and raising
+norm ArithmeticError replaced by a successful candidate result. All
+16 diagnostic children exited zero; review launcher exited 1. The
+read-only evidence audit exits zero. **Do not integrate or time this
+unguarded identity**; arithmetic feasibility remains evidence, not
+production qualification. See [decision](../../validation/performance/recursive-v1/r36-1628-decision.md)
+and [evidence map](../../validation/performance/recursive-v1/r36-1628-evidence-map.json).
+No production changes or paired timing; P1 protocol proof and separate
+native proof allocation/throughput investigations remain open.

@@ -1,0 +1,1 @@
+{"passed": true, "proofs": 3024, "path_counts": {"raw_input": 2688, "square_raw": 2520, "gram_raw": 3024, "literal_input": 336}, "synthetic": 792, "caps": 480, "callback_mismatches": 3, "launcher_exits": {"profile": 0, "screen": 0, "review": 1}, "worker_exits": {"profile": {"0": 2}, "screen": {"0": 3}, "review": {"0": 11}}}

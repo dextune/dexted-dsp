@@ -430,3 +430,28 @@ trusted cold attestation, with a distinct compiled identity-check mechanism
 if defensible; otherwise reprofile P1 or distinct native proof allocation.
 Do not reuse this rejected admission or claim exhaustion. Read main and owner
 before further work.
+
+### 2026-11-30 16:35 KST checkpoint: R36 arithmetic screen passed; integration ineligible
+
+P1 standalone integer quotient-to-norm representation (7cf3250) is
+implemented and screened on all 54 matrix cases, 3,024 fixture proof
+observations, 792 synthetic norm comparisons and 480 late-cap
+comparisons. All match; three independent forwarding/raising hook
+counterexamples prevent integration of the unchanged unguarded route.
+[Decision and resume](../../validation/performance/recursive-v1/r36-1628-decision.md)
+and [evidence map](../../validation/performance/recursive-v1/r36-1628-evidence-map.json)
+preserve exact records. No production source change or paired timing.
+
+Next: a defensible full native-protocol admission for P1 must cover the
+known late and pre-import hooks, raw MRO/super, mutable code/closures,
+ABC state and callback/refusal order before an integrated candidate
+can be frozen. Account for admission overhead. Otherwise select the
+distinct N1 native cascade proof allocation/convolution route: reprofile
+the current C++ producer, proof export/packing and independent
+consumption on a separately declared finite fixture cohort; quantify
+vector/cpp_int allocation and operand-size churn before choosing a
+bounded call-local scratch or multiplication-layout candidate. Preserve
+all original validation and proof bytes and separately qualify the
+complete native roundtrip. Do not repeat R34's predicate context or the
+unguarded R36/R35b identities. Re-read latest main and owner first.
+No exhaustion finding.

@@ -1081,3 +1081,13 @@ CPU/RSS timing qualification or new speedup claim. Production unchanged.
 The [decision](../../validation/performance/recursive-v1/r35b-1522-decision.md)
 links the observed exits and raw evidence. Earlier R25/R32 measurements
 remain attached to their own source/host cohorts.
+
+## R36-1628 — quotient-to-norm feasibility diagnostic (not latency)
+
+Current repaired-R32 N100/CPython3.12.3 profile: 54 instrumented
+matrix batches. The standalone candidate passes 3,024 fixture proof
+observations, 792 synthetic norm comparisons and 480 late-cap
+comparisons, but three independent hook mismatches make it ineligible
+for production integration. No paired p50/p95/p99, CPU/RSS timing
+qualification or new speedup claim. Production unchanged.
+[Decision and raw evidence](../../validation/performance/recursive-v1/r36-1628-decision.md).
