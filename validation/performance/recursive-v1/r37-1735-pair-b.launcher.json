@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "/home/dextune/project/dexted-dsp-r34-1323/_build/qa-venv/bin/python",
+    "validation/performance/recursive-v1/r37-1735-paired.py",
+    "pair-b"
+  ],
+  "completed_at": "2026-11-30T08:42:51.168290+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-r37-1735-f82a",
+  "exit_status": 0,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "cc98ff16492e19157d9dacabafcdaeba2acbe71dfdef26075f769ac3accf9425",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T08:42:30.415290+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-r37-1735-f82a/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

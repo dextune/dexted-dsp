@@ -455,3 +455,18 @@ all original validation and proof bytes and separately qualify the
 complete native roundtrip. Do not repeat R34's predicate context or the
 unguarded R36/R35b identities. Re-read latest main and owner first.
 No exhaustion finding.
+
+### 2026-11-30 17:44 KST checkpoint: R37 native producer rejected
+
+[Decision](../../validation/performance/recursive-v1/r37-1735-decision.md):
+R37 common-content fold passes exact arithmetic and proof/limit screen,
+but two full native roundtrip comparisons show no repeated material gain.
+Keep production unchanged; no favorable reruns. Independent consumption
+dominates combined dense32 latency in the instrumented profile, but the
+native/Python split is not yet established. Next declare and profile the
+two independent consumers separately, with per-phase reconstruction,
+convolution, leaf translation and rational basis work. Consider bounded
+call-local rational weights or independent exact dyadic convolution with
+literal operation/bit-debit/refusal equivalence if supported by the profile.
+Preserve producer/consumer independence and all original frozen gates.
+P1/P3 admission remains unresolved. No exhaustion or audio claim.

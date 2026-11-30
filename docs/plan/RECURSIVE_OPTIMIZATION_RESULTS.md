@@ -1091,3 +1091,13 @@ comparisons, but three independent hook mismatches make it ineligible
 for production integration. No paired p50/p95/p99, CPU/RSS timing
 qualification or new speedup claim. Production unchanged.
 [Decision and raw evidence](../../validation/performance/recursive-v1/r36-1628-decision.md).
+
+## R37-1735 — separate native proof roundtrip (rejected)
+
+N100/Python3.12.3, 66 fixed cases, 2 comparisons, 7,920 measured
+lane samples; all proof bytes and both consumer decisions match.
+Dense32 f32 producer paired median reductions 14.1678%/15.6697%,
+full roundtrip -0.0147%/+0.4410%; f64 producer 13.4624%/10.8529%,
+full -0.3880%/+0.0678%. No repeated full median >=5% or repeated
+>5% full median/p95 regression. [Decision and evidence](../../validation/performance/recursive-v1/r37-1735-decision.md).
+Not a Python frozen-corpus comparison or audio throughput claim.

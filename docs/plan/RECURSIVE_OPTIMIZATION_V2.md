@@ -1059,3 +1059,18 @@ production qualification. See [decision](../../validation/performance/recursive-
 and [evidence map](../../validation/performance/recursive-v1/r36-1628-evidence-map.json).
 No production changes or paired timing; P1 protocol proof and separate
 native proof allocation/throughput investigations remain open.
+
+## R37-1735: fused native common-content reduction — rejected
+
+Fresh N100/CPython3.12.3 CPU0 native proof profile covers 66 cases.
+Frozen producer-only common gcd fold c576694 passes 1,028 exact
+normalization comparisons, 330 canonical proof/limit comparisons and
+native CTest 5/5. Two full native proof comparisons (66 cases × 30 pairs,
+7,920 measured lane samples) preserve all bytes and independent consumer
+decisions. Dense32 producer subinterval improves 10.85–15.67%, but no case
+repeats >=5% full-roundtrip improvement. No repeated >5% median/p95
+regressions. Reject under declared material-gain gate, not a tail failure.
+[Decision](../../validation/performance/recursive-v1/r37-1735-decision.md)
+and [lossless evidence](../../validation/performance/recursive-v1/r37-1735-evidence-map.json).
+No production change or original Python corpus/support qualification.
+Next profile independent consumers separately; no exhaustion claim.
