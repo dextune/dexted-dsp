@@ -505,3 +505,21 @@ call-local immutable binomial-weight reuse only if distinct from existing
 paths and callback/resource equivalence defensible; otherwise separate
 native memory/throughput/parallel investigation. R35/R36 admission open.
 Recheck fresh main/owner. No exhaustion or audio claim.
+
+### 2026-11-30 20:32 KST checkpoint: R40 borrowed native magnitude rejected
+
+[Decision](../../validation/performance/recursive-v1/r40-2025-decision.md):
+fresh 66-case split confirms Python ~52–53 ms and native ~16–17 ms on
+dense32. Borrowed rational-component magnitude inspection passes 2,699
+exact comparisons, 66 canonical proofs, 468 cap/tamper comparisons and
+CTest 5/5; isolated operator-new probe 304 calls/3,172,032 bytes to zero,
+not a whole-verifier RSS claim. Two 66-case full roundtrips have eight
+repeated material gains (four dense), zero repeated median regressions,
+but four repeated p95 regressions. Reject, preserve complete evidence;
+no favorable reruns or threshold-only rescue. Production unchanged.
+Next: separately declare native memory/throughput scope with bounded
+batches, allocation/worker overhead and original sequential scope
+preserved; consider call-local scratch reuse or explicit independent
+certificate parallel scheduling with bounded resources and result/error
+order. Python literal scheduling remains an alternative if callback
+equivalence defensible. Recheck main and owner first. No exhaustion.

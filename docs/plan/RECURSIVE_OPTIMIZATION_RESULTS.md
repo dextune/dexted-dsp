@@ -1122,3 +1122,14 @@ repeat full p95 regressions (largest repeated case f64 random-000008
 +36.79/+27.13%). All exact proof bytes/decisions match, exact and ABI
 screens passed. Reject under frozen gate, no source change or pooling.
 [Decision and retained evidence](../../validation/performance/recursive-v1/r39-1919-decision.md).
+
+## R40-2025 — borrowed native magnitude roundtrip (rejected)
+
+N100/CPython3.12.3 CPU0, 66 fixed cases x 2, 7,920 measured lane samples.
+f32/f64 32-section-scale full paired reductions 11.57/11.12% and
+10.93/10.10%; dense32 7.27/6.89% and 6.66/6.77%. Eight repeated full
+median gains >=5%, zero repeated full median regressions >5%, four
+repeated full p95 increases >5% (maximum observation among them 32.34%).
+All proof bytes and decisions match. Reject under frozen gate. Isolated
+allocation probe not whole-verifier memory. [Decision and retained
+evidence](../../validation/performance/recursive-v1/r40-2025-decision.md).

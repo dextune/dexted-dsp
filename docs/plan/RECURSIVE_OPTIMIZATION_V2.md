@@ -1107,3 +1107,16 @@ no original Python/support qualification claimed. See [decision and
 evidence](../../validation/performance/recursive-v1/r39-1919-decision.md).
 Do not repeat same arithmetic/threshold; dominant Python independent
 consumer and distinct native memory/throughput paths remain open.
+
+## R40-2025: borrowed native rational-component magnitude rejected
+
+Separate fixed native 66-case roundtrip, same N100/CPython3.12.3 CPU0.
+Const-reference magnitude inspection replaces redundant cpp_int copies
+without changing rational arithmetic or logical budget order. Exact
+screen 2,699 comparisons, canonical proofs 66/66, ABI cap/tamper 468/468,
+CTest 5/5. Isolated allocation probe 304 calls / 3,172,032 requested bytes
+to 0 / 0, not physical allocation-fault equivalence or whole-verifier RSS.
+Two complete comparisons (7,920 measured lane samples) pass equality and
+observed exits, eight repeat gains including four dense, but four repeat
+full p95 regressions. Reject under frozen gate; no production change or
+favorable reruns. [Decision and evidence](../../validation/performance/recursive-v1/r40-2025-decision.md).
