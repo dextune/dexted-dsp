@@ -1,0 +1,61 @@
+{
+  "decision": "diagnostic",
+  "files": {
+    "r34-1323-candidate-plan.md": {
+      "bytes": 3340,
+      "sha256": "48d58e6b61886e8e89805e11d03a647838f35e4d9dd5142ff7507d86707c6353"
+    },
+    "r34-1323-compile-paths.launcher.json": {
+      "bytes": 759,
+      "sha256": "5b4baa2bfa73d41bbfd1416fdedaec1e27a40811d96accadd09485be41a0623b"
+    },
+    "r34-1323-compile-paths.log": {
+      "bytes": 183,
+      "sha256": "82b474c27617587f5225306a04d303560ec991d7791ee91c6dfb1e0ccbf63645"
+    },
+    "r34-1323-compile-paths.sh": {
+      "bytes": 258,
+      "sha256": "a0b5f6a948e25661a757784fc1376e8fd3b30bbc67dfde44fe3eac8618d15601"
+    },
+    "r34-1323-native-diagnostic-plan.md": {
+      "bytes": 2260,
+      "sha256": "944c6f338300d35fe95c6644cf9e2fecc718207ef388b2a916ed582b2475b401"
+    },
+    "r34-1323-native-paths.cpp": {
+      "bytes": 1715,
+      "sha256": "f4a8b71d7cbe4a65d7e9a56fc75290a34634afd7063387f99203ba8c8427a1cc"
+    },
+    "r34-1323-native-profile.json.gz": {
+      "bytes": 986257,
+      "sha256": "311c030c792f1885514de9b86546c2040dadce451d8c71e84e7b3f3839f3935e"
+    },
+    "r34-1323-native-profile.launcher.json": {
+      "bytes": 781,
+      "sha256": "32c6a886d50fe117d1ed51d3e532e0a429089f9831abde6bb120fe66af6a9d8b"
+    },
+    "r34-1323-native-profile.log": {
+      "bytes": 9394,
+      "sha256": "11df9d13910651ed7c0d797e025f12be3c1d7a3359108934df2a8a6a1871a6d2"
+    },
+    "r34-1323-native-profile.py": {
+      "bytes": 4890,
+      "sha256": "5f6dd66409ca776c2126ec2fb5229202df651966f19c9fdf601a7bcf22d740ad"
+    },
+    "r34-1323-setup.launcher.json": {
+      "bytes": 751,
+      "sha256": "3380946635e7c26d28545bb35a5a88079f3810621745aafe3288cd8703ee29c5"
+    },
+    "r34-1323-setup.log": {
+      "bytes": 3347,
+      "sha256": "a7a421319564299f3ef370c445d72e1ee523ecc91807cb7295426c4ec85e83f5"
+    },
+    "r34-1323-setup.sh": {
+      "bytes": 649,
+      "sha256": "cd58bad4b6568dd08ffc95186976632df026e00efb46b9d1810997172e37489e"
+    }
+  },
+  "raw_bytes": 5998776,
+  "raw_sha256": "704be956f1e2563c537f2feb93814fab884ca64a64fa25aebda76ed9e06fcfc2",
+  "schema": "r34-native-diagnostic-evidence/v1",
+  "scope": "not frozen recursive proof benchmark; existing archive adapter only accepts frozen driver schema"
+}

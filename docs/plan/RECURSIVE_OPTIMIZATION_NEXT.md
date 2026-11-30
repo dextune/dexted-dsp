@@ -369,3 +369,15 @@ with no speculative callback or ABC cache warming. If that boundary is
 not defensible or eliminates the benefit, select the distinct P3 signed
 fraction-free Sturm or P1 quotient-to-norm route based on current profiling.
 N1 remains unqualified. Re-read main and owner state before any new work.
+
+### 2026-11-30 13:27 KST checkpoint: R34 native diagnostic
+
+R33 v1 remains rejected. N1 has a fresh separate native predicate profile:
+18 cases, 73,728 rows, zero status mismatches against the independent
+Fraction oracle; all three observed launcher exits 0, baseline CTest 5/5.
+Arithmetic accounts for 73.9–97.0% of instrumented phase sums, not an
+end-to-end speedup. See the [diagnostic declaration](../../validation/performance/recursive-v1/r34-1323-native-diagnostic-plan.md),
+[lossless evidence map](../../validation/performance/recursive-v1/r34-1323-diagnostic-evidence-map.json)
+and [pre-implementation candidate plan](../../validation/performance/recursive-v1/r34-1323-candidate-plan.md).
+Candidate R34 v1 is not adopted or measured yet; independent batch-local
+gamma context to be frozen and tested. P1/P3 and native proof coverage remain open.
