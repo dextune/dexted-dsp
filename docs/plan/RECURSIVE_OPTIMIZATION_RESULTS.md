@@ -1111,3 +1111,14 @@ reductions 22.34–24.31%. Three f32 denominator_not_schur cases repeat p95
 increases over 5% (8.86/10.74%, 23.34/34.62%, 24.98/42.87%). All exact
 proof bytes/decisions match. Reject; no production change or source/host
 pooling. [Decision and retained evidence](../../validation/performance/recursive-v1/r38-1822-decision.md).
+
+## R39-1919 — separate native dyadic convolution roundtrip (rejected)
+
+N100/CPython3.12.3 CPU0, 66 fixed cases x 2 comparisons, 7,920 measured
+lane samples. f32/f64 32-section-scale full paired reductions
+14.38/14.70% and 17.75/14.21%, dense32 6.45/5.89% and 6.94/5.40%.
+Four repeated material gains, one repeat full-median regression and eight
+repeat full p95 regressions (largest repeated case f64 random-000008
++36.79/+27.13%). All exact proof bytes/decisions match, exact and ABI
+screens passed. Reject under frozen gate, no source change or pooling.
+[Decision and retained evidence](../../validation/performance/recursive-v1/r39-1919-decision.md).

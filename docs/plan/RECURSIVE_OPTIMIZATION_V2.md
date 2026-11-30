@@ -1092,3 +1092,18 @@ and [evidence map](../../validation/performance/recursive-v1/r38-1822-evidence-m
 Production unchanged; required full original/support qualification not run
 for rejected candidate. Remaining native convolution/translation and
 Python reference admission routes are open. No exhaustion.
+
+## R39-1919: independent native common-dyadic convolution — rejected
+
+Fresh accepted-source profile 66/66 and phase screen 66/66. Frozen
+candidate 70b5dfb uses aligned dyadic integer convolution, one rational
+construction per coefficient and conservative literal prefix/cap guard.
+2,016/2,016 exact resource/output comparisons, 648 direct admissions,
+1,368 declines; 66/66 proof cases, 468/468 ABI cap/tamper checks, CTest 5/5.
+Two complete 66-case comparisons, 7,920 measured samples, no proof
+mismatches; four repeated full median gains >=5%, one repeat median
+regression and eight repeat p95 regressions. Reject, no production change,
+no original Python/support qualification claimed. See [decision and
+evidence](../../validation/performance/recursive-v1/r39-1919-decision.md).
+Do not repeat same arithmetic/threshold; dominant Python independent
+consumer and distinct native memory/throughput paths remain open.

@@ -488,3 +488,20 @@ convolution/translation with literal prefix bounds, or independently
 qualified Python reference protocol admission. Native reconstruction
 and Python rational arithmetic remain substantial. Do not infer cause
 from unchanged paths, or claim audio acceleration/exhaustion.
+
+### 2026-11-30 19:24 KST checkpoint: R39 native convolution rejected
+
+[Decision](../../validation/performance/recursive-v1/r39-1919-decision.md):
+fresh 66-case split and phase profiles show native reconstruction remains
+substantial (6.92/6.97ms dense32), but Python independent consumption is
+dominant (~55–56ms). Distinct dyadic integer convolution passes 2,016 exact
+comparisons, 66 proof cases, 468 ABI cap/tamper checks and CTest 5/5.
+Two frozen 66-case roundtrips show four repeated material full-median
+gains, but one repeated median and eight repeated p95 regressions. Reject
+and preserve complete raw evidence; no favorable reruns. Production
+unchanged. Next: profile Python independent rational reconstruction,
+translation and admission costs, explore literal-operation-preserving
+call-local immutable binomial-weight reuse only if distinct from existing
+paths and callback/resource equivalence defensible; otherwise separate
+native memory/throughput/parallel investigation. R35/R36 admission open.
+Recheck fresh main/owner. No exhaustion or audio claim.
