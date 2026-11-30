@@ -1,0 +1,67 @@
+diff --git a/cpp/include/dexted_dsp/verify.hpp b/cpp/include/dexted_dsp/verify.hpp
+index f4f1568..3c27e42 100644
+--- a/cpp/include/dexted_dsp/verify.hpp
++++ b/cpp/include/dexted_dsp/verify.hpp
+@@ -25,30 +25,54 @@ inline constexpr unsigned integer_limit=262144;
+ struct VerificationBudgetExceeded : std::runtime_error {
+     VerificationBudgetExceeded():std::runtime_error("native verifier resource budget exhausted") {}
+ };
++// cpp_int stores a normalized magnitude and a separate sign. Inspect its
++// highest limb without allocating a second magnitude or copying a rational
++// component. Zero has one zero limb. No arithmetic or budget debit changes.
++template<class Backend> inline unsigned magnitude_bits(const Backend& x) {
++    const auto count=x.size();
++    const auto top=x.limbs()[count-1];
++    if(top==0) return 0;
++    return static_cast<unsigned>((count-1)*std::numeric_limits<decltype(top)>::digits
++                                +std::bit_width(top));
++}
+ inline unsigned bits(const Integer& x) {
+-    if(x==0) return 0;
+-    const Integer magnitude=x<0?-x:x;
+-    return boost::multiprecision::msb(magnitude)+1;
++    return magnitude_bits(x.backend());
++}
++template<class R> inline unsigned numerator_bits(const R& r) {
++    if constexpr(requires { r.backend().num().limbs(); })
++        return magnitude_bits(r.backend().num());
++    else if constexpr(requires { r.backend().data().numerator().backend().limbs(); })
++        return magnitude_bits(r.backend().data().numerator().backend());
++    else
++        return bits(numerator(r));
++}
++template<class R> inline unsigned denominator_bits(const R& r) {
++    if constexpr(requires { r.backend().denom().limbs(); })
++        return magnitude_bits(r.backend().denom());
++    else if constexpr(requires { r.backend().data().denominator().backend().limbs(); })
++        return magnitude_bits(r.backend().data().denominator().backend());
++    else
++        return bits(denominator(r));
+ }
+ struct Budget {
+     std::size_t maximum, used=0;
+     void tick() { if(used>=maximum) throw VerificationBudgetExceeded(); ++used; }
+     void check(const Rational& r) {
+-        if(bits(numerator(r))>integer_limit || bits(denominator(r))>integer_limit)
++        if(numerator_bits(r)>integer_limit || denominator_bits(r)>integer_limit)
+             throw VerificationBudgetExceeded();
+     }
+     Rational add(const Rational& a,const Rational& b) {
+         tick();
+-        const unsigned an=bits(numerator(a)),ad=bits(denominator(a));
+-        const unsigned bn=bits(numerator(b)),bd=bits(denominator(b));
++        const unsigned an=numerator_bits(a),ad=denominator_bits(a);
++        const unsigned bn=numerator_bits(b),bd=denominator_bits(b);
+         if(std::max(an+bd,bn+ad)+1>integer_limit || ad+bd>integer_limit)
+             throw VerificationBudgetExceeded();
+         Rational r=a+b;check(r);return r;
+     }
+     Rational multiply(const Rational& a,const Rational& b) {
+         tick();
+-        if(bits(numerator(a))+bits(numerator(b))>integer_limit ||
+-           bits(denominator(a))+bits(denominator(b))>integer_limit)
++        if(numerator_bits(a)+numerator_bits(b)>integer_limit ||
++           denominator_bits(a)+denominator_bits(b)>integer_limit)
+             throw VerificationBudgetExceeded();
+         Rational r=a*b;check(r);return r;
+     }
