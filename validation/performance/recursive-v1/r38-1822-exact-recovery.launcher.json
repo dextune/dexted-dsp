@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "_build/r38-exact-recovery"
+  ],
+  "completed_at": "2026-11-30T09:29:58.537306+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-r38-1822-c91e",
+  "exit_status": 0,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "44acf287a93cc09bdc66d573b4a938630930752a60cb3e8357117d4d28fd1b21",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T09:29:57.859967+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-r38-1822-c91e/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}
