@@ -1,0 +1,88 @@
+diff --git a/cpp/include/dexted_dsp/verify.hpp b/cpp/include/dexted_dsp/verify.hpp
+index f4f1568..1a27cdb 100644
+--- a/cpp/include/dexted_dsp/verify.hpp
++++ b/cpp/include/dexted_dsp/verify.hpp
+@@ -88,7 +88,7 @@ inline std::vector<Rational> squared_magnitude(const Rational& x,const Rational&
+             budget.multiply(2,budget.add(budget.multiply(x,y),budget.multiply(y,z))),
+             budget.multiply(4,xz)};
+ }
+-inline std::vector<Rational> convolution(const std::vector<Rational>& a,
++inline std::vector<Rational> literal_convolution(const std::vector<Rational>& a,
+                                         const std::vector<Rational>& b,Budget& budget) {
+     std::vector<Rational> out(a.size()+b.size()-1);
+     for(std::size_t k=0;k<out.size();++k) {
+@@ -99,6 +99,74 @@ inline std::vector<Rational> convolution(const std::vector<Rational>& a,
+     }
+     return out;
+ }
++// Independent common dyadic scale; no producer representation or helper.
++inline bool dyadic_vector_scale(const std::vector<Rational>& v,
++                                unsigned& scale, unsigned& aligned_bits) {
++    scale=0; aligned_bits=0;
++    for(const auto& r:v) {
++        const Integer d=denominator(r);
++        const unsigned db=bits(d);
++        if(d<=0 || db>integer_limit ||
++           boost::multiprecision::lsb(d)!=db-1) return false;
++        scale=std::max(scale,db-1);
++    }
++    for(const auto& r:v) {
++        const unsigned nb=bits(numerator(r));
++        if(nb>integer_limit) return false;
++        if(nb) aligned_bits=std::max(aligned_bits,
++                                    nb+scale-(bits(denominator(r))-1));
++    }
++    return true;
++}
++inline std::vector<Integer> dyadic_vector_align(const std::vector<Rational>& v,
++                                               unsigned scale) {
++    std::vector<Integer> result;
++    result.reserve(v.size());
++    for(const auto& r:v) {
++        const Integer n=numerator(r);
++        Integer magnitude=n<0?-n:n;
++        magnitude<<=scale-(bits(denominator(r))-1);
++        result.push_back(n<0?-magnitude:magnitude);
++    }
++    return result;
++}
++inline bool dyadic_convolution(const std::vector<Rational>& a,
++                               const std::vector<Rational>& b,Budget& budget,
++                               std::vector<Rational>& out) {
++    if(a.size()<2 || b.size()<2 || a.size()>65 || b.size()>65 ||
++       a.size()+b.size()-1>65) return false;
++    const auto cost=2*a.size()*b.size();
++    if(budget.used>budget.maximum || cost>budget.maximum-budget.used)
++        return false;
++    unsigned ea,eb,ab,bb;
++    if(!dyadic_vector_scale(a,ea,ab) || !dyadic_vector_scale(b,eb,bb))
++        return false;
++    const unsigned d=ea+eb+1, p=ab+bb+7;
++    if(ab+bb>integer_limit || d+1>integer_limit ||
++       2*d>integer_limit || p+d+1>integer_limit) return false;
++    const auto av=dyadic_vector_align(a,ea), bv=dyadic_vector_align(b,eb);
++    const Integer denominator=Integer(1)<<(ea+eb);
++    out.resize(a.size()+b.size()-1);
++    for(std::size_t k=0;k<out.size();++k) {
++        Integer sum=0;
++        const std::size_t first=k>=b.size()?k-b.size()+1:0;
++        const std::size_t last=std::min(k,a.size()-1);
++        for(std::size_t j=first;j<=last;++j) {
++            budget.tick(); // literal multiply
++            const Integer product=av[j]*bv[k-j];
++            budget.tick(); // literal add
++            sum+=product;
++        }
++        out[k]=Rational(sum,denominator);
++    }
++    return true;
++}
++inline std::vector<Rational> convolution(const std::vector<Rational>& a,
++                                        const std::vector<Rational>& b,Budget& budget) {
++    std::vector<Rational> out;
++    if(dyadic_convolution(a,b,budget,out)) return out;
++    return literal_convolution(a,b,budget);
++}
+ struct Interval { Integer lo,hi,index;unsigned depth; };
+ inline bool cover_intervals(const dexted_dsp_dyadic_leaf* leaves,std::size_t count,
+                              std::vector<Interval>& result) {
