@@ -1101,3 +1101,13 @@ full roundtrip -0.0147%/+0.4410%; f64 producer 13.4624%/10.8529%,
 full -0.3880%/+0.0678%. No repeated full median >=5% or repeated
 >5% full median/p95 regression. [Decision and evidence](../../validation/performance/recursive-v1/r37-1735-decision.md).
 Not a Python frozen-corpus comparison or audio throughput claim.
+
+## R38-1822 — separate native consumer roundtrip (rejected)
+
+N100/CPython3.12.3, 66 fixed cases, 2 comparisons, 7920 measured lane
+samples. f32 dense16 full paired reductions 5.9522/5.9097%, f32 dense32
+6.0158/5.8029%, f64 dense32 5.3160/5.2985%; corresponding native subinterval
+reductions 22.34–24.31%. Three f32 denominator_not_schur cases repeat p95
+increases over 5% (8.86/10.74%, 23.34/34.62%, 24.98/42.87%). All exact
+proof bytes/decisions match. Reject; no production change or source/host
+pooling. [Decision and retained evidence](../../validation/performance/recursive-v1/r38-1822-decision.md).

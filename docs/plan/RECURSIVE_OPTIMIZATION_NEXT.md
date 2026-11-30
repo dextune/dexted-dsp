@@ -470,3 +470,21 @@ call-local rational weights or independent exact dyadic convolution with
 literal operation/bit-debit/refusal equivalence if supported by the profile.
 Preserve producer/consumer independence and all original frozen gates.
 P1/P3 admission remains unresolved. No exhaustion or audio claim.
+
+### 2026-11-30 18:32 KST checkpoint: R38 native consumer rejected
+
+[Decision](../../validation/performance/recursive-v1/r38-1822-decision.md):
+split profile 66/66 confirms Python independent consumption is dominant
+(~53–59ms dense32), native ~16–18ms; native phase attribution is preserved.
+R38 independent guarded integer Bernstein sign contraction passes corrected
+2,692 exact debit comparisons, 66 proof cases, 468 ABI cap/tamper checks,
+CTest 5/5; original 708 test-harness sentinel failures retained.
+Two 66-case comparisons show three dense cases with repeatable >=5%
+full median improvement (up to 6.02% in these repeated dense cases),
+native subinterval ~22–24% faster, but three f32 uncertified cases repeat
+p95 deterioration 8.86–42.87%. Reject under frozen gate; no favorable
+reruns. Existing production unchanged. Next: distinct native dyadic
+convolution/translation with literal prefix bounds, or independently
+qualified Python reference protocol admission. Native reconstruction
+and Python rational arithmetic remain substantial. Do not infer cause
+from unchanged paths, or claim audio acceleration/exhaustion.

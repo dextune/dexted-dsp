@@ -1074,3 +1074,21 @@ regressions. Reject under declared material-gain gate, not a tail failure.
 and [lossless evidence](../../validation/performance/recursive-v1/r37-1735-evidence-map.json).
 No production change or original Python corpus/support qualification.
 Next profile independent consumers separately; no exhaustion claim.
+
+## R38-1822: independent native integer Bernstein sign contraction — rejected
+
+Separate 66-case N100 profile distinguishes Python and native independent
+consumer costs; native rational reconstruction, translation, and sign
+basis phases profiled separately. Candidate c3ef480 uses common positive
+denominator and n! weights for exact sign contractions with conservative
+width checks and unchanged operation debits. CTest 5/5, corrected exact
+screen 2692/2692, 66 proof and 468 cap/tamper comparisons pass; original
+708 sentinel harness errors and actual exit1 preserved. Two 66-case
+roundtrip reports, 7920 measured samples, zero proof mismatches, four
+repeated material gains (three dense cases), but three repeated p95
+regressions in uncertified f32 cases. Reject; no causal attribution or
+new timing attempts. [Decision](../../validation/performance/recursive-v1/r38-1822-decision.md)
+and [evidence map](../../validation/performance/recursive-v1/r38-1822-evidence-map.json).
+Production unchanged; required full original/support qualification not run
+for rejected candidate. Remaining native convolution/translation and
+Python reference admission routes are open. No exhaustion.
