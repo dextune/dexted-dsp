@@ -2505,6 +2505,276 @@
         "candidate": 68544
       },
       "runtime_seconds": 153.10491477799997
+    },
+    {
+      "archive_bytes": 126127,
+      "archive_path": "validation/performance/recursive-v1/r27-repair-original.json.gz",
+      "archive_sha256": "9453df5491f7abac24a3bdf35ffbfe0753a186af1cdd83037183b14a3082573a",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Rejected: compensating-04 has repeated p95 increases12.717%/6.604% against the pre-R27 original despite only2.843%/4.925% median gains. Larger attenuation targets improve; old-R27 cost comparisons are all retained and are not interchangeable with original-baseline evidence.",
+          "recorded_at": "2026-11-30T00:18:00.524860+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-repair-original.manifest.json",
+      "manifest_sha256": "e30f2518b2d5db800b1f3133ba3914fe68feea27ec12a66039316e49d47e978d",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3178971,
+      "raw_path": "validation/performance/recursive-v1/r27-repair-original.json",
+      "raw_sha256": "c579e9c6ff01956ccae90d04c4d60c461fa94e024bf961c4aaffc7bcc54c9ed1",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 20.253954519000217
+    },
+    {
+      "archive_bytes": 125861,
+      "archive_path": "validation/performance/recursive-v1/r27-repair-original-confirm.json.gz",
+      "archive_sha256": "87f7e0cbcfcd5ccac3f0a9b061ee043db9d2d9c7442d44a09d6f46f990bbebfd",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Rejected: compensating-04 has repeated p95 increases12.717%/6.604% against the pre-R27 original despite only2.843%/4.925% median gains. Larger attenuation targets improve; old-R27 cost comparisons are all retained and are not interchangeable with original-baseline evidence.",
+          "recorded_at": "2026-11-30T00:18:00.732878+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-repair-original-confirm.manifest.json",
+      "manifest_sha256": "e73f64f583d1d7a8951deaf188fa6439e7beebe30171ca7fedc81efb33305ba9",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3178664,
+      "raw_path": "validation/performance/recursive-v1/r27-repair-original-confirm.json",
+      "raw_sha256": "62c42d289aa60adaced55faaa40c24e68261ab39bb8fcc5c8e560d8e2e9a3cfc",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 20.325281019999238
+    },
+    {
+      "archive_bytes": 126167,
+      "archive_path": "validation/performance/recursive-v1/r27-repair-previous.json.gz",
+      "archive_sha256": "0cbd29ce6fdef7b5538f1ea9389850cbf637f4a2fecb5c89d37cb676eda3aa77",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Rejected: compensating-04 has repeated p95 increases12.717%/6.604% against the pre-R27 original despite only2.843%/4.925% median gains. Larger attenuation targets improve; old-R27 cost comparisons are all retained and are not interchangeable with original-baseline evidence.",
+          "recorded_at": "2026-11-30T00:18:00.982798+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-repair-previous.manifest.json",
+      "manifest_sha256": "bf950a7820b9dd448299b75b9a11f0c595994f5013cb32f6e90df1121331e891",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3179078,
+      "raw_path": "validation/performance/recursive-v1/r27-repair-previous.json",
+      "raw_sha256": "1ff7750ea7da288ea8af49820fa2fdede1164fbbf802c06168de32b11eca6f24",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 20.306530640000346
+    },
+    {
+      "archive_bytes": 126218,
+      "archive_path": "validation/performance/recursive-v1/r27-repair-previous-confirm.json.gz",
+      "archive_sha256": "62d2cd9a9dcdc6702acce0746e50d970e24e8e9816995865b8004d8576838b7d",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Rejected: compensating-04 has repeated p95 increases12.717%/6.604% against the pre-R27 original despite only2.843%/4.925% median gains. Larger attenuation targets improve; old-R27 cost comparisons are all retained and are not interchangeable with original-baseline evidence.",
+          "recorded_at": "2026-11-30T00:18:01.175895+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-repair-previous-confirm.manifest.json",
+      "manifest_sha256": "5cf315dcb287d5e9cbd860bb9fe58cdc1ae5c45a9be56b08fcb9601f2e7327e5",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3178894,
+      "raw_path": "validation/performance/recursive-v1/r27-repair-previous-confirm.json",
+      "raw_sha256": "bc1a24c9f50888aa3d7c45e2e688257d192f9242ae968af10dcc50657744dd6b",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 19.821953347999624
+    },
+    {
+      "archive_bytes": 125626,
+      "archive_path": "validation/performance/recursive-v1/r27-large-original.json.gz",
+      "archive_sha256": "f404ccc42d2851b0054d0d9e6d45aaff06b02bb133dcb1328154cf6647068723",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject R27-large source44a04f: repeated trigger-case p95 +5.184906%/+7.936569% remains source-linked in the finite predeclared diagnosis. All gains and repair costs are retained; published R27 had actual named-protocol mismatches and both repaired performance candidates fail qualification. Restore byte-exact R25 production.",
+          "recorded_at": "2026-11-30T00:37:13.354246+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-large-original.manifest.json",
+      "manifest_sha256": "901fcb53419bd9222c9a5d9fa5949ddb28e0d9af773ad01ceb455d01ad352c5d",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3178428,
+      "raw_path": "validation/performance/recursive-v1/r27-large-original.json",
+      "raw_sha256": "5d66300e089506d14be0c54470aa22e7f4dbf791dde42c4a3c799254c6dfade5",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 20.076609533999545
+    },
+    {
+      "archive_bytes": 125555,
+      "archive_path": "validation/performance/recursive-v1/r27-large-original-confirm.json.gz",
+      "archive_sha256": "3ee65daf881aa4b9cc30fad021c1ccf4d96c313b2dd2faaf4ceb276bc91cfd7e",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject R27-large source44a04f: repeated trigger-case p95 +5.184906%/+7.936569% remains source-linked in the finite predeclared diagnosis. All gains and repair costs are retained; published R27 had actual named-protocol mismatches and both repaired performance candidates fail qualification. Restore byte-exact R25 production.",
+          "recorded_at": "2026-11-30T00:37:13.564841+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-large-original-confirm.manifest.json",
+      "manifest_sha256": "9efd40ab18885e4bc43e41512be137903572df19df8124112fd0c5a5d5333ecd",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3178621,
+      "raw_path": "validation/performance/recursive-v1/r27-large-original-confirm.json",
+      "raw_sha256": "7186a57587c9a73d17c3b2c47a3f1d239d9ad50d222719a81487b0fc04dc5802",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 20.06217479299994
+    },
+    {
+      "archive_bytes": 126047,
+      "archive_path": "validation/performance/recursive-v1/r27-large-previous.json.gz",
+      "archive_sha256": "e6f6262579fb47a02657a3704d89920c055bca5e60148a910540b83c626b8724",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject R27-large source44a04f: repeated trigger-case p95 +5.184906%/+7.936569% remains source-linked in the finite predeclared diagnosis. All gains and repair costs are retained; published R27 had actual named-protocol mismatches and both repaired performance candidates fail qualification. Restore byte-exact R25 production.",
+          "recorded_at": "2026-11-30T00:37:13.868135+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-large-previous.manifest.json",
+      "manifest_sha256": "a49ba4ae76c6d29b8c9ba14170d029809baa53a0a1b07426f89d95b105b531f3",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3178956,
+      "raw_path": "validation/performance/recursive-v1/r27-large-previous.json",
+      "raw_sha256": "8ace3567dad2286a06a29c19b2e572c0a0521e3e52dfefd3cf88fc30282feecf",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 19.767231754999557
+    },
+    {
+      "archive_bytes": 125209,
+      "archive_path": "validation/performance/recursive-v1/r27-large-previous-confirm.json.gz",
+      "archive_sha256": "e72cee10e50f532c6ef8a6ad1cbd9815f99767302c631669d9d25ef93e7dc413",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject R27-large source44a04f: repeated trigger-case p95 +5.184906%/+7.936569% remains source-linked in the finite predeclared diagnosis. All gains and repair costs are retained; published R27 had actual named-protocol mismatches and both repaired performance candidates fail qualification. Restore byte-exact R25 production.",
+          "recorded_at": "2026-11-30T00:37:14.107507+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-large-previous-confirm.manifest.json",
+      "manifest_sha256": "3b81163967a71ef93f7fb65a8bc86f480d8c78916d9010f7fe09828cb3a0cce4",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3178656,
+      "raw_path": "validation/performance/recursive-v1/r27-large-previous-confirm.json",
+      "raw_sha256": "b8fc7a5da08d31340916cde99d877a4ef46aef958e553d0c2e4d2ed864c73b6b",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 19.395628923000004
+    },
+    {
+      "archive_bytes": 123683,
+      "archive_path": "validation/performance/recursive-v1/r27-large-null.json.gz",
+      "archive_sha256": "dc1b6ed59a4a81ea818671b3dc9b0e9b7067857afa48498402dab4f725e345ef",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "Predeclared full37 R25-vs-R25 null. Trigger-case p95 bias is only +1.678094%, so it cannot excuse the R27-large source-linked adverse tail. Published R27 and both repair candidates are withdrawn; this identical-source run is diagnostic, not an adoption.",
+          "recorded_at": "2026-11-30T00:37:14.297146+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-large-null.manifest.json",
+      "manifest_sha256": "5d9b8e393898786a2826137e4ddf90f2cfeaea444289957cb0b719f9dd4a9b5a",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "raw_bytes": 3176608,
+      "raw_path": "validation/performance/recursive-v1/r27-large-null.json",
+      "raw_sha256": "ab1abce774a3d96960d4116a8b963591a4c0c5518a458624e6c63b508596ba4f",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 20.820890971000154
+    },
+    {
+      "archive_bytes": 126033,
+      "archive_path": "validation/performance/recursive-v1/r27-large-reversed.json.gz",
+      "archive_sha256": "f80f46b3d21a193ea4feca9b6e53ce7a2538c70a2500ca5a63db730bc4c1360b",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject the R27-large optimized source in the baseline lane, not the R25 source in the candidate lane. Source-normalized trigger-case p95 worsens +12.227682% and median worsens -4.291813%; the predeclared null/reversal diagnosis fails to excuse the adverse tail. R27 is withdrawn.",
+          "recorded_at": "2026-11-30T00:37:14.484266+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r27-large-reversed.manifest.json",
+      "manifest_sha256": "25d535e17de9962e069ab50ae5fe224c9206fb2e9f64e269d812ee5cb9be52a9",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3178763,
+      "raw_path": "validation/performance/recursive-v1/r27-large-reversed.json",
+      "raw_sha256": "95b46a7484469abf209c20b0bd425985044909ba2cec4ca9ed7a488c4eef9bbd",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 20.24525397599973
     }
   ]
 }

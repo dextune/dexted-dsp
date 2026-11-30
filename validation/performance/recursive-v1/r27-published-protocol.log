@@ -1,0 +1,353 @@
+{
+  "records": [
+    {
+      "candidate": {
+        "events": [],
+        "result": {
+          "kind": "value",
+          "signs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "case": "__setattr__",
+      "equal": false,
+      "literal": {
+        "events": [],
+        "result": {
+          "kind": "error",
+          "message": "observed Fraction operation",
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "candidate": {
+        "events": [],
+        "result": {
+          "kind": "value",
+          "signs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "case": "_richcmp",
+      "equal": false,
+      "literal": {
+        "events": [],
+        "result": {
+          "kind": "error",
+          "message": "observed Fraction operation",
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "candidate": {
+        "events": [],
+        "result": {
+          "kind": "value",
+          "signs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "case": "gcd",
+      "equal": false,
+      "literal": {
+        "events": [],
+        "result": {
+          "kind": "error",
+          "message": "observed Fraction operation",
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "candidate": {
+        "events": [],
+        "result": {
+          "kind": "value",
+          "signs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "case": "__call__",
+      "equal": false,
+      "literal": {
+        "events": [],
+        "result": {
+          "kind": "error",
+          "message": "observed Fraction operation",
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "candidate": {
+        "events": [],
+        "result": {
+          "kind": "value",
+          "signs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "case": "_from_coprime_ints",
+      "equal": false,
+      "literal": {
+        "events": [],
+        "result": {
+          "kind": "error",
+          "message": "observed Fraction operation",
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "candidate": {
+        "events": [],
+        "result": {
+          "kind": "value",
+          "signs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "case": "Fraction.__del__",
+      "equal": false,
+      "literal": {
+        "events": [
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized",
+          "Fraction finalized"
+        ],
+        "result": {
+          "kind": "value",
+          "signs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "candidate": {
+        "events": [
+          "class lookup"
+        ],
+        "result": {
+          "kind": "error",
+          "message": "class descriptor hook",
+          "type": "ValueError"
+        }
+      },
+      "case": "Biquad.a descriptor",
+      "equal": false,
+      "literal": {
+        "events": [],
+        "result": {
+          "kind": "value",
+          "signs": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "source_sha256": "3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca",
+  "source_snapshot": "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r27-published-verify_hybrid.py"
+}

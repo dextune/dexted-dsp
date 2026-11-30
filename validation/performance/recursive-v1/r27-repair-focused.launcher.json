@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "env",
+    "PYTHONPATH=/workspace/scratch/784914aa7981/dexted-dsp-r27-repair/src",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_hybrid_integer_jury*.py",
+    "-v"
+  ],
+  "completed_at": "2026-11-29T23:55:03.526239+00:00",
+  "cwd": "/workspace/scratch/784914aa7981/dexted-dsp-r27-repair",
+  "exit_status": 0,
+  "launcher_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "log_sha256": "77e16b971a94875436f5658aed717f38b7ee5228a93b3d5c629f8d50d655ffb8",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-29T23:55:01.893687+00:00",
+  "status": "finished",
+  "wrapper": "/workspace/scratch/784914aa7981/dexted-dsp-r27-repair/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

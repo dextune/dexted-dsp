@@ -1,0 +1,178 @@
+{
+  "decision": "withdraw original R27 and both repair performance candidates",
+  "reason": "Published source has actual named-protocol mismatches; corrected four-row and eight-row candidates fail the frozen nonregression gate. The large revision adverse tail follows source when reversed, while identical-source null does not show comparable bias.",
+  "restored_source_commit": "d7013e0e28a69d31ab535c82272d9486ade2c860",
+  "all_production_files_byte_equal_to_R25": true,
+  "production_files": [
+    {
+      "path": "src/dexted_dsp/__init__.py",
+      "sha256": "8c2ae3d24d5bbb868a26814f8add2734007e5f555ad6f25ba88503d90787e857"
+    },
+    {
+      "path": "src/dexted_dsp/__main__.py",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "src/dexted_dsp/_exact_poly.py",
+      "sha256": "838c6ab7e8d0baece6b60dee8505aa5828b7455c6eb636907af7e6e0585e15d7"
+    },
+    {
+      "path": "src/dexted_dsp/_worker_process.py",
+      "sha256": "d1da07e0d13f142f0515a0d1dcc1edf57bb089e970a3d855fdbd32e8e1ed2d93"
+    },
+    {
+      "path": "src/dexted_dsp/_worker_verify_process.py",
+      "sha256": "bef8179a769c1bd35441fd0a83f0ef3929f342fe06ae812d275d4da8e979ea3f"
+    },
+    {
+      "path": "src/dexted_dsp/artifact.py",
+      "sha256": "65d0ce9d09f0eb4487d2893dccad2f3858a1c76d521639579a3de7831623777e"
+    },
+    {
+      "path": "src/dexted_dsp/biquad.py",
+      "sha256": "bd924db2c29f2bd8977a29a63a32d198b672b8ddf3842f819b2f48ab900a6b24"
+    },
+    {
+      "path": "src/dexted_dsp/cascade.py",
+      "sha256": "0e6900cd082c7dbb93828ec93901ca44abdf786aefcbabdb21bc70ef740ce490"
+    },
+    {
+      "path": "src/dexted_dsp/cli.py",
+      "sha256": "3566deab42565be7fef99bf1dad831d058b99a50d393458e6e297c65f0dbf0d6"
+    },
+    {
+      "path": "src/dexted_dsp/compact.py",
+      "sha256": "eee477c759ee888c73b808573a7b0cb1b3ea3a44c7d61865a0d77909f31f73af"
+    },
+    {
+      "path": "src/dexted_dsp/demo.py",
+      "sha256": "9c400f17d6ebc2744037f81a1427cd37e30e6d77478b39888c657718f1101e8c"
+    },
+    {
+      "path": "src/dexted_dsp/envelope.py",
+      "sha256": "7863e361a35d7632fc9140d24fd3ee56c4028e2dd87ca9c955718facf9e598f6"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/__init__.py",
+      "sha256": "1bd806be10a5981214c4a7d62244c5d5198cd00f92e4746460a24296ea6e7a67"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/_matrix_exact.py",
+      "sha256": "f239ca33549cd6a51f152b8cc153ab3a4f7d360a04283dbdea5f777f89873937"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/matrix.py",
+      "sha256": "c14b71c6c931d5977316db8e9feae3b404774513577f029f046d8ee63fd20f08"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/matrix_centered.py",
+      "sha256": "0059d02782468c02b4954168a153dbd4fc35e016b756cadbc02c7445b1a3ad83"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/matrix_centered_verify.py",
+      "sha256": "b8d6ded0d2f45a20df08cab98f7b392addc4f6a16d014ff322f66524f3bf772b"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/matrix_disk.py",
+      "sha256": "1a302c6fb4814094d7654ec6b7cf2b43c6cf30e85149b18cebe5b69abf8c54fb"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/matrix_disk_verify.py",
+      "sha256": "60b0e98942e69eef170f769abdb8f412fba8c2d7355aaccd97d3838c21ae75d9"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/matrix_quotient.py",
+      "sha256": "d5bbfbddfd48842dc8ab89d3aa16b982f996849a4262ef104002ab57e8fa0e19"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/matrix_quotient_verify.py",
+      "sha256": "e0175acd4e7c990c80856f621456280b538e31596c8249c367bf0c7e28b6d1c4"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/matrix_tail.py",
+      "sha256": "2a0f05cca64bb8840a2406a9a170936779504621aeeb5344cf89a211fb91d65a"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/matrix_tail_verify.py",
+      "sha256": "88faa00df516292fb68f8f42f26f90e578b49e8828a65c97ee54593524bbf0e6"
+    },
+    {
+      "path": "src/dexted_dsp/experimental/matrix_verify.py",
+      "sha256": "8ec5127db30c8a97ddc8a34b4b580f678938b79684418dce5f48e3f67d587cb1"
+    },
+    {
+      "path": "src/dexted_dsp/gate.py",
+      "sha256": "b0c8ab5cf0ff3e626737a47f3287dc5491b4ce8f20866bfd68fed51c52baf44c"
+    },
+    {
+      "path": "src/dexted_dsp/hybrid.py",
+      "sha256": "b6d7e7e46440af321f0e44146ee8dc994f9e5dfcd8845ac4da69ad5b2f13fbce"
+    },
+    {
+      "path": "src/dexted_dsp/inspection.py",
+      "sha256": "63e8a3716a1912b5a44219eb102e2a1b692de2457cd6932fec7902210475f52b"
+    },
+    {
+      "path": "src/dexted_dsp/model.py",
+      "sha256": "3f0b3d413f67b6ce4701b73171a11b5ca2c0b717142f3d283c333c78592870c5"
+    },
+    {
+      "path": "src/dexted_dsp/native.py",
+      "sha256": "0ac7fca9cefa4549d3dc8d98b1994443512d6e427a15ede031dd30d4b6be1dfc"
+    },
+    {
+      "path": "src/dexted_dsp/peak.py",
+      "sha256": "5b85146e8a1bcc7b2c8916711d82209c2481dc16ec5cc43eabdf21fd304e247e"
+    },
+    {
+      "path": "src/dexted_dsp/peak_region.py",
+      "sha256": "81707bf80247d3e14cc9e8bf51af9e66b5cbff9fbfd01a81cda67afca9cdb4ff"
+    },
+    {
+      "path": "src/dexted_dsp/prepared.py",
+      "sha256": "06c2cd0ad51218ba1d81f24faca28ded66653fd03d88ad1862342443cadbac89"
+    },
+    {
+      "path": "src/dexted_dsp/py.typed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/dexted_dsp/reference.py",
+      "sha256": "01dad86402add7f62ddb4464d373eb85973773c97810b2311ac47decf753d0f1"
+    },
+    {
+      "path": "src/dexted_dsp/request.py",
+      "sha256": "71012dfee7821d23271d015ee91ac24d51811a374f97328b99be730ab238eadd"
+    },
+    {
+      "path": "src/dexted_dsp/verify.py",
+      "sha256": "4ac8094e908af37055ea528b0bbf369877016bd8e459a980e57f6d22d04a381f"
+    },
+    {
+      "path": "src/dexted_dsp/verify_hybrid.py",
+      "sha256": "e95d8c8d93e9eebc40cab26a2764dc51619e8bed85c137de71c43f75d22aa88b"
+    },
+    {
+      "path": "src/dexted_dsp/worker.py",
+      "sha256": "de19b009f5b958996d075e9e63cc7602d30a3c57c47f1c2759f6436d04fe3ebf"
+    },
+    {
+      "path": "src/dexted_dsp/worker_cgroup.py",
+      "sha256": "b582838dfa19337bb74b0d7a11436298b065df0238a7ef344a7d30ade3e301d6"
+    }
+  ],
+  "removed_test": "R27-only private integer helper test, preserved as r27-withdrawn-test_hybrid_integer_jury.py and original patch",
+  "supersedes": "r27-decision.json; historical observations and all prior decisions remain retained",
+  "native_full_suite": {
+    "receipt": "r27-withdrawal-python-suite.launcher.json",
+    "log": "r27-withdrawal-python-suite.log",
+    "tests_run": 438,
+    "pass": 435,
+    "skipped": 3,
+    "skip_reason": "delegated cgroup facilities absent",
+    "actual_exit_status": 0,
+    "native_library": "/workspace/scratch/784914aa7981/native-build/libdexted_dsp.so",
+    "python": "3.12.14",
+    "log_sha256": "7e90f20ef1e7a72538106989c7f1abf90e29c2fa114e17954a04838679a847ef"
+  }
+}

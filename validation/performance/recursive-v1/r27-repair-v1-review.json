@@ -1,0 +1,10 @@
+{
+  "stage": "repair-v1-before-suite-isolation",
+  "sources": {
+    "src/dexted_dsp/verify_hybrid.py": "400e6a49deebe4f5602b087b3873cbf81b1a2abf758846c9f5beb52f538b2b6b",
+    "tests/test_hybrid_integer_jury.py": "90aa61e6597ce36146f9c8aba1c081da6c3544d34d82d3aad32db1c466f6a933",
+    "tests/test_hybrid_integer_jury_protocol.py": "a8a8ee7c331e7ed0c31824e6b4978632119fe5d106ed02393c4d372fe335ebbf"
+  },
+  "observed_suite_exit": 1,
+  "failure": "Existing native-only seeded assertion inherited unrelated ABC state; preserve all assertions in a fresh interpreter."
+}

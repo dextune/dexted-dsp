@@ -323,3 +323,109 @@ the original pre-R27 d7013e0 source, and two complete comparisons with the
 accepted pre-repair R27 source. The former evaluates the corrected mechanism;
 the latter exposes any added admission cost. Do not pool them or count the
 original R27 timings as validation of a different source identity.
+
+### R27 repair dispatch fixed before requalification timing
+
+The repaired exact integer path admits at least four native rows, amortizing
+its complete protocol check. One to three rows take the literal arithmetic
+without that check. The public fallback restores the original for-loop in
+its original `_verify` scope, retaining a1/a2 lifetime and callback order.
+Raw descriptor checks, conservative standard ABC capability, registration
+generation and supported subclass topology preserve the examined constructor,
+accessor, arithmetic, cached-classification and finalizer cases. Ambiguous
+interpreter or third-party numeric configurations retain literal Fraction work.
+This default-stdlib capability limits where a gain can be claimed.
+
+Final repaired consumer source before timing is
+`9ad2512bff0fa0bf2322570222c69b49ee6481459e573cc2659673a70d0f097b`.
+The supported-version native-enabled suites both run 459 tests and exit 0
+(Python 3.10.22: 12 explicit skips; Python 3.13: 3 cgroup skips). The native
+Python 3.12.14 full-suite predecessor also passed 459/3skip; the final change
+only handles the absence of co_exceptiontable on Python 3.10 and its 21
+focused methods pass on Python 3.12.14. All earlier failed suites and actual
+published-source counterexamples remain in `r27-published-*`/`r27-repair-*`.
+
+## R27 repaired four-row admission: rejected, narrower revision declared
+
+All four complete comparisons preserve proof bytes/statuses and exit 0.
+Against pre-R27 source, attenuation08/16/32 improve 10.78%/13.09%,
+15.54%/18.35%, and 19.53%/20.95% respectively. The compensating04 case
+has repeated p95 increases 12.72%/6.60%, with median gains 2.84%/4.93%.
+The four-row guard does not show a repeated material gain there, and the
+adverse tail is unresolved. Reject this exact source without a favorable-run
+search or an asserted GC/scheduler cause.
+
+The two comparisons against the pre-repair R27 source retain median ranges
+-10.83..2.65% and -13.59..0.95%. Its earlier gains cannot be treated as an
+unconditional retained baseline: expanded correctness review invalidated that
+source for named protocol states. Repair costs, withdrawn small-input gains
+and original-source effects are distinct and all are reported. No global
+nonregression statement follows from the earlier adoption.
+
+A new large-request revision fixes admission at eight or more rows before
+measurement. One to seven rows take the original public literal loop,
+bypassing protocol scans and temporary dispatch tuples. Keep the exact same
+integer formulas, fallback scope, fixtures, limits and timers. Update focused
+native assertions to eight rows and add a one-to-seven-row bypass check.
+The candidate receives exactly two complete hybrid37 comparisons against
+pre-R27 d7013e0 and two against pre-repair R27. This directly addresses the
+measured non-amortization; no observation from the rejected source can serve
+as an adoption measurement for it.
+
+Large-request revision source is frozen at
+`44a04f024454f3c6aa8694ff810f6d17eb1bcfd85c943fad77b158e753dbb917`.
+Native-enabled full suite: 460 methods, 457 pass, 3 cgroup skips. Focused
+22 methods pass on Python 3.10.22, 3.12.14 and 3.13.5. AST checks preserve
+all integer/protocol bodies and the original public literal loop.
+
+If repeated adverse p95 remains only on the now-literal one-to-seven-row
+paths, a conditional finite diagnostic consists of exactly one full37
+R25-vs-R25 null and one full37 lane-reversed large-revision-vs-R25 run.
+Normalize reversed effects by source trial by trial. Classify a >5% tail as
+lane/noise only if comparable >5% null bias occurs for that case and it does
+not follow candidate source when reversed. Source-linked or unresolved
+adverse effects prevent adoption. Do not add further identical reruns.
+
+## R27 large-request decision: rejected; original R27 withdrawn
+
+The fixed four comparisons and exactly the declared full37 null and source
+reversal are complete. All six preserve the recorded certificate bytes and
+statuses and have observed launcher exit 0. The eight-row source
+`44a04f024454f3c6aa8694ff810f6d17eb1bcfd85c943fad77b158e753dbb917`
+improves attenuation08 by 12.13%/13.08%, attenuation16 by 15.44%/19.95%,
+and attenuation32 by 20.98%/22.80% against the original R25 source. These
+repeated median gains do not override the nonregression gate.
+
+The now-literal one-section butter-lowpass-2-0.12 workload has p95 increases
+of 5.184906%/7.936569%, with median reductions of 3.101526%/0.145048%.
+Its identical-source null p95 bias is only 1.678094%. In the source-reversed
+run, normalizing each matched trial by the actual source gives a median
+reduction of -4.291813% and a p95 increase of 12.227682%. The adverse effect
+follows the optimized source, and comparable >5% null bias is absent.
+The predeclared noise exemption therefore fails. Reject this source and
+stop identical reruns; no scheduler or GC explanation is asserted.
+
+`r27-large-decision.json` and `r27-large-independent-audit.json` retain all
+37 cases from all six runs, including every adverse median and tail and
+the separate costs relative to pre-repair R27. The original four comparisons
+and reversal are indexed as rejected; the R25-vs-R25 null is diagnostic.
+The reversal decision concerns the optimized source in its baseline lane,
+not R25 in its candidate lane. Each unchanged raw result has a lossless
+gzip replica, a validated manifest, its actual launcher receipt and logs.
+Proof equality/completion passing is not performance adoption.
+
+Withdraw the original published R27 optimization as well as both repaired
+performance candidates. The published source has preserved, reproducible
+constructor/accessor/arithmetic/ABC/finalizer protocol mismatches, while the
+four-row and eight-row repairs fail performance qualification. Restore all
+39 production files byte-for-byte to R25 commit
+`d7013e0e28a69d31ab535c82272d9486ade2c860`, as recorded in
+`r27-withdrawal.json`. The restored native-enabled suite has 438 methods:
+435 pass and 3 explicit cgroup skips, with actual launcher exit 0 in
+`r27-withdrawal-python-suite.launcher.json`. The R27-only private helper test
+is removed from the active suite and retained with the withdrawn sources,
+patches and counterexamples. Earlier R27 acceptance and measured gains
+remain historical evidence, superseded by this withdrawal; they are not
+claimed as retained improvements. R29 is evaluated alone against restored
+R25. Any later R27 composition requires a new, separately justified
+experiment. This finite rejection does not establish global exhaustion.

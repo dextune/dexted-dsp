@@ -1,0 +1,90 @@
+{
+  "records": [
+    {
+      "actual_child_exit": 1,
+      "case": "registration",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"registration\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"numeric float hook\", \"type\": \"ValueError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"before import\"}\n",
+      "timing": "before import"
+    },
+    {
+      "actual_child_exit": 1,
+      "case": "registration",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"registration\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"numeric float hook\", \"type\": \"ValueError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"after import\"}\n",
+      "timing": "after import"
+    },
+    {
+      "actual_child_exit": 1,
+      "case": "Rational subclass",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"Rational subclass\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"numeric float hook\", \"type\": \"ValueError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"before import\"}\n",
+      "timing": "before import"
+    },
+    {
+      "actual_child_exit": 1,
+      "case": "Rational subclass",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"Rational subclass\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"numeric float hook\", \"type\": \"ValueError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"after import\"}\n",
+      "timing": "after import"
+    },
+    {
+      "actual_child_exit": 1,
+      "case": "Integral subclass",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"Integral subclass\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"numeric float hook\", \"type\": \"ValueError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"before import\"}\n",
+      "timing": "before import"
+    },
+    {
+      "actual_child_exit": 1,
+      "case": "Integral subclass",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"Integral subclass\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"numeric float hook\", \"type\": \"ValueError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"after import\"}\n",
+      "timing": "after import"
+    },
+    {
+      "actual_child_exit": 1,
+      "case": "Fraction subclass",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"Fraction subclass\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"numeric float hook\", \"type\": \"ValueError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"before import\"}\n",
+      "timing": "before import"
+    },
+    {
+      "actual_child_exit": 1,
+      "case": "Fraction subclass",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"Fraction subclass\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"numeric float hook\", \"type\": \"ValueError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"after import\"}\n",
+      "timing": "after import"
+    },
+    {
+      "actual_child_exit": 1,
+      "case": "metaclass instancecheck",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"metaclass instancecheck\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"numeric float hook\", \"type\": \"ValueError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"before import\"}\n",
+      "timing": "before import"
+    },
+    {
+      "actual_child_exit": 1,
+      "case": "metaclass instancecheck",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"metaclass instancecheck\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"numeric float hook\", \"type\": \"ValueError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"after import\"}\n",
+      "timing": "after import"
+    },
+    {
+      "actual_child_exit": 1,
+      "case": "restored cached classification",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"restored cached classification\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"'float' object has no attribute 'numerator'\", \"type\": \"AttributeError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"before import\"}\n",
+      "timing": "before import"
+    },
+    {
+      "actual_child_exit": 1,
+      "case": "restored cached classification",
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"kind\": \"value\", \"signs\": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]}, \"case\": \"restored cached classification\", \"equal\": false, \"literal\": {\"kind\": \"error\", \"message\": \"'float' object has no attribute 'numerator'\", \"type\": \"AttributeError\"}, \"source_sha256\": \"3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca\", \"timing\": \"after import\"}\n",
+      "timing": "after import"
+    }
+  ],
+  "source_sha256": "3159c792a30ec4b2343518288cb0bf2ca79125c8484e09f30d2f361102f282ca",
+  "source_snapshot": "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r27-published-verify_hybrid.py"
+}

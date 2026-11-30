@@ -1,0 +1,339 @@
+diff --git a/src/dexted_dsp/verify_hybrid.py b/src/dexted_dsp/verify_hybrid.py
+index 8a5d707..22fb29f 100644
+--- a/src/dexted_dsp/verify_hybrid.py
++++ b/src/dexted_dsp/verify_hybrid.py
+@@ -7,12 +7,26 @@ This is implementation diversity inside the project, not an external audit.
+ """
+ from __future__ import annotations
+ 
++import __future__ as _future_features
++import abc as _jury_abc
+ from dataclasses import dataclass
++import fractions as _fractions
+ from fractions import Fraction as F
+ from hashlib import sha256
+ import json
+ from math import comb, gcd, isfinite
++# pathlib is already an unconditional package dependency. Freeze ABC state
++# after its ordinary PathLike registration, before optional Jury admission.
++from pathlib import Path as _jury_path_runtime
+ from sys import float_info
++from types import BuiltinFunctionType as _BuiltinFunctionType, FunctionType as _FunctionType
++from types import MemberDescriptorType as _MemberDescriptorType, ModuleType as _ModuleType
++from weakref import ReferenceType as _ReferenceType
++
++try:
++    import _abc as _jury_abc_native
++except ImportError:
++    _jury_abc_native = None
+ 
+ from .model import Biquad, positive_gamma
+ from .request import bounded_take
+@@ -29,12 +43,208 @@ _BINARY64_FLOATS = (float_info.radix, float_info.mant_dig,
+ # protocols. Keep constructor/accessor/arithmetic instrumentation on the
+ # literal original path, including its evaluation order.
+ _JURY_BIQUAD = Biquad
+-_JURY_A_DESCRIPTOR = Biquad.a
+ _JURY_FRACTION = F
+-_JURY_FRACTION_PROTOCOL = (F.__new__, F.__init__, F.__abs__, F.__radd__,
+-                         F.__add__, F.__rsub__, F.__gt__, F.__lt__, F.__le__)
+ _JURY_ABS = abs
+ _JURY_ISFINITE = isfinite
++_JURY_MISSING = object()
++_JURY_NUMBERS = _fractions.numbers
++_JURY_NUMERIC_CLASSES = tuple((name, getattr(_JURY_NUMBERS, name)) for name in
++                              ('Number', 'Complex', 'Real', 'Rational', 'Integral'))
++_JURY_RATIONAL, _JURY_INTEGRAL = _JURY_NUMERIC_CLASSES[3][1], _JURY_NUMERIC_CLASSES[4][1]
++_JURY_ABC_META = _jury_abc.ABCMeta
++_JURY_ABC_GET_TOKEN = _jury_abc.get_cache_token
++_JURY_ABC_PRIMITIVES = tuple(_jury_abc.__dict__.get(name) for name in
++                           ('_abc_instancecheck', '_abc_subclasscheck'))
++_JURY_FRACTION_GLOBALS = tuple((name, _fractions.__dict__.get(name, _JURY_MISSING))
++    for name in ('Fraction', 'math', 'numbers', 'operator', 'Decimal',
++                 'abs', 'isinstance', 'int', 'float', 'type', 'super'))
++_JURY_ARITHMETIC = (_fractions.math.gcd, _fractions.operator.lt,
++                    _fractions.operator.gt, _fractions.operator.le)
++_JURY_OWN_FRACTION_NAMES = (
++    '__new__', '__init__', '__getattribute__', '__setattr__', '__getattr__', '__del__',
++    'numerator', 'denominator', '_numerator', '_denominator', '_from_coprime_ints',
++    '__abs__', '__radd__', '__add__', '__rsub__', '_richcmp', '__gt__', '__lt__', '__le__',
++    '__subclasshook__')
++_JURY_INHERITED_NAMES = ('__init__', '__getattribute__', '__setattr__',
++                        '__getattr__', '__del__', '__subclasshook__')
++_JURY_RAW_PROTOCOL = tuple(
++    (owner, type.__getattribute__(owner, '__mro__'),
++     tuple((name, type.__getattribute__(owner, '__dict__').get(name, _JURY_MISSING))
++           for name in names))
++    for owner, names in ((Biquad, ('a', '__getattribute__', '__getattr__')),
++                         (F, _JURY_OWN_FRACTION_NAMES),
++                         *((base, _JURY_INHERITED_NAMES)
++                           for base in type.__getattribute__(F, '__mro__')[1:-1]),
++                         (_JURY_INTEGRAL, _JURY_INHERITED_NAMES),
++                         (_JURY_ABC_META, ('__instancecheck__', '__subclasscheck__',
++                                          '__getattribute__', '__getattr__', '__call__'))))
++
++
++def _jury_reference_instancecheck(cls, instance):
++    """Override for isinstance(instance, cls)."""
++    return _abc_instancecheck(cls, instance)
++
++
++def _jury_reference_subclasscheck(cls, subclass):
++    """Override for issubclass(subclass, cls)."""
++    return _abc_subclasscheck(cls, subclass)
++
++
++def _jury_builtin(function, module, name):
++    return (type(function) is _BuiltinFunctionType and function.__module__ == module
++            and function.__name__ == name)
++
++
++def _jury_default_abc_wrappers():
++    """Recognize forwarding bytecode without running caller ABC hooks."""
++    if type(_jury_abc_native) is not _ModuleType:
++        return False
++    fields = ('co_code', 'co_consts', 'co_names', 'co_varnames', 'co_argcount',
++              'co_posonlyargcount', 'co_kwonlyargcount', 'co_nlocals',
++              'co_stacksize', 'co_freevars', 'co_cellvars', 'co_exceptiontable')
++    for name, reference, primitive_name in (
++            ('__instancecheck__', _jury_reference_instancecheck, '_abc_instancecheck'),
++            ('__subclasscheck__', _jury_reference_subclasscheck, '_abc_subclasscheck')):
++        function = _JURY_ABC_META.__dict__.get(name)
++        primitive = _jury_abc_native.__dict__.get(primitive_name)
++        if (type(function) is not _FunctionType
++                or not _jury_builtin(primitive, '_abc', primitive_name)
++                or function.__globals__ is not _jury_abc.__dict__
++                or function.__globals__.get(primitive_name) is not primitive
++                or function.__defaults__ is not None or function.__kwdefaults__ is not None
++                or function.__closure__ is not None):
++            return False
++        code, expected = function.__code__, reference.__code__
++        if (any(type(item) not in (str, type(None)) for item in code.co_consts)
++                or any(getattr(code, field) != getattr(expected, field) for field in fields)
++                or (code.co_flags & ~_future_features.annotations.compiler_flag)
++                != (expected.co_flags & ~_future_features.annotations.compiler_flag)):
++            return False
++    return True
++
++
++def _jury_default_subclasses():
++    # A public class declaration does not increment the ABC registration
++    # token. In particular, Rational(float) may visit every real subclass.
++    children = type.__subclasses__(_JURY_RATIONAL)
++    return (len(children) == 2
++            and all(child is _JURY_INTEGRAL or child is F for child in children)
++            and not type.__subclasses__(_JURY_INTEGRAL)
++            and not type.__subclasses__(F))
++
++
++def _jury_initial_capability():
++    """A conservative stdlib-only capability; ambiguity keeps Fraction work.
++
++    Registry inspection is optional and never invokes a registered hook.
++    The two reference bodies above are inspected as code and never called.
++    Public registrations, subclass creation, descriptors, constructors and
++    arithmetic instrumentation subsequently invalidate this capability.
++    """
++    try:
++        if (not _jury_builtin(_JURY_ABC_GET_TOKEN, '_abc', 'get_cache_token')
++                or not _jury_builtin(_JURY_ABS, 'builtins', 'abs')
++                or not _jury_builtin(_JURY_ISFINITE, 'math', 'isfinite')
++                or not _jury_default_abc_wrappers()
++                or _JURY_ABC_META.__getattribute__ is not type.__getattribute__
++                or '__getattr__' in _JURY_ABC_META.__dict__
++                or not _jury_default_subclasses()):
++            return None
++        call = next(base.__dict__['__call__'] for base in _JURY_ABC_META.__mro__
++                    if '__call__' in base.__dict__)
++        if call is not type.__dict__['__call__']:
++            return None
++        token = _JURY_ABC_GET_TOKEN()
++        inspector = _jury_abc_native.__dict__.get('_get_dump')
++        if not _jury_builtin(inspector, '_abc', '_get_dump'):
++            return None
++        number, complex_class, real, rational, integral = (cls for _, cls in _JURY_NUMERIC_CLASSES)
++        chain = (rational, real, complex_class, number, object)
++        for cls, expected in ((F, (F,)+chain), (integral, (integral,)+chain),
++                              (rational, chain), (real, chain[1:]),
++                              (complex_class, chain[2:]), (number, chain[3:])):
++            actual = type.__getattribute__(cls, '__mro__')
++            if len(actual) != len(expected) or any(a is not b for a, b in zip(actual, expected)):
++                return None
++        for cls, registered in ((F, ()), (_JURY_RATIONAL, ()), (_JURY_INTEGRAL, (int,))):
++            if type(cls) is not _JURY_ABC_META:
++                return None
++            state = inspector(cls)
++            if type(state) is not tuple or len(state) != 4 or type(state[0]) is not set:
++                return None
++            registry = state[0]
++            if len(registry) != len(registered):
++                return None
++            if any(type(ref) is not _ReferenceType
++                   or not any(ref() is native for native in registered) for ref in registry):
++                return None
++        # Native Fraction callbacks may also have been installed before
++        # import. Require the ordinary Python method provenance and slots.
++        for owner in (F, integral, *chain[:-1]):
++            if any(name in owner.__dict__ for name in ('__del__', '__getattr__', '__subclasshook__')):
++                return None
++        for name in ('__new__', '__abs__', '__radd__', '__add__', '__rsub__',
++                     '_richcmp', '__gt__', '__lt__', '__le__', '_from_coprime_ints'):
++            function = F.__dict__.get(name)
++            if function is None and name == '_from_coprime_ints':
++                continue
++            if type(function) in (staticmethod, classmethod):
++                function = function.__func__
++            if (type(function) is not _FunctionType or function.__module__ != 'fractions'
++                    or function.__globals__ is not _fractions.__dict__):
++                return None
++        for name in ('numerator', 'denominator'):
++            descriptor = F.__dict__.get(name)
++            if (type(descriptor) is not property or type(descriptor.fget) is not _FunctionType
++                    or descriptor.fget.__globals__ is not _fractions.__dict__):
++                return None
++        for name in ('_numerator', '_denominator'):
++            descriptor = F.__dict__.get(name)
++            if type(descriptor) is not _MemberDescriptorType or descriptor.__objclass__ is not F:
++                return None
++        for name in ('__init__', '__getattribute__', '__setattr__'):
++            descriptor = next(base.__dict__[name] for base in F.__mro__ if name in base.__dict__)
++            if descriptor is not object.__dict__[name]:
++                return None
++        if (not _jury_builtin(_JURY_ARITHMETIC[0], 'math', 'gcd')
++                or any(not _jury_builtin(function, '_operator', name)
++                       for function, name in zip(_JURY_ARITHMETIC[1:], ('lt', 'gt', 'le')))
++                or _JURY_ABC_GET_TOKEN() != token):
++            return None
++        return token
++    except (AttributeError, TypeError, MemoryError, StopIteration):
++        return None
++
++
++_JURY_ABC_TOKEN = _jury_initial_capability()
++
++
++def _jury_native_protocol():
++    if (_JURY_ABC_TOKEN is None or not _BINARY64_FLOATS
++            or Biquad is not _JURY_BIQUAD or F is not _JURY_FRACTION
++            or type(F) is not _JURY_ABC_META
++            or abs is not _JURY_ABS or isfinite is not _JURY_ISFINITE
++            or _jury_abc.ABCMeta is not _JURY_ABC_META
++            or _jury_abc.get_cache_token is not _JURY_ABC_GET_TOKEN
++            or _JURY_ABC_GET_TOKEN() != _JURY_ABC_TOKEN
++            or any(_jury_abc.__dict__.get(name) is not original for name, original in
++                   zip(('_abc_instancecheck', '_abc_subclasscheck'), _JURY_ABC_PRIMITIVES))
++            or any(_fractions.__dict__.get(name, _JURY_MISSING) is not original
++                   for name, original in _JURY_FRACTION_GLOBALS)
++            or any(_JURY_NUMBERS.__dict__.get(name) is not original
++                   for name, original in _JURY_NUMERIC_CLASSES)):
++        return False
++    for owner, original_mro, protocol in _JURY_RAW_PROTOCOL:
++        if type.__getattribute__(owner, '__mro__') is not original_mro:
++            return False
++        namespace = type.__getattribute__(owner, '__dict__')
++        if any(namespace.get(name, _JURY_MISSING) is not original for name, original in protocol):
++            return False
++    if any(current is not original for current, original in zip(
++            (_fractions.math.gcd, _fractions.operator.lt, _fractions.operator.gt,
++             _fractions.operator.le), _JURY_ARITHMETIC)):
++        return False
++    return _jury_default_subclasses()
+ 
+ 
+ class _Limit(ArithmeticError):
+@@ -585,27 +795,22 @@ def _jury_integer(denominator):
+     return (scale-abs(a2), scale+a1+a2, scale-a1+a2)
+ 
+ 
+-def _denominator_jury(rows):
+-    """Check every original denominator before the caller tests any signs.
++def _jury_integer_rows(rows):
++    """Compile every original denominator, or request the literal scope.
+ 
+     Jury reconstruction has never charged the polynomial/checker budgets.
+     Its private results are used only for strict signs and the first failed
+     condition, so multiplying all three by one positive scale preserves the
+     consumer's decision and rejection witness. All rows are retained, even
+-    when an earlier row is unstable.
++    when an earlier row is unstable. Four rows are required to amortize the
++    complete native-protocol check; this dispatch is fixed before timing.
+     """
+-    native = (
+-        type(rows) in (list, tuple) and _BINARY64_FLOATS and Biquad is _JURY_BIQUAD
+-        and Biquad.__getattribute__ is object.__getattribute__
+-        and '__getattr__' not in Biquad.__dict__
+-        and Biquad.a is _JURY_A_DESCRIPTOR
+-        and F is _JURY_FRACTION
+-        and F.__getattribute__ is object.__getattribute__
+-        and '__getattr__' not in F.__dict__
+-        and all(current is original for current, original in zip(
+-            (F.__new__, F.__init__, F.__abs__, F.__radd__, F.__add__,
+-             F.__rsub__, F.__gt__, F.__lt__, F.__le__), _JURY_FRACTION_PROTOCOL))
+-        and abs is _JURY_ABS and isfinite is _JURY_ISFINITE)
++    if type(rows) not in (list, tuple) or len(rows) < 4:
++        return None
++    try:
++        native = _jury_native_protocol()
++    except (AttributeError, MemoryError):
++        native = False
+     if native:
+         # Inspect only side-effect-free built-in slots and values. A single
+         # unsupported row sends the whole request through the literal path:
+@@ -625,12 +830,26 @@ def _denominator_jury(rows):
+                     break
+                 denominators.append(denominator)
+             if native:
++                # Restoring a public subclass hook need not erase its ABC
++                # caches. With native wrappers, registries and topology now
++                # proved, these builtin checks run no caller hook and retain
++                # the original Fraction(float)/reverse-int classification.
++                instancecheck = _JURY_ABC_PRIMITIVES[0]
++                if (instancecheck(_JURY_RATIONAL, 0.0)
++                        or not instancecheck(_JURY_RATIONAL, 0)):
++                    return None
+                 return [_jury_integer(denominator) for denominator in denominators]
+         except (AttributeError, MemoryError):
+             # Optional compilation has no budget debit or caller effects.
+             # Preserve the original allocation/accessor/error sequence.
+             pass
+-    return [_jury_fraction(row) for row in rows]
++    return None
++
++
++def _denominator_jury(rows):
++    """Private standalone helper; the public checker owns its literal scope."""
++    result = _jury_integer_rows(rows)
++    return [_jury_fraction(row) for row in rows] if result is None else result
+ 
+ 
+ def _verify(report, expected_sections, max_gain, precision, max_integer_bits,
+@@ -659,7 +878,15 @@ def _verify(report, expected_sections, max_gain, precision, max_integer_bits,
+     proof = report['proof']
+     resources = report['resources']
+     # Original denominators are checked even when their factors cancel.
+-    jury = _denominator_jury(rows)
++    jury = _jury_integer_rows(rows)
++    if jury is None:
++        # Keep this loop in the original scope. Fraction finalizers or
++        # constructor-installed weakref callbacks can observe the lifetime
++        # of a1/a2 across rows and until this verification returns.
++        jury = []
++        for row in rows:
++            a1, a2 = F(row.a[1]), F(row.a[2])
++            jury.append((1-abs(a2), 1+a1+a2, 1-a1+a2))
+     stable = all(value > 0 for row in jury for value in row)
+     if report['denominator_stable'] is not stable:
+         return False
+diff --git a/tests/test_hybrid_integer_jury.py b/tests/test_hybrid_integer_jury.py
+index 47d46f5..ac3beee 100644
+--- a/tests/test_hybrid_integer_jury.py
++++ b/tests/test_hybrid_integer_jury.py
+@@ -313,7 +313,7 @@ class HybridIntegerJuryTests(unittest.TestCase):
+                         else checker.verify_hybrid_rejection)
+             for bits in (1, 64, 32768, 262144):
+                 actual = verifier(report, rows, gamma, precision=precision, max_integer_bits=bits)
+-                with patch.object(checker, '_denominator_jury', literal_jury):
++                with patch.object(checker, '_jury_integer_rows', return_value=None):
+                     expected = verifier(report, rows, gamma, precision=precision, max_integer_bits=bits)
+                 self.assertEqual(actual, expected, (case['id'], bits))
+             self.assertEqual(json.dumps(report, sort_keys=True, separators=(',', ':')), before)

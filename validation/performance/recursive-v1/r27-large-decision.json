@@ -1,0 +1,1540 @@
+{
+  "all_case_effects_by_comparison": {
+    "null": {
+      "actual_exit_status": 0,
+      "all_proof_status_cadence_quantile_and_source_checks_passed": true,
+      "cases": 37,
+      "log_sha256": "7c94ea2d23905355013f01badb75dd4c9cb2db86cb0e6ab0d006058927a12f66",
+      "metrics": {
+        "hybrid/attenuation-01": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -4.261527205704674,
+          "source_normalized_p95_increase_pct": 15.23642850689384,
+          "source_normalized_p99_increase_pct": 9.376061806991887
+        },
+        "hybrid/attenuation-02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.41139370555920984,
+          "source_normalized_p95_increase_pct": 28.4706047168386,
+          "source_normalized_p99_increase_pct": 40.795479177315826
+        },
+        "hybrid/attenuation-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 2.103083841739201,
+          "source_normalized_p95_increase_pct": 5.943032600083442,
+          "source_normalized_p99_increase_pct": 5.349651642666187
+        },
+        "hybrid/attenuation-08": {
+          "section_count": 8,
+          "source_normalized_median_reduction_pct": -1.6273145000732514,
+          "source_normalized_p95_increase_pct": 3.8079004022157914,
+          "source_normalized_p99_increase_pct": 9.39450068845269
+        },
+        "hybrid/attenuation-16": {
+          "section_count": 16,
+          "source_normalized_median_reduction_pct": 2.4459133957143164,
+          "source_normalized_p95_increase_pct": -6.709903844039267,
+          "source_normalized_p99_increase_pct": 12.705667543836462
+        },
+        "hybrid/attenuation-32": {
+          "section_count": 32,
+          "source_normalized_median_reduction_pct": 1.3102716993046937,
+          "source_normalized_p95_increase_pct": 61.30602958378124,
+          "source_normalized_p99_increase_pct": 95.68596655390745
+        },
+        "hybrid/compensating-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -3.571204031465658,
+          "source_normalized_p95_increase_pct": -1.0261673072137434,
+          "source_normalized_p99_increase_pct": -60.90711507964124
+        },
+        "hybrid/designed/butter-lowpass-12-0.02": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": -1.7471177367684443,
+          "source_normalized_p95_increase_pct": 4.233687448772905,
+          "source_normalized_p99_increase_pct": 5.378397219352027
+        },
+        "hybrid/designed/butter-lowpass-12-0.12": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": -0.306253460487349,
+          "source_normalized_p95_increase_pct": -2.6517503248734697,
+          "source_normalized_p99_increase_pct": -7.547973763012584
+        },
+        "hybrid/designed/butter-lowpass-12-0.3": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 2.948711605445853,
+          "source_normalized_p95_increase_pct": -8.79757592400441,
+          "source_normalized_p99_increase_pct": -6.070697389241042
+        },
+        "hybrid/designed/butter-lowpass-2-0.02": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -2.5713495365788708,
+          "source_normalized_p95_increase_pct": 17.022287037820007,
+          "source_normalized_p99_increase_pct": 17.145255269230475
+        },
+        "hybrid/designed/butter-lowpass-2-0.12": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 0.22545690696977871,
+          "source_normalized_p95_increase_pct": 1.6780937171844812,
+          "source_normalized_p99_increase_pct": 1.0912929332490995
+        },
+        "hybrid/designed/butter-lowpass-2-0.3": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 1.530764491555514,
+          "source_normalized_p95_increase_pct": 11.041252202463458,
+          "source_normalized_p99_increase_pct": 0.7588399858523331
+        },
+        "hybrid/designed/butter-lowpass-4-0.02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -1.121041800785605,
+          "source_normalized_p95_increase_pct": 9.6750482670513,
+          "source_normalized_p99_increase_pct": 18.47297021614196
+        },
+        "hybrid/designed/butter-lowpass-4-0.12": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.2387337238971221,
+          "source_normalized_p95_increase_pct": -9.217981892881033,
+          "source_normalized_p99_increase_pct": -9.242558749575448
+        },
+        "hybrid/designed/butter-lowpass-4-0.3": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.9170657200656018,
+          "source_normalized_p95_increase_pct": 7.1352429933330574,
+          "source_normalized_p99_increase_pct": 23.830848155415406
+        },
+        "hybrid/designed/butter-lowpass-8-0.02": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 1.203903901710357,
+          "source_normalized_p95_increase_pct": 1.4716481097211798,
+          "source_normalized_p99_increase_pct": 2.125407540824331
+        },
+        "hybrid/designed/butter-lowpass-8-0.12": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -2.742060638829491,
+          "source_normalized_p95_increase_pct": 6.659149104292128,
+          "source_normalized_p99_increase_pct": 2.884480331096473
+        },
+        "hybrid/designed/butter-lowpass-8-0.3": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -0.7335306920764451,
+          "source_normalized_p95_increase_pct": 15.800355901502549,
+          "source_normalized_p99_increase_pct": 21.49685112562496
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.05": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -1.2965927485048878,
+          "source_normalized_p95_increase_pct": -0.29716240978121533,
+          "source_normalized_p99_increase_pct": -2.224186247045601
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.2": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -1.8855692827907444,
+          "source_normalized_p95_increase_pct": 2.219037480397512,
+          "source_normalized_p99_increase_pct": 6.322174191058361
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.05": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -1.0976017077866995,
+          "source_normalized_p95_increase_pct": 3.866194160715919,
+          "source_normalized_p99_increase_pct": 12.812089084501599
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.2": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -1.9330402368281097,
+          "source_normalized_p95_increase_pct": 3.937648439483632,
+          "source_normalized_p99_increase_pct": 11.493397852704978
+        },
+        "hybrid/designed/compensating-two-sections": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 1.6628079160723175,
+          "source_normalized_p95_increase_pct": -7.481122289764763,
+          "source_normalized_p99_increase_pct": -41.600957301047046
+        },
+        "hybrid/designed/ellip-lowpass-4": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 1.7500956688789204,
+          "source_normalized_p95_increase_pct": 0.84138494617787,
+          "source_normalized_p99_increase_pct": -5.223932183662184
+        },
+        "hybrid/designed/ellip-lowpass-8": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -0.989804683206641,
+          "source_normalized_p95_increase_pct": -6.441564593641957,
+          "source_normalized_p99_increase_pct": 1.5593715067596658
+        },
+        "hybrid/designed/hidden-peak-adversarial": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 0.3909075910301707,
+          "source_normalized_p95_increase_pct": 0.551926907977629,
+          "source_normalized_p99_increase_pct": -0.9216989008595355
+        },
+        "hybrid/designed/iirpeak-0.01-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -2.383547973853095,
+          "source_normalized_p95_increase_pct": 13.46777871632845,
+          "source_normalized_p99_increase_pct": 2.5643515487905777
+        },
+        "hybrid/designed/iirpeak-0.01-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 1.9881380864007925,
+          "source_normalized_p95_increase_pct": -19.05120113813561,
+          "source_normalized_p99_increase_pct": -28.589215266158664
+        },
+        "hybrid/designed/iirpeak-0.49-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 1.3820986569928195,
+          "source_normalized_p95_increase_pct": -6.932334714342114,
+          "source_normalized_p99_increase_pct": 0.6180943016128149
+        },
+        "hybrid/designed/iirpeak-0.49-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -1.871229579564726,
+          "source_normalized_p95_increase_pct": 2.938983605811263,
+          "source_normalized_p99_increase_pct": 9.026752703674902
+        },
+        "hybrid/designed/strict-unity-boundary": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -2.5310064692111944,
+          "source_normalized_p95_increase_pct": 15.013573735394603,
+          "source_normalized_p99_increase_pct": 6.957494359449168
+        },
+        "hybrid/exact-unity": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 1.0980642687810516,
+          "source_normalized_p95_increase_pct": -12.656371652186337,
+          "source_normalized_p99_increase_pct": -57.283023752334216
+        },
+        "hybrid/tangent-equality": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 1.2362366724016582,
+          "source_normalized_p95_increase_pct": -12.157321698634293,
+          "source_normalized_p99_increase_pct": -14.368628478719126
+        },
+        "hybrid/tangent-one-ulp-above": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.6419073780698725,
+          "source_normalized_p95_increase_pct": -9.129432955829342,
+          "source_normalized_p99_increase_pct": 6.618983992292882
+        },
+        "hybrid/tangent-one-ulp-below": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 3.431400142050589,
+          "source_normalized_p95_increase_pct": 4.276274858780238,
+          "source_normalized_p99_increase_pct": 6.0919351426974355
+        },
+        "hybrid/unstable-canceled": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 0.035179841863969274,
+          "source_normalized_p95_increase_pct": -22.144667500838487,
+          "source_normalized_p99_increase_pct": -34.47201967201649
+        }
+      },
+      "pairs_per_case": 30,
+      "receipt": "r27-large-null.launcher.json",
+      "report": "r27-large-null.json",
+      "report_sha256": "ab1abce774a3d96960d4116a8b963591a4c0c5518a458624e6c63b508596ba4f"
+    },
+    "original": {
+      "actual_exit_status": 0,
+      "all_proof_status_cadence_quantile_and_source_checks_passed": true,
+      "cases": 37,
+      "log_sha256": "9d297370b6e93ae2d91a22475240cc780aba66b7cddba973771833f5a5684433",
+      "metrics": {
+        "hybrid/attenuation-01": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -1.7233991584370445,
+          "source_normalized_p95_increase_pct": 0.7780145833002017,
+          "source_normalized_p99_increase_pct": -1.0177006032305758
+        },
+        "hybrid/attenuation-02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 6.027355131645801,
+          "source_normalized_p95_increase_pct": 45.14489838728557,
+          "source_normalized_p99_increase_pct": 86.40935888955079
+        },
+        "hybrid/attenuation-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -0.03867660456662314,
+          "source_normalized_p95_increase_pct": -2.996767135157963,
+          "source_normalized_p99_increase_pct": 0.8797470474409153
+        },
+        "hybrid/attenuation-08": {
+          "section_count": 8,
+          "source_normalized_median_reduction_pct": 12.132111341710477,
+          "source_normalized_p95_increase_pct": -17.77647362270367,
+          "source_normalized_p99_increase_pct": -17.334368602030004
+        },
+        "hybrid/attenuation-16": {
+          "section_count": 16,
+          "source_normalized_median_reduction_pct": 15.438514713719226,
+          "source_normalized_p95_increase_pct": -12.553344860225568,
+          "source_normalized_p99_increase_pct": -13.810610888181518
+        },
+        "hybrid/attenuation-32": {
+          "section_count": 32,
+          "source_normalized_median_reduction_pct": 20.977219389886425,
+          "source_normalized_p95_increase_pct": -19.744185924860048,
+          "source_normalized_p99_increase_pct": -17.316698639323157
+        },
+        "hybrid/compensating-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 2.1910436741579997,
+          "source_normalized_p95_increase_pct": -10.487634497959187,
+          "source_normalized_p99_increase_pct": -20.850323092147406
+        },
+        "hybrid/designed/butter-lowpass-12-0.02": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": -0.9552798947029428,
+          "source_normalized_p95_increase_pct": -0.9440281560992192,
+          "source_normalized_p99_increase_pct": 2.8719300546927284
+        },
+        "hybrid/designed/butter-lowpass-12-0.12": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 0.32536600817204,
+          "source_normalized_p95_increase_pct": -26.767938571143336,
+          "source_normalized_p99_increase_pct": -14.742434258282744
+        },
+        "hybrid/designed/butter-lowpass-12-0.3": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 1.0262420202705125,
+          "source_normalized_p95_increase_pct": -8.268444405971154,
+          "source_normalized_p99_increase_pct": -39.03195637092831
+        },
+        "hybrid/designed/butter-lowpass-2-0.02": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 0.05400736416768526,
+          "source_normalized_p95_increase_pct": -0.37307137435854676,
+          "source_normalized_p99_increase_pct": 19.72584431411002
+        },
+        "hybrid/designed/butter-lowpass-2-0.12": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 3.101525577826508,
+          "source_normalized_p95_increase_pct": 5.184906372452924,
+          "source_normalized_p99_increase_pct": 4.263054725113191
+        },
+        "hybrid/designed/butter-lowpass-2-0.3": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -0.018052698091752806,
+          "source_normalized_p95_increase_pct": -14.745387460017689,
+          "source_normalized_p99_increase_pct": -32.19910599707511
+        },
+        "hybrid/designed/butter-lowpass-4-0.02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -1.3591415369524573,
+          "source_normalized_p95_increase_pct": -5.092420785409313,
+          "source_normalized_p99_increase_pct": 12.649446990418944
+        },
+        "hybrid/designed/butter-lowpass-4-0.12": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 3.007065920069424,
+          "source_normalized_p95_increase_pct": -17.40969447069862,
+          "source_normalized_p99_increase_pct": -34.46580856909689
+        },
+        "hybrid/designed/butter-lowpass-4-0.3": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 2.7674066582774657,
+          "source_normalized_p95_increase_pct": -10.144960221816412,
+          "source_normalized_p99_increase_pct": -12.378643166495484
+        },
+        "hybrid/designed/butter-lowpass-8-0.02": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 0.1569685623040329,
+          "source_normalized_p95_increase_pct": -4.048493711548817,
+          "source_normalized_p99_increase_pct": -2.908345880346086
+        },
+        "hybrid/designed/butter-lowpass-8-0.12": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 0.8267329285963743,
+          "source_normalized_p95_increase_pct": 1.6238221640282324,
+          "source_normalized_p99_increase_pct": 32.07009766750468
+        },
+        "hybrid/designed/butter-lowpass-8-0.3": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 1.2712520243086445,
+          "source_normalized_p95_increase_pct": -0.34094777145499133,
+          "source_normalized_p99_increase_pct": -15.524037464777173
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.05": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.011174698149596374,
+          "source_normalized_p95_increase_pct": -1.570202911772034,
+          "source_normalized_p99_increase_pct": 0.4891603957673407
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.2": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.5335510136528221,
+          "source_normalized_p95_increase_pct": 12.616300396299351,
+          "source_normalized_p99_increase_pct": 18.37521228051775
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.05": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 0.0429190250988698,
+          "source_normalized_p95_increase_pct": -2.2685804208099625,
+          "source_normalized_p99_increase_pct": -6.988442601823275
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.2": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 0.28439478030138354,
+          "source_normalized_p95_increase_pct": 0.6238272113510801,
+          "source_normalized_p99_increase_pct": -1.0295242180533903
+        },
+        "hybrid/designed/compensating-two-sections": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -2.0562557103873003,
+          "source_normalized_p95_increase_pct": 25.15521431720298,
+          "source_normalized_p99_increase_pct": 76.56005257161851
+        },
+        "hybrid/designed/ellip-lowpass-4": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 1.2771461575980803,
+          "source_normalized_p95_increase_pct": -3.955144949133782,
+          "source_normalized_p99_increase_pct": -5.861013611264587
+        },
+        "hybrid/designed/ellip-lowpass-8": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -0.6728754596955766,
+          "source_normalized_p95_increase_pct": -0.6234629888176135,
+          "source_normalized_p99_increase_pct": 0.9291641976743037
+        },
+        "hybrid/designed/hidden-peak-adversarial": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 2.5427686225710175,
+          "source_normalized_p95_increase_pct": -16.886193581116306,
+          "source_normalized_p99_increase_pct": -18.55293651237516
+        },
+        "hybrid/designed/iirpeak-0.01-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 0.10433040951109973,
+          "source_normalized_p95_increase_pct": -7.6430571894655746,
+          "source_normalized_p99_increase_pct": 3.8576806254496
+        },
+        "hybrid/designed/iirpeak-0.01-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -2.024378869501342,
+          "source_normalized_p95_increase_pct": 3.6655279318128065,
+          "source_normalized_p99_increase_pct": 0.3117873877819033
+        },
+        "hybrid/designed/iirpeak-0.49-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 0.21443969534467588,
+          "source_normalized_p95_increase_pct": -6.863487519223321,
+          "source_normalized_p99_increase_pct": -12.738345370443882
+        },
+        "hybrid/designed/iirpeak-0.49-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 1.1002204110403313,
+          "source_normalized_p95_increase_pct": -0.28896592074703076,
+          "source_normalized_p99_increase_pct": 4.215818676349659
+        },
+        "hybrid/designed/strict-unity-boundary": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -3.0444032956474465,
+          "source_normalized_p95_increase_pct": 16.30315896804051,
+          "source_normalized_p99_increase_pct": 19.16137340252526
+        },
+        "hybrid/exact-unity": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -0.36767399564801573,
+          "source_normalized_p95_increase_pct": -2.0587018987240024,
+          "source_normalized_p99_increase_pct": -6.870286801696279
+        },
+        "hybrid/tangent-equality": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.21405822941227282,
+          "source_normalized_p95_increase_pct": -0.5806869540596171,
+          "source_normalized_p99_increase_pct": -8.858165269625873
+        },
+        "hybrid/tangent-one-ulp-above": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.22997959468813445,
+          "source_normalized_p95_increase_pct": 18.632798931501004,
+          "source_normalized_p99_increase_pct": 67.62652321120339
+        },
+        "hybrid/tangent-one-ulp-below": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.2914294093801395,
+          "source_normalized_p95_increase_pct": 5.989377230583526,
+          "source_normalized_p99_increase_pct": 10.010921986675214
+        },
+        "hybrid/unstable-canceled": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 0.33156294367243655,
+          "source_normalized_p95_increase_pct": 19.163818989248462,
+          "source_normalized_p99_increase_pct": -7.936487584622032
+        }
+      },
+      "pairs_per_case": 30,
+      "receipt": "r27-large-original.launcher.json",
+      "report": "r27-large-original.json",
+      "report_sha256": "5d66300e089506d14be0c54470aa22e7f4dbf791dde42c4a3c799254c6dfade5"
+    },
+    "original-confirm": {
+      "actual_exit_status": 0,
+      "all_proof_status_cadence_quantile_and_source_checks_passed": true,
+      "cases": 37,
+      "log_sha256": "3ab3b70ba1817ff66489fe1bf070304dd4e2f2e2d773f89d49315602d1106ee6",
+      "metrics": {
+        "hybrid/attenuation-01": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 1.2906546771138616,
+          "source_normalized_p95_increase_pct": -1.3900778935738267,
+          "source_normalized_p99_increase_pct": -0.39169631548965356
+        },
+        "hybrid/attenuation-02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 4.617794979464024,
+          "source_normalized_p95_increase_pct": -2.564638851798695,
+          "source_normalized_p99_increase_pct": -2.792016984886203
+        },
+        "hybrid/attenuation-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 4.9666690550841945,
+          "source_normalized_p95_increase_pct": -4.186277441737596,
+          "source_normalized_p99_increase_pct": -0.8534668472932383
+        },
+        "hybrid/attenuation-08": {
+          "section_count": 8,
+          "source_normalized_median_reduction_pct": 13.084361237234804,
+          "source_normalized_p95_increase_pct": -7.889585860181681,
+          "source_normalized_p99_increase_pct": -8.11194085103535
+        },
+        "hybrid/attenuation-16": {
+          "section_count": 16,
+          "source_normalized_median_reduction_pct": 19.949015126190066,
+          "source_normalized_p95_increase_pct": -22.74725137010485,
+          "source_normalized_p99_increase_pct": -25.773801839205646
+        },
+        "hybrid/attenuation-32": {
+          "section_count": 32,
+          "source_normalized_median_reduction_pct": 22.801532347882237,
+          "source_normalized_p95_increase_pct": -20.348839714754707,
+          "source_normalized_p99_increase_pct": -11.595454319544151
+        },
+        "hybrid/compensating-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 4.200582099458688,
+          "source_normalized_p95_increase_pct": -29.050110139229368,
+          "source_normalized_p99_increase_pct": -41.07132410400261
+        },
+        "hybrid/designed/butter-lowpass-12-0.02": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 0.13354918485456446,
+          "source_normalized_p95_increase_pct": -6.685238084387213,
+          "source_normalized_p99_increase_pct": -7.377553555939265
+        },
+        "hybrid/designed/butter-lowpass-12-0.12": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": -0.6174985050628856,
+          "source_normalized_p95_increase_pct": 14.080778469189559,
+          "source_normalized_p99_increase_pct": 16.724712880112925
+        },
+        "hybrid/designed/butter-lowpass-12-0.3": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 1.1700957662814981,
+          "source_normalized_p95_increase_pct": -3.956165602216033,
+          "source_normalized_p99_increase_pct": -2.984915898935392
+        },
+        "hybrid/designed/butter-lowpass-2-0.02": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 1.5524677416279553,
+          "source_normalized_p95_increase_pct": 13.758894089538476,
+          "source_normalized_p99_increase_pct": 0.8127376018589372
+        },
+        "hybrid/designed/butter-lowpass-2-0.12": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 0.14504797804988923,
+          "source_normalized_p95_increase_pct": 7.9365693514225955,
+          "source_normalized_p99_increase_pct": -1.4151120833619468
+        },
+        "hybrid/designed/butter-lowpass-2-0.3": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 2.0393908854831,
+          "source_normalized_p95_increase_pct": 0.005317702618623521,
+          "source_normalized_p99_increase_pct": -33.98618681328331
+        },
+        "hybrid/designed/butter-lowpass-4-0.02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 2.7619080438796795,
+          "source_normalized_p95_increase_pct": -1.797973544207887,
+          "source_normalized_p99_increase_pct": -59.456034816715885
+        },
+        "hybrid/designed/butter-lowpass-4-0.12": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -1.2661104819567948,
+          "source_normalized_p95_increase_pct": 7.225332868894485,
+          "source_normalized_p99_increase_pct": -8.149853585055267
+        },
+        "hybrid/designed/butter-lowpass-4-0.3": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 1.4776722583473234,
+          "source_normalized_p95_increase_pct": -2.4741033701850323,
+          "source_normalized_p99_increase_pct": -5.589766499513294
+        },
+        "hybrid/designed/butter-lowpass-8-0.02": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -2.527359333354484,
+          "source_normalized_p95_increase_pct": 11.553220950172571,
+          "source_normalized_p99_increase_pct": 36.7007123257511
+        },
+        "hybrid/designed/butter-lowpass-8-0.12": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 0.5198528094912336,
+          "source_normalized_p95_increase_pct": -5.908101926751752,
+          "source_normalized_p99_increase_pct": -10.671115430087763
+        },
+        "hybrid/designed/butter-lowpass-8-0.3": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 1.1903993045402017,
+          "source_normalized_p95_increase_pct": 2.5369505520932423,
+          "source_normalized_p99_increase_pct": -15.48385208591152
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.05": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.044873926678329346,
+          "source_normalized_p95_increase_pct": -7.975275124082348,
+          "source_normalized_p99_increase_pct": -13.842451906737164
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.2": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.17207178558611425,
+          "source_normalized_p95_increase_pct": -19.76483713437487,
+          "source_normalized_p99_increase_pct": -34.00915642590303
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.05": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 0.8789072999114078,
+          "source_normalized_p95_increase_pct": -1.3685851147236527,
+          "source_normalized_p99_increase_pct": -2.3244727927181685
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.2": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 1.010773356349104,
+          "source_normalized_p95_increase_pct": -6.176414335452707,
+          "source_normalized_p99_increase_pct": -6.958987848976806
+        },
+        "hybrid/designed/compensating-two-sections": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 1.8956629116294144,
+          "source_normalized_p95_increase_pct": 3.89237009099328,
+          "source_normalized_p99_increase_pct": 5.101658556613042
+        },
+        "hybrid/designed/ellip-lowpass-4": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 1.1746444847183346,
+          "source_normalized_p95_increase_pct": -0.85390707006604,
+          "source_normalized_p99_increase_pct": 3.2907130878683466
+        },
+        "hybrid/designed/ellip-lowpass-8": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -0.8915194655946257,
+          "source_normalized_p95_increase_pct": -9.660008835690093,
+          "source_normalized_p99_increase_pct": -18.17280392528491
+        },
+        "hybrid/designed/hidden-peak-adversarial": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 3.744513939428862,
+          "source_normalized_p95_increase_pct": 7.286266505966998,
+          "source_normalized_p99_increase_pct": 9.42964189936113
+        },
+        "hybrid/designed/iirpeak-0.01-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 1.3357187623560085,
+          "source_normalized_p95_increase_pct": -3.117645348168463,
+          "source_normalized_p99_increase_pct": -1.1900715864257783
+        },
+        "hybrid/designed/iirpeak-0.01-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 2.5947266928531554,
+          "source_normalized_p95_increase_pct": -8.489026035982706,
+          "source_normalized_p99_increase_pct": -14.981965734019898
+        },
+        "hybrid/designed/iirpeak-0.49-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 2.71610363781018,
+          "source_normalized_p95_increase_pct": -10.72984439312078,
+          "source_normalized_p99_increase_pct": -9.773224932504021
+        },
+        "hybrid/designed/iirpeak-0.49-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 3.8850399156243443,
+          "source_normalized_p95_increase_pct": -3.6815102419189283,
+          "source_normalized_p99_increase_pct": 6.887469978902772
+        },
+        "hybrid/designed/strict-unity-boundary": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 1.24781014696152,
+          "source_normalized_p95_increase_pct": -2.015219131016821,
+          "source_normalized_p99_increase_pct": -5.734015276575666
+        },
+        "hybrid/exact-unity": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 0.9071086514727877,
+          "source_normalized_p95_increase_pct": 37.02753105262564,
+          "source_normalized_p99_increase_pct": 41.053879446388564
+        },
+        "hybrid/tangent-equality": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 1.3795301001251647,
+          "source_normalized_p95_increase_pct": -0.892396860462763,
+          "source_normalized_p99_increase_pct": -15.24726362179024
+        },
+        "hybrid/tangent-one-ulp-above": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 2.0267028539553147,
+          "source_normalized_p95_increase_pct": -0.5770884444615376,
+          "source_normalized_p99_increase_pct": 3.9873552235929255
+        },
+        "hybrid/tangent-one-ulp-below": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 2.439317659220086,
+          "source_normalized_p95_increase_pct": -22.484265182829255,
+          "source_normalized_p99_increase_pct": -63.83619029975396
+        },
+        "hybrid/unstable-canceled": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -5.878701395518792,
+          "source_normalized_p95_increase_pct": -3.904740038235177,
+          "source_normalized_p99_increase_pct": -6.701013799802579
+        }
+      },
+      "pairs_per_case": 30,
+      "receipt": "r27-large-original-confirm.launcher.json",
+      "report": "r27-large-original-confirm.json",
+      "report_sha256": "7186a57587c9a73d17c3b2c47a3f1d239d9ad50d222719a81487b0fc04dc5802"
+    },
+    "previous": {
+      "actual_exit_status": 0,
+      "all_proof_status_cadence_quantile_and_source_checks_passed": true,
+      "cases": 37,
+      "log_sha256": "af3a756eaca1ec670717a95dd3f5969e886425c23c66c32b752ed10376dbc4aa",
+      "metrics": {
+        "hybrid/attenuation-01": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -2.6026509858628755,
+          "source_normalized_p95_increase_pct": 9.69857863449073,
+          "source_normalized_p99_increase_pct": 11.080665063871976
+        },
+        "hybrid/attenuation-02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -3.4839329299638733,
+          "source_normalized_p95_increase_pct": 24.974519878706204,
+          "source_normalized_p99_increase_pct": 52.0666362692853
+        },
+        "hybrid/attenuation-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -9.067223967096439,
+          "source_normalized_p95_increase_pct": 9.556559541260556,
+          "source_normalized_p99_increase_pct": 10.108134874236763
+        },
+        "hybrid/attenuation-08": {
+          "section_count": 8,
+          "source_normalized_median_reduction_pct": -4.6731145180911815,
+          "source_normalized_p95_increase_pct": 5.0611892522894,
+          "source_normalized_p99_increase_pct": -2.06823120771642
+        },
+        "hybrid/attenuation-16": {
+          "section_count": 16,
+          "source_normalized_median_reduction_pct": -3.034554017148927,
+          "source_normalized_p95_increase_pct": 7.56211988405977,
+          "source_normalized_p99_increase_pct": 8.370564400446678
+        },
+        "hybrid/attenuation-32": {
+          "section_count": 32,
+          "source_normalized_median_reduction_pct": -2.1632849942009535,
+          "source_normalized_p95_increase_pct": 1.1485228513811174,
+          "source_normalized_p99_increase_pct": 2.2131217299436345
+        },
+        "hybrid/compensating-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -4.890078074649917,
+          "source_normalized_p95_increase_pct": 5.1429890941125045,
+          "source_normalized_p99_increase_pct": 4.5692389405974865
+        },
+        "hybrid/designed/butter-lowpass-12-0.02": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 0.7156763635201069,
+          "source_normalized_p95_increase_pct": -0.5960138177850904,
+          "source_normalized_p99_increase_pct": 0.4296271962071385
+        },
+        "hybrid/designed/butter-lowpass-12-0.12": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": -0.2266652502989297,
+          "source_normalized_p95_increase_pct": 7.908062196170773,
+          "source_normalized_p99_increase_pct": 49.324627829641976
+        },
+        "hybrid/designed/butter-lowpass-12-0.3": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": -1.440268132549205,
+          "source_normalized_p95_increase_pct": 1.7245800831293012,
+          "source_normalized_p99_increase_pct": 26.66609531589621
+        },
+        "hybrid/designed/butter-lowpass-2-0.02": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -11.404283409001948,
+          "source_normalized_p95_increase_pct": 0.6578044264429872,
+          "source_normalized_p99_increase_pct": 44.940728334110645
+        },
+        "hybrid/designed/butter-lowpass-2-0.12": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -4.354159436947569,
+          "source_normalized_p95_increase_pct": -3.936104830190723,
+          "source_normalized_p99_increase_pct": -3.8724937021940575
+        },
+        "hybrid/designed/butter-lowpass-2-0.3": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -2.919863542233958,
+          "source_normalized_p95_increase_pct": 16.41671889462113,
+          "source_normalized_p99_increase_pct": 394.98877818916725
+        },
+        "hybrid/designed/butter-lowpass-4-0.02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -3.3621673411515896,
+          "source_normalized_p95_increase_pct": 14.599560492043672,
+          "source_normalized_p99_increase_pct": 17.62152824035268
+        },
+        "hybrid/designed/butter-lowpass-4-0.12": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.6412125359223142,
+          "source_normalized_p95_increase_pct": -0.3564678493514939,
+          "source_normalized_p99_increase_pct": -1.0881062249435969
+        },
+        "hybrid/designed/butter-lowpass-4-0.3": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.0981390955998751,
+          "source_normalized_p95_increase_pct": 0.18734411964114184,
+          "source_normalized_p99_increase_pct": -33.3987932548084
+        },
+        "hybrid/designed/butter-lowpass-8-0.02": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -2.4769692541530275,
+          "source_normalized_p95_increase_pct": 14.826672924007989,
+          "source_normalized_p99_increase_pct": 100.78745700414741
+        },
+        "hybrid/designed/butter-lowpass-8-0.12": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -0.26761643315728056,
+          "source_normalized_p95_increase_pct": -0.29200008781822273,
+          "source_normalized_p99_increase_pct": -26.221409084711777
+        },
+        "hybrid/designed/butter-lowpass-8-0.3": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -2.0079093416147886,
+          "source_normalized_p95_increase_pct": -1.8642621847294372,
+          "source_normalized_p99_increase_pct": -2.493150481965445
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.05": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.9753564950651827,
+          "source_normalized_p95_increase_pct": 18.315799012304513,
+          "source_normalized_p99_increase_pct": 11.301801426715642
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.2": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.7350235018763307,
+          "source_normalized_p95_increase_pct": 5.450962384624636,
+          "source_normalized_p99_increase_pct": -2.7249101756163685
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.05": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -1.385808169674707,
+          "source_normalized_p95_increase_pct": -0.9600611856902863,
+          "source_normalized_p99_increase_pct": -7.966316437613374
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.2": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 0.06056761701284108,
+          "source_normalized_p95_increase_pct": 1.5961112884063322,
+          "source_normalized_p99_increase_pct": 4.106893979970172
+        },
+        "hybrid/designed/compensating-two-sections": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -2.07258302190807,
+          "source_normalized_p95_increase_pct": 6.531690103681087,
+          "source_normalized_p99_increase_pct": 10.488786116910775
+        },
+        "hybrid/designed/ellip-lowpass-4": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.5942954501015341,
+          "source_normalized_p95_increase_pct": 2.1737345529638796,
+          "source_normalized_p99_increase_pct": -33.590418909841404
+        },
+        "hybrid/designed/ellip-lowpass-8": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -0.9382854635997084,
+          "source_normalized_p95_increase_pct": -12.56697026653757,
+          "source_normalized_p99_increase_pct": -28.68556146227843
+        },
+        "hybrid/designed/hidden-peak-adversarial": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -7.6040848444447136,
+          "source_normalized_p95_increase_pct": 8.356452746671428,
+          "source_normalized_p99_increase_pct": 5.973936203329977
+        },
+        "hybrid/designed/iirpeak-0.01-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -5.660853737032257,
+          "source_normalized_p95_increase_pct": 6.92449167343927,
+          "source_normalized_p99_increase_pct": 6.648745143953416
+        },
+        "hybrid/designed/iirpeak-0.01-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -4.592731219635993,
+          "source_normalized_p95_increase_pct": 2.878807752147039,
+          "source_normalized_p99_increase_pct": -4.23621767633141
+        },
+        "hybrid/designed/iirpeak-0.49-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -7.876187070301677,
+          "source_normalized_p95_increase_pct": 9.191382518870817,
+          "source_normalized_p99_increase_pct": 9.164573895474714
+        },
+        "hybrid/designed/iirpeak-0.49-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -2.2788150148381647,
+          "source_normalized_p95_increase_pct": 7.213543978516346,
+          "source_normalized_p99_increase_pct": 4.670238911008595
+        },
+        "hybrid/designed/strict-unity-boundary": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -4.14851866917294,
+          "source_normalized_p95_increase_pct": 2.075120384995266,
+          "source_normalized_p99_increase_pct": 2.209233887498252
+        },
+        "hybrid/exact-unity": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -5.798403448730937,
+          "source_normalized_p95_increase_pct": 9.141437465510261,
+          "source_normalized_p99_increase_pct": 7.4654563272005925
+        },
+        "hybrid/tangent-equality": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.5392028119677983,
+          "source_normalized_p95_increase_pct": -0.6617388998845897,
+          "source_normalized_p99_increase_pct": -1.5208436520521507
+        },
+        "hybrid/tangent-one-ulp-above": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.42313588172852024,
+          "source_normalized_p95_increase_pct": -14.77513000822286,
+          "source_normalized_p99_increase_pct": 29.22706997475981
+        },
+        "hybrid/tangent-one-ulp-below": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.965524376622573,
+          "source_normalized_p95_increase_pct": 2.8905790510699303,
+          "source_normalized_p99_increase_pct": 6.259370299917721
+        },
+        "hybrid/unstable-canceled": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -7.534957731621295,
+          "source_normalized_p95_increase_pct": 129.8837344821981,
+          "source_normalized_p99_increase_pct": 29.394881220194115
+        }
+      },
+      "pairs_per_case": 30,
+      "receipt": "r27-large-previous.launcher.json",
+      "report": "r27-large-previous.json",
+      "report_sha256": "8ace3567dad2286a06a29c19b2e572c0a0521e3e52dfefd3cf88fc30282feecf"
+    },
+    "previous-confirm": {
+      "actual_exit_status": 0,
+      "all_proof_status_cadence_quantile_and_source_checks_passed": true,
+      "cases": 37,
+      "log_sha256": "3965178f23b372f538337b42c36ffaa34a1e6480ae9f7a9fc15d2c16053cabb8",
+      "metrics": {
+        "hybrid/attenuation-01": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -11.190745576843886,
+          "source_normalized_p95_increase_pct": 5.997245354054548,
+          "source_normalized_p99_increase_pct": 2.2056046547575647
+        },
+        "hybrid/attenuation-02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -2.8065717065755336,
+          "source_normalized_p95_increase_pct": 3.971760916797251,
+          "source_normalized_p99_increase_pct": 0.012054510944503605
+        },
+        "hybrid/attenuation-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -8.589748750591685,
+          "source_normalized_p95_increase_pct": 6.697822429990885,
+          "source_normalized_p99_increase_pct": 20.172947774808314
+        },
+        "hybrid/attenuation-08": {
+          "section_count": 8,
+          "source_normalized_median_reduction_pct": -6.949849536098318,
+          "source_normalized_p95_increase_pct": 7.079336960963567,
+          "source_normalized_p99_increase_pct": 19.481762308664095
+        },
+        "hybrid/attenuation-16": {
+          "section_count": 16,
+          "source_normalized_median_reduction_pct": -4.924111843297474,
+          "source_normalized_p95_increase_pct": 4.732327904295586,
+          "source_normalized_p99_increase_pct": 3.148665515272153
+        },
+        "hybrid/attenuation-32": {
+          "section_count": 32,
+          "source_normalized_median_reduction_pct": -1.9924942745277008,
+          "source_normalized_p95_increase_pct": 7.729488476846624,
+          "source_normalized_p99_increase_pct": 10.272503718116589
+        },
+        "hybrid/compensating-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -3.60564850961006,
+          "source_normalized_p95_increase_pct": 1.989166449936297,
+          "source_normalized_p99_increase_pct": -12.813696029606048
+        },
+        "hybrid/designed/butter-lowpass-12-0.02": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 3.4739500059139283,
+          "source_normalized_p95_increase_pct": -15.281084544022006,
+          "source_normalized_p99_increase_pct": -29.69869597865329
+        },
+        "hybrid/designed/butter-lowpass-12-0.12": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 1.4282746745293728,
+          "source_normalized_p95_increase_pct": -0.6646333483343092,
+          "source_normalized_p99_increase_pct": 5.183766637076048
+        },
+        "hybrid/designed/butter-lowpass-12-0.3": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 0.885765658627724,
+          "source_normalized_p95_increase_pct": -5.249740706794537,
+          "source_normalized_p99_increase_pct": -4.397243053370037
+        },
+        "hybrid/designed/butter-lowpass-2-0.02": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -3.8131032103256746,
+          "source_normalized_p95_increase_pct": -2.3698647793602423,
+          "source_normalized_p99_increase_pct": -3.0362282089508197
+        },
+        "hybrid/designed/butter-lowpass-2-0.12": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -5.746124316654145,
+          "source_normalized_p95_increase_pct": -1.490837241297005,
+          "source_normalized_p99_increase_pct": -0.39581546943401325
+        },
+        "hybrid/designed/butter-lowpass-2-0.3": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -6.514515446729474,
+          "source_normalized_p95_increase_pct": -1.383901774656715,
+          "source_normalized_p99_increase_pct": 3.985237530168817
+        },
+        "hybrid/designed/butter-lowpass-4-0.02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.23734296780530406,
+          "source_normalized_p95_increase_pct": -1.1753381541414587,
+          "source_normalized_p99_increase_pct": 0.1760485189155947
+        },
+        "hybrid/designed/butter-lowpass-4-0.12": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.30762885261647055,
+          "source_normalized_p95_increase_pct": -0.5933208285476055,
+          "source_normalized_p99_increase_pct": -13.049141429749621
+        },
+        "hybrid/designed/butter-lowpass-4-0.3": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -1.7273119519287894,
+          "source_normalized_p95_increase_pct": 3.5890806472462344,
+          "source_normalized_p99_increase_pct": -0.8334410299495665
+        },
+        "hybrid/designed/butter-lowpass-8-0.02": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 0.4532769397406433,
+          "source_normalized_p95_increase_pct": 0.2806206803268818,
+          "source_normalized_p99_increase_pct": -26.035477509120685
+        },
+        "hybrid/designed/butter-lowpass-8-0.12": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 1.8890609659645063,
+          "source_normalized_p95_increase_pct": -2.043168914159299,
+          "source_normalized_p99_increase_pct": -8.623251488714113
+        },
+        "hybrid/designed/butter-lowpass-8-0.3": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 2.6211814414233094,
+          "source_normalized_p95_increase_pct": -3.068011842245155,
+          "source_normalized_p99_increase_pct": -13.109586319857748
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.05": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.22605472793795212,
+          "source_normalized_p95_increase_pct": -6.064335402584986,
+          "source_normalized_p99_increase_pct": -9.886921171323015
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.2": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.20970722408251707,
+          "source_normalized_p95_increase_pct": 1.4915520867518461,
+          "source_normalized_p99_increase_pct": 8.264770408039768
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.05": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 0.20789854247134643,
+          "source_normalized_p95_increase_pct": -0.37299731281282833,
+          "source_normalized_p99_increase_pct": 4.134757005618961
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.2": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -0.9035289808801084,
+          "source_normalized_p95_increase_pct": 2.377557650639761,
+          "source_normalized_p99_increase_pct": 6.291465120294104
+        },
+        "hybrid/designed/compensating-two-sections": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.8460372602437594,
+          "source_normalized_p95_increase_pct": -2.8459478980426667,
+          "source_normalized_p99_increase_pct": 45.94248810584798
+        },
+        "hybrid/designed/ellip-lowpass-4": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.382652795253946,
+          "source_normalized_p95_increase_pct": 0.7837565880836284,
+          "source_normalized_p99_increase_pct": 1.9490767829707156
+        },
+        "hybrid/designed/ellip-lowpass-8": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -0.5614345680348687,
+          "source_normalized_p95_increase_pct": -1.2050228905593041,
+          "source_normalized_p99_increase_pct": -2.495119242038668
+        },
+        "hybrid/designed/hidden-peak-adversarial": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -3.98049575138979,
+          "source_normalized_p95_increase_pct": 11.525443521251999,
+          "source_normalized_p99_increase_pct": 15.893319536081997
+        },
+        "hybrid/designed/iirpeak-0.01-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -6.943232543287204,
+          "source_normalized_p95_increase_pct": 18.24168647575306,
+          "source_normalized_p99_increase_pct": -36.83995028712532
+        },
+        "hybrid/designed/iirpeak-0.01-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -6.485684035552675,
+          "source_normalized_p95_increase_pct": 6.454674868841215,
+          "source_normalized_p99_increase_pct": 7.336899925879337
+        },
+        "hybrid/designed/iirpeak-0.49-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -3.6713367783429818,
+          "source_normalized_p95_increase_pct": 0.4643389611026505,
+          "source_normalized_p99_increase_pct": 11.544452797227201
+        },
+        "hybrid/designed/iirpeak-0.49-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -4.542076256406801,
+          "source_normalized_p95_increase_pct": 4.352285033379588,
+          "source_normalized_p99_increase_pct": -1.4508846535025932
+        },
+        "hybrid/designed/strict-unity-boundary": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -8.391514790218292,
+          "source_normalized_p95_increase_pct": 7.223733130713339,
+          "source_normalized_p99_increase_pct": 7.171808417421821
+        },
+        "hybrid/exact-unity": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -9.570756688056626,
+          "source_normalized_p95_increase_pct": 15.403650746605923,
+          "source_normalized_p99_increase_pct": 15.799963582114952
+        },
+        "hybrid/tangent-equality": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.5621931856159557,
+          "source_normalized_p95_increase_pct": -0.2661497499953813,
+          "source_normalized_p99_increase_pct": -0.8401078322746613
+        },
+        "hybrid/tangent-one-ulp-above": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 1.6332495930471258,
+          "source_normalized_p95_increase_pct": -5.005948719392461,
+          "source_normalized_p99_increase_pct": -7.14636503215369
+        },
+        "hybrid/tangent-one-ulp-below": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.007092650372625409,
+          "source_normalized_p95_increase_pct": -11.712914661017493,
+          "source_normalized_p99_increase_pct": 49.74359610684671
+        },
+        "hybrid/unstable-canceled": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -16.349229172744096,
+          "source_normalized_p95_increase_pct": 12.309909134228402,
+          "source_normalized_p99_increase_pct": 7.421696724375226
+        }
+      },
+      "pairs_per_case": 30,
+      "receipt": "r27-large-previous-confirm.launcher.json",
+      "report": "r27-large-previous-confirm.json",
+      "report_sha256": "b8fc7a5da08d31340916cde99d877a4ef46aef958e553d0c2e4d2ed864c73b6b"
+    },
+    "reversed": {
+      "actual_exit_status": 0,
+      "all_proof_status_cadence_quantile_and_source_checks_passed": true,
+      "cases": 37,
+      "log_sha256": "99227f2ba64e29b3380f494e9a8d35c0e86400e9e93124791f74c13443422719",
+      "metrics": {
+        "hybrid/attenuation-01": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -1.2006190562130703,
+          "source_normalized_p95_increase_pct": -1.8171667272550485,
+          "source_normalized_p99_increase_pct": -1.4159599314196303
+        },
+        "hybrid/attenuation-02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.5990700556945172,
+          "source_normalized_p95_increase_pct": 9.998306418404868,
+          "source_normalized_p99_increase_pct": 114.26199263082984
+        },
+        "hybrid/attenuation-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 0.5127871271261741,
+          "source_normalized_p95_increase_pct": -3.119118487719108,
+          "source_normalized_p99_increase_pct": -0.7575013363308347
+        },
+        "hybrid/attenuation-08": {
+          "section_count": 8,
+          "source_normalized_median_reduction_pct": 8.031693826776381,
+          "source_normalized_p95_increase_pct": -3.54314818139021,
+          "source_normalized_p99_increase_pct": -1.1701553338361648
+        },
+        "hybrid/attenuation-16": {
+          "section_count": 16,
+          "source_normalized_median_reduction_pct": 12.981631933336384,
+          "source_normalized_p95_increase_pct": -13.256316887552577,
+          "source_normalized_p99_increase_pct": -7.864113476281565
+        },
+        "hybrid/attenuation-32": {
+          "section_count": 32,
+          "source_normalized_median_reduction_pct": 20.07317999299686,
+          "source_normalized_p95_increase_pct": -12.824705185891162,
+          "source_normalized_p99_increase_pct": 43.18904631176424
+        },
+        "hybrid/compensating-04": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 1.596628061515687,
+          "source_normalized_p95_increase_pct": 5.153741509010712,
+          "source_normalized_p99_increase_pct": 22.650771613596433
+        },
+        "hybrid/designed/butter-lowpass-12-0.02": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 1.545342570869751,
+          "source_normalized_p95_increase_pct": 4.473635531972264,
+          "source_normalized_p99_increase_pct": 8.003394074861191
+        },
+        "hybrid/designed/butter-lowpass-12-0.12": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 0.21056953467898376,
+          "source_normalized_p95_increase_pct": -3.261696807701542,
+          "source_normalized_p99_increase_pct": -7.272883607728242
+        },
+        "hybrid/designed/butter-lowpass-12-0.3": {
+          "section_count": 6,
+          "source_normalized_median_reduction_pct": 0.5526999425216783,
+          "source_normalized_p95_increase_pct": -2.7436013318786534,
+          "source_normalized_p99_increase_pct": 2.4740920114798115
+        },
+        "hybrid/designed/butter-lowpass-2-0.02": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 2.3359703073096094,
+          "source_normalized_p95_increase_pct": -9.483086038458632,
+          "source_normalized_p99_increase_pct": -14.559071792080069
+        },
+        "hybrid/designed/butter-lowpass-2-0.12": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -4.291813079577089,
+          "source_normalized_p95_increase_pct": 12.227681654924737,
+          "source_normalized_p99_increase_pct": -3.1895562333520533
+        },
+        "hybrid/designed/butter-lowpass-2-0.3": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 2.661415258634098,
+          "source_normalized_p95_increase_pct": 4.471992618730192,
+          "source_normalized_p99_increase_pct": 11.65859600779462
+        },
+        "hybrid/designed/butter-lowpass-4-0.02": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -1.2858622860564273,
+          "source_normalized_p95_increase_pct": 27.993583199316575,
+          "source_normalized_p99_increase_pct": 48.581871429115296
+        },
+        "hybrid/designed/butter-lowpass-4-0.12": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 1.7101121645095252,
+          "source_normalized_p95_increase_pct": 2.406941032975185,
+          "source_normalized_p99_increase_pct": 1.934354192228227
+        },
+        "hybrid/designed/butter-lowpass-4-0.3": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 2.73546960681979,
+          "source_normalized_p95_increase_pct": -5.242713625417183,
+          "source_normalized_p99_increase_pct": -6.367039055832457
+        },
+        "hybrid/designed/butter-lowpass-8-0.02": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -0.02842912956412813,
+          "source_normalized_p95_increase_pct": 1.1930389660756546,
+          "source_normalized_p99_increase_pct": 3.564032672938078
+        },
+        "hybrid/designed/butter-lowpass-8-0.12": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -0.8255836935146643,
+          "source_normalized_p95_increase_pct": 7.678980118794376,
+          "source_normalized_p99_increase_pct": 9.771065483621943
+        },
+        "hybrid/designed/butter-lowpass-8-0.3": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 1.7268883954719705,
+          "source_normalized_p95_increase_pct": -4.362231726719612,
+          "source_normalized_p99_increase_pct": -13.714946897507774
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.05": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 1.4007309453808903,
+          "source_normalized_p95_increase_pct": 0.18419798413304989,
+          "source_normalized_p99_increase_pct": -1.3826463359821517
+        },
+        "hybrid/designed/cheby1-lowpass-4-0.2": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.14454467794838832,
+          "source_normalized_p95_increase_pct": -0.44521490313673695,
+          "source_normalized_p99_increase_pct": -4.489799992566268
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.05": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 0.6004976367606385,
+          "source_normalized_p95_increase_pct": -6.986898724229995,
+          "source_normalized_p99_increase_pct": -5.848073324931846
+        },
+        "hybrid/designed/cheby1-lowpass-8-0.2": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": -1.6580964016924549,
+          "source_normalized_p95_increase_pct": -1.0347862420559073,
+          "source_normalized_p99_increase_pct": 5.522127707902702
+        },
+        "hybrid/designed/compensating-two-sections": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.9339483838375351,
+          "source_normalized_p95_increase_pct": 3.5944204340391694,
+          "source_normalized_p99_increase_pct": 87.48266153107387
+        },
+        "hybrid/designed/ellip-lowpass-4": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.3311854960714067,
+          "source_normalized_p95_increase_pct": 12.46717220840683,
+          "source_normalized_p99_increase_pct": 36.003492195952134
+        },
+        "hybrid/designed/ellip-lowpass-8": {
+          "section_count": 4,
+          "source_normalized_median_reduction_pct": 1.1245618442440986,
+          "source_normalized_p95_increase_pct": -0.197105755374416,
+          "source_normalized_p99_increase_pct": 1.0538608392900217
+        },
+        "hybrid/designed/hidden-peak-adversarial": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 0.3369768009370888,
+          "source_normalized_p95_increase_pct": 29.347043849034215,
+          "source_normalized_p99_increase_pct": 105.9493533205555
+        },
+        "hybrid/designed/iirpeak-0.01-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -2.0899835042712644,
+          "source_normalized_p95_increase_pct": 8.842998494261622,
+          "source_normalized_p99_increase_pct": 40.60708922704783
+        },
+        "hybrid/designed/iirpeak-0.01-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 4.211106752940907,
+          "source_normalized_p95_increase_pct": 21.1584238532865,
+          "source_normalized_p99_increase_pct": 25.020883081518374
+        },
+        "hybrid/designed/iirpeak-0.49-100": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 0.8881624702119173,
+          "source_normalized_p95_increase_pct": -4.02934971024661,
+          "source_normalized_p99_increase_pct": -5.701539446238724
+        },
+        "hybrid/designed/iirpeak-0.49-10000": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -0.003528724396845151,
+          "source_normalized_p95_increase_pct": -14.728089106653785,
+          "source_normalized_p99_increase_pct": 7.493630426568498
+        },
+        "hybrid/designed/strict-unity-boundary": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 4.699438251028915,
+          "source_normalized_p95_increase_pct": -13.097724074962569,
+          "source_normalized_p99_increase_pct": -5.461391817816141
+        },
+        "hybrid/exact-unity": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": -1.108697654189983,
+          "source_normalized_p95_increase_pct": 12.719912597288353,
+          "source_normalized_p99_increase_pct": 29.819471991046065
+        },
+        "hybrid/tangent-equality": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.05219703637300843,
+          "source_normalized_p95_increase_pct": -7.469827251644567,
+          "source_normalized_p99_increase_pct": -11.103356685903199
+        },
+        "hybrid/tangent-one-ulp-above": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": -0.8305711407252336,
+          "source_normalized_p95_increase_pct": 0.7852121481473961,
+          "source_normalized_p99_increase_pct": -9.484789200907917
+        },
+        "hybrid/tangent-one-ulp-below": {
+          "section_count": 2,
+          "source_normalized_median_reduction_pct": 0.14900801414062248,
+          "source_normalized_p95_increase_pct": -0.34081470453518614,
+          "source_normalized_p99_increase_pct": 8.56028432327809
+        },
+        "hybrid/unstable-canceled": {
+          "section_count": 1,
+          "source_normalized_median_reduction_pct": 4.278782751109345,
+          "source_normalized_p95_increase_pct": -8.500569909713073,
+          "source_normalized_p99_increase_pct": -5.424090950165117
+        }
+      },
+      "pairs_per_case": 30,
+      "receipt": "r27-large-reversed.launcher.json",
+      "report": "r27-large-reversed.json",
+      "report_sha256": "95b46a7484469abf209c20b0bd425985044909ba2cec4ca9ed7a488c4eef9bbd"
+    }
+  },
+  "archival_observations": "r27-large-archival.json",
+  "archives": [
+    {
+      "archive": "r27-large-null.json.gz",
+      "archive_sha256": "dc1b6ed59a4a81ea818671b3dc9b0e9b7067857afa48498402dab4f725e345ef",
+      "decision": "diagnostic",
+      "lossless_verified": true,
+      "manifest": "r27-large-null.manifest.json",
+      "raw_sha256": "ab1abce774a3d96960d4116a8b963591a4c0c5518a458624e6c63b508596ba4f",
+      "report": "r27-large-null.json"
+    },
+    {
+      "archive": "r27-large-original.json.gz",
+      "archive_sha256": "f404ccc42d2851b0054d0d9e6d45aaff06b02bb133dcb1328154cf6647068723",
+      "decision": "rejected",
+      "lossless_verified": true,
+      "manifest": "r27-large-original.manifest.json",
+      "raw_sha256": "5d66300e089506d14be0c54470aa22e7f4dbf791dde42c4a3c799254c6dfade5",
+      "report": "r27-large-original.json"
+    },
+    {
+      "archive": "r27-large-original-confirm.json.gz",
+      "archive_sha256": "3ee65daf881aa4b9cc30fad021c1ccf4d96c313b2dd2faaf4ceb276bc91cfd7e",
+      "decision": "rejected",
+      "lossless_verified": true,
+      "manifest": "r27-large-original-confirm.manifest.json",
+      "raw_sha256": "7186a57587c9a73d17c3b2c47a3f1d239d9ad50d222719a81487b0fc04dc5802",
+      "report": "r27-large-original-confirm.json"
+    },
+    {
+      "archive": "r27-large-previous.json.gz",
+      "archive_sha256": "e6f6262579fb47a02657a3704d89920c055bca5e60148a910540b83c626b8724",
+      "decision": "rejected",
+      "lossless_verified": true,
+      "manifest": "r27-large-previous.manifest.json",
+      "raw_sha256": "8ace3567dad2286a06a29c19b2e572c0a0521e3e52dfefd3cf88fc30282feecf",
+      "report": "r27-large-previous.json"
+    },
+    {
+      "archive": "r27-large-previous-confirm.json.gz",
+      "archive_sha256": "e72cee10e50f532c6ef8a6ad1cbd9815f99767302c631669d9d25ef93e7dc413",
+      "decision": "rejected",
+      "lossless_verified": true,
+      "manifest": "r27-large-previous-confirm.manifest.json",
+      "raw_sha256": "b8fc7a5da08d31340916cde99d877a4ef46aef958e553d0c2e4d2ed864c73b6b",
+      "report": "r27-large-previous-confirm.json"
+    },
+    {
+      "archive": "r27-large-reversed.json.gz",
+      "archive_sha256": "f80f46b3d21a193ea4feca9b6e53ce7a2538c70a2500ca5a63db730bc4c1360b",
+      "decision": "rejected",
+      "lossless_verified": true,
+      "manifest": "r27-large-reversed.manifest.json",
+      "raw_sha256": "95b46a7484469abf209c20b0bd425985044909ba2cec4ca9ed7a488c4eef9bbd",
+      "report": "r27-large-reversed.json"
+    }
+  ],
+  "candidate": "R27-large minimum eight-row integer Jury admission",
+  "candidate_source_sha256": "44a04f024454f3c6aa8694ff810f6d17eb1bcfd85c943fad77b158e753dbb917",
+  "decision": "rejected; withdraw original R27 and both repaired candidates",
+  "independent_audit": "r27-large-independent-audit.json",
+  "interpretation": [
+    "Equality/completion passed in all six runs; that is separate from performance adoption.",
+    "The null is diagnostic. The reversal rejection concerns the R27-large source carried in the baseline lane, not the R25 source carried in the candidate lane.",
+    "The original published R27 source has actual named-protocol mismatches. Its initial acceptance is superseded; its timing gains and both repair costs remain historical evidence.",
+    "R29 and later candidates require separate qualification against restored R25 production. No R27 composition is adopted.",
+    "This finite rejection does not prove global performance exhaustion."
+  ],
+  "reason": "The repeated >5% p95 increase on butter-lowpass-2-0.12 follows the optimized source when lanes are reversed. The same-source null has only +1.678094% p95 bias, so the predeclared noise exemption fails. No further identical reruns are permitted.",
+  "repeated_adverse_tails_against_original": [
+    {
+      "id": "hybrid/designed/butter-lowpass-2-0.12",
+      "initial_confirmation_median_reduction_pct": [
+        3.101525577826508,
+        0.14504797804988923
+      ],
+      "initial_confirmation_p95_increase_pct": [
+        5.184906372452924,
+        7.9365693514225955
+      ],
+      "null_p95_increase_pct": 1.6780937171844812,
+      "predeclared_lane_noise_exemption_satisfied": false,
+      "section_count": 1,
+      "source_reversed_median_reduction_pct": -4.291813079577089,
+      "source_reversed_p95_increase_pct": 12.227681654924737
+    }
+  ],
+  "repeated_material_gains_against_original": [
+    {
+      "id": "hybrid/attenuation-08",
+      "median_reduction_pct": [
+        12.132111341710477,
+        13.084361237234804
+      ]
+    },
+    {
+      "id": "hybrid/attenuation-16",
+      "median_reduction_pct": [
+        15.438514713719226,
+        19.949015126190066
+      ]
+    },
+    {
+      "id": "hybrid/attenuation-32",
+      "median_reduction_pct": [
+        20.977219389886425,
+        22.801532347882237
+      ]
+    }
+  ],
+  "repeated_negative_medians_against_original": [
+    {
+      "id": "hybrid/designed/ellip-lowpass-8",
+      "median_reduction_pct": [
+        -0.6728754596955766,
+        -0.8915194655946257
+      ]
+    }
+  ],
+  "schema": "dexted-dsp/recursive-performance-decision/v1",
+  "withdrawal": {
+    "actual_exit_status": 0,
+    "all_39_production_files_byte_equal_to_R25": true,
+    "native_suite_log": "r27-withdrawal-python-suite.log",
+    "native_suite_log_sha256": "7e90f20ef1e7a72538106989c7f1abf90e29c2fa114e17954a04838679a847ef",
+    "native_suite_receipt": "r27-withdrawal-python-suite.launcher.json",
+    "passed": 435,
+    "record": "r27-withdrawal.json",
+    "restored_source_commit": "d7013e0e28a69d31ab535c82272d9486ade2c860",
+    "skipped": 3,
+    "total_tests": 438
+  }
+}
