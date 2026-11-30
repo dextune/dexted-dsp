@@ -1,0 +1,45 @@
+{
+  "base_commit": "266f015161dbbe6ef28fca475df6c5d8e12ae939",
+  "candidate_revision": "r30b-v2",
+  "correctness": [
+    {
+      "log_sha256": "2d7413465018b9c824e0b34b49f2466e036a918761cd02447edd425de557f61e",
+      "observed_exit_status": 0,
+      "passed": 20,
+      "receipt_sha256": "e40309a00c2dbea85ab74645b6d4c5e1c598b23a03a9bffda134e761b0e956b7",
+      "seconds": 0.123,
+      "skipped": 0,
+      "stem": "r30b-focused-v2",
+      "tests": 20
+    },
+    {
+      "log_sha256": "f8e71df27d9f6a0a33974a64a39f9535b4a1c58f50fa4664684310bae2c044dd",
+      "observed_exit_status": 0,
+      "passed": 450,
+      "receipt_sha256": "cc84baeb1d2b87beb689542ad7b35948244c18ac5edc6327dab75630e70c5b89",
+      "seconds": 25.606,
+      "skipped": 21,
+      "stem": "r30b-python-suite-v2",
+      "tests": 471
+    },
+    {
+      "log_sha256": "9ad8c33147574f8f22f897cf1100a2a0ea7f5a3a4c0ba6045c74b2228d782616",
+      "observed_exit_status": 0,
+      "receipt_sha256": "ac8dbe2d639594e56ea5dab433c1411b88862ed1e2b6ae7be2d4874b7cb9921c",
+      "stem": "r30b-metaclass-v2"
+    }
+  ],
+  "performance": "not yet measured",
+  "prior_sources_and_observed_failure_receipts_preserved": true,
+  "review_approval": "pending final metaclass revision review",
+  "scope": {
+    "revision_scope": "raw metadata and metaclass admission only; new callback regressions",
+    "whole_request_scaling_arithmetic_ast_unchanged_from_measured_r30": true
+  },
+  "sha256": {
+    "src/dexted_dsp/experimental/matrix_quotient.py": "c37334bb903ec11a6e49a2298b7287c8d037f4304b5c24b3f8980526fafd0af8",
+    "src/dexted_dsp/experimental/matrix_quotient_verify.py": "4dbc8e797196900905680acaf9e4c72ee1023620c7266a528a943b09d8fa419d",
+    "tests/test_matrix_quotient_global_dyadic.py": "73985ba405329276fbdfcf34d0240bf3ed6cd584629b2962d1d822647343d479"
+  },
+  "source_frozen": true
+}

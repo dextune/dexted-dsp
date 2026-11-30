@@ -1,0 +1,16 @@
+{
+  "schema": "dexted-dsp/candidate-source-snapshot/v1",
+  "candidate": "R31 before initial named-dependency capability",
+  "baseline": "69eabe91d9addfdf5b24f861bea049cb95928aca",
+  "sha256": {
+    "src/dexted_dsp/experimental/matrix_tail.py": "91c84760cda3ff307a31667b376a9f2f1b0e2331fe401f6167ae02ce92fdf7f9",
+    "tests/test_matrix_norm_bulk_squares.py": "a7e290430c53c3f2981d677c35000baa93125b0ee6e8a6aa23552603531f6f12"
+  },
+  "snapshots": {
+    "src/dexted_dsp/experimental/matrix_tail.py": "r31-v3-before-initial-capability-matrix_tail.py",
+    "tests/test_matrix_norm_bulk_squares.py": "r31-v3-before-initial-capability-test_matrix_norm_bulk_squares.py"
+  },
+  "patch_sha256": "d2fe0ac3dded48380cf0efe618eb421d3929775ba2530928d0adc50aa7e80b24",
+  "previous_focused": "r31-focused-v3.launcher.json",
+  "previous_full_suite": "r31-python-suite-v3.launcher.json"
+}

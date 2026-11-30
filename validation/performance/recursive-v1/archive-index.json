@@ -2775,6 +2775,114 @@
         "candidate": 10064
       },
       "runtime_seconds": 20.24525397599973
+    },
+    {
+      "archive_bytes": 128467,
+      "archive_path": "validation/performance/recursive-v1/r29-float32-membership.json.gz",
+      "archive_sha256": "05d776673b128f9f04338cc42977d58ccf435a4591243efd28fca4bbbb917b1e",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject unchanged R29 despite12 repeated >=5% float32 median gains: three float64 controls have repeated >5% p95 increases. The exactly declared null/reversal cannot excuse every adverse case; tangent-one-ulp-below remains source-linked. Preserve all gains, adverse observations, correctness repairs and native467 evidence; no further identical reruns.",
+          "recorded_at": "2026-11-30T00:45:48.515712+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r29-float32-membership.manifest.json",
+      "manifest_sha256": "0ccccf6f46c8638a3057d4a7c32f8c202452a5cc2b9a6f5e1f7814a43d50df02",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3176348,
+      "raw_path": "validation/performance/recursive-v1/r29-float32-membership.json",
+      "raw_sha256": "17d70565f3d52bbb8fbe02090d308d973ed1c0b22ceb7bee777de7b3f61a0498",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 20.455132978999245
+    },
+    {
+      "archive_bytes": 127748,
+      "archive_path": "validation/performance/recursive-v1/r29-float32-membership-confirm.json.gz",
+      "archive_sha256": "e5daf2987b9184769b20b123078035a65cae3cfa422c9ed2393ee53f89833efa",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject unchanged R29 despite12 repeated >=5% float32 median gains: three float64 controls have repeated >5% p95 increases. The exactly declared null/reversal cannot excuse every adverse case; tangent-one-ulp-below remains source-linked. Preserve all gains, adverse observations, correctness repairs and native467 evidence; no further identical reruns.",
+          "recorded_at": "2026-11-30T00:45:48.784183+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r29-float32-membership-confirm.manifest.json",
+      "manifest_sha256": "4f541b611472a49166b03e0e59fa48f775dbb29c4c8d3ad7b7c5da4156b57596",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3176562,
+      "raw_path": "validation/performance/recursive-v1/r29-float32-membership-confirm.json",
+      "raw_sha256": "a0e2d44b1318af80c8c695c98db4d0e3cfa974a49b3c623d9c1c8c9a2a6f3663",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 19.67736195999987
+    },
+    {
+      "archive_bytes": 122805,
+      "archive_path": "validation/performance/recursive-v1/r29-float32-null.json.gz",
+      "archive_sha256": "992e5aa86fa146a6254761851b02dc8706f5898d2a56f252846215c8aa38c725",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "diagnostic",
+          "reason": "Exactly the declared complete37 R25-vs-R25 null. None of the three repeated adverse R29 controls has >5% comparable null bias. Diagnostic only; unchanged R29 is rejected and no further reruns are authorized.",
+          "recorded_at": "2026-11-30T00:45:49.009992+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r29-float32-null.manifest.json",
+      "manifest_sha256": "ba84fe82d647b3e21fabb45950d2f90865c391e1b6461dc7c43928878ae3f8b1",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "diagnostic",
+      "raw_bytes": 3176670,
+      "raw_path": "validation/performance/recursive-v1/r29-float32-null.json",
+      "raw_sha256": "43294d29bcbdad2b64e0f4fe4f0a2ebedc4118d4186ae6b0cb7d997bf4bec2d0",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 20.00341035100064
+    },
+    {
+      "archive_bytes": 127879,
+      "archive_path": "validation/performance/recursive-v1/r29-float32-reversed.json.gz",
+      "archive_sha256": "5bdfcc4ca3a5b56074c9fc390b2e1f6f5d5be47a9eb5344c567e530255428349",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject R29 optimized source in the baseline lane, not reference R25 in the candidate lane. Source-normalized tangent-one-ulp-below p95 remains +12.724787% while null is +2.778892%; the declared finite exemption fails. All source-paired metrics remain retained.",
+          "recorded_at": "2026-11-30T00:45:49.219895+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r29-float32-reversed.manifest.json",
+      "manifest_sha256": "63d78eac3ae9686ee7000f1d62f308a17081fb6b83cb1be53eb410eeacc4acf9",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 3176820,
+      "raw_path": "validation/performance/recursive-v1/r29-float32-reversed.json",
+      "raw_sha256": "f6c6d931f2c1f5a393c9a8b15c101494901c5ca25044fda0d9814a851d5295ec",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 19.854970395000237
     }
   ]
 }

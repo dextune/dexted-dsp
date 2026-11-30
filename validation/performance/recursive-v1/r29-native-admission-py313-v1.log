@@ -1,0 +1,1 @@
+{'python': '3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]', 'frozen_token': 30, 'token_after_package': 30, 'recognized_builtin_initial_registry': True, 'native_after_package': True, 'token_after_existing_stdlib_dependencies': 30, 'native_after_existing_stdlib_dependencies': True}

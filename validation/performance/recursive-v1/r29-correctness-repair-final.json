@@ -1,0 +1,98 @@
+{
+  "schema": "dexted-dsp/optimization-correctness-repair/v2",
+  "candidate": "R29 native float32 precision validation",
+  "final_source": "r29-final-review.json",
+  "final_patch": "r29-final-review.patch",
+  "source_status": "Frozen after focused validation; independent final review and root integration pending.",
+  "earlier_class_and_direct_hook_repairs": "r29-protocol-repair.json",
+  "additional_observed_failures": [
+    {
+      "receipt": "r29-pre-registry.launcher.json",
+      "log": "r29-pre-registry.log",
+      "exit_status": 1,
+      "log_sha256": "0ddaad8681ae8aa7b7c5f873a949d35804399f34959fcd0585379eacf8895121",
+      "issue": "A public Complex registration after package import could invoke a hook that native admission skipped.",
+      "repair": "Freeze an authentic ABC generation and decline the whole request after any public registry change."
+    },
+    {
+      "receipt": "r29-preexisting-registry.launcher.json",
+      "log": "r29-preexisting-registry.log",
+      "exit_status": 1,
+      "log_sha256": "054917d9acbe46fef571e9988a71a46fef1c07206ed3d321456b2fa71920616a",
+      "issue": "The generation snapshot alone admitted a custom Complex registration made before package import.",
+      "repair": "Optional side-effect-free builtin registry inspection accepts only the initial builtin complex and float registrations."
+    },
+    {
+      "receipt": "r29-pre-metaclass.launcher.json",
+      "log": "r29-pre-metaclass.log",
+      "exit_status": 1,
+      "log_sha256": "4a3f2f0bd9a1fc7f8781552a114b39f8011924b0fd767dbfd306c2d65545c983",
+      "issue": "An ABCMeta instance wrapper replaced before import was captured as though original.",
+      "repair": "Recognize the two ordinary forwarding code bodies and genuine builtin callees without executing caller wrappers."
+    },
+    {
+      "receipt": "r29-pre-native-bindings.launcher.json",
+      "log": "r29-pre-native-bindings.log",
+      "exit_status": 1,
+      "log_sha256": "c9e96944cb7a766dcdce59ca40c9ab4b2cd82d606e4afd6f5ec86227ed653a45",
+      "issue": "Initially instrumented token, isfinite and pack helpers had different visible call sequences.",
+      "repair": "Require genuine native helper functions initially; unsupported helpers disable admission without being called."
+    },
+    {
+      "receipt": "r29-pre-topology.launcher.json",
+      "log": "r29-pre-topology.log",
+      "exit_status": 1,
+      "log_sha256": "06580aa9a5bbb938f07dbeacff2904e23b177982ba57e0c8f25883846d0a8979",
+      "issue": "Public Real base changes could place an earlier caller subclass before Real while restoring its MRO.",
+      "repair": "Require Real to be the first actual Complex child at initialization, then retain the MRO identity guards."
+    },
+    {
+      "receipt": "r29-pre-restored-hooks.launcher.json",
+      "log": "r29-pre-restored-hooks.log",
+      "exit_status": 1,
+      "log_sha256": "0d4a4b88567646963fa061760886c46171ac774fb824dd125f29712d46d2e7c4",
+      "issue": "Restoring public subclass hooks left their cached complex-only float classification in place.",
+      "repair": "After all rows and protocols qualify, authentic builtin instance checks confirm the current exact-float decision at most twice per request."
+    }
+  ],
+  "retained_test_setup_failure": {
+    "receipt": "r29-float32-focused-v8.launcher.json",
+    "log": "r29-float32-focused-v8.log",
+    "exit_status": 1,
+    "log_sha256": "8f2e3fa2530fea19dca29d56465f5aa2609cc928e529a3663acd1da582553b27",
+    "snapshot": "r29-focused-v8-review.json",
+    "explanation": "Two test setups called the new native gate before adding hooks, which now legitimately primes positive ABC caches. The literal reference then also stopped raising. Only those preconditioning calls were replaced with the initial-capability flag assertion; original error and call-sequence comparisons remain. Separate fresh-interpreter tests and native diagnostics retain actual native-path assertions."
+  },
+  "final_focused_validation": {
+    "receipt": "r29-float32-focused-v10.launcher.json",
+    "log": "r29-float32-focused-v10.log",
+    "exit_status": 0,
+    "log_sha256": "aa46e5149963ba6dc86685d2196e6d6385fcd800f0ca491c81c4e4b05ef3fc3a",
+    "methods": 28,
+    "reported_seconds": 2.843
+  },
+  "final_native_reachability": {
+    "receipt": "r29-native-admission-v7.launcher.json",
+    "log": "r29-native-admission-v7.log",
+    "exit_status": 0,
+    "log_sha256": "d6643a4a1df40229ab851770fc928dcc35bc80e3e611a9ef3829b839d078c396",
+    "observed": "Python 3.12.14; initial numeric registry recognized; native enabled after complete package import and later decimal/fractions/pathlib imports; frozen/current token 29."
+  },
+  "contracts": [
+    "Producer retains IEEE pack/unpack; consumer independently proves dyadic membership with integer ratios.",
+    "The shared helper only admits uninstrumented native model inputs, matching the preexisting shared coercion boundary.",
+    "A single unsupported row or protocol declines the whole request, preserving literal validation ordering.",
+    "Signed-zero hex binding, canonical proof bytes, mathematical predicates and resource-accounting charges are unchanged.",
+    "Out-of-float32-range values use literal reconstruction, preserving overflow-versus-rounding refusal order.",
+    "Numeric class metadata is read through type.__getattribute__; speculative class accessors are not invoked.",
+    "Initial token capture precedes registry inspection and is checked again afterward; later registrations never refresh the snapshot.",
+    "Python 3.10 has no co_exceptiontable; both absent tables compare as empty while present tables are compared exactly."
+  ],
+  "limitations": [
+    "The optional private builtin ABC inspector and bounded stdlib-wrapper fingerprint restrict optimization admission. Unrecognized implementations use the original public reconstruction path.",
+    "NumPy/SciPy environments with additional numeric ABC registrations or any later public ABC registration conservatively fall back. No speed claim is made for those environments.",
+    "This standalone validation ran on Python 3.12.14. Python 3.10 compatibility of absent exception-table metadata was handled statically; no other interpreter was executed here.",
+    "A full combined suite, strict performance gate and GitHub adoption remain the root agent responsibility on the final repaired baseline."
+  ],
+  "performance_status": "No R29 performance timings claimed. Awaiting integration and frozen full comparisons."
+}

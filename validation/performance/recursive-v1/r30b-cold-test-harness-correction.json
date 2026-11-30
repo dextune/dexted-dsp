@@ -1,0 +1,9 @@
+{
+  "cause": "The ABCMeta observer included unrelated contextlib.ExitStack construction from the literal-path patch context.",
+  "corrected_receipt": "r30b-focused-v3b.launcher.json",
+  "correction": "Observe Fraction construction only, as in the source-hashed metaclass diagnostic. Production source was unchanged by the test correction.",
+  "log": "r30b-focused-v3.log",
+  "observed_exit_status": 1,
+  "preserved_test_source": "r30b-cold-test-harness-before-fix.py",
+  "receipt": "r30b-focused-v3.launcher.json"
+}

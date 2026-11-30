@@ -1,0 +1,27 @@
+{
+  "candidate": "R29",
+  "status": "pending finite diagnosis",
+  "reason": "12 repeat target median gains >=5%; three float64 controls have repeated p95 increases >5%. These remain adverse observations, not noise attribution.",
+  "comparisons": [
+    {
+      "name": "r29-float32-null",
+      "baseline": "/workspace/scratch/784914aa7981/dexted-dsp-baseline",
+      "candidate": "/workspace/scratch/784914aa7981/dexted-dsp-baseline"
+    },
+    {
+      "name": "r29-float32-reversed",
+      "baseline": "/workspace/scratch/784914aa7981/dexted-dsp-r29",
+      "candidate": "/workspace/scratch/784914aa7981/dexted-dsp-baseline"
+    }
+  ],
+  "family": "hybrid",
+  "case_count": 37,
+  "same_fixtures_driver_timers_limits": true,
+  "decision_rule": "For EACH repeated >5% adverse tail, a comparable >5% identical-source null bias and no >5% candidate-source tail after source-normalized reversal are both required to explain lane/noise. Any source-linked or unresolved repeated adverse case rejects this source; no further identical reruns. All paired reductions in reverse normalized trial-by-trial, with source p95 ratio raw_baseline/raw_candidate.",
+  "cases": [
+    "hybrid/attenuation-08",
+    "hybrid/tangent-one-ulp-below",
+    "hybrid/unstable-canceled"
+  ],
+  "original_run_decisions_retained": true
+}

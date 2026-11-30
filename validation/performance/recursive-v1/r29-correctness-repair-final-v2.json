@@ -1,0 +1,180 @@
+{
+  "schema": "dexted-dsp/optimization-correctness-repair/v3",
+  "candidate": "R29 native float32 precision validation",
+  "final_source": "r29-final-review-v2.json",
+  "final_patch": "r29-final-review-v2.patch",
+  "source_status": "Frozen after 29 focused tests on Python3.10/3.12/3.13 and native reachability on each; independent final review and root integration pending.",
+  "earlier_class_and_direct_hook_repairs": "r29-protocol-repair.json",
+  "additional_observed_failures": [
+    {
+      "receipt": "r29-pre-registry.launcher.json",
+      "log": "r29-pre-registry.log",
+      "exit_status": 1,
+      "log_sha256": "0ddaad8681ae8aa7b7c5f873a949d35804399f34959fcd0585379eacf8895121",
+      "issue": "A public Complex registration after package import could invoke a hook that native admission skipped.",
+      "repair": "Freeze an authentic ABC generation and decline the whole request after any public registry change."
+    },
+    {
+      "receipt": "r29-preexisting-registry.launcher.json",
+      "log": "r29-preexisting-registry.log",
+      "exit_status": 1,
+      "log_sha256": "054917d9acbe46fef571e9988a71a46fef1c07206ed3d321456b2fa71920616a",
+      "issue": "The generation snapshot alone admitted a custom Complex registration made before package import.",
+      "repair": "Optional side-effect-free builtin registry inspection accepts only the initial builtin complex and float registrations."
+    },
+    {
+      "receipt": "r29-pre-metaclass.launcher.json",
+      "log": "r29-pre-metaclass.log",
+      "exit_status": 1,
+      "log_sha256": "4a3f2f0bd9a1fc7f8781552a114b39f8011924b0fd767dbfd306c2d65545c983",
+      "issue": "An ABCMeta instance wrapper replaced before import was captured as though original.",
+      "repair": "Recognize the two ordinary forwarding code bodies and genuine builtin callees without executing caller wrappers."
+    },
+    {
+      "receipt": "r29-pre-native-bindings.launcher.json",
+      "log": "r29-pre-native-bindings.log",
+      "exit_status": 1,
+      "log_sha256": "c9e96944cb7a766dcdce59ca40c9ab4b2cd82d606e4afd6f5ec86227ed653a45",
+      "issue": "Initially instrumented token, isfinite and pack helpers had different visible call sequences.",
+      "repair": "Require genuine native helper functions initially; unsupported helpers disable admission without being called."
+    },
+    {
+      "receipt": "r29-pre-topology.launcher.json",
+      "log": "r29-pre-topology.log",
+      "exit_status": 1,
+      "log_sha256": "06580aa9a5bbb938f07dbeacff2904e23b177982ba57e0c8f25883846d0a8979",
+      "issue": "Public Real base changes could place an earlier caller subclass before Real while restoring its MRO.",
+      "repair": "Require Real to be the first actual Complex child at initialization, then retain the MRO identity guards."
+    },
+    {
+      "receipt": "r29-pre-restored-hooks.launcher.json",
+      "log": "r29-pre-restored-hooks.log",
+      "exit_status": 1,
+      "log_sha256": "0d4a4b88567646963fa061760886c46171ac774fb824dd125f29712d46d2e7c4",
+      "issue": "Restoring public subclass hooks left their cached complex-only float classification in place.",
+      "repair": "After all rows and protocols qualify, authentic builtin instance checks confirm the current exact-float decision at most twice per request."
+    },
+    {
+      "receipt": "r29-metaclass-descriptor.launcher.json",
+      "log": "r29-metaclass-descriptor.log",
+      "exit_status": 1,
+      "log_sha256": "f7389fe0c998692c80fdb1834c1d2f85752b12dcb14d9cace8a8b55fa7ede93b",
+      "issue": "type.__getattribute__ still binds custom descriptors when used to read metaclass methods; literal validation succeeded while optional admission raised.",
+      "failed_source": "r29-final-review.json",
+      "repair": "Read class namespaces and MROs with the original builtin type getset descriptors; compare raw metaclass method entries and MRO identities without descriptor binding."
+    }
+  ],
+  "retained_test_setup_failure": {
+    "receipt": "r29-float32-focused-v8.launcher.json",
+    "log": "r29-float32-focused-v8.log",
+    "exit_status": 1,
+    "log_sha256": "8f2e3fa2530fea19dca29d56465f5aa2609cc928e529a3663acd1da582553b27",
+    "snapshot": "r29-focused-v8-review.json",
+    "explanation": "Two test setups called the new native gate before adding hooks, which now legitimately primes positive ABC caches. The literal reference then also stopped raising. Only those preconditioning calls were replaced with the initial-capability flag assertion; original error and call-sequence comparisons remain. Separate fresh-interpreter tests and native diagnostics retain actual native-path assertions."
+  },
+  "final_focused_validation": [
+    {
+      "receipt": "r29-float32-focused-py310-v2.launcher.json",
+      "log": "r29-float32-focused-py310-v2.log",
+      "exit_status": 0,
+      "log_sha256": "8135368625bc49cb0c4933025b80c5bac79432fb321d9b46ac7e9201dd8077fd",
+      "python_requested": "3.10.22",
+      "methods": 29,
+      "reported_seconds": 2.625,
+      "runtime_specific_skips": 0
+    },
+    {
+      "receipt": "r29-float32-focused-v12.launcher.json",
+      "log": "r29-float32-focused-v12.log",
+      "exit_status": 0,
+      "log_sha256": "66412d070cd6387670f968ce937f436fa9d796c3b0115eeb574af59cb36cc75a",
+      "python_requested": "3.12.14",
+      "methods": 29,
+      "reported_seconds": 2.978,
+      "runtime_specific_skips": 0
+    },
+    {
+      "receipt": "r29-float32-focused-py313-v2.launcher.json",
+      "log": "r29-float32-focused-py313-v2.log",
+      "exit_status": 0,
+      "log_sha256": "39ccbc414dce4599b373b10a497a5bfffdd2e37d3b382bf03433e1684f30f7b7",
+      "python_requested": "3.13",
+      "methods": 29,
+      "reported_seconds": 2.729,
+      "runtime_specific_skips": 0
+    }
+  ],
+  "final_native_reachability": [
+    {
+      "receipt": "r29-native-admission-py310-v1.launcher.json",
+      "log": "r29-native-admission-py310-v1.log",
+      "exit_status": 0,
+      "log_sha256": "71d9aab3ce43cf27636c32301ac70273eec49cf43a97f01df7f476ece4bf59bf",
+      "observed": {
+        "python": "3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ]",
+        "frozen_token": 30,
+        "token_after_package": 30,
+        "recognized_builtin_initial_registry": true,
+        "native_after_package": true,
+        "token_after_existing_stdlib_dependencies": 30,
+        "native_after_existing_stdlib_dependencies": true
+      }
+    },
+    {
+      "receipt": "r29-native-admission-v8.launcher.json",
+      "log": "r29-native-admission-v8.log",
+      "exit_status": 0,
+      "log_sha256": "d6643a4a1df40229ab851770fc928dcc35bc80e3e611a9ef3829b839d078c396",
+      "observed": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "frozen_token": 29,
+        "token_after_package": 29,
+        "recognized_builtin_initial_registry": true,
+        "native_after_package": true,
+        "token_after_existing_stdlib_dependencies": 29,
+        "native_after_existing_stdlib_dependencies": true
+      }
+    },
+    {
+      "receipt": "r29-native-admission-py313-v1.launcher.json",
+      "log": "r29-native-admission-py313-v1.log",
+      "exit_status": 0,
+      "log_sha256": "fb1c5f5f5765dc422f8b3d2e12ae381bb26d0c97abe70322563df3f5b7a69707",
+      "observed": {
+        "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+        "frozen_token": 30,
+        "token_after_package": 30,
+        "recognized_builtin_initial_registry": true,
+        "native_after_package": true,
+        "token_after_existing_stdlib_dependencies": 30,
+        "native_after_existing_stdlib_dependencies": true
+      }
+    }
+  ],
+  "contracts": [
+    "Producer retains IEEE pack/unpack; consumer independently proves dyadic membership with integer ratios.",
+    "The shared helper only admits uninstrumented native model inputs, matching the preexisting shared coercion boundary.",
+    "A single unsupported row or protocol declines the whole request, preserving literal validation ordering.",
+    "Signed-zero hex binding, canonical proof bytes, mathematical predicates and resource-accounting charges are unchanged.",
+    "Out-of-float32-range values use literal reconstruction, preserving overflow-versus-rounding refusal order.",
+    "Initial token capture precedes registry inspection and is checked again afterward; later registrations never refresh the snapshot.",
+    "Python 3.10 has no co_exceptiontable; both absent tables compare as empty while present tables are compared exactly.",
+    "Original type __dict__/__mro__ getset descriptors provide raw class metadata; metaclass protocol entries are compared by identity, so caller method descriptors are not bound by admission."
+  ],
+  "limitations": [
+    "The optional private builtin ABC inspector and bounded stdlib-wrapper fingerprint restrict optimization admission. Unrecognized implementations use the original public reconstruction path.",
+    "NumPy/SciPy environments with additional numeric ABC registrations or any later public ABC registration conservatively fall back. No speed claim is made for those environments.",
+    "A full combined suite, strict performance gate and GitHub adoption remain the root agent responsibility on the final repaired baseline.",
+    "The standalone focused suite and normal native reachability passed on Python3.10.22,3.12.14,3.13.5. These are correctness durations from concurrent independent interpreter runs, not performance comparisons."
+  ],
+  "performance_status": "No R29 performance timings claimed. Awaiting integration and frozen full comparisons.",
+  "supersedes": "r29-correctness-repair-final.json",
+  "additional_retained_test_setup_failure": {
+    "receipt": "r29-float32-focused-py313-v1.launcher.json",
+    "log": "r29-float32-focused-py313-v1.log",
+    "exit_status": 1,
+    "log_sha256": "88f2d746ca852b97655e82aa810fdd62054c513ef83036ee9d285c3996a4f0f0",
+    "snapshot": "r29-descriptor-initial-tests.json",
+    "explanation": "Python3.13 typing stores ABCMeta.__instancecheck__ on its initial import. Installing the class-level-raising descriptor before typing first loaded prevented even the original dependency import. The fixture now preloads this existing stdlib dependency before installing the hook and importing the package. All scenario assertions remain; no runtime-specific skip was added."
+  }
+}

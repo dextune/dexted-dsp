@@ -429,3 +429,74 @@ remain historical evidence, superseded by this withdrawal; they are not
 claimed as retained improvements. R29 is evaluated alone against restored
 R25. Any later R27 composition requires a new, separately justified
 experiment. This finite rejection does not establish global exhaustion.
+
+## R29: two measurements complete, finite tail diagnosis declared
+
+The exact reviewed R25-context candidate passes 467 native-enabled tests
+(464 pass, three explicit cgroup skips). Two full hybrid37 comparisons
+preserve proof bytes and decisions and exit 0. Twelve cases show paired
+median gains of at least 5% in both runs. Three float64 controls nevertheless
+have repeated p95 increases: attenuation08 +15.02%/+5.56%, tangent one ULP
+below +14.97%/+9.22%, unstable canceled +46.13%/+20.39%. They remain adverse
+observations and are not attributed to noise from unchanged branch logic.
+
+Before further timing, declare exactly one complete R25-vs-R25 hybrid37 null
+and one full lane-reversed R29-vs-R25 comparison, with unchanged fixtures,
+limits, warmups and trials. Each repeated adverse case must show comparable
+>5% null bias and no >5% source-normalized reversed adverse tail to classify
+that effect as lane/noise. Any unresolved or source-linked effect rejects
+this source. Normalize reversed paired trials individually. No additional
+identical reruns are permitted. The exact contract is preserved in
+`r29-finite-diagnosis-predeclared.json`.
+
+
+## R29 decision: reject after the declared finite diagnosis
+
+R29 is measured alone against byte-exact R25, with no withdrawn R27 source
+or gain included. Both fixed hybrid37 comparisons and exactly the declared
+full37 null and source reversal preserve all certificate bytes/statuses and
+have observed launcher exit 0. Independent review recomputes every paired
+median and p50/p95/p99, verifies all source/driver/receipt/log hashes, and
+retains all 37 cases from each run in `r29-decision.json`.
+
+Twelve float32 targets improve their paired median by at least 5% in both
+primary runs. For example, compensating-two-sections improves 11.30%/10.97%,
+and butter-lowpass-2-0.3 improves 6.45%/13.04%. These gains are retained as
+observations, but three float64 controls have repeated adverse p95. The
+complete finite diagnosis is:
+
+| Workload | Initial p95 increase | Confirmation p95 increase | R25 null p95 increase | Source-reversed p95 increase | Source-reversed paired median reduction |
+|---|---:|---:|---:|---:|---:|
+| attenuation-08 | +15.024% | +5.556% | +1.542% | -6.183% | -1.259% |
+| tangent-one-ulp-below | +14.973% | +9.219% | +2.779% | +12.725% | -0.271% |
+| unstable-canceled | +46.132% | +20.390% | -3.798% | -6.177% | +0.431% |
+
+Reversal percentages use matched source samples, not a negated aggregate:
+the optimized-source p95 is divided by reference-source p95. None of these
+three cases has comparable >5% identical-source null bias. Tangent-one-ulp-
+below also retains a >5% adverse tail on the optimized source after reversal.
+The rule required both conditions for each case; no case qualifies for the
+declared noise exemption. Reject this unchanged R29 identity. The favorable
+reversal tails of the other two controls do not erase the primary observations.
+Do not run further identical comparisons or assert a scheduler/GC cause.
+
+The two primary runs and source reversal are indexed as rejected; the
+identical-source null is diagnostic. Raw reports remain unchanged alongside
+lossless gzip replicas, validated manifests and actual launcher receipts.
+`r29-initial-decision.json` and `r29-pending-decision.json` preserve the earlier
+assessment and explicitly authorized diagnostic transition. The final
+`r29-decision.json`, `r29-final-audit.py` and `r29-archival.json` retain the
+complete audit and archival observations. In the reversed run, rejection
+refers to R29 in the baseline lane, not R25 in the candidate lane.
+
+Correctness evidence remains valid within its examined scope: the restored
+native-enabled suite has 467 methods, 464 pass and 3 explicit cgroup skips,
+with actual exit 0 and the native-library environment recorded in
+`r29-restored-native-suite.launcher.json`. Focused/native-admission checks
+cover Python 3.10/3.12/3.13. Native admission is limited to the examined
+default stdlib numeric ABC configuration; foreign or later registrations,
+including relevant third-party numeric configurations, keep literal
+validation. No performance benefit is claimed for those fallback contexts.
+Production remains R25. A different future strategy requires separate
+justification and qualification; this rejection does not establish global
+performance exhaustion.

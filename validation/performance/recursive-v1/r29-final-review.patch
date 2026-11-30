@@ -1,0 +1,1256 @@
+diff --git a/src/dexted_dsp/model.py b/src/dexted_dsp/model.py
+index 192f5a6..421e3fb 100644
+--- a/src/dexted_dsp/model.py
++++ b/src/dexted_dsp/model.py
+@@ -1,12 +1,28 @@
+ """Explicit, bounded coefficient semantics: certify the values deployed."""
+ from __future__ import annotations
++import __future__ as _future_features
++import abc as _abc
+ from dataclasses import dataclass
++# Both modules are already unconditional dependencies of the package. Load
++# their stdlib ABC registrations (Decimal/Number and PurePath/PathLike) before
++# freezing the native-input generation, rather than silently disabling the
++# fast path as the remaining package imports finish.
++from fractions import Fraction as _fraction_runtime
++from pathlib import Path as _path_runtime
+ import math
+ from numbers import Complex, Real
+ import struct
++from types import (BuiltinFunctionType as _BuiltinFunctionType,
++                   FunctionType as _FunctionType, ModuleType as _ModuleType)
+ from typing import Iterable
++from weakref import ReferenceType as _ReferenceType
+ from .request import bounded_take
+ 
++try:
++    import _abc as _abc_registry
++except ImportError:
++    _abc_registry = None
++
+ 
+ def finite_float(value: object) -> float:
+     if isinstance(value, Complex) and not isinstance(value, Real):
+@@ -78,6 +94,229 @@ class Biquad:
+         return [x.hex() for x in self.coefficients]
+ 
+ 
++# Input admission only; producer and consumer use separate binary32
++# representability algorithms. Both already share the public Biquad coercion
++# contract. These snapshots retain its named instrumentation paths.
++def _float32_builtin_function(function, module, name):
++    return (type(function) is _BuiltinFunctionType
++            and function.__module__ == module and function.__name__ == name)
++
++
++def _float32_reference_instancecheck(cls, instance):
++    """Override for isinstance(instance, cls)."""
++    # Reference bytecode only: this body is never executed.
++    return _abc_instancecheck(cls, instance)
++
++
++def _float32_reference_subclasscheck(cls, subclass):
++    """Override for issubclass(subclass, cls)."""
++    # Reference bytecode only: this body is never executed.
++    return _abc_subclasscheck(cls, subclass)
++
++
++def _float32_stdlib_abc_wrappers():
++    """Recognize the two ordinary stdlib wrappers without calling them.
++
++    Import snapshots alone cannot establish that public ABCMeta methods
++    were unchanged before this package loaded. The bounded native route
++    accepts only the bytecode of the ordinary forwarding bodies and their
++    genuine builtin callees. Other Python implementations simply retain
++    reconstruction. Future annotations affect code metadata, not either
++    reference body's execution, and are the only ignored flag.
++    """
++    if type(_abc) is not _ModuleType or type(_abc_registry) is not _ModuleType:
++        return False
++    fields = ('co_code', 'co_consts', 'co_names', 'co_varnames', 'co_argcount',
++              'co_posonlyargcount', 'co_kwonlyargcount', 'co_nlocals',
++              'co_stacksize', 'co_freevars', 'co_cellvars')
++    try:
++        for name, reference, primitive_name in (
++                ('__instancecheck__', _float32_reference_instancecheck, '_abc_instancecheck'),
++                ('__subclasscheck__', _float32_reference_subclasscheck, '_abc_subclasscheck')):
++            function = type.__getattribute__(_abc.ABCMeta, '__dict__').get(name)
++            primitive = _abc_registry.__dict__.get(primitive_name)
++            if (type(function) is not _FunctionType
++                    or type(primitive) is not _BuiltinFunctionType
++                    or primitive.__module__ != '_abc' or primitive.__name__ != primitive_name
++                    or function.__globals__ is not _abc.__dict__
++                    or function.__globals__.get(primitive_name) is not primitive
++                    or function.__defaults__ is not None or function.__kwdefaults__ is not None
++                    or function.__closure__ is not None):
++                return False
++            code, expected = function.__code__, reference.__code__
++            if (any(type(constant) not in (str, type(None)) for constant in code.co_consts)
++                    or any(getattr(code, field) != getattr(expected, field) for field in fields)
++                    or getattr(code, 'co_exceptiontable', b'') != getattr(expected, 'co_exceptiontable', b'')
++                    or (code.co_flags & ~_future_features.annotations.compiler_flag)
++                    != (expected.co_flags & ~_future_features.annotations.compiler_flag)):
++                return False
++        return True
++    except (AttributeError, TypeError, MemoryError):
++        return False
++
++
++def _float32_builtin_numeric_registry():
++    """Admit only the stdlib's native float/complex virtual registrations.
++
++    The optional builtin diagnostic reads registry weakrefs without running
++    registered subclass hooks. A missing/foreign inspector or unfamiliar
++    runtime representation simply disables this optimization. This also
++    covers public registrations made before this package was imported.
++    """
++    if type(_abc) is not _ModuleType or type(_abc_registry) is not _ModuleType:
++        return False
++    inspector = _abc_registry.__dict__.get('_get_dump')
++    metaclass = _abc.__dict__.get('ABCMeta')
++    if (type(inspector) is not _BuiltinFunctionType
++            or inspector.__module__ != '_abc' or inspector.__name__ != '_get_dump'
++            or type(Complex) is not metaclass or type(Real) is not metaclass
++            or type.__getattribute__(metaclass, '__getattribute__') is not type.__getattribute__
++            or '__getattr__' in type.__getattribute__(metaclass, '__dict__')):
++        return False
++    try:
++        if any(base is not object and '__subclasshook__' in type.__getattribute__(base, '__dict__')
++               for base in (type.__getattribute__(Complex, '__mro__')
++                            + type.__getattribute__(Real, '__mro__'))):
++            return False
++        # Complex recognizes a native float through its first actual child,
++        # Real. Public base changes before import can move Real behind a
++        # caller-defined child with an observable subclass hook.
++        children = type.__subclasses__(Complex)
++        if not children or children[0] is not Real:
++            return False
++        for number_class, native_class in ((Complex, complex), (Real, float)):
++            state = inspector(number_class)
++            if type(state) is not tuple or len(state) != 4:
++                return False
++            registry = state[0]
++            if type(registry) is not set or len(registry) != 1:
++                return False
++            reference = next(iter(registry))
++            if type(reference) is not _ReferenceType or reference() is not native_class:
++                return False
++        return True
++    except (AttributeError, TypeError, MemoryError):
++        return False
++
++
++_FLOAT32_BIQUAD = Biquad
++_FLOAT32_MISSING = object()
++_FLOAT32_CLASS_PROTOCOL = tuple((name, Biquad.__dict__.get(name, _FLOAT32_MISSING)) for name in (
++    '__new__', '__init__', '__post_init__', '__getattribute__', '__getattr__', '__del__',
++    'from_coefficients', 'coefficients', 'hex_coefficients', 'b', 'a'))
++_FLOAT32_FINITE_FLOAT = finite_float
++_FLOAT32_BOUNDED_TAKE = bounded_take
++_FLOAT32_STRUCT = struct
++_FLOAT32_STRUCT_PROTOCOL = (tuple(struct.__dict__.get(name) for name in ('pack', 'unpack', 'error'))
++                            if type(struct) is _ModuleType else (None, None, None))
++_FLOAT32_MATH = math
++_FLOAT32_ISFINITE = math.__dict__.get('isfinite') if type(math) is _ModuleType else None
++_FLOAT32_ABS = abs
++_FLOAT32_ABC_MODULE = _abc
++_FLOAT32_ABC_GET_TOKEN = _abc.__dict__.get('get_cache_token') if type(_abc) is _ModuleType else None
++_FLOAT32_ABC_PRIMITIVES = (tuple(_abc.__dict__.get(name)
++                               for name in ('_abc_instancecheck', '_abc_subclasscheck'))
++                         if type(_abc) is _ModuleType else (None, None))
++_FLOAT32_ABC_TOKEN = (_FLOAT32_ABC_GET_TOKEN()
++                     if _float32_builtin_function(_FLOAT32_ABC_GET_TOKEN, '_abc', 'get_cache_token')
++                     else None)
++_FLOAT32_REGISTRY_BUILTINS = (_FLOAT32_ABC_TOKEN is not None
++                             and _float32_builtin_function(_FLOAT32_ISFINITE, 'math', 'isfinite')
++                             and _float32_builtin_function(_FLOAT32_STRUCT_PROTOCOL[0], '_struct', 'pack')
++                             and _float32_builtin_function(_FLOAT32_STRUCT_PROTOCOL[1], '_struct', 'unpack')
++                             and _float32_builtin_function(_FLOAT32_ABS, 'builtins', 'abs')
++                             and _float32_builtin_numeric_registry()
++                             and _float32_stdlib_abc_wrappers()
++                             and _FLOAT32_ABC_GET_TOKEN() == _FLOAT32_ABC_TOKEN)
++_FLOAT32_NUMBER_METACLASS = type(Complex) if _FLOAT32_REGISTRY_BUILTINS else None
++_FLOAT32_NUMBER_PROTOCOL = ((Complex, Real,
++                            type.__getattribute__(_FLOAT32_NUMBER_METACLASS, '__instancecheck__'),
++                            type.__getattribute__(_FLOAT32_NUMBER_METACLASS, '__subclasscheck__'),
++                            type.__getattribute__(Complex, '__mro__'),
++                            type.__getattribute__(Real, '__mro__'))
++                           if _FLOAT32_REGISTRY_BUILTINS else ())
++_FLOAT32_NUMBER_HOOKS = (tuple(
++    (base, type.__getattribute__(base, '__dict__').get('__subclasshook__', _FLOAT32_MISSING))
++    for base in dict.fromkeys(_FLOAT32_NUMBER_PROTOCOL[4]+_FLOAT32_NUMBER_PROTOCOL[5]))
++    if _FLOAT32_REGISTRY_BUILTINS else ())
++_FLOAT32_MAX = float.fromhex('0x1.fffffep+127')
++
++
++def _float32_native_coefficients(rows):
++    """Own native coefficients only when public reconstruction is unobserved.
++
++    A single unsupported/hooked row declines the entire request, preserving
++    the old per-row constructor/accessor order. This helper does not decide
++    whether the coefficients are binary32 values. Magnitudes above the
++    largest finite binary32 use the literal constructor so overflow-versus-
++    rounding refusal, including its position among the five values, stays
++    unchanged. Only recognized builtin initial numeric registries qualify.
++    Later public ABC registrations invalidate native admission;
++    this immutable import generation is never refreshed from caller state.
++    The input and policy validators retain their existing order.
++    """
++    if (type(rows) not in (tuple, list)
++            or not _FLOAT32_REGISTRY_BUILTINS
++            or _abc is not _FLOAT32_ABC_MODULE
++            or type(_abc) is not _ModuleType
++            or _abc.__dict__.get('get_cache_token') is not _FLOAT32_ABC_GET_TOKEN
++            or _abc.__dict__.get('_abc_instancecheck') is not _FLOAT32_ABC_PRIMITIVES[0]
++            or _abc.__dict__.get('_abc_subclasscheck') is not _FLOAT32_ABC_PRIMITIVES[1]
++            or _FLOAT32_ABC_GET_TOKEN() != _FLOAT32_ABC_TOKEN
++            or Biquad is not _FLOAT32_BIQUAD
++            or not all(Biquad.__dict__.get(name, _FLOAT32_MISSING) is original
++                       for name, original in _FLOAT32_CLASS_PROTOCOL)
++            or finite_float is not _FLOAT32_FINITE_FLOAT
++            or bounded_take is not _FLOAT32_BOUNDED_TAKE
++            or struct is not _FLOAT32_STRUCT
++            or type(struct) is not _ModuleType
++            or struct.__dict__.get('pack') is not _FLOAT32_STRUCT_PROTOCOL[0]
++            or struct.__dict__.get('unpack') is not _FLOAT32_STRUCT_PROTOCOL[1]
++            or struct.__dict__.get('error') is not _FLOAT32_STRUCT_PROTOCOL[2]
++            or math is not _FLOAT32_MATH or type(math) is not _ModuleType
++            or math.__dict__.get('isfinite') is not _FLOAT32_ISFINITE
++            or abs is not _FLOAT32_ABS
++            or Complex is not _FLOAT32_NUMBER_PROTOCOL[0]
++            or Real is not _FLOAT32_NUMBER_PROTOCOL[1]
++            or type(Complex) is not _FLOAT32_NUMBER_METACLASS
++            or type(Real) is not _FLOAT32_NUMBER_METACLASS
++            or type.__getattribute__(_FLOAT32_NUMBER_METACLASS, '__getattribute__') is not type.__getattribute__
++            or '__getattr__' in type.__getattribute__(_FLOAT32_NUMBER_METACLASS, '__dict__')
++            or type.__getattribute__(_FLOAT32_NUMBER_METACLASS, '__instancecheck__') is not _FLOAT32_NUMBER_PROTOCOL[2]
++            or type.__getattribute__(_FLOAT32_NUMBER_METACLASS, '__subclasscheck__') is not _FLOAT32_NUMBER_PROTOCOL[3]
++            or type.__getattribute__(Complex, '__mro__') is not _FLOAT32_NUMBER_PROTOCOL[4]
++            or type.__getattribute__(Real, '__mro__') is not _FLOAT32_NUMBER_PROTOCOL[5]
++            or not all(type.__getattribute__(base, '__dict__').get('__subclasshook__', _FLOAT32_MISSING) is original
++                       for base, original in _FLOAT32_NUMBER_HOOKS)):
++        return None
++    try:
++        result = []
++        for row in rows:
++            if type(row) is not Biquad:
++                return None
++            numerator, denominator = row.b, row.a
++            if (type(numerator) is not tuple or len(numerator) != 3
++                    or type(denominator) is not tuple or len(denominator) != 3):
++                return None
++            values = numerator+denominator[1:]
++            if any(type(value) is not float or not math.isfinite(value)
++                   or abs(value) > _FLOAT32_MAX for value in values):
++                return None
++            result.append(values)
++        # Restoring a public subclass hook does not clear decisions it put
++        # in ABC caches. Only after every row is native and every observable
++        # classification path is excluded may the authentic builtin checks
++        # confirm the current decision for the exact float type. An original
++        # complex-only rejection still takes the literal validation path.
++        instancecheck = _FLOAT32_ABC_PRIMITIVES[0]
++        if result and instancecheck(Complex, 0.0) and not instancecheck(Real, 0.0):
++            return None
++        return result
++    except (AttributeError, MemoryError):
++        # The optional native snapshot has no visible effects or budget debit.
++        return None
++
++
+ def from_sos(sos: Iterable[Iterable[float]], *, precision: str = 'float64') -> tuple[Biquad, ...]:
+     """Read SciPy-layout rows [b0,b1,b2,a0,a1,a2], without importing SciPy.
+ 
+diff --git a/src/dexted_dsp/prepared.py b/src/dexted_dsp/prepared.py
+index 4f8b741..7f0a725 100644
+--- a/src/dexted_dsp/prepared.py
++++ b/src/dexted_dsp/prepared.py
+@@ -13,6 +13,7 @@ import json
+ from .biquad import integer_coefficients
+ from .cascade import validate_sections
+ from .model import Biquad, positive_gamma
++from . import model as _model
+ from ._exact_poly import (MAX_INTEGER_BITS, WorkBudget, joint_primitive,
+                           multiply, primitive, bit_limit)
+ 
+@@ -201,6 +202,24 @@ def _validate_precision(rows, precision):
+     if precision not in ('float32', 'float64'):
+         raise ValueError('precision must be float32 or float64')
+     if precision == 'float32':
++        native = (_model._float32_native_coefficients(rows)
++                  if Biquad is _model.Biquad else None)
++        if native is not None:
++            # Producer policy: use the same IEEE binary32 conversion, while
++            # omitting construction and revalidation of a temporary Biquad.
++            # Consumer policy uses an independent integer-ratio membership
++            # test; neither representation decision is supplied to the other.
++            try:
++                for values in native:
++                    rounded = [_model.struct.unpack('!f', _model.struct.pack('!f', value))[0]
++                               for value in values]
++                    if [value.hex() for value in rounded] != [value.hex() for value in values]:
++                        raise ValueError('prepare_cascade requires already deployed float32 values')
++                return
++            except MemoryError:
++                # No arithmetic budget or caller-visible operation occurred.
++                # An optional allocation miss keeps the literal original path.
++                pass
+         for section in rows:
+             rounded = Biquad.from_coefficients(section.coefficients, precision='float32')
+             if rounded.hex_coefficients() != section.hex_coefficients():
+diff --git a/src/dexted_dsp/verify_hybrid.py b/src/dexted_dsp/verify_hybrid.py
+index 950aaeb..3090584 100644
+--- a/src/dexted_dsp/verify_hybrid.py
++++ b/src/dexted_dsp/verify_hybrid.py
+@@ -15,6 +15,7 @@ from math import comb, gcd, isfinite
+ from sys import float_info
+ 
+ from .model import Biquad, positive_gamma
++from . import model as _model
+ from .request import bounded_take
+ 
+ # For the finite binary64, fixed-degree direct quadratic only. The largest
+@@ -554,6 +555,28 @@ def _claim_metadata_matches(report, sections_hex, digest, gamma, precision):
+     return type(report['proof']) is dict
+ 
+ 
++def _binary32_values_exact(values):
++    """Consumer-owned exact dyadic membership, independent of producer casts.
++
++    A finite nonzero dyadic is binary32-representable precisely when its
++    highest nonzero bit is at most 127, its lowest is at least -149, and
++    there are at most 24 positions between those inclusive endpoints. This
++    includes subnormals and the largest finite value. Both signed zeros are
++    representable; their existing hex input binding remains unchanged.
++    """
++    for value in values:
++        numerator, denominator = value.as_integer_ratio()
++        if numerator < 0:
++            numerator = -numerator
++        if not numerator:
++            continue
++        highest = numerator.bit_length()-denominator.bit_length()
++        lowest = (numerator & -numerator).bit_length()-denominator.bit_length()
++        if highest > 127 or lowest < -149 or highest-lowest >= 24:
++            return False
++    return True
++
++
+ def _verify(report, expected_sections, max_gain, precision, max_integer_bits,
+             max_sturm_steps, max_nodes):
+     rows = bounded_take(expected_sections, 32, 'SOS sections')
+@@ -561,10 +584,19 @@ def _verify(report, expected_sections, max_gain, precision, max_integer_bits,
+         return False
+     if precision not in ('float32', 'float64'):
+         return False
+-    if precision == 'float32' and any(
+-            Biquad.from_coefficients(row.coefficients, precision='float32').hex_coefficients() != row.hex_coefficients()
+-            for row in rows):
+-        return False
++    if precision == 'float32':
++        native = (_model._float32_native_coefficients(rows)
++                  if _BINARY64_FLOATS and Biquad is _model.Biquad else None)
++        if native is not None:
++            try:
++                if not all(_binary32_values_exact(values) for values in native):
++                    return False
++            except MemoryError:
++                native = None
++        if native is None and any(
++                Biquad.from_coefficients(row.coefficients, precision='float32').hex_coefficients() != row.hex_coefficients()
++                for row in rows):
++            return False
+     if type(max_nodes) is not int or not 1 <= max_nodes <= 100_000:
+         return False
+     # Construction and cover checking have a checker-owned work budget.
+diff --git a/tests/test_hybrid_float32_membership.py b/tests/test_hybrid_float32_membership.py
+new file mode 100644
+index 0000000..e009461
+--- /dev/null
++++ b/tests/test_hybrid_float32_membership.py
+@@ -0,0 +1,885 @@
++"""Native float32 policy checks retain the public reconstruction contract."""
++from concurrent.futures import ThreadPoolExecutor
++from copy import deepcopy
++from fractions import Fraction
++import json
++import math
++import os
++from pathlib import Path
++import random
++import struct
++import subprocess
++import sys
++import unittest
++from unittest.mock import patch
++
++from dexted_dsp import Biquad
++from dexted_dsp import model, prepared, verify_hybrid as checker
++from dexted_dsp.hybrid import certify_hybrid_cascade
++
++
++def literal_precision(rows, precision):
++    if precision not in ('float32', 'float64'):
++        raise ValueError('precision must be float32 or float64')
++    if precision == 'float32':
++        for section in rows:
++            rounded = Biquad.from_coefficients(section.coefficients, precision='float32')
++            if rounded.hex_coefficients() != section.hex_coefficients():
++                raise ValueError('prepare_cascade requires already deployed float32 values')
++
++
++def outcome(function, *args, **kwargs):
++    try:
++        return 'value', function(*args, **kwargs)
++    except (TypeError, ValueError, ArithmeticError, AttributeError, IndexError) as exc:
++        return 'error', type(exc), str(exc)
++
++
++def section(values=(.5, 0., 0., 0., 0.)):
++    return Biquad.from_coefficients(values)
++
++
++def struct_exact(value):
++    try:
++        return struct.unpack('!f', struct.pack('!f', value))[0].hex() == value.hex()
++    except (OverflowError, struct.error):
++        return False
++
++
++class HybridFloat32MembershipTests(unittest.TestCase):
++    def _run_native_case(self, name):
++        """Keep native-path assertions independent of prior suite registrations.
++
++        The generation is never overwritten or relaxed. The exact same test
++        method runs in a clean interpreter, where admission must be active.
++        """
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        result = subprocess.run(
++            [sys.executable, '-m', 'unittest',
++             f'test_hybrid_float32_membership.HybridFloat32MembershipTests.{name}', '-v'],
++            cwd=str(Path(__file__).resolve().parent),
++            env={**os.environ, 'PYTHONPATH': source, 'DEXTED_NATIVE_PRECISION_CASE': name},
++            capture_output=True, text=True, timeout=15)
++        self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
++
++    def test_complete_package_import_keeps_native_admission_enabled(self):
++        # This process deliberately imports the package before fractions,
++        # decimal, pathlib or the test framework can pre-load its dependencies.
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        script = '''import dexted_dsp
++from abc import get_cache_token
++from dexted_dsp import Biquad, model
++assert model._FLOAT32_ABC_TOKEN == get_cache_token(), 'package imports made the native generation stale'
++assert model._FLOAT32_REGISTRY_BUILTINS is True, 'normal numeric registry was not recognized'
++row = Biquad.from_coefficients([.5, -0., 0., .25, .125])
++assert model._float32_native_coefficients([row]) is not None
++import decimal, fractions, pathlib
++assert model._FLOAT32_ABC_TOKEN == get_cache_token(), 'existing stdlib dependency import invalidated admission'
++assert model._float32_native_coefficients([row]) is not None
++'''
++        result = subprocess.run([sys.executable, '-c', script],
++                                env={**os.environ, 'PYTHONPATH': source},
++                                capture_output=True, text=True, timeout=10)
++        self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
++
++    def test_preexisting_public_abc_registration_declines_without_running_hook(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        script = '''from abc import ABCMeta, get_cache_token
++from numbers import Complex
++calls = []
++class Registered(metaclass=ABCMeta):
++    @classmethod
++    def __subclasshook__(cls, candidate):
++        if candidate is float:
++            calls.append('preexisting/float')
++            raise ValueError('preexisting registered Complex float hook')
++        return NotImplemented
++Complex.register(Registered)
++import dexted_dsp
++from dexted_dsp import Biquad, model, prepared, verify_hybrid as checker
++assert model._FLOAT32_ABC_TOKEN == get_cache_token()
++assert model._FLOAT32_REGISTRY_BUILTINS is False
++row = object.__new__(Biquad)
++object.__setattr__(row, 'b', (.5, 0., 0.))
++object.__setattr__(row, 'a', (1., 0., 0.))
++assert model._float32_native_coefficients([row]) is None
++assert calls == [], 'native admission ran a preexisting registered hook'
++def literal():
++    rounded = Biquad.from_coefficients(row.coefficients, precision='float32')
++    if rounded.hex_coefficients() != row.hex_coefficients():
++        raise ValueError('prepare_cascade requires already deployed float32 values')
++def outcome(function):
++    try: return ('value', function())
++    except Exception as exc: return ('error', type(exc).__name__, str(exc))
++expected = outcome(literal)
++assert expected == ('error', 'ValueError', 'preexisting registered Complex float hook')
++expected_calls = calls[:]
++calls.clear()
++assert outcome(lambda: prepared._validate_precision([row], 'float32')) == expected
++assert calls == expected_calls
++calls.clear()
++assert outcome(lambda: checker._verify({}, [row], 1., 'float32', 262144, 100000, 100000)) == expected
++assert calls == expected_calls
++'''
++        result = subprocess.run([sys.executable, '-c', script],
++                                env={**os.environ, 'PYTHONPATH': source},
++                                capture_output=True, text=True, timeout=10)
++        self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
++
++    def test_preexisting_numeric_base_reordering_keeps_earlier_subclass_hooks(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        script = '''from numbers import Complex, Real, Number
++calls = []
++class Earlier(Complex):
++    @classmethod
++    def __subclasshook__(cls, candidate):
++        if candidate is float:
++            calls.append('earlier/float')
++            raise ValueError('preexisting earlier Complex float hook')
++        return NotImplemented
++Real.__bases__ = (Number,)
++Real.__bases__ = (Complex,)
++assert type.__subclasses__(Complex)[0] is Earlier
++import dexted_dsp
++from dexted_dsp import Biquad, model, prepared, verify_hybrid as checker
++assert model._FLOAT32_REGISTRY_BUILTINS is False
++row = object.__new__(Biquad)
++object.__setattr__(row, 'b', (.5, 0., 0.))
++object.__setattr__(row, 'a', (1., 0., 0.))
++assert model._float32_native_coefficients([row]) is None
++assert calls == [], 'admission invoked an earlier actual subclass hook'
++def literal():
++    rounded = Biquad.from_coefficients(row.coefficients, precision='float32')
++    if rounded.hex_coefficients() != row.hex_coefficients():
++        raise ValueError('prepare_cascade requires already deployed float32 values')
++def outcome(function):
++    try: return ('value', function())
++    except Exception as exc: return ('error', type(exc).__name__, str(exc))
++expected = outcome(literal)
++assert expected == ('error', 'ValueError', 'preexisting earlier Complex float hook')
++expected_calls = calls[:]
++calls.clear()
++assert outcome(lambda: prepared._validate_precision([row], 'float32')) == expected
++assert calls == expected_calls
++calls.clear()
++assert outcome(lambda: checker._verify({}, [row], 1., 'float32', 262144, 100000, 100000)) == expected
++assert calls == expected_calls
++'''
++        result = subprocess.run([sys.executable, '-c', script],
++                                env={**os.environ, 'PYTHONPATH': source},
++                                capture_output=True, text=True, timeout=10)
++        self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
++
++    def test_unavailable_or_instrumented_private_inspector_keeps_literal_api(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        for scenario in ('missing-module', 'missing-inspector', 'instrumented-inspector'):
++            script = '''import abc, sys
++import _abc as private_registry
++scenario = SCENARIO
++calls = []
++def instrumented_inspector(value):
++    calls.append(value)
++    raise AssertionError('a foreign registry inspector was invoked')
++if scenario == 'missing-module':
++    sys.modules['_abc'] = None
++elif scenario == 'missing-inspector':
++    del private_registry._get_dump
++else:
++    private_registry._get_dump = instrumented_inspector
++import dexted_dsp
++from dexted_dsp import Biquad, model, prepared, verify_hybrid as checker
++assert model._FLOAT32_REGISTRY_BUILTINS is False
++row = Biquad.from_coefficients([.5, 0., 0., 0., 0.])
++assert model._float32_native_coefficients([row]) is None
++assert calls == []
++assert prepared._validate_precision([row], 'float32') is None
++proof = dexted_dsp.certify_hybrid_cascade([row], precision='float32')
++assert checker.verify_hybrid_cascade(proof, [row], precision='float32')
++'''.replace('SCENARIO', repr(scenario))
++            result = subprocess.run([sys.executable, '-c', script],
++                                    env={**os.environ, 'PYTHONPATH': source},
++                                    capture_output=True, text=True, timeout=10)
++            self.assertEqual(result.returncode, 0, (scenario, result.stdout, result.stderr))
++
++    def test_preexisting_numeric_class_hooks_disable_native_admission(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        script = '''from numbers import Complex, Real
++Complex.__subclasshook__ = classmethod(lambda cls, candidate: True if candidate is float else NotImplemented)
++Real.__subclasshook__ = classmethod(lambda cls, candidate: False if candidate is float else NotImplemented)
++import dexted_dsp
++from dexted_dsp import Biquad, model, prepared
++assert model._FLOAT32_REGISTRY_BUILTINS is False
++row = object.__new__(Biquad)
++object.__setattr__(row, 'b', (.5, 0., 0.))
++object.__setattr__(row, 'a', (1., 0., 0.))
++assert model._float32_native_coefficients([row]) is None
++def literal():
++    rounded = Biquad.from_coefficients(row.coefficients, precision='float32')
++    if rounded.hex_coefficients() != row.hex_coefficients():
++        raise ValueError('prepare_cascade requires already deployed float32 values')
++def outcome(function):
++    try: return ('value', function())
++    except Exception as exc: return ('error', type(exc).__name__, str(exc))
++expected = outcome(literal)
++assert expected == ('error', 'ValueError', 'complex coefficients are not supported')
++assert outcome(lambda: prepared._validate_precision([row], 'float32')) == expected
++'''
++        result = subprocess.run([sys.executable, '-c', script],
++                                env={**os.environ, 'PYTHONPATH': source},
++                                capture_output=True, text=True, timeout=10)
++        self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
++
++    def test_preexisting_public_abcmeta_wrappers_keep_literal_errors_and_calls(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        for name in ('__instancecheck__', '__subclasscheck__'):
++            script = '''import abc
++from numbers import Complex
++name = WRAPPER_NAME
++original = getattr(abc.ABCMeta, name)
++calls = []
++def instrumented(cls, candidate):
++    queried = type(candidate) if name == '__instancecheck__' else candidate
++    if cls is Complex and queried is float:
++        calls.append(name)
++        raise ValueError('preexisting ABCMeta float hook')
++    return original(cls, candidate)
++setattr(abc.ABCMeta, name, instrumented)
++import dexted_dsp
++from dexted_dsp import Biquad, model, prepared, verify_hybrid as checker
++assert model._FLOAT32_REGISTRY_BUILTINS is False
++row = object.__new__(Biquad)
++object.__setattr__(row, 'b', (.5, 0., 0.))
++object.__setattr__(row, 'a', (1., 0., 0.))
++assert model._float32_native_coefficients([row]) is None
++assert calls == [], 'admission invoked a modified public ABCMeta wrapper'
++def literal():
++    rounded = Biquad.from_coefficients(row.coefficients, precision='float32')
++    if rounded.hex_coefficients() != row.hex_coefficients():
++        raise ValueError('prepare_cascade requires already deployed float32 values')
++def outcome(function):
++    try: return ('value', function())
++    except Exception as exc: return ('error', type(exc).__name__, str(exc))
++expected = outcome(literal)
++assert expected == ('error', 'ValueError', 'preexisting ABCMeta float hook')
++expected_calls = calls[:]
++calls.clear()
++assert outcome(lambda: prepared._validate_precision([row], 'float32')) == expected
++assert calls == expected_calls
++calls.clear()
++assert outcome(lambda: checker._verify({}, [row], 1., 'float32', 262144, 100000, 100000)) == expected
++assert calls == expected_calls
++'''.replace('WRAPPER_NAME', repr(name))
++            result = subprocess.run([sys.executable, '-c', script],
++                                    env={**os.environ, 'PYTHONPATH': source},
++                                    capture_output=True, text=True, timeout=10)
++            self.assertEqual(result.returncode, 0, (name, result.stdout, result.stderr))
++
++    def test_abcmeta_wrapper_callee_changes_keep_literal_errors_and_calls(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        for name in ('_abc_instancecheck', '_abc_subclasscheck'):
++            for phase in ('before-import', 'after-import'):
++                script = '''import abc
++from numbers import Complex
++name, phase = PRIMITIVE_NAME, IMPORT_PHASE
++original = getattr(abc, name)
++calls = []
++def instrumented(cls, candidate):
++    queried = type(candidate) if name == '_abc_instancecheck' else candidate
++    if cls is Complex and queried is float:
++        calls.append(name)
++        raise ValueError('changed ABC primitive float hook')
++    return original(cls, candidate)
++if phase == 'before-import':
++    setattr(abc, name, instrumented)
++import dexted_dsp
++from dexted_dsp import Biquad, model, prepared, verify_hybrid as checker
++row = object.__new__(Biquad)
++object.__setattr__(row, 'b', (.5, 0., 0.))
++object.__setattr__(row, 'a', (1., 0., 0.))
++if phase == 'after-import':
++    assert model._FLOAT32_REGISTRY_BUILTINS is True
++    setattr(abc, name, instrumented)
++else:
++    assert model._FLOAT32_REGISTRY_BUILTINS is False
++assert model._float32_native_coefficients([row]) is None
++assert calls == [], 'admission invoked a modified ABC primitive binding'
++def literal():
++    rounded = Biquad.from_coefficients(row.coefficients, precision='float32')
++    if rounded.hex_coefficients() != row.hex_coefficients():
++        raise ValueError('prepare_cascade requires already deployed float32 values')
++def outcome(function):
++    try: return ('value', function())
++    except Exception as exc: return ('error', type(exc).__name__, str(exc))
++expected = outcome(literal)
++assert expected == ('error', 'ValueError', 'changed ABC primitive float hook')
++expected_calls = calls[:]
++calls.clear()
++assert outcome(lambda: prepared._validate_precision([row], 'float32')) == expected
++assert calls == expected_calls
++calls.clear()
++assert outcome(lambda: checker._verify({}, [row], 1., 'float32', 262144, 100000, 100000)) == expected
++assert calls == expected_calls
++'''.replace('PRIMITIVE_NAME', repr(name)).replace('IMPORT_PHASE', repr(phase))
++                result = subprocess.run([sys.executable, '-c', script],
++                                        env={**os.environ, 'PYTHONPATH': source},
++                                        capture_output=True, text=True, timeout=10)
++                self.assertEqual(result.returncode, 0, (name, phase, result.stdout, result.stderr))
++
++    def test_preexisting_native_helper_hooks_keep_literal_call_sequences(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        for scenario in ('token', 'isfinite', 'pack', 'unpack', 'abs'):
++            script = '''import abc, builtins, math, struct
++from unittest.mock import patch
++scenario = SCENARIO
++module, name = {'token': (abc, 'get_cache_token'), 'isfinite': (math, 'isfinite'),
++                'pack': (struct, 'pack'), 'unpack': (struct, 'unpack'),
++                'abs': (builtins, 'abs')}[scenario]
++original = getattr(module, name)
++calls = []
++def instrumented(*args, **kwargs):
++    calls.append((args, kwargs))
++    return original(*args, **kwargs)
++setattr(module, name, instrumented)
++import dexted_dsp
++from dexted_dsp import Biquad, model, prepared, verify_hybrid as checker
++assert model._FLOAT32_REGISTRY_BUILTINS is False
++row = object.__new__(Biquad)
++object.__setattr__(row, 'b', (.5, 0., 0.))
++object.__setattr__(row, 'a', (1., 0., 0.))
++calls.clear()
++assert model._float32_native_coefficients([row]) is None
++assert calls == [], 'admission invoked an initially instrumented helper'
++def literal():
++    rounded = Biquad.from_coefficients(row.coefficients, precision='float32')
++    if rounded.hex_coefficients() != row.hex_coefficients():
++        raise ValueError('prepare_cascade requires already deployed float32 values')
++def outcome(function):
++    try: return ('value', function())
++    except Exception as exc: return ('error', type(exc).__name__, str(exc))
++expected = outcome(literal)
++expected_calls = calls[:]
++calls.clear()
++assert outcome(lambda: prepared._validate_precision([row], 'float32')) == expected
++assert calls == expected_calls
++calls.clear()
++with patch.object(model, '_float32_native_coefficients', return_value=None):
++    expected_consumer = outcome(lambda: checker._verify({}, [row], 1., 'float32', 262144, 100000, 100000))
++    expected_consumer_calls = calls[:]
++calls.clear()
++assert outcome(lambda: checker._verify({}, [row], 1., 'float32', 262144, 100000, 100000)) == expected_consumer
++assert calls == expected_consumer_calls
++'''.replace('SCENARIO', repr(scenario))
++            result = subprocess.run([sys.executable, '-c', script],
++                                    env={**os.environ, 'PYTHONPATH': source},
++                                    capture_output=True, text=True, timeout=10)
++            self.assertEqual(result.returncode, 0, (scenario, result.stdout, result.stderr))
++
++    def test_numeric_metadata_hooks_are_not_called_by_optional_admission(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        for phase in ('before-import', 'after-import'):
++            script = '''import abc
++from numbers import Complex, Real
++phase = IMPORT_PHASE
++original = abc.ABCMeta.__getattribute__
++calls = []
++def instrumented(cls, name):
++    if name in ('__dict__', '__mro__'):
++        calls.append((original(cls, '__name__'), name))
++    return original(cls, name)
++if phase == 'before-import':
++    abc.ABCMeta.__getattribute__ = instrumented
++import dexted_dsp
++from dexted_dsp import Biquad, model, prepared
++if phase == 'after-import':
++    assert model._FLOAT32_REGISTRY_BUILTINS is True
++    abc.ABCMeta.__getattribute__ = instrumented
++row = object.__new__(Biquad)
++object.__setattr__(row, 'b', (.5, 0., 0.))
++object.__setattr__(row, 'a', (1., 0., 0.))
++calls.clear()
++assert model._float32_native_coefficients([row]) is None
++assert calls == [], 'optional admission called a caller metadata accessor'
++assert prepared._validate_precision([row], 'float32') is None
++'''.replace('IMPORT_PHASE', repr(phase))
++            result = subprocess.run([sys.executable, '-c', script],
++                                    env={**os.environ, 'PYTHONPATH': source},
++                                    capture_output=True, text=True, timeout=10)
++            self.assertEqual(result.returncode, 0, (phase, result.stdout, result.stderr))
++
++    def test_restored_public_numeric_hooks_keep_cached_rejections(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        script = '''import dexted_dsp
++from abc import get_cache_token
++from numbers import Complex, Real
++from dexted_dsp import Biquad, model, prepared, verify_hybrid as checker
++assert model._FLOAT32_REGISTRY_BUILTINS is True
++token = get_cache_token()
++Real.__subclasshook__ = classmethod(lambda cls, candidate: False if candidate is float else NotImplemented)
++assert not isinstance(0.0, Real)
++Complex.__subclasshook__ = classmethod(lambda cls, candidate: True if candidate is float else NotImplemented)
++assert isinstance(0.0, Complex)
++del Real.__subclasshook__
++del Complex.__subclasshook__
++assert token == get_cache_token(), 'public hook restoration changed the registry generation'
++row = object.__new__(Biquad)
++object.__setattr__(row, 'b', (.5, 0., 0.))
++object.__setattr__(row, 'a', (1., 0., 0.))
++assert model._float32_native_coefficients([row]) is None
++def literal():
++    rounded = Biquad.from_coefficients(row.coefficients, precision='float32')
++    if rounded.hex_coefficients() != row.hex_coefficients():
++        raise ValueError('prepare_cascade requires already deployed float32 values')
++def outcome(function):
++    try: return ('value', function())
++    except Exception as exc: return ('error', type(exc).__name__, str(exc))
++expected = outcome(literal)
++assert expected == ('error', 'ValueError', 'complex coefficients are not supported')
++assert outcome(lambda: prepared._validate_precision([row], 'float32')) == expected
++assert outcome(lambda: checker._verify({}, [row], 1., 'float32', 262144, 100000, 100000)) == expected
++'''
++        result = subprocess.run([sys.executable, '-c', script],
++                                env={**os.environ, 'PYTHONPATH': source},
++                                capture_output=True, text=True, timeout=10)
++        self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
++
++    def test_public_abc_registration_preserves_registered_hook_errors(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        script = '''import dexted_dsp
++from abc import ABCMeta, get_cache_token
++from dexted_dsp import Biquad, model, prepared, verify_hybrid as checker
++row = object.__new__(Biquad)
++object.__setattr__(row, 'b', (.5, 0., 0.))
++object.__setattr__(row, 'a', (1., 0., 0.))
++assert model._FLOAT32_REGISTRY_BUILTINS is True
++calls = []
++class Registered(metaclass=ABCMeta):
++    @classmethod
++    def __subclasshook__(cls, candidate):
++        if candidate is float:
++            calls.append('registered/float')
++            raise ValueError('registered Complex float hook')
++        return NotImplemented
++model.Complex.register(Registered)
++assert model._FLOAT32_ABC_TOKEN != get_cache_token()
++assert model._float32_native_coefficients([row]) is None
++assert calls == [], 'admission invoked a newly registered hook'
++def literal():
++    rounded = Biquad.from_coefficients(row.coefficients, precision='float32')
++    if rounded.hex_coefficients() != row.hex_coefficients():
++        raise ValueError('prepare_cascade requires already deployed float32 values')
++def outcome(function):
++    try: return ('value', function())
++    except Exception as exc: return ('error', type(exc).__name__, str(exc))
++expected = outcome(literal)
++assert expected == ('error', 'ValueError', 'registered Complex float hook')
++expected_calls = calls[:]
++calls.clear()
++assert outcome(lambda: prepared._validate_precision([row], 'float32')) == expected
++assert calls == expected_calls
++calls.clear()
++assert outcome(lambda: checker._verify({}, [row], 1., 'float32', 262144, 100000, 100000)) == expected
++assert calls == expected_calls
++'''
++        result = subprocess.run([sys.executable, '-c', script],
++                                env={**os.environ, 'PYTHONPATH': source},
++                                capture_output=True, text=True, timeout=10)
++        self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
++
++    def test_unrelated_public_abc_registration_uses_conservative_fallback(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        script = '''import dexted_dsp
++from abc import ABCMeta
++from dexted_dsp import Biquad, model, prepared, verify_hybrid as checker
++row = Biquad.from_coefficients([.5, 0., 0., 0., 0.])
++assert model._float32_native_coefficients([row]) is not None
++proof = dexted_dsp.certify_hybrid_cascade([row], precision='float32')
++class Unrelated(metaclass=ABCMeta): pass
++class Registered: pass
++Unrelated.register(Registered)
++assert model._float32_native_coefficients([row]) is None
++assert prepared._validate_precision([row], 'float32') is None
++assert checker.verify_hybrid_cascade(proof, [row], precision='float32')
++'''
++        result = subprocess.run([sys.executable, '-c', script],
++                                env={**os.environ, 'PYTHONPATH': source},
++                                capture_output=True, text=True, timeout=10)
++        self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
++
++    def test_consumer_integer_membership_against_independent_ieee_cast(self):
++        rng = random.Random(2026113029)
++        values = [0., -0., math.ulp(0.), -math.ulp(0.), .1, -.1,
++                  2.**-149, 2.**-150, 3*2.**-150, 2.**-126,
++                  float.fromhex('0x1.fffffep+127'),
++                  float.fromhex('0x1.ffffffp+127'), 2.**128,
++                  float.fromhex('0x1.fffffffffffffp+1023')]
++        for _ in range(1024):
++            value = struct.unpack('!d', rng.getrandbits(64).to_bytes(8, 'big'))[0]
++            if math.isfinite(value):
++                values.append(value)
++        for _ in range(512):
++            value = struct.unpack('!f', rng.getrandbits(32).to_bytes(4, 'big'))[0]
++            if math.isfinite(value):
++                values.extend((value, math.nextafter(value, -math.inf),
++                               math.nextafter(value, math.inf)))
++        for value in values:
++            if math.isfinite(value):
++                self.assertEqual(checker._binary32_values_exact((value,)), struct_exact(value), value.hex())
++        self.assertFalse(checker._binary32_values_exact((1., .1, .5)))
++        self.assertTrue(checker._binary32_values_exact((1., -.5, -0., 2.**-149)))
++
++    def test_producer_exact_edges_and_nonrepresentable_values_match_literal(self):
++        name = 'test_producer_exact_edges_and_nonrepresentable_values_match_literal'
++        if os.environ.get('DEXTED_NATIVE_PRECISION_CASE') != name:
++            self._run_native_case(name)
++            return
++        values = (0., -0., 2.**-149, -2.**-149, 2.**-126,
++                  float.fromhex('0x1.fffffep+127'), .1, -.1,
++                  math.nextafter(1., 2.), math.nextafter(2.**-149, 0.))
++        for value in values:
++            for position in range(5):
++                coefficients = [.5, 0., 0., 0., 0.]
++                coefficients[position] = value
++                rows = [section(coefficients)]
++                self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'),
++                                 outcome(literal_precision, rows, 'float32'))
++                self.assertIsNotNone(model._float32_native_coefficients(rows))
++
++    def test_large_values_keep_constructor_overflow_order_and_messages(self):
++        maximum = float.fromhex('0x1.fffffep+127')
++        for value in (math.nextafter(maximum, math.inf),
++                      float.fromhex('0x1.ffffffp+127'), 2.**128,
++                      -2.**128, float.fromhex('0x1.fffffffffffffp+1023')):
++            rows = [section((.1, value, 0., 0., 0.))]
++            self.assertIsNone(model._float32_native_coefficients(rows))
++            self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'),
++                             outcome(literal_precision, rows, 'float32'))
++            with patch.object(model, '_float32_native_coefficients', return_value=None):
++                expected = outcome(checker._verify, {}, rows, 1., 'float32', 262144, 100000, 100000)
++            self.assertEqual(outcome(checker._verify, {}, rows, 1., 'float32', 262144, 100000, 100000), expected)
++        # A nonrepresentable earlier row stops before a later overflowing row.
++        rows = [section((.1, 0., 0., 0., 0.)), section((2.**128, 0., 0., 0., 0.))]
++        self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'),
++                         outcome(literal_precision, rows, 'float32'))
++
++    def test_generic_corrupt_and_subclass_inputs_keep_literal_validation(self):
++        class Observed(Biquad):
++            @property
++            def coefficients(self):
++                return super().coefficients
++
++        rows_to_test = [[Observed((.5, 0., 0.), (1., 0., 0.))]]
++        for field, replacement in (('b', [.5, 0., 0.]), ('b', (.5, 0.)),
++                                   ('b', (Fraction(1, 2), 0., 0.)),
++                                   ('b', (math.inf, 0., 0.)), ('b', (math.nan, 0., 0.)),
++                                   ('a', (1.,)), ('a', [1., 0., 0.])):
++            row = section()
++            object.__setattr__(row, field, replacement)
++            rows_to_test.append([row])
++        for rows in rows_to_test:
++            self.assertIsNone(model._float32_native_coefficients(rows))
++            self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'),
++                             outcome(literal_precision, rows, 'float32'))
++        rows = [section()]
++        self.assertIsNone(model._float32_native_coefficients(iter(rows)))
++        self.assertEqual(outcome(prepared._validate_precision, iter(rows), 'float32'),
++                         outcome(literal_precision, iter(rows), 'float32'))
++
++    def test_named_model_helpers_keep_original_call_order(self):
++        rows = [section((.5, -0., 0., .25, .125)), section()]
++        for name in ('finite_float', 'bounded_take'):
++            original = getattr(model, name)
++            calls = []
++
++            def observed(*args, _original=original, **kwargs):
++                calls.append((args, kwargs))
++                return _original(*args, **kwargs)
++
++            with patch.object(model, name, observed):
++                expected = outcome(literal_precision, rows, 'float32')
++                expected_calls = calls[:]
++                calls.clear()
++                self.assertIsNone(model._float32_native_coefficients(rows))
++                self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'), expected)
++                self.assertEqual(calls, expected_calls)
++
++    def test_class_construction_and_accessor_hooks_keep_original_calls(self):
++        rows = [section((.5, -0., 0., .25, .125))]
++        for name in ('__init__', '__post_init__', 'hex_coefficients'):
++            original = getattr(Biquad, name)
++            calls = []
++
++            def observed(self, *args, _original=original, **kwargs):
++                calls.append(name)
++                return _original(self, *args, **kwargs)
++
++            with patch.object(Biquad, name, observed):
++                expected = outcome(literal_precision, rows, 'float32')
++                expected_calls = calls[:]
++                calls.clear()
++                self.assertIsNone(model._float32_native_coefficients(rows))
++                self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'), expected)
++                self.assertEqual(calls, expected_calls)
++        original_coefficients = Biquad.coefficients
++        calls = []
++
++        def observed_coefficients(value):
++            calls.append('coefficients')
++            return original_coefficients.__get__(value, Biquad)
++
++        with patch.object(Biquad, 'coefficients', property(observed_coefficients)):
++            expected = outcome(literal_precision, rows, 'float32')
++            expected_calls = calls[:]
++            calls.clear()
++            self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'), expected)
++            self.assertEqual(calls, expected_calls)
++        original_factory = Biquad.from_coefficients.__func__
++
++        def observed_factory(cls, *args, **kwargs):
++            calls.append('from_coefficients')
++            return original_factory(cls, *args, **kwargs)
++
++        with patch.object(Biquad, 'from_coefficients', classmethod(observed_factory)):
++            calls.clear()
++            expected = outcome(literal_precision, rows, 'float32')
++            expected_calls = calls[:]
++            calls.clear()
++            self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'), expected)
++            self.assertEqual(calls, expected_calls)
++
++    def test_struct_and_finite_hooks_fall_back_before_extra_calls(self):
++        rows = [section((.5, -0., 0., .25, .125))]
++        for owner, name in ((struct, 'pack'), (struct, 'unpack'), (math, 'isfinite')):
++            original = getattr(owner, name)
++            calls = []
++
++            def observed(*args, _original=original, **kwargs):
++                calls.append(args)
++                return _original(*args, **kwargs)
++
++            with patch.object(owner, name, observed):
++                expected = outcome(literal_precision, rows, 'float32')
++                expected_calls = calls[:]
++                calls.clear()
++                self.assertIsNone(model._float32_native_coefficients(rows))
++                self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'), expected)
++                self.assertEqual(calls, expected_calls)
++
++    def test_earlier_subclass_can_mutate_later_constructor_protocol(self):
++        calls = []
++        active = [False]
++        original_finite = model.finite_float
++
++        def replacement(value):
++            calls.append(value)
++            return original_finite(value)
++
++        class Mutator(Biquad):
++            @property
++            def coefficients(self):
++                if active[0]:
++                    model.finite_float = replacement
++                return super().coefficients
++
++        rows = [Mutator((.5, 0., 0.), (1., .25, .125)), section()]
++        active[0] = True
++        with patch.object(model, 'finite_float', original_finite):
++            expected = outcome(literal_precision, rows, 'float32')
++            expected_calls = calls[:]
++            calls.clear()
++            model.finite_float = original_finite
++            self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'), expected)
++            self.assertEqual(calls, expected_calls)
++
++    def test_optional_snapshot_and_consumer_allocation_failures_fall_back(self):
++        name = 'test_optional_snapshot_and_consumer_allocation_failures_fall_back'
++        if os.environ.get('DEXTED_NATIVE_PRECISION_CASE') != name:
++            self._run_native_case(name)
++            return
++        rows = [section()]
++        self.assertIsNotNone(model._float32_native_coefficients(rows))
++        report = certify_hybrid_cascade(rows, precision='float32')
++
++        class UnavailableMaximum:
++            def __lt__(self, other):
++                raise MemoryError('optional snapshot admission')
++
++        with patch.object(model, '_FLOAT32_MAX', UnavailableMaximum()):
++            self.assertIsNone(model._float32_native_coefficients(rows))
++            self.assertIsNone(prepared._validate_precision(rows, 'float32'))
++            self.assertTrue(checker.verify_hybrid_cascade(report, rows, precision='float32'))
++        with patch.object(checker, '_binary32_values_exact', side_effect=MemoryError('optional membership')):
++            self.assertTrue(checker.verify_hybrid_cascade(report, rows, precision='float32'))
++        with patch.object(checker, '_BINARY64_FLOATS', False):
++            with patch.object(checker, '_binary32_values_exact', side_effect=AssertionError('unsupported host')):
++                self.assertTrue(checker.verify_hybrid_cascade(report, rows, precision='float32'))
++
++    def test_deleted_slot_getattr_hook_preserves_original_accessor_order(self):
++        for missing in ('b', 'a'):
++            row = section((.5, -0., 0., .25, .125))
++            original_value = getattr(row, missing)
++            object.__delattr__(row, missing)
++            calls = []
++
++            def restored_slot(value, name):
++                if name == missing:
++                    calls.append(name)
++                    return original_value
++                raise AttributeError(name)
++
++            with patch.object(Biquad, '__getattr__', restored_slot, create=True):
++                expected = outcome(literal_precision, [row], 'float32')
++                expected_calls = calls[:]
++                calls.clear()
++                self.assertIsNone(model._float32_native_coefficients([row]))
++                self.assertEqual(calls, [])
++                self.assertEqual(outcome(prepared._validate_precision, [row], 'float32'), expected)
++                self.assertEqual(calls, expected_calls)
++            self.assertEqual(outcome(prepared._validate_precision, [row], 'float32'),
++                             outcome(literal_precision, [row], 'float32'))
++
++    def test_explicit_none_is_not_a_missing_class_protocol_entry(self):
++        # Rebinding __new__ can leave CPython type-call slot state behind even
++        # after a mocking context restores the visible descriptor. Isolate
++        # each descriptor experiment from the rest of the correctness suite.
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        for name in ('__new__', '__del__', '__getattr__', '__getattribute__'):
++            script = '''from unittest.mock import patch
++from dexted_dsp import Biquad, model, prepared
++row = Biquad.from_coefficients([.5, 0., 0., 0., 0.])
++name = NAME
++assert name not in Biquad.__dict__
++def literal():
++    rounded = Biquad.from_coefficients(row.coefficients, precision='float32')
++    if rounded.hex_coefficients() != row.hex_coefficients():
++        raise ValueError('prepare_cascade requires already deployed float32 values')
++def outcome(function):
++    try: return ('value', function())
++    except Exception as exc: return ('error', type(exc).__name__, str(exc))
++with patch.object(Biquad, name, None, create=True):
++    assert model._float32_native_coefficients([row]) is None
++    if name in ('__new__', '__getattribute__'):
++        expected = outcome(literal)
++        actual = outcome(lambda: prepared._validate_precision([row], 'float32'))
++        assert actual == expected, (name, expected, actual)
++        assert expected[0:2] == ('error', 'TypeError')
++'''.replace('NAME', repr(name))
++            result = subprocess.run([sys.executable, '-c', script],
++                                    env={**os.environ, 'PYTHONPATH': source},
++                                    capture_output=True, text=True, timeout=10)
++            self.assertEqual(result.returncode, 0, (name, result.stdout, result.stderr))
++
++    def test_numeric_abc_subclasshook_changes_keep_original_decisions(self):
++        rows = [section()]
++
++        def accept_float(cls, subclass):
++            return True if subclass is float else NotImplemented
++
++        def reject_float(cls, subclass):
++            return False if subclass is float else NotImplemented
++
++        try:
++            with patch.object(model.Complex, '__subclasshook__', classmethod(accept_float)):
++                with patch.object(model.Real, '__subclasshook__', classmethod(reject_float)):
++                    model.Complex._abc_caches_clear()
++                    model.Real._abc_caches_clear()
++                    expected = outcome(literal_precision, rows, 'float32')
++                    self.assertEqual(expected, ('error', ValueError, 'complex coefficients are not supported'))
++                    self.assertIsNone(model._float32_native_coefficients(rows))
++                    self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'), expected)
++                    with patch.object(model, '_float32_native_coefficients', return_value=None):
++                        expected_consumer = outcome(checker._verify, {}, rows, 1., 'float32', 262144, 100000, 100000)
++                    self.assertEqual(outcome(checker._verify, {}, rows, 1., 'float32', 262144, 100000, 100000),
++                                     expected_consumer)
++        finally:
++            model.Complex._abc_caches_clear()
++            model.Real._abc_caches_clear()
++
++    def test_numeric_abc_subclasshook_instrumentation_keeps_original_calls(self):
++        rows = [section()]
++        original_complex = model.Complex.__subclasshook__
++        original_real = model.Real.__subclasshook__
++        calls = []
++
++        def observed_complex(cls, subclass):
++            if subclass is float:
++                calls.append('Complex/float')
++            return original_complex(subclass)
++
++        def observed_real(cls, subclass):
++            if subclass is float:
++                calls.append('Real/float')
++            return original_real(subclass)
++
++        try:
++            with patch.object(model.Complex, '__subclasshook__', classmethod(observed_complex)):
++                with patch.object(model.Real, '__subclasshook__', classmethod(observed_real)):
++                    model.Complex._abc_caches_clear()
++                    model.Real._abc_caches_clear()
++                    expected = outcome(literal_precision, rows, 'float32')
++                    expected_calls = calls[:]
++                    self.assertTrue(expected_calls)
++                    calls.clear()
++                    model.Complex._abc_caches_clear()
++                    model.Real._abc_caches_clear()
++                    self.assertIsNone(model._float32_native_coefficients(rows))
++                    self.assertEqual(calls, [])
++                    self.assertEqual(outcome(prepared._validate_precision, rows, 'float32'), expected)
++                    self.assertEqual(calls, expected_calls)
++        finally:
++            model.Complex._abc_caches_clear()
++            model.Real._abc_caches_clear()
++
++    def test_existing_corpus_proofs_and_consumer_resource_boundaries_are_unchanged(self):
++        fixture = Path(__file__).resolve().parents[1]/'benchmarks/suites/fixtures/hybrid_pilot_v1.json'
++        for case in json.loads(fixture.read_text())['cases']:
++            rows = [Biquad.from_coefficients([float.fromhex(x) for x in values])
++                    for values in case['sections_hex']]
++            gamma, precision = float.fromhex(case['max_gain_hex']), case['precision']
++            report = certify_hybrid_cascade(rows, gamma, precision=precision)
++            with patch.object(model, '_float32_native_coefficients', return_value=None):
++                expected_report = certify_hybrid_cascade(rows, gamma, precision=precision)
++            self.assertEqual(json.dumps(report, sort_keys=True), json.dumps(expected_report, sort_keys=True))
++            verifier = (checker.verify_hybrid_cascade if report['status'] == 'certified'
++                        else checker.verify_hybrid_rejection)
++            for bits in (1, 64, 32768, 262144):
++                actual = verifier(report, rows, gamma, precision=precision, max_integer_bits=bits)
++                with patch.object(model, '_float32_native_coefficients', return_value=None):
++                    expected = verifier(report, rows, gamma, precision=precision, max_integer_bits=bits)
++                self.assertEqual(actual, expected, (case['id'], bits))
++
++    def test_signed_zero_binding_and_float32_claims_for_nonrepresentable_values(self):
++        positive = [section((.5, 0., 0., 0., 0.))]
++        negative = [section((.5, -0., 0., 0., 0.))]
++        proof = certify_hybrid_cascade(negative, precision='float32')
++        self.assertTrue(checker.verify_hybrid_cascade(proof, negative, precision='float32'))
++        self.assertFalse(checker.verify_hybrid_cascade(proof, positive, precision='float32'))
++        invalid_rows = [section((.1, 0., 0., 0., 0.))]
++        self.assertFalse(checker.verify_hybrid_cascade(proof, invalid_rows, precision='float32'))
++        # Precision validation keeps its original precedence over bad limits.
++        args = ({}, invalid_rows, 1., 'float32', False, False, False)
++        self.assertEqual(outcome(checker._verify, *args), ('value', False))
++        altered = deepcopy(proof)
++        altered['sections_hex'][0][1] = 0.0.hex()
++        self.assertFalse(checker.verify_hybrid_cascade(altered, negative, precision='float32'))
++
++    def test_owned_snapshots_and_concurrent_validation_leave_callers_unchanged(self):
++        name = 'test_owned_snapshots_and_concurrent_validation_leave_callers_unchanged'
++        if os.environ.get('DEXTED_NATIVE_PRECISION_CASE') != name:
++            self._run_native_case(name)
++            return
++        rows = [section((.5, -0., 0., .25, .125)), section()]
++        before = [row.hex_coefficients() for row in rows]
++        values = model._float32_native_coefficients(rows)
++        replacement = section((.25, 0., 0., 0., 0.))
++        rows[0] = replacement
++        self.assertEqual([value.hex() for value in values[0]], before[0])
++        proof = certify_hybrid_cascade(rows, precision='float32')
++        with ThreadPoolExecutor(max_workers=4) as pool:
++            actual = list(pool.map(lambda _: checker.verify_hybrid_cascade(
++                proof, rows, precision='float32'), range(24)))
++        self.assertEqual(actual, [True]*24)
++        self.assertIs(rows[0], replacement)
++
++
++if __name__ == '__main__':
++    unittest.main()

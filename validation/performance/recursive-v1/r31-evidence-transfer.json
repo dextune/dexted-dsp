@@ -1,0 +1,66 @@
+{
+  "schema": "dexted-dsp/evidence-transfer/v1",
+  "source_worktree": "/workspace/scratch/784914aa7981/dexted-dsp-r31",
+  "destination_worktree": "/workspace/scratch/784914aa7981/dexted-dsp",
+  "overwritten_files": 0,
+  "source_evidence_files": 7,
+  "records": [
+    {
+      "source": "/workspace/scratch/784914aa7981/dexted-dsp-r31/validation/performance/recursive-v1/r31-python-suite.launcher.json",
+      "destination": "r31-python-suite.launcher.json",
+      "sha256": "900c95ebdb38c374c6749f9bc1da0989df4ad2383ca6358cf17d4073f46a5d3a",
+      "bytes": 915,
+      "state": "copied",
+      "conflict": null
+    },
+    {
+      "source": "/workspace/scratch/784914aa7981/dexted-dsp-r31/validation/performance/recursive-v1/r31-python-suite.log",
+      "destination": "r31-python-suite.log",
+      "sha256": "2c980c7855517398e3ea944f2996c45a7b6f6170df07f477ee072dcbfaba42da",
+      "bytes": 70327,
+      "state": "copied",
+      "conflict": null
+    },
+    {
+      "source": "/workspace/scratch/784914aa7981/dexted-dsp-r31/validation/performance/recursive-v1/r31-v2-before-transitive-repair-matrix_tail.py",
+      "destination": "r31-v2-before-transitive-repair-matrix_tail.py",
+      "sha256": "19e3e2c275a435c0f4c91a877e6abea6ce589672369899453ea1404421215040",
+      "bytes": 14545,
+      "state": "already_identical",
+      "conflict": null
+    },
+    {
+      "source": "/workspace/scratch/784914aa7981/dexted-dsp-r31/validation/performance/recursive-v1/r31-v2-before-transitive-repair-test_matrix_norm_bulk_squares.py",
+      "destination": "r31-v2-before-transitive-repair-test_matrix_norm_bulk_squares.py",
+      "sha256": "0b5bd2aadd8f417cf820c2eaea172912115afd98540f061bb4f01263628d1cf2",
+      "bytes": 17710,
+      "state": "already_identical",
+      "conflict": null
+    },
+    {
+      "source": "/workspace/scratch/784914aa7981/dexted-dsp-r31/validation/performance/recursive-v1/r31-v2-bound-primitive-diagnostic.py",
+      "destination": "r31-v2-bound-primitive-diagnostic.py",
+      "sha256": "daf0a144adbaae6b49d1ec9fd562954b5b2a4bac8a231a38dc384d6116a61f65",
+      "bytes": 2064,
+      "state": "already_identical",
+      "conflict": null
+    },
+    {
+      "source": "/workspace/scratch/784914aa7981/dexted-dsp-r31/validation/performance/recursive-v1/r31-v2-bound-primitive.launcher.json",
+      "destination": "r31-v2-bound-primitive.launcher.json",
+      "sha256": "65265486f32eb0969069ecb4d61adcfba8b1386246b324cb993650c2f1b84238",
+      "bytes": 840,
+      "state": "already_identical",
+      "conflict": null
+    },
+    {
+      "source": "/workspace/scratch/784914aa7981/dexted-dsp-r31/validation/performance/recursive-v1/r31-v2-bound-primitive.log",
+      "destination": "r31-v2-bound-primitive.log",
+      "sha256": "b6de1c3821fdf27ab033028b71b23eb5c1654f7a9b3ccfc2eeeacad8c207bdd6",
+      "bytes": 1890,
+      "state": "already_identical",
+      "conflict": null
+    }
+  ],
+  "scope": "Every r31-prefixed file in the candidate evidence directory. Later cold-capability evidence was originally written directly into the destination repository."
+}

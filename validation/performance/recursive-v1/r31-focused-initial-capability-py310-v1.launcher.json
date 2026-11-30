@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/workspace/scratch/784914aa7981/python-runtimes/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_matrix_norm_bulk_squares.py",
+    "-v"
+  ],
+  "completed_at": "2026-11-30T00:28:30.676230+00:00",
+  "cwd": "/workspace/scratch/784914aa7981/dexted-dsp-r31",
+  "exit_status": 0,
+  "launcher_python": "/workspace/scratch/784914aa7981/python-runtimes/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10",
+  "log_sha256": "63c026eba088ef743e8362d6ef5195e2bda6b8be9679c82f6691247ecdee366a",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T00:28:28.348240+00:00",
+  "status": "finished",
+  "wrapper": "/workspace/scratch/784914aa7981/dexted-dsp/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

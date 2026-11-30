@@ -1,0 +1,447 @@
+{
+  "candidate_base_commit": "266f015161dbbe6ef28fca475df6c5d8e12ae939",
+  "candidate_sha256": {
+    "src/dexted_dsp/experimental/matrix_quotient.py": "c37334bb903ec11a6e49a2298b7287c8d037f4304b5c24b3f8980526fafd0af8",
+    "src/dexted_dsp/experimental/matrix_quotient_verify.py": "4dbc8e797196900905680acaf9e4c72ee1023620c7266a528a943b09d8fa419d",
+    "tests/test_matrix_quotient_global_dyadic.py": "73985ba405329276fbdfcf34d0240bf3ed6cd584629b2962d1d822647343d479"
+  },
+  "cases": {
+    "original18": [
+      {
+        "batch_size": 8,
+        "case": "scalar",
+        "family": "matrix",
+        "id": "matrix/scalar/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "scalar",
+        "family": "matrix",
+        "id": "matrix/scalar/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "scalar",
+        "family": "matrix",
+        "id": "matrix/scalar/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "dense2",
+        "family": "matrix",
+        "id": "matrix/dense2/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "dense2",
+        "family": "matrix",
+        "id": "matrix/dense2/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "dense2",
+        "family": "matrix",
+        "id": "matrix/dense2/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "dense3",
+        "family": "matrix",
+        "id": "matrix/dense3/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "dense3",
+        "family": "matrix",
+        "id": "matrix/dense3/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "dense3",
+        "family": "matrix",
+        "id": "matrix/dense3/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "dense4",
+        "family": "matrix",
+        "id": "matrix/dense4/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "dense4",
+        "family": "matrix",
+        "id": "matrix/dense4/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "dense4",
+        "family": "matrix",
+        "id": "matrix/dense4/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "constant",
+        "family": "matrix",
+        "id": "matrix/constant/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "constant",
+        "family": "matrix",
+        "id": "matrix/constant/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "constant",
+        "family": "matrix",
+        "id": "matrix/constant/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "zero",
+        "family": "matrix",
+        "id": "matrix/zero/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "zero",
+        "family": "matrix",
+        "id": "matrix/zero/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "zero",
+        "family": "matrix",
+        "id": "matrix/zero/prepared/128",
+        "mode": "prepared"
+      }
+    ],
+    "supplement36": [
+      {
+        "batch_size": 8,
+        "case": "distinct-m1-d0",
+        "family": "matrix",
+        "id": "matrix/distinct-m1-d0/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "distinct-m1-d0",
+        "family": "matrix",
+        "id": "matrix/distinct-m1-d0/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "distinct-m1-d0",
+        "family": "matrix",
+        "id": "matrix/distinct-m1-d0/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "distinct-m1-d1",
+        "family": "matrix",
+        "id": "matrix/distinct-m1-d1/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "distinct-m1-d1",
+        "family": "matrix",
+        "id": "matrix/distinct-m1-d1/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "distinct-m1-d1",
+        "family": "matrix",
+        "id": "matrix/distinct-m1-d1/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "distinct-m2-d8",
+        "family": "matrix",
+        "id": "matrix/distinct-m2-d8/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "distinct-m2-d8",
+        "family": "matrix",
+        "id": "matrix/distinct-m2-d8/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "distinct-m2-d8",
+        "family": "matrix",
+        "id": "matrix/distinct-m2-d8/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "distinct-m2-d16",
+        "family": "matrix",
+        "id": "matrix/distinct-m2-d16/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "distinct-m2-d16",
+        "family": "matrix",
+        "id": "matrix/distinct-m2-d16/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "distinct-m2-d16",
+        "family": "matrix",
+        "id": "matrix/distinct-m2-d16/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "distinct-m3-d4",
+        "family": "matrix",
+        "id": "matrix/distinct-m3-d4/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "distinct-m3-d4",
+        "family": "matrix",
+        "id": "matrix/distinct-m3-d4/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "distinct-m3-d4",
+        "family": "matrix",
+        "id": "matrix/distinct-m3-d4/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "distinct-m3-d8",
+        "family": "matrix",
+        "id": "matrix/distinct-m3-d8/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "distinct-m3-d8",
+        "family": "matrix",
+        "id": "matrix/distinct-m3-d8/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "distinct-m3-d8",
+        "family": "matrix",
+        "id": "matrix/distinct-m3-d8/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "distinct-m4-d4",
+        "family": "matrix",
+        "id": "matrix/distinct-m4-d4/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "distinct-m4-d4",
+        "family": "matrix",
+        "id": "matrix/distinct-m4-d4/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "distinct-m4-d4",
+        "family": "matrix",
+        "id": "matrix/distinct-m4-d4/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "distinct-m4-d8",
+        "family": "matrix",
+        "id": "matrix/distinct-m4-d8/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "distinct-m4-d8",
+        "family": "matrix",
+        "id": "matrix/distinct-m4-d8/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "distinct-m4-d8",
+        "family": "matrix",
+        "id": "matrix/distinct-m4-d8/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "repeat-first-m2-d16",
+        "family": "matrix",
+        "id": "matrix/repeat-first-m2-d16/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "repeat-first-m2-d16",
+        "family": "matrix",
+        "id": "matrix/repeat-first-m2-d16/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "repeat-first-m2-d16",
+        "family": "matrix",
+        "id": "matrix/repeat-first-m2-d16/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "repeat-tail-m2-d16",
+        "family": "matrix",
+        "id": "matrix/repeat-tail-m2-d16/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "repeat-tail-m2-d16",
+        "family": "matrix",
+        "id": "matrix/repeat-tail-m2-d16/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "repeat-tail-m2-d16",
+        "family": "matrix",
+        "id": "matrix/repeat-tail-m2-d16/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "repeat-first-m4-d8",
+        "family": "matrix",
+        "id": "matrix/repeat-first-m4-d8/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "repeat-first-m4-d8",
+        "family": "matrix",
+        "id": "matrix/repeat-first-m4-d8/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "repeat-first-m4-d8",
+        "family": "matrix",
+        "id": "matrix/repeat-first-m4-d8/prepared/128",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 8,
+        "case": "repeat-tail-m4-d8",
+        "family": "matrix",
+        "id": "matrix/repeat-tail-m4-d8/one-shot/8",
+        "mode": "one-shot"
+      },
+      {
+        "batch_size": 32,
+        "case": "repeat-tail-m4-d8",
+        "family": "matrix",
+        "id": "matrix/repeat-tail-m4-d8/prepared/32",
+        "mode": "prepared"
+      },
+      {
+        "batch_size": 128,
+        "case": "repeat-tail-m4-d8",
+        "family": "matrix",
+        "id": "matrix/repeat-tail-m4-d8/prepared/128",
+        "mode": "prepared"
+      }
+    ]
+  },
+  "conditions": [
+    "Use all predeclared cases without filtering.",
+    "Run original and confirmation comparisons against an identically configured accepted baseline.",
+    "Retain every raw observation, failure, launcher receipt, and before/after source identity.",
+    "Only newly observed R30b results can support R30b performance adoption."
+  ],
+  "driver_sha256": {
+    "tools/benchmark_recursive_optimization.py": "086294ac7bcc8fdd7c9139a91648b4339eb5416d3a2afc844f1342aec92d9bc5",
+    "tools/benchmark_recursive_supplement.py": "ef822d9ead860f77637005135df7e90f0d90bf1aa156143c87119995ace5a94b"
+  },
+  "old_r30_performance_reused_for_acceptance": false,
+  "runs": [
+    {
+      "confirmation": false,
+      "corpus": "original18",
+      "id": "r30b-global-dyadic"
+    },
+    {
+      "confirmation": true,
+      "corpus": "original18",
+      "id": "r30b-matrix-confirm"
+    },
+    {
+      "confirmation": false,
+      "corpus": "supplement36",
+      "id": "r30b-distinct-supplement"
+    },
+    {
+      "confirmation": true,
+      "corpus": "supplement36",
+      "id": "r30b-supplement-confirm"
+    }
+  ],
+  "schema": "r30b-predeclared-four-comparisons-v2",
+  "seed": 20261130,
+  "status": "declared before any R30b performance timing",
+  "supersedes": "r30b-predeclared-comparisons.json; initial candidate failed metaclass review before timing",
+  "trials_per_record": 30,
+  "warmups_per_record": 3,
+  "worker_policy": {
+    "address_space_bytes": 2147483648,
+    "cpu_seconds": null,
+    "hash_environment": {
+      "PYTHONHASHSEED": "0"
+    },
+    "logical_cpu_count": 1,
+    "scope": "pinned driver policy for initialized workers, not coordinator caps or independent OS telemetry",
+    "selected_cpu": 0,
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "thread_limit_is_os_enforced": false
+  }
+}

@@ -1,0 +1,852 @@
+diff --git a/src/dexted_dsp/experimental/matrix_tail.py b/src/dexted_dsp/experimental/matrix_tail.py
+index 2e99922..27d5701 100644
+--- a/src/dexted_dsp/experimental/matrix_tail.py
++++ b/src/dexted_dsp/experimental/matrix_tail.py
+@@ -7,8 +7,12 @@ instability. The independent consumer is in matrix_tail_verify.
+ """
+ from __future__ import annotations
+ 
++import fractions as _norm_fractions
+ from fractions import Fraction as F
+ from math import gcd
++from types import (BuiltinFunctionType as _NormBuiltinFunction,
++                   FunctionType as _NormFunction, MemberDescriptorType as _NormMember,
++                   ModuleType as _NormModule)
+ from ..model import positive_gamma
+ from . import _matrix_exact as _exact
+ from ._matrix_exact import (Q, ZERO, ONE, THEOREM, bounded, matrix_input,
+@@ -21,6 +25,123 @@ _MAX_BLOCK = 32
+ _NORM_BITS = 128
+ _METHODS = ('numerical-range', 'block-contraction')
+ 
++# A larger norm can amortize admission across its complete immutable matrix.
++# The scalar Q primitive and the one-/two-dimensional norm paths stay intact.
++_NORM_INPUT_Q = Q
++_NORM_INPUT_F = F
++_NORM_MISSING = object()
++_NORM_Q_MRO = type.__getattribute__(Q, '__mro__')
++_NORM_F_MRO = type.__getattribute__(F, '__mro__')
++_NORM_F_META = type(F)
++_NORM_META_MRO = type.__getattribute__(_NORM_F_META, '__mro__')
++_NORM_Q_PROTOCOL = tuple(
++    (name, next((type.__getattribute__(base, '__dict__')[name] for base in _NORM_Q_MRO
++                if name in type.__getattribute__(base, '__dict__')),
++                _NORM_MISSING))
++    for name in ('norm_squared', '__getattribute__', '__getattr__', 'real', 'imag'))
++_NORM_F_PROTOCOL = tuple(
++    (name, next((type.__getattribute__(base, '__dict__')[name] for base in _NORM_F_MRO
++                if name in type.__getattribute__(base, '__dict__')),
++                _NORM_MISSING))
++    for name in ('__new__', '__init__', '__getattribute__', '__setattr__',
++                 'numerator', 'denominator', '_numerator', '_denominator',
++                 '__mul__', '__add__', '_from_coprime_ints', '__getattr__', '__del__'))
++_NORM_META_PROTOCOL = tuple(
++    (name, next((type.__getattribute__(base, '__dict__')[name] for base in _NORM_META_MRO
++                if name in type.__getattribute__(base, '__dict__')), _NORM_MISSING))
++    for name in ('__call__', '__getattribute__', '__getattr__',
++                 '__instancecheck__', '__subclasscheck__'))
++_NORM_INITIAL_META_PLAIN = (
++    _NORM_META_PROTOCOL[0][1] is type.__dict__['__call__']
++    and _NORM_META_PROTOCOL[1][1] is type.__dict__['__getattribute__']
++    and _NORM_META_PROTOCOL[2][1] is _NORM_MISSING)
++_NORM_INPUT_BOUNDED = _exact.bounded
++_NORM_ARITHMETIC = (bounded, gcd, _norm_fractions.math, _norm_fractions.math.gcd,
++                    _exact.__dict__.get('abs', abs), _exact.__dict__.get('max', max))
++
++
++def _norm_owned_function(function, module, name):
++    """Recognize a named dependency's original owning namespace, cold only."""
++    return (type(module) is _NormModule and type(function) is _NormFunction
++            and function.__globals__ is module.__dict__
++            and type(function.__name__) is str and function.__name__ == name)
++
++
++def _norm_builtin(function, module, name):
++    return (type(function) is _NormBuiltinFunction
++            and type(function.__module__) is str and function.__module__ == module
++            and function.__name__ == name)
++
++
++def _norm_initial_dependencies_native():
++    """Decline foreign named hooks already present when this module loads.
++
++    Capturing a callback establishes identity for later changes, but cannot
++    make an earlier replacement unobservable. Admit only stdlib Fraction
++    functions and slots, the owning module's Q square and budget function,
++    and the genuine native primitives this optimization already guards.
++    This cold capability does not call any captured numeric dependency.
++    """
++    fraction, gaussian = dict(_NORM_F_PROTOCOL), dict(_NORM_Q_PROTOCOL)
++    constructor = fraction['__new__']
++    if (not _NORM_INITIAL_META_PLAIN
++            or type(constructor) is not staticmethod
++            or not _norm_owned_function(constructor.__func__, _norm_fractions, '__new__')
++            or fraction['__init__'] is not object.__dict__['__init__']
++            or fraction['__getattribute__'] is not object.__dict__['__getattribute__']
++            or fraction['__setattr__'] is not object.__dict__['__setattr__']
++            or fraction['__getattr__'] is not _NORM_MISSING
++            or fraction['__del__'] is not _NORM_MISSING
++            or gaussian['__getattribute__'] is not object.__dict__['__getattribute__']
++            or gaussian['__getattr__'] is not _NORM_MISSING
++            or not _norm_owned_function(gaussian['norm_squared'], _exact, 'norm_squared')
++            or not _norm_owned_function(_NORM_INPUT_BOUNDED, _exact, 'bounded')
++            or not _norm_owned_function(_NORM_ARITHMETIC[0], _exact, 'bounded')
++            or not _norm_builtin(_NORM_ARITHMETIC[1], 'math', 'gcd')
++            or type(_NORM_ARITHMETIC[2]) is not _NormModule
++            or not _norm_builtin(_NORM_ARITHMETIC[3], 'math', 'gcd')
++            or not _norm_builtin(_NORM_ARITHMETIC[4], 'builtins', 'abs')
++            or not _norm_builtin(_NORM_ARITHMETIC[5], 'builtins', 'max')):
++        return False
++    for name in ('__mul__', '__add__'):
++        if not _norm_owned_function(fraction[name], _norm_fractions, name):
++            return False
++    for name in ('numerator', 'denominator'):
++        descriptor = fraction[name]
++        if (type(descriptor) is not property or descriptor.fset is not None
++                or descriptor.fdel is not None
++                or not _norm_owned_function(descriptor.fget, _norm_fractions, name)):
++            return False
++    coprime = fraction['_from_coprime_ints']
++    if coprime is not _NORM_MISSING:
++        if (type(coprime) is not classmethod
++                or not _norm_owned_function(coprime.__func__, _norm_fractions, '_from_coprime_ints')):
++            return False
++    for protocol, owner, names in ((fraction, F, ('_numerator', '_denominator')),
++                                   (gaussian, Q, ('real', 'imag'))):
++        for name in names:
++            descriptor = protocol[name]
++            if (type(descriptor) is not _NormMember or descriptor.__objclass__ is not owner
++                    or descriptor.__name__ != name):
++                return False
++    return True
++
++
++_NORM_INITIAL_DEPENDENCIES_NATIVE = _norm_initial_dependencies_native()
++
++
++def _norm_protocol_unchanged(owner, protocol):
++    # Never resolve a caller descriptor on the class during optional admission.
++    # The literal arithmetic must retain its first opportunity to invoke it.
++    for name, original in protocol:
++        current = next((type.__getattribute__(base, '__dict__')[name]
++                        for base in type.__getattribute__(owner, '__mro__')
++                        if name in type.__getattribute__(base, '__dict__')),
++                       _NORM_MISSING)
++        if current is not original:
++            return False
++    return True
++
+ 
+ def _power_upper(base, exponent, bits):
+     """Outward dyadic binary exponentiation, with O(log exponent) work."""
+@@ -105,6 +226,84 @@ def _integer_gram_2x2(matrix):
+             F(delta*delta+4*(wr*wr+wi*wi), 4*scale2*scale2))
+ 
+ 
++def _native_norm_parts(matrix):
++    """Snapshot larger native matrices without invoking caller protocols.
++
++    A single unsupported cell or instrumented arithmetic dependency sends
++    the entire matrix through the literal checked path. In particular, an
++    earlier custom square/accessor must retain its opportunity to change
++    the arithmetic or cap used for every later cell.
++    """
++    if (type(matrix) is not tuple or len(matrix) not in (3, 4)
++            or not _NORM_INITIAL_DEPENDENCIES_NATIVE
++            or Q is not _NORM_INPUT_Q or F is not _NORM_INPUT_F
++            or F is not _norm_fractions.Fraction
++            or not _NORM_INITIAL_META_PLAIN or type(F) is not _NORM_F_META
++            or type(_exact.MAX_BITS) is not int
++            or type.__getattribute__(Q, '__mro__') is not _NORM_Q_MRO
++            or type.__getattribute__(F, '__mro__') is not _NORM_F_MRO
++            or type.__getattribute__(_NORM_F_META, '__mro__') is not _NORM_META_MRO
++            or not _norm_protocol_unchanged(_NORM_F_META, _NORM_META_PROTOCOL)
++            or not _norm_protocol_unchanged(Q, _NORM_Q_PROTOCOL)
++            or not _norm_protocol_unchanged(F, _NORM_F_PROTOCOL)
++            or _exact.bounded is not _NORM_INPUT_BOUNDED
++            or any(current is not original for current, original in zip(
++                (bounded, gcd, _norm_fractions.math, _norm_fractions.math.gcd,
++                 _exact.__dict__.get('abs', abs), _exact.__dict__.get('max', max)),
++                _NORM_ARITHMETIC))):
++        return None
++    dimension = len(matrix)
++    parts = []
++    for row in matrix:
++        if type(row) is not tuple or len(row) != dimension:
++            return None
++        for value in row:
++            if type(value) is not Q:
++                return None
++            real, imag = value.real, value.imag
++            if type(real) is not F or type(imag) is not F:
++                return None
++            rn, rd, imn, imd = real.numerator, real.denominator, imag.numerator, imag.denominator
++            if (type(rn) is not int or type(rd) is not int
++                    or type(imn) is not int or type(imd) is not int
++                    or rd <= 0 or imd <= 0):
++                return None
++            parts.append((rn, rd, imn, imd))
++    return tuple(parts)
++
++
++def _native_norm_squares(parts, dimension):
++    """Build each exact square with one Fraction, in the original check order.
++
++    For positive component denominators r and s, use their LCM D and form
++    (rn*(D/r))**2 + (imn*(D/s))**2 over D**2. The original Q.norm_squared
++    checks only the final normalized rational; no intermediate budget test
++    is omitted. Keep each cell check before its Frobenius accumulation, and
++    leave the final sum, all roots and the induced product to the caller.
++    This producer helper is never used by the independent norm consumer.
++    """
++    squares, frobenius2 = [], F(0)
++    position = 0
++    for _ in range(dimension):
++        squared_row = []
++        for _ in range(dimension):
++            rn, rd, imn, imd = parts[position]
++            position += 1
++            if rd == imd:
++                numerator, denominator = rn*rn+imn*imn, rd*rd
++            else:
++                common = gcd(rd, imd)
++                real_factor, imag_factor = imd//common, rd//common
++                scaled_real, scaled_imag = rn*real_factor, imn*imag_factor
++                scale = rd*real_factor
++                numerator, denominator = scaled_real*scaled_real+scaled_imag*scaled_imag, scale*scale
++            squared = _exact.bounded(F(numerator, denominator))
++            frobenius2 += squared
++            squared_row.append(squared)
++        squares.append(squared_row)
++    return squares, frobenius2
++
++
+ def _norm_upper(matrix):
+     """Rigorous direct norm upper; exact 2x2 Gram formula, else norm inequalities."""
+     n = len(matrix)
+@@ -126,15 +325,24 @@ def _norm_upper(matrix):
+         radicand = bounded(((x-y)/2)**2 + w.norm_squared())
+         eigen_upper = bounded((x+y)/2 + sqrt_upper(radicand, _NORM_BITS))
+         return sqrt_upper(eigen_upper, _NORM_BITS)
+-    squares = []
+-    frobenius2 = F(0)
+-    for row in matrix:
+-        squared_row = []
+-        for value in row:
+-            squared = value.norm_squared()
+-            frobenius2 += squared
+-            squared_row.append(squared)
+-        squares.append(squared_row)
++    try:
++        parts = _native_norm_parts(matrix)
++    except (AttributeError, MemoryError):
++        parts = None
++    if parts is None:
++        squares = []
++        frobenius2 = F(0)
++        for row in matrix:
++            squared_row = []
++            for value in row:
++                squared = value.norm_squared()
++                frobenius2 += squared
++                squared_row.append(squared)
++            squares.append(squared_row)
++    else:
++        # Admission allocation is optional. Once arithmetic starts, its
++        # failures remain mandatory; never repeat it through the fallback.
++        squares, frobenius2 = _native_norm_squares(parts, n)
+     # Keep the original checked first pass and final sum check before taking
+     # any roots. These owned immutable Q values need no second square pass.
+     frobenius2 = bounded(frobenius2)
+diff --git a/tests/test_matrix_norm_bulk_squares.py b/tests/test_matrix_norm_bulk_squares.py
+new file mode 100644
+index 0000000..9fa31de
+--- /dev/null
++++ b/tests/test_matrix_norm_bulk_squares.py
+@@ -0,0 +1,586 @@
++"""Larger producer norm batches retain the independent Fraction contract."""
++from fractions import Fraction as F
++import json
++import os
++from pathlib import Path
++import random
++import subprocess
++import sys
++import unittest
++from unittest.mock import patch
++
++from dexted_dsp.experimental import (
++    bound_quotient_matrix_polynomial, prepare_quotient_matrix,
++    prepare_quotient_verifier, verify_quotient_matrix_certificate,
++    certify_decay_tail, verify_decay_tail,
++)
++from dexted_dsp.experimental import _matrix_exact as exact
++from dexted_dsp.experimental import matrix_tail as tail
++from dexted_dsp.experimental import matrix_quotient as producer
++
++
++def literal_large_norm(matrix):
++    """Exact pre-candidate n>=3 path, without using new square helpers."""
++    n = len(matrix)
++    squares = []
++    frobenius2 = F(0)
++    for row in matrix:
++        squared_row = []
++        for value in row:
++            squared = value.norm_squared()
++            frobenius2 += squared
++            squared_row.append(squared)
++        squares.append(squared_row)
++    frobenius2 = tail.bounded(frobenius2)
++    absolute = [[tail.sqrt_upper(squared, tail._NORM_BITS) for squared in row] for row in squares]
++    row_max = max(sum(row, F(0)) for row in absolute)
++    col_max = max(sum((row[j] for row in absolute), F(0)) for j in range(n))
++    return tail.sqrt_upper(min(frobenius2, tail.bounded(row_max*col_max)), tail._NORM_BITS)
++
++
++def outcome(function, matrix):
++    try:
++        return 'value', function(matrix)
++    except (ArithmeticError, ValueError, TypeError, IndexError, AttributeError) as error:
++        return 'error', type(error), str(error)
++
++
++def repeated(value, n=3):
++    return tuple((value,)*n for _ in range(n))
++
++
++_INITIAL_HOOK_SCRIPT = r'''
++import importlib, json, math, sys
++from fractions import Fraction as F
++from functools import wraps
++kind = sys.argv[1]
++events = []
++reload_tail = kind in ('q-square', 'bounded', 'abs', 'max', 'q-real', 'q-imag')
++if reload_tail:
++    from dexted_dsp.experimental import _matrix_exact as exact
++    from dexted_dsp.experimental import matrix_tail as tail
++if kind in ('new', 'mul', 'add', 'init', 'getattribute', 'setattr'):
++    name = {'new': '__new__', 'mul': '__mul__', 'add': '__add__', 'init': '__init__',
++            'getattribute': '__getattribute__', 'setattr': '__setattr__'}[kind]
++    original = getattr(F, name)
++    @wraps(original)
++    def instrument(*args, **kwargs):
++        events.append(kind)
++        return original(args[0]) if kind == 'init' else original(*args, **kwargs)
++    setattr(F, name, staticmethod(instrument) if kind == 'new' else instrument)
++elif kind == 'coprime':
++    if '_from_coprime_ints' not in F.__dict__:
++        print(json.dumps({'skipped': 'stdlib Fraction has no coprime constructor'}))
++        raise SystemExit(0)
++    original = F._from_coprime_ints
++    @wraps(original)
++    def instrument(cls, numerator, denominator):
++        events.append(kind)
++        return original(numerator, denominator)
++    F._from_coprime_ints = classmethod(instrument)
++elif kind in ('numerator', 'denominator'):
++    original = F.__dict__[kind]
++    @wraps(original.fget)
++    def instrument(value):
++        events.append(kind)
++        return original.fget(value)
++    setattr(F, kind, property(instrument))
++elif kind in ('_numerator', '_denominator', 'q-real', 'q-imag'):
++    owner, name = (exact.Q, kind[2:]) if kind.startswith('q-') else (F, kind)
++    original = owner.__dict__[name]
++    class Slot:
++        def __get__(self, value, owner=None):
++            if value is None:
++                return self
++            events.append(kind+'-get')
++            return original.__get__(value, owner)
++        def __set__(self, value, part):
++            events.append(kind+'-set')
++            return original.__set__(value, part)
++    setattr(owner, name, Slot())
++elif kind == 'getattr':
++    def instrument(value, name):
++        events.append(kind)
++        raise AttributeError(name)
++    F.__getattr__ = instrument
++elif kind == 'del':
++    def instrument(value):
++        events.append(kind)
++    F.__del__ = instrument
++elif kind == 'gcd':
++    original = math.gcd
++    @wraps(original)
++    def instrument(*values):
++        events.append(kind)
++        return original(*values)
++    math.gcd = instrument
++elif kind == 'q-square':
++    original = exact.Q.norm_squared
++    @wraps(original)
++    def instrument(value):
++        events.append(kind)
++        return original(value)
++    exact.Q.norm_squared = instrument
++elif kind == 'bounded':
++    original = exact.bounded
++    @wraps(original)
++    def instrument(value):
++        events.append(kind)
++        return original(value)
++    exact.bounded = instrument
++elif kind in ('abs', 'max'):
++    original = {'abs': abs, 'max': max}[kind]
++    @wraps(original)
++    def instrument(*values):
++        events.append(kind)
++        return original(*values)
++    setattr(exact, kind, instrument)
++else:
++    raise AssertionError('unknown scenario')
++if reload_tail:
++    importlib.reload(tail)
++else:
++    from dexted_dsp.experimental import _matrix_exact as exact
++    from dexted_dsp.experimental import matrix_tail as tail
++from test_matrix_norm_bulk_squares import literal_large_norm, outcome
++matrix = tuple(tuple(exact.Q(F(i+j+1, 16), F(i-j, 32))
++                     for j in range(3)) for i in range(3))
++events.clear()
++admitted = tail._native_norm_parts(matrix) is not None
++admission_events = events[:]
++events.clear()
++expected = outcome(literal_large_norm, matrix)
++expected_events = events[:]
++events.clear()
++actual = outcome(tail._norm_upper, matrix)
++actual_events = events[:]
++print(json.dumps({'scenario': kind, 'native_admitted': admitted,
++                  'admission_events': admission_events,
++                  'same_outcome': actual == expected,
++                  'literal_events': expected_events, 'candidate_events': actual_events,
++                  'same_events': actual_events == expected_events}), flush=True)
++assert actual == expected, 'initial hook changed the arithmetic outcome'
++assert actual_events == expected_events, 'initial hook call sequence was bypassed'
++assert not admitted, 'foreign initial named dependency was admitted'
++assert admission_events == [], 'optional admission called an initial named hook'
++'''
++
++
++class BulkNormSquareTests(unittest.TestCase):
++    def _initial_hook_case(self, kind):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        result = subprocess.run([sys.executable, '-c', _INITIAL_HOOK_SCRIPT, kind],
++                                cwd=str(Path(__file__).resolve().parent),
++                                env={**os.environ, 'PYTHONPATH': source},
++                                capture_output=True, text=True, timeout=15)
++        self.assertEqual(result.returncode, 0, (kind, result.stdout, result.stderr))
++        self.assertNotIn('"skipped"', result.stdout)
++
++    def test_initial_fraction_functions_keep_literal_callback_sequences(self):
++        for kind in ('new', 'mul', 'add', 'init', 'getattribute', 'setattr'):
++            with self.subTest(kind=kind):
++                self._initial_hook_case(kind)
++
++    def test_initial_fraction_properties_and_slots_keep_literal_callbacks(self):
++        for kind in ('numerator', 'denominator', '_numerator', '_denominator', 'getattr', 'del'):
++            with self.subTest(kind=kind):
++                self._initial_hook_case(kind)
++
++    def test_initial_coprime_constructor_keeps_literal_callback_sequence(self):
++        if '_from_coprime_ints' not in F.__dict__:
++            self.skipTest('this stdlib Fraction has no coprime constructor helper')
++        self._initial_hook_case('coprime')
++
++    def test_initial_owned_square_budget_and_primitives_keep_literal_callbacks(self):
++        for kind in ('q-square', 'bounded', 'abs', 'max', 'q-real', 'q-imag', 'gcd'):
++            with self.subTest(kind=kind):
++                self._initial_hook_case(kind)
++
++    def test_complete_package_import_keeps_native_bulk_capability_enabled(self):
++        source = str(Path(__file__).resolve().parents[1]/'src')
++        script = '''import dexted_dsp.experimental
++from fractions import Fraction as F
++from unittest.mock import patch
++from dexted_dsp.experimental import _matrix_exact as exact
++from dexted_dsp.experimental import matrix_tail as tail
++assert tail._NORM_INITIAL_DEPENDENCIES_NATIVE is True
++matrix = tuple((exact.Q(F(3, 7), F(5, 11)),)*3 for _ in range(3))
++assert tail._native_norm_parts(matrix) is not None
++with patch.object(tail, '_native_norm_squares', wraps=tail._native_norm_squares) as bulk:
++    tail._norm_upper(matrix)
++    bulk.assert_called_once()
++'''
++        result = subprocess.run([sys.executable, '-c', script],
++                                env={**os.environ, 'PYTHONPATH': source},
++                                capture_output=True, text=True, timeout=15)
++        self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
++
++    def test_seeded_general_rationals_match_literal_square_and_norm_expressions(self):
++        rng = random.Random(2026113031)
++        for n in (3, 4):
++            matrices = [repeated(exact.ZERO, n)]
++            matrices += [tuple(tuple(exact.Q(F(rng.randint(-31, 31), rng.choice((1, 2, 3, 5, 7, 32))),
++                                            F(rng.randint(-31, 31), rng.choice((1, 2, 3, 5, 11, 64))))
++                                     for _ in range(n)) for _ in range(n)) for _ in range(40)]
++            for matrix in matrices:
++                parts = tail._native_norm_parts(matrix)
++                self.assertIsNotNone(parts)
++                squares, frobenius2 = tail._native_norm_squares(parts, n)
++                expected_squares = [[value.norm_squared() for value in row] for row in matrix]
++                self.assertEqual(squares, expected_squares)
++                self.assertEqual(frobenius2, sum((value for row in expected_squares for value in row), F(0)))
++                with patch.object(tail, '_native_norm_squares', wraps=tail._native_norm_squares) as bulk:
++                    self.assertEqual(tail._norm_upper(matrix), literal_large_norm(matrix))
++                    bulk.assert_called_once()
++
++    def test_one_and_two_dimensional_controls_do_not_enter_admission(self):
++        for n in (1, 2):
++            matrix = repeated(exact.Q(F(3, 7), F(5, 11)), n)
++            expected = tail._norm_upper(matrix)
++            with patch.object(tail, '_native_norm_parts', side_effect=AssertionError('small norm preflighted')):
++                self.assertEqual(tail._norm_upper(matrix), expected)
++
++    def test_caps_extremes_and_non_normalized_private_fractions_match_old_outcomes(self):
++        huge = F(float.fromhex('0x1.fffffffffffffp+1023'))
++        tiny = F(float.fromhex('0x0.0000000000001p-1022'))
++        malformed_canonical = F(1, 3)
++        object.__setattr__(malformed_canonical, '_numerator', 2)
++        object.__setattr__(malformed_canonical, '_denominator', 6)
++        values = (exact.ZERO, exact.Q(F(3, 7), F(5, 7)), exact.Q(F(3, 7), F(5, 11)),
++                  exact.Q(huge, tiny), exact.Q(tiny, tiny),
++                  exact.Q(malformed_canonical, F(2, 7)))
++        for n in (3, 4):
++            for value in values:
++                matrix = repeated(value, n)
++                for cap in (0, 1, 2, 4, 8, 16, 64, 128, 255, 256, 1024, 2048, 4096, 32768):
++                    with patch.object(exact, 'MAX_BITS', cap):
++                        self.assertEqual(outcome(tail._norm_upper, matrix),
++                                         outcome(literal_large_norm, matrix), (n, cap, value))
++
++    def test_instrumented_arithmetic_and_cell_checks_keep_full_literal_event_order(self):
++        matrix = repeated(exact.Q(F(3, 7), F(5, 11)))
++        multiply, add, square = F.__mul__, F.__add__, exact.Q.norm_squared
++        bound = exact.bounded
++        traces = []
++        for function in (literal_large_norm, tail._norm_upper):
++            events = []
++            def checked_square(value):
++                events.append(('square', value))
++                return square(value)
++            def product(left, right):
++                events.append(('multiply', left, right))
++                return multiply(left, right)
++            def addition(left, right):
++                events.append(('add', left, right))
++                return add(left, right)
++            def checked(value):
++                events.append(('cell_bound', value))
++                return bound(value)
++            with patch.object(exact.Q, 'norm_squared', checked_square):
++                with patch.object(F, '__mul__', product), patch.object(F, '__add__', addition):
++                    with patch.object(exact, 'bounded', checked):
++                        result = function(matrix)
++            traces.append((result, events))
++        self.assertEqual(traces[0], traces[1])
++
++    def test_constructor_and_subclass_protocols_decline_the_entire_batch(self):
++        matrix = repeated(exact.Q(F(3, 7), F(5, 11)))
++        original_new = F.__new__
++        traces = []
++        for function in (literal_large_norm, tail._norm_upper):
++            events = []
++            def construct(cls, *args, **kwargs):
++                events.append((args, kwargs))
++                return original_new(cls, *args, **kwargs)
++            with patch.object(F, '__new__', construct):
++                result = function(matrix)
++            traces.append((result, events))
++        self.assertEqual(traces[0], traces[1])
++        class FractionChild(F):
++            def __mul__(self, other):
++                return F(42)
++        class QChild(exact.Q):
++            pass
++        for value in (exact.Q(FractionChild(3, 7), F(5, 11)),
++                      QChild(F(3, 7), F(5, 11))):
++            other = repeated(value)
++            self.assertIsNone(tail._native_norm_parts(other))
++            self.assertEqual(outcome(tail._norm_upper, other), outcome(literal_large_norm, other))
++
++    def test_earlier_custom_square_retains_later_cap_and_protocol_changes(self):
++        calls = []
++        original_square = exact.Q.norm_squared
++        class CapMutator(exact.Q):
++            def norm_squared(self):
++                result = original_square(self)
++                calls.append('custom square')
++                exact.MAX_BITS = 1
++                return result
++        first = CapMutator(F(0))
++        ordinary = exact.Q(F(3, 7), F(5, 11))
++        matrix = ((first, ordinary, ordinary), (ordinary, ordinary, ordinary),
++                  (ordinary, ordinary, ordinary))
++        traces = []
++        for function in (literal_large_norm, tail._norm_upper):
++            calls.clear()
++            with patch.object(exact, 'MAX_BITS', 32768):
++                result = outcome(function, matrix)
++            traces.append((result, calls[:]))
++        self.assertEqual(traces[0], traces[1])
++        self.assertEqual(traces[0][1], ['custom square'])
++        self.assertEqual(traces[0][0][0], 'error')
++
++    def test_deleted_slot_getattr_hook_keeps_original_access_order(self):
++        value = exact.Q(F(3, 7), F(5, 11))
++        object.__delattr__(value, 'real')
++        matrix = repeated(value)
++        traces = []
++        for function in (literal_large_norm, tail._norm_upper):
++            calls = []
++            def missing(instance, name):
++                calls.append(name)
++                if name == 'real':
++                    return F(3, 7)
++                raise AttributeError(name)
++            with patch.object(exact.Q, '__getattr__', missing, create=True):
++                result = function(matrix)
++            traces.append((result, calls))
++        self.assertEqual(traces[0], traces[1])
++        self.assertEqual(traces[0][1], ['real']*18)
++
++    def test_explicit_none_getattr_keeps_earlier_budget_refusal(self):
++        leading = exact.Q(F(16))
++        for owner in (exact.Q, F):
++            trailing = exact.Q(F(3, 7), F(5, 11))
++            if owner is exact.Q:
++                object.__delattr__(trailing, 'real')
++            else:
++                object.__delattr__(trailing.real, '_numerator')
++            matrix = ((leading, exact.ZERO, exact.ZERO),
++                      (exact.ZERO, exact.ZERO, exact.ZERO),
++                      (exact.ZERO, exact.ZERO, trailing))
++            # Defining __getattr__=None differs from not defining the name:
++            # missing slots would call None and raise TypeError. Admission
++            # must not reach that later object before the old first refusal.
++            with patch.object(owner, '__getattr__', None, create=True):
++                with patch.object(exact, 'MAX_BITS', 1):
++                    self.assertIsNone(tail._native_norm_parts(matrix))
++                    expected = outcome(literal_large_norm, matrix)
++                    self.assertEqual(outcome(tail._norm_upper, matrix), expected)
++            self.assertEqual(expected[1], exact.MatrixBudgetError)
++
++    def test_mutable_custom_and_invalid_topologies_keep_the_literal_path(self):
++        class Row(tuple):
++            pass
++        matrix = repeated(exact.Q(F(3, 7), F(5, 11)))
++        candidates = ([list(row) for row in matrix],
++                      tuple(Row(row) for row in matrix),
++                      matrix[:2]+((matrix[0][0],),), repeated(exact.ONE, 5))
++        for other in candidates:
++            self.assertIsNone(tail._native_norm_parts(other))
++            self.assertEqual(outcome(tail._norm_upper, other), outcome(literal_large_norm, other))
++
++    def test_optional_admission_failure_falls_back_and_arithmetic_failure_does_not_retry(self):
++        matrix = repeated(exact.Q(F(3, 7), F(5, 11)))
++        expected = literal_large_norm(matrix)
++        with patch.object(tail, '_native_norm_parts', side_effect=MemoryError('optional admission')):
++            self.assertEqual(tail._norm_upper(matrix), expected)
++        parts = tail._native_norm_parts(matrix)
++        for failure in (MemoryError('mandatory allocation'), exact.MatrixBudgetError('mandatory arithmetic')):
++            with patch.object(tail, '_native_norm_parts', return_value=parts):
++                with patch.object(tail, '_native_norm_squares', side_effect=failure):
++                    with patch.object(exact.Q, 'norm_squared', side_effect=AssertionError('arithmetic retried')):
++                        with self.assertRaisesRegex(type(failure), str(failure)):
++                            tail._norm_upper(matrix)
++
++    def test_final_sum_and_induced_product_checks_remain_required(self):
++        matrix = repeated(exact.Q(F(1, 3)))
++        for cap in (128, 255):
++            with patch.object(exact, 'MAX_BITS', cap):
++                expected = outcome(literal_large_norm, matrix)
++                with patch.object(tail, '_native_norm_squares', wraps=tail._native_norm_squares) as bulk:
++                    self.assertEqual(outcome(tail._norm_upper, matrix), expected)
++                    bulk.assert_called_once()
++            self.assertEqual(expected[0], 'error' if cap == 128 else 'value')
++        # Instrumenting the final checks must keep the old check positions too.
++        for function in (literal_large_norm, tail._norm_upper):
++            with patch.object(exact, 'MAX_BITS', 128):
++                with patch.object(tail, 'bounded', wraps=tail.bounded) as checked:
++                    with self.assertRaises(exact.MatrixBudgetError):
++                        function(matrix)
++                self.assertEqual(checked.call_count, 2)
++                self.assertEqual(checked.call_args_list[0].args[0], F(1))
++
++    def test_public_proof_bytes_prepared_and_independent_consumers(self):
++        rng = random.Random(20261130311)
++        for n in (1, 2, 3, 4):
++            matrix = [[complex(rng.randint(-3, 3)/8, rng.randint(-3, 3)/8)
++                       for _ in range(n)] for _ in range(n)]
++            for m in (3, 4):
++                for degree in (0, 4, 16):
++                    coefficients = [[[complex(rng.randint(-3, 3)/8, rng.randint(-3, 3)/8)
++                                      for _ in range(m)] for _ in range(m)] for _ in range(degree+1)]
++                    actual = bound_quotient_matrix_polynomial(matrix, coefficients)
++                    with patch.object(producer, '_norm_upper', literal_large_norm):
++                        expected = bound_quotient_matrix_polynomial(matrix, coefficients)
++                    self.assertEqual(json.dumps(actual, sort_keys=True), json.dumps(expected, sort_keys=True))
++                    self.assertEqual(actual, prepare_quotient_matrix(matrix, degree).bound(coefficients))
++                    self.assertTrue(verify_quotient_matrix_certificate(actual, matrix, coefficients))
++                    self.assertTrue(prepare_quotient_verifier(matrix, actual, degree).verify(actual, coefficients))
++
++    def test_block_contraction_proofs_match_unchanged_consumer(self):
++        for n in (3, 4):
++            matrix = [[.25 if i == j else .0625j for j in range(n)] for i in range(n)]
++            actual = certify_decay_tail(matrix, 16, .1, method='block-contraction', max_block=4)
++            with patch.object(tail, '_norm_upper', literal_large_norm):
++                expected = certify_decay_tail(matrix, 16, .1, method='block-contraction', max_block=4)
++            self.assertEqual(actual, expected)
++            self.assertTrue(verify_decay_tail(actual, matrix, 16, .1))
++
++    def test_class_only_fraction_descriptor_uses_literal_lookup_order(self):
++        matrix = tuple(tuple(exact.Q(F(i+j+1, 16), F(i-j, 32))
++                             for j in range(3)) for i in range(3))
++        original = F.__dict__['numerator']
++        class Descriptor:
++            def __get__(self, value, owner=None):
++                if value is None:
++                    raise ValueError('class descriptor hook')
++                return original.__get__(value, owner)
++        with patch.object(F, 'numerator', Descriptor()):
++            self.assertIsNone(tail._native_norm_parts(matrix))
++            self.assertEqual(outcome(tail._norm_upper, matrix), outcome(literal_large_norm, matrix))
++
++    def test_coprime_constructor_instrumentation_preserves_calls(self):
++        if '_from_coprime_ints' not in F.__dict__:
++            self.skipTest('this stdlib Fraction has no coprime constructor helper')
++        matrix = tuple(tuple(exact.Q(F(i+j+1, 16), F(i-j, 32))
++                             for j in range(3)) for i in range(3))
++        original = F._from_coprime_ints
++        observations = []
++        for function in (literal_large_norm, tail._norm_upper):
++            calls = []
++            def instrument(cls, numerator, denominator):
++                calls.append((numerator, denominator))
++                return original(numerator, denominator)
++            with patch.object(F, '_from_coprime_ints', classmethod(instrument)):
++                observations.append((outcome(function, matrix), calls))
++        self.assertEqual(observations[0], observations[1])
++        self.assertGreater(len(observations[0][1]), 0)
++
++    def test_fraction_slot_assignment_preserves_constructor_events(self):
++        matrix = tuple(tuple(exact.Q(F(i+j+1, 16), F(i-j, 32))
++                             for j in range(3)) for i in range(3))
++        original = F.__setattr__
++        observations = []
++        for function in (literal_large_norm, tail._norm_upper):
++            calls = []
++            def instrument(value, name, part):
++                calls.append((name, part))
++                return original(value, name, part)
++            with patch.object(F, '__setattr__', instrument):
++                observations.append((outcome(function, matrix), calls))
++        self.assertEqual(observations[0], observations[1])
++        self.assertGreater(len(observations[0][1]), 0)
++
++    def test_fraction_finalizer_keeps_literal_temporary_lifetimes(self):
++        matrix = tuple(tuple(exact.Q(F(i+j+1, 16), F(i-j, 32))
++                             for j in range(3)) for i in range(3))
++        observations = []
++        for function in (literal_large_norm, tail._norm_upper):
++            calls = []
++            def finalize(value):
++                calls.append((value._numerator, value._denominator))
++            with patch.object(F, '__del__', finalize, create=True):
++                observed = outcome(function, matrix)
++            observations.append((observed, tuple(calls)))
++        self.assertEqual(observations[0], observations[1])
++        self.assertGreater(len(observations[0][1]), 0)
++
++    def test_fraction_gcd_instrumentation_preserves_arithmetic_events(self):
++        matrix = tuple(tuple(exact.Q(F(i+j+1, 16), F(i-j, 32))
++                             for j in range(3)) for i in range(3))
++        import fractions
++        original = fractions.math.gcd
++        observations = []
++        for function in (literal_large_norm, tail._norm_upper):
++            calls = []
++            def instrument(*values):
++                calls.append(values)
++                return original(*values)
++            with patch.object(fractions.math, 'gcd', instrument):
++                observations.append((outcome(function, matrix), calls))
++        self.assertEqual(observations[0], observations[1])
++        self.assertGreater(len(observations[0][1]), 0)
++
++    def test_transitive_bound_helpers_cannot_change_later_operators(self):
++        matrix = tuple((exact.Q(F(1)),)*3 for _ in range(3))
++        original = F.__mul__
++        for name, builtin in (('abs', abs), ('max', max)):
++            observations = []
++            for function in (literal_large_norm, tail._norm_upper):
++                events = []
++                def multiply(left, right):
++                    events.append(('late-multiply',))
++                    raise ValueError('operator installed by bounded helper')
++                def instrument(*values):
++                    events.append(('bounded', values))
++                    F.__mul__ = multiply
++                    return builtin(*values)
++                with patch.object(F, '__mul__', original):
++                    with patch.object(exact, name, instrument, create=True):
++                        observations.append((outcome(function, matrix), events))
++            self.assertEqual(observations[0], observations[1], name)
++            self.assertEqual(observations[0][0][0], 'error')
++
++    def test_non_native_bound_cap_uses_literal_order(self):
++        matrix = tuple((exact.Q(F(1)),)*3 for _ in range(3))
++        original = F.__mul__
++        observations = []
++        for function in (literal_large_norm, tail._norm_upper):
++            events = []
++            def multiply(left, right):
++                events.append(('late-multiply',))
++                raise ValueError('operator installed by cap')
++            class Cap(int):
++                def __lt__(self, other):
++                    events.append(('cap', other))
++                    F.__mul__ = multiply
++                    return int.__lt__(self, other)
++            with patch.object(F, '__mul__', original), patch.object(exact, 'MAX_BITS', Cap(32768)):
++                observations.append((outcome(function, matrix), events))
++        self.assertEqual(observations[0], observations[1])
++        self.assertEqual(observations[0][0][0], 'error')
++
++    def test_fraction_metaclass_constructor_preserves_arguments(self):
++        matrix = tuple(tuple(exact.Q(F(i+j+1, 16), F(i-j, 32))
++                             for j in range(3)) for i in range(3))
++        meta = type(F)
++        original = meta.__call__
++        observations = []
++        for function in (literal_large_norm, tail._norm_upper):
++            calls = []
++            def instrument(cls, *args, **kwargs):
++                if cls is F:
++                    calls.append(args)
++                return original(cls, *args, **kwargs)
++            with patch.object(meta, '__call__', instrument):
++                observations.append((outcome(function, matrix), calls))
++        self.assertEqual(observations[0], observations[1])
++        self.assertGreater(len(observations[0][1]), 0)
++
++    def test_fraction_metaclass_metadata_does_not_run_during_admission(self):
++        matrix = tuple(tuple(exact.Q(F(i+j+1, 16), F(i-j, 32))
++                             for j in range(3)) for i in range(3))
++        meta = type(F)
++        original = type.__getattribute__
++        def instrument(cls, name):
++            if cls is F and name in ('__mro__', '__dict__'):
++                raise ValueError('metadata hook')
++            return original(cls, name)
++        with patch.object(meta, '__getattribute__', instrument):
++            self.assertIsNone(tail._native_norm_parts(matrix))
++            self.assertEqual(outcome(tail._norm_upper, matrix), outcome(literal_large_norm, matrix))
++
++
++if __name__ == '__main__':
++    unittest.main()

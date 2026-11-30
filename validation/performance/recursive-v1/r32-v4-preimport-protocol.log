@@ -1,0 +1,255 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "records": [
+    {
+      "actual_child_exit_status": 0,
+      "kind": "__new__",
+      "observed": {
+        "candidate": {
+          "hook_calls": 28,
+          "remaining": 960,
+          "result": {
+            "kind": "value",
+            "ratios": [
+              [
+                -2,
+                1
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                -10,
+                3
+              ],
+              [
+                10,
+                1
+              ]
+            ]
+          }
+        },
+        "equal": true,
+        "kind": "__new__",
+        "literal": {
+          "hook_calls": 28,
+          "remaining": 960,
+          "result": {
+            "kind": "value",
+            "ratios": [
+              [
+                -2,
+                1
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                -10,
+                3
+              ],
+              [
+                10,
+                1
+              ]
+            ]
+          }
+        },
+        "native_admitted": false,
+        "source_sha256": "f18c777781a886518e1a95f7c8724b29af4ba0e73872a1d5a986c8f711d44156"
+      },
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"hook_calls\": 28, \"remaining\": 960, \"result\": {\"kind\": \"value\", \"ratios\": [[-2, 1], [10, 3], [-10, 3], [10, 1]]}}, \"equal\": true, \"kind\": \"__new__\", \"literal\": {\"hook_calls\": 28, \"remaining\": 960, \"result\": {\"kind\": \"value\", \"ratios\": [[-2, 1], [10, 3], [-10, 3], [10, 1]]}}, \"native_admitted\": false, \"source_sha256\": \"f18c777781a886518e1a95f7c8724b29af4ba0e73872a1d5a986c8f711d44156\"}\n"
+    },
+    {
+      "actual_child_exit_status": 0,
+      "kind": "__mul__",
+      "observed": {
+        "candidate": {
+          "hook_calls": 20,
+          "remaining": 960,
+          "result": {
+            "kind": "value",
+            "ratios": [
+              [
+                -2,
+                1
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                -10,
+                3
+              ],
+              [
+                10,
+                1
+              ]
+            ]
+          }
+        },
+        "equal": true,
+        "kind": "__mul__",
+        "literal": {
+          "hook_calls": 20,
+          "remaining": 960,
+          "result": {
+            "kind": "value",
+            "ratios": [
+              [
+                -2,
+                1
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                -10,
+                3
+              ],
+              [
+                10,
+                1
+              ]
+            ]
+          }
+        },
+        "native_admitted": false,
+        "source_sha256": "f18c777781a886518e1a95f7c8724b29af4ba0e73872a1d5a986c8f711d44156"
+      },
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"hook_calls\": 20, \"remaining\": 960, \"result\": {\"kind\": \"value\", \"ratios\": [[-2, 1], [10, 3], [-10, 3], [10, 1]]}}, \"equal\": true, \"kind\": \"__mul__\", \"literal\": {\"hook_calls\": 20, \"remaining\": 960, \"result\": {\"kind\": \"value\", \"ratios\": [[-2, 1], [10, 3], [-10, 3], [10, 1]]}}, \"native_admitted\": false, \"source_sha256\": \"f18c777781a886518e1a95f7c8724b29af4ba0e73872a1d5a986c8f711d44156\"}\n"
+    },
+    {
+      "actual_child_exit_status": 0,
+      "kind": "_from_coprime_ints",
+      "observed": {
+        "candidate": {
+          "hook_calls": 40,
+          "remaining": 960,
+          "result": {
+            "kind": "value",
+            "ratios": [
+              [
+                -2,
+                1
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                -10,
+                3
+              ],
+              [
+                10,
+                1
+              ]
+            ]
+          }
+        },
+        "equal": true,
+        "kind": "_from_coprime_ints",
+        "literal": {
+          "hook_calls": 40,
+          "remaining": 960,
+          "result": {
+            "kind": "value",
+            "ratios": [
+              [
+                -2,
+                1
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                -10,
+                3
+              ],
+              [
+                10,
+                1
+              ]
+            ]
+          }
+        },
+        "native_admitted": false,
+        "source_sha256": "f18c777781a886518e1a95f7c8724b29af4ba0e73872a1d5a986c8f711d44156"
+      },
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"hook_calls\": 40, \"remaining\": 960, \"result\": {\"kind\": \"value\", \"ratios\": [[-2, 1], [10, 3], [-10, 3], [10, 1]]}}, \"equal\": true, \"kind\": \"_from_coprime_ints\", \"literal\": {\"hook_calls\": 40, \"remaining\": 960, \"result\": {\"kind\": \"value\", \"ratios\": [[-2, 1], [10, 3], [-10, 3], [10, 1]]}}, \"native_admitted\": false, \"source_sha256\": \"f18c777781a886518e1a95f7c8724b29af4ba0e73872a1d5a986c8f711d44156\"}\n"
+    },
+    {
+      "actual_child_exit_status": 0,
+      "kind": "math.gcd",
+      "observed": {
+        "candidate": {
+          "hook_calls": 70,
+          "remaining": 960,
+          "result": {
+            "kind": "value",
+            "ratios": [
+              [
+                -2,
+                1
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                -10,
+                3
+              ],
+              [
+                10,
+                1
+              ]
+            ]
+          }
+        },
+        "equal": true,
+        "kind": "math.gcd",
+        "literal": {
+          "hook_calls": 70,
+          "remaining": 960,
+          "result": {
+            "kind": "value",
+            "ratios": [
+              [
+                -2,
+                1
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                -10,
+                3
+              ],
+              [
+                10,
+                1
+              ]
+            ]
+          }
+        },
+        "native_admitted": false,
+        "source_sha256": "f18c777781a886518e1a95f7c8724b29af4ba0e73872a1d5a986c8f711d44156"
+      },
+      "stderr": "",
+      "stdout": "{\"candidate\": {\"hook_calls\": 70, \"remaining\": 960, \"result\": {\"kind\": \"value\", \"ratios\": [[-2, 1], [10, 3], [-10, 3], [10, 1]]}}, \"equal\": true, \"kind\": \"math.gcd\", \"literal\": {\"hook_calls\": 70, \"remaining\": 960, \"result\": {\"kind\": \"value\", \"ratios\": [[-2, 1], [10, 3], [-10, 3], [10, 1]]}}, \"native_admitted\": false, \"source_sha256\": \"f18c777781a886518e1a95f7c8724b29af4ba0e73872a1d5a986c8f711d44156\"}\n"
+    }
+  ],
+  "source_sha256": "f18c777781a886518e1a95f7c8724b29af4ba0e73872a1d5a986c8f711d44156",
+  "source_snapshot": "/workspace/scratch/784914aa7981/dexted-dsp-r32/validation/performance/recursive-v1/r32-v4-preimport-verify_hybrid.py"
+}

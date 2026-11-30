@@ -1,0 +1,14 @@
+{
+  "schema": "dexted-dsp/candidate-source-snapshot/v1",
+  "candidate": "R29 native float32 representation checks",
+  "baseline": "d7013e0e28a69d31ab535c82272d9486ade2c860",
+  "sha256": {
+    "src/dexted_dsp/model.py": "9e2f78aebca377641d63da23b76a95cc5d4232e327461569a5f8e817cc04ab14",
+    "src/dexted_dsp/prepared.py": "4c73d18a91a4f0dbdaeca1846438ab85f21b14f4e18cefd6571ea796a8cd4067",
+    "src/dexted_dsp/verify_hybrid.py": "6e677a848f021aceb697d7f05ba2926a879636b228ad2bc942f5048c0b48e856",
+    "tests/test_hybrid_float32_membership.py": "afdac53512a0c5d08d1657b94901d30a6cba3df0fd0960559129088d4ab5b222"
+  },
+  "patch_sha256": "2d476131b302394cccf23847b65d30c7239b6aa3b35f8c1ee3ac3552301bac6d",
+  "supersedes": "r29-final-review.json (descriptor-binding failure preserved)",
+  "integration_requirement": "Standalone R29 patch against d7013e0; merge verify_hybrid.py hunks with adopted repaired R27, rather than replacing that file."
+}

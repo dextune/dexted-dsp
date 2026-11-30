@@ -1,0 +1,41 @@
+{
+  "artifact_sha256": {
+    "r30b-predeclared-comparisons-v3.json": "1eff73d1f0c876e3a9cffd178f6582edb2b1a8751ae6da6a11f17ed3f2459d9e",
+    "r30b-r32-evidence-transfer.json": "541ce1c07b224b6790dee059481e2b42cee6f79d5424b96778c161229e995d29",
+    "r30b-v3-source-map.json": "4e85ad967354d3b576f0ffdb75a9c1ad72d8687410a04e754c7cedc66247972d",
+    "r30b-v3.patch": "4fdac6fd275797e140493c02b78fc58b0b83c6acb1a0017dcf763b6bbeec9ed0",
+    "r32-v4-on-r25-verify_hybrid.py": "de78c1e7f558c539eb97c8dde90d45b778432253f4e8218a9f021fb3c1839c99",
+    "r32-v4-source-map.json": "b64cdb4e1fa04e16d85e73387544041b33aa733a1f2ae8eec5007b5f2db4265f",
+    "r32-v4-test_hybrid_integer_bernstein.py": "cdd3da76d3f95e5e05798abfbe0f653c62fa16bc0e763decbc510861c2342a29",
+    "r32-v4.patch": "e61ce985fe42188b25277132b706242423362f7d05cdf9777a7ee7a26379c682"
+  },
+  "production_files_modified": false,
+  "r30b_files": [
+    {
+      "archive_snapshot": "validation/performance/recursive-v1/r30b-v3-matrix_quotient.py",
+      "integration_destination": "src/dexted_dsp/experimental/matrix_quotient.py",
+      "sha256": "bea0a8c22088fac9710c301556a7084ed9bd9fa24741b249fff00a7ebc027d4c"
+    },
+    {
+      "archive_snapshot": "validation/performance/recursive-v1/r30b-v3-matrix_quotient_verify.py",
+      "integration_destination": "src/dexted_dsp/experimental/matrix_quotient_verify.py",
+      "sha256": "4ab15ecca1471d71f41cc5205ade4b43a525ac98888d476c0a6f1afa278d7d01"
+    },
+    {
+      "archive_snapshot": "validation/performance/recursive-v1/r30b-v3-test_matrix_quotient_global_dyadic.py",
+      "integration_destination": "tests/test_matrix_quotient_global_dyadic.py",
+      "sha256": "4d7c83d5dd341ea56765ab3bc3570095707a51dccf7e4144499c32092c44738e"
+    }
+  ],
+  "r32": {
+    "apply_patch": "validation/performance/recursive-v1/r32-v4.patch",
+    "forbidden_integration": "Do not copy the whole 69eabe9-based verify_hybrid.py; it contains withdrawn R27 code outside the candidate patch.",
+    "next_gate": "Apply only this patch atop the eventual accepted R29/restored-R25 baseline, then validate that integrated native context before timing.",
+    "scope": "Bernstein-only producer-independent checker transform, required guards and dedicated tests",
+    "verified_restored_r25_base": "d7013e0",
+    "verified_restored_r25_source_snapshot": "validation/performance/recursive-v1/r32-v4-on-r25-verify_hybrid.py"
+  },
+  "schema": "r30b-r32-integration-handoff-v1",
+  "status": "evidence copied; production integration on hold pending R29 outcome",
+  "tests_builds_or_benchmarks_run": false
+}

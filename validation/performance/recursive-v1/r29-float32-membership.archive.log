@@ -1,0 +1,2 @@
+valid evidence record (run status: completed); mathematical interpretation requires review
+{"archive_sha256": "05d776673b128f9f04338cc42977d58ccf435a4591243efd28fca4bbbb917b1e", "decision": "rejected", "manifest": "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r29-float32-membership.manifest.json", "raw_sha256": "17d70565f3d52bbb8fbe02090d308d973ed1c0b22ceb7bee777de7b3f61a0498", "run_status": "completed"}

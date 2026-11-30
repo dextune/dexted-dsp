@@ -1,0 +1,33 @@
+{
+  "baseline_commit": "1293085cec5339e005a8a2da6fa2d3909549a43f",
+  "baseline_source_matches_r25_commit": "d7013e0",
+  "baseline_source_sha256": {
+    "src/dexted_dsp/experimental/matrix_quotient.py": "d5bbfbddfd48842dc8ab89d3aa16b982f996849a4262ef104002ab57e8fa0e19",
+    "src/dexted_dsp/experimental/matrix_quotient_verify.py": "e0175acd4e7c990c80856f621456280b538e31596c8249c367bf0c7e28b6d1c4"
+  },
+  "benchmarks_run": false,
+  "created_at": "2026-11-30T00:45:26.505647+00:00",
+  "files": [
+    {
+      "archive_snapshot": "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r30b-v3-matrix_quotient.py",
+      "sha256": "bea0a8c22088fac9710c301556a7084ed9bd9fa24741b249fff00a7ebc027d4c",
+      "target": "src/dexted_dsp/experimental/matrix_quotient.py"
+    },
+    {
+      "archive_snapshot": "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r30b-v3-matrix_quotient_verify.py",
+      "sha256": "4ab15ecca1471d71f41cc5205ade4b43a525ac98888d476c0a6f1afa278d7d01",
+      "target": "src/dexted_dsp/experimental/matrix_quotient_verify.py"
+    },
+    {
+      "archive_snapshot": "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r30b-v3-test_matrix_quotient_global_dyadic.py",
+      "sha256": "4d7c83d5dd341ea56765ab3bc3570095707a51dccf7e4144499c32092c44738e",
+      "target": "tests/test_matrix_quotient_global_dyadic.py"
+    }
+  ],
+  "git_status": " M src/dexted_dsp/experimental/matrix_quotient.py\n M src/dexted_dsp/experimental/matrix_quotient_verify.py\n?? tests/test_matrix_quotient_global_dyadic.py\n",
+  "main_production_modified": false,
+  "schema": "r30b-restored-integration-v1",
+  "status": "prepared only; retain pending R32 outcome and any consequent baseline update before native validation",
+  "tests_run": false,
+  "worktree": "/workspace/scratch/784914aa7981/dexted-dsp-r30b-restored"
+}

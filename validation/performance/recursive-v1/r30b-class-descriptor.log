@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "candidate": {
+        "class_lookups": 0,
+        "instance_lookups": 25,
+        "result": {
+          "kind": "value",
+          "sha256": "bc3d487bd62f63f3339707a2e22a0a48a0260ee7f553f08d60671bc24ca651b5"
+        }
+      },
+      "equal": true,
+      "lane": "producer",
+      "literal_fallback": {
+        "class_lookups": 0,
+        "instance_lookups": 25,
+        "result": {
+          "kind": "value",
+          "sha256": "bc3d487bd62f63f3339707a2e22a0a48a0260ee7f553f08d60671bc24ca651b5"
+        }
+      }
+    },
+    {
+      "candidate": {
+        "class_lookups": 0,
+        "instance_lookups": 25,
+        "result": {
+          "kind": "value",
+          "sha256": "bc3d487bd62f63f3339707a2e22a0a48a0260ee7f553f08d60671bc24ca651b5"
+        }
+      },
+      "equal": true,
+      "lane": "consumer",
+      "literal_fallback": {
+        "class_lookups": 0,
+        "instance_lookups": 25,
+        "result": {
+          "kind": "value",
+          "sha256": "bc3d487bd62f63f3339707a2e22a0a48a0260ee7f553f08d60671bc24ca651b5"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "/workspace/scratch/784914aa7981/dexted-dsp-r30b/src/dexted_dsp/experimental/matrix_quotient.py",
+      "sha256": "73e084a2b2040d5203566ddcb7510593cf46f0abdd00ccfdb934cfccba685a31"
+    },
+    {
+      "path": "/workspace/scratch/784914aa7981/dexted-dsp-r30b/src/dexted_dsp/experimental/matrix_quotient_verify.py",
+      "sha256": "18e85323a90b92fe6044b7f8c0c2f810db89d0b35363bd21c2562fd948fd59ec"
+    }
+  ]
+}
