@@ -136,6 +136,24 @@ def quantile(values, p):
     i=int(pos)
     return a[i]+(pos-i)*(a[min(i+1,len(a)-1)]-a[i])
 
+def competing_work():
+    # Outside timed regions. Observe actual other build/test/benchmark commands;
+    # exclude our launcher, our driver and long-lived idle browser services.
+    lines = subprocess.check_output(["ps", "-eo", "pid,ppid,comm,args"], text=True).splitlines()
+    matches = []
+    for line in lines[1:]:
+        fields = line.split(None, 3)
+        if len(fields) != 4:
+            continue
+        _, _, comm, args = fields
+        if comm not in ("python3", "python", "node", "npm", "cmake", "ctest", "pytest", "g++", "c++", "cc1plus", "flock", "MainThread"):
+            continue
+        if "r41-2126-batch.py" in args or "launch_recursive_benchmark.py" in args:
+            continue
+        if any(token in args for token in ("papercraft-redesign/run.lock", "papercraft-redesign-r5.", "pytest", "ctest", "cmake --build", "npm run build", "npm run test", "benchmark_recursive", "browser-render-perf.py")):
+            matches.append(line)
+    return matches
+
 def run(tag):
     assert tag in ("screen","pair-a","pair-b")
     out=D/f"r41-2126-{tag}.json"
@@ -158,8 +176,19 @@ def run(tag):
             order=["serial","parallel"]
             if (trial+(tag=="pair-b"))%2:
                 order.reverse()
-            vals={lane:batch(lane, invalid=(tag=="screen" and trial==1)) for lane in order}
-            ok=all(not v["failures"] for v in vals.values()) and semantic(vals["serial"])==semantic(vals["parallel"])
+            vals={}
+            for lane in order:
+                other=competing_work()
+                if other:
+                    report["failures"].append(dict(trial=trial,lane=lane,competing_before=other))
+                    break
+                val=batch(lane, invalid=(tag=="screen" and trial==1))
+                val["competing_after"]=competing_work()
+                vals[lane]=val
+                if val["competing_after"]:
+                    report["failures"].append(dict(trial=trial,lane=lane,competing_after=val["competing_after"]))
+                    break
+            ok=len(vals)==2 and all(not v["failures"] and not v["competing_after"] for v in vals.values()) and semantic(vals["serial"])==semantic(vals["parallel"])
             report["rounds"].append(dict(trial=trial,order=order,equal=ok,**vals))
             if not ok:
                 report["failures"].append(dict(trial=trial,error="batch equality or child failure"))
