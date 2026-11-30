@@ -1,0 +1,11 @@
+{
+  "candidate": "R30c large-request dyadic compiler admission",
+  "decision": "new unmeasured revision; R30b is rejected and immutable",
+  "current_accepted_baseline": "84d0fc5d8e0ba98f4d71b726eb66655e0d6d57f3",
+  "final_baseline": "latest accepted main after R31 decision, pinned before final native suite and timing",
+  "evidence_motivation": "R30b has no repeated >=5% median gain on original18 and material repeat dense2/3 prepared regressions. Supplement gains repeat only across all9 m4d8 cohort/size cases. Original and all adverse evidence retained.",
+  "policy": "Request-owned native integer dimension exactly4 and native integer degree>=8 (consumer coefficient count>=9) may attempt existing global dyadic compiler. Keep existing supported degree cap16 and all exact shape/canonical/protocol/work-bound checks. Gate using already-read native local dimensions before raw access/protocol scan/allocation. Other dimensions/degrees use literal per-column path. No fixture identifiers or coefficient values in selection.",
+  "unchanged": "Integer formulas, conservative old-cap proofs, Fraction/protocol helpers, independent producer/consumer derivations and literal fallback order. Only public request dispatch and dedicated tests change.",
+  "validation": "Retain existing tests and add public bypassm2/m3 highdegree, m4degree7, admittedm4degree8/16, namedhook/cap/failure tests on admittedlarge shapes. Three supported Python focused tests, then full native suite on final actual baseline. Preserve any actual failure sources/receipts.",
+  "comparisons": "Exactly2full original18 and2full supplement36 comparisons after final review; unchanged drivers,fixtures,limits,first,warmups3,pairedtrials30 and V2 gate. No oldR30/R30b timing counts as R30c evidence."
+}

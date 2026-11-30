@@ -1,0 +1,9 @@
+{
+  "baseline": "84d0fc5d8e0ba98f4d71b726eb66655e0d6d57f3",
+  "root": "/workspace/scratch/784914aa7981/dexted-dsp-r31-restored",
+  "sha256": {
+    "src/dexted_dsp/experimental/matrix_tail.py": "0a81047cb509ceec88d1474ac4e737cfb04766114133548a828f832559090cb8",
+    "tests/test_matrix_norm_bulk_squares.py": "e0ff6532e3b89878fc31d4bd1101b3e42f9b72711fd6366429101870895cd7ad"
+  },
+  "status": "prepared only; final baseline/full native suite/performance qualification after R30b decision"
+}

@@ -576,3 +576,66 @@ bounded degree and sufficient budgets. These are internal exact-proof
 roundtrip observations on the recorded host and finite corpus, not an
 external comparator score, release qualification, universal speed guarantee
 or evidence of global performance exhaustion.
+
+
+## R30b decision: reject request-wide dyadic compilation
+
+Reject the frozen R30b producer `bea0a8c2` and consumer `4ab15ecc` on
+adopted R32 baseline `84d0fc5`. All four predeclared comparisons completed
+with actual exit 0. Independent audit verified all 108 case observations,
+source and driver identities, first/three-warmup/thirty-pair cadence, exact
+proof bytes/statuses, launcher receipts and every p50/p95/p99 and paired
+median. The native-enabled suite passed 474 of 477 methods, with only three
+explicit cgroup skips and actual exit 0.
+
+The original 18-case corpus has no repeated >=5% median gain and 17 repeated
+negative medians. Five cases have >5% adverse p95 in both runs:
+
+| Workload | Paired median reduction, initial / confirmation | p95 increase, initial / confirmation |
+|---|---:|---:|
+| scalar, one-shot 8 | -3.36% / -5.19% | +13.84% / +6.98% |
+| dense2, prepared 32 | -10.17% / -14.07% | +18.60% / +20.90% |
+| dense2, prepared 128 | -12.89% / -15.16% | +12.12% / +12.80% |
+| dense3, prepared 32 | -11.41% / -16.00% | +32.56% / +21.09% |
+| dense3, prepared 128 | -13.20% / -17.39% | +8.53% / +45.39% |
+
+The separate 36-case supplement has nine repeated >=5% gains, all for
+4-by-4 degree-eight variants, and no repeated >5% adverse p95. Its three
+distinct-m2-d8 modes nevertheless have repeated negative medians. These
+large-workload gains do not offset the original corpus's material repeated
+regressions. No null, source reversal or additional retry is warranted or
+authorized for this identity.
+
+All four runs are indexed as rejected, retaining unchanged raw reports,
+lossless gzip archives, validated manifests and actual launcher receipts.
+`r30b-decision.json` retains every favorable and unfavorable observation;
+`r30b-independent-audit.py` and `r30b-archival.json` record the checks.
+Correctness qualification remains scoped to the examined native protocols
+and sufficient exact bounds, with independent producer/consumer derivations
+and literal fallbacks. R32 remains the production baseline. A separately
+declared R30c large-workload dispatch needs fresh correctness and performance
+qualification; none of these measurements qualifies that different identity
+or establishes global performance exhaustion.
+
+## R30c: large-request admission declared before implementation
+
+R30b is rejected; none of its observations qualifies a replacement. The
+separate policy in `r30c-predeclared-policy.json` admits only native 4x4
+requests with degree at least eight (consumer coefficient count at least
+nine), using already-read native locals before the costly protocol scan.
+The supported upper degree, all integer formulas, protocol helpers, old-cap
+proofs, and literal fallbacks are unchanged. Selection uses shape and degree,
+not fixture identity or coefficient values. This tests whether the setup
+cost amortizes only in the larger requests where R30b repeatedly benefited.
+
+Independent review confirms exactly two public dispatch conditions changed.
+The 22 focused tests pass on Python 3.10/3.12/3.13, including admitted degree
+eight/sixteen, smaller-shape bypass, and named adversarial cases expanded to
+the admitted shape. Pin the actual accepted baseline after R31, run the
+native-enabled full suite, then exactly two original18 and two supplement36
+comparisons with unchanged conditions and the existing gate. This source is
+not yet a performance-qualified optimization.
+
+The remaining structurally different, unmeasured routes and scope gaps are
+in [the continuation backlog](RECURSIVE_OPTIMIZATION_NEXT.md). Their existence
+prevents any claim of repository-wide performance exhaustion.

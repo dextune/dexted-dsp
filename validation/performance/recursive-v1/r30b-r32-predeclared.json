@@ -1,0 +1,41 @@
+{
+  "candidate": "R30b request-wide dyadic compilation on adopted R32",
+  "baseline": "84d0fc5d8e0ba98f4d71b726eb66655e0d6d57f3",
+  "baseline_root": "/workspace/scratch/784914aa7981/dexted-dsp-r32-baseline",
+  "candidate_root": "/workspace/scratch/784914aa7981/dexted-dsp-r30b-restored",
+  "sha256": {
+    "src/dexted_dsp/experimental/matrix_quotient.py": "bea0a8c22088fac9710c301556a7084ed9bd9fa24741b249fff00a7ebc027d4c",
+    "src/dexted_dsp/experimental/matrix_quotient_verify.py": "4ab15ecca1471d71f41cc5205ade4b43a525ac98888d476c0a6f1afa278d7d01",
+    "tests/test_matrix_quotient_global_dyadic.py": "4d7c83d5dd341ea56765ab3bc3570095707a51dccf7e4144499c32092c44738e"
+  },
+  "native_full_suite": "r30b-r32-native-suite.launcher.json",
+  "native_full_tests": 477,
+  "native_full_pass": 474,
+  "native_full_skip": 3,
+  "comparisons": [
+    {
+      "name": "r30b-global-dyadic",
+      "matrix_cases": 18
+    },
+    {
+      "name": "r30b-matrix-confirm",
+      "matrix_cases": 18
+    },
+    {
+      "name": "r30b-distinct-supplement",
+      "matrix_cases": 36
+    },
+    {
+      "name": "r30b-supplement-confirm",
+      "matrix_cases": 36
+    }
+  ],
+  "family": "matrix",
+  "paired_trials": 30,
+  "warmups": 3,
+  "gate": "Unchanged V2 exact proof/status, repeat>=5% median target gain, no unresolved repeat>5% adverse p95; older R30 observations cannot qualify this source.",
+  "driver_sha256": {
+    "tools/benchmark_recursive_optimization.py": "086294ac7bcc8fdd7c9139a91648b4339eb5416d3a2afc844f1342aec92d9bc5",
+    "tools/benchmark_recursive_supplement.py": "ef822d9ead860f77637005135df7e90f0d90bf1aa156143c87119995ace5a94b"
+  }
+}

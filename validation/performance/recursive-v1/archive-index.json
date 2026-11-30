@@ -2937,6 +2937,114 @@
         "candidate": 10064
       },
       "runtime_seconds": 18.63994805600032
+    },
+    {
+      "archive_bytes": 130217,
+      "archive_path": "validation/performance/recursive-v1/r30b-global-dyadic.json.gz",
+      "archive_sha256": "ed0e7a131e4b550c4136841bc927d4e1d8d85bf4283efd37e7b5937c438c294d",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject exact R30b on adopted R32: four fixed comparisons preserve proof/status and pass native477 (474 pass, 3 cgroup skips), but the original18 corpus has zero repeated >=5% gains and five repeated >5% adverse p95 cases, including dense2/dense3 prepared median reductions of -10.17% to -17.39%. Nine supplementary m4d8 gains cannot offset material repeated regressions. No null, reversal or further retry is authorized; all108 observations remain in r30b-decision.json. A new dispatch candidate requires separate qualification.",
+          "recorded_at": "2026-11-30T01:10:56.286881+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30b-global-dyadic.manifest.json",
+      "manifest_sha256": "96fdc292f13d74a2b31b20e87afc7991112b54eec381ba6be58bb26bdc19ac3e",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7703915,
+      "raw_path": "validation/performance/recursive-v1/r30b-global-dyadic.json",
+      "raw_sha256": "f5a73e611c698f566fd4be0d4f2636716395d92d8dae26b4d0ddcf0074c68fd5",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 32.198641453000164
+    },
+    {
+      "archive_bytes": 130269,
+      "archive_path": "validation/performance/recursive-v1/r30b-matrix-confirm.json.gz",
+      "archive_sha256": "cd67e5cb4afbaada8ab0a243a5aa28a1a2a9efbde476c226a0e396b5022ffff1",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject exact R30b on adopted R32: four fixed comparisons preserve proof/status and pass native477 (474 pass, 3 cgroup skips), but the original18 corpus has zero repeated >=5% gains and five repeated >5% adverse p95 cases, including dense2/dense3 prepared median reductions of -10.17% to -17.39%. Nine supplementary m4d8 gains cannot offset material repeated regressions. No null, reversal or further retry is authorized; all108 observations remain in r30b-decision.json. A new dispatch candidate requires separate qualification.",
+          "recorded_at": "2026-11-30T01:10:57.221912+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30b-matrix-confirm.manifest.json",
+      "manifest_sha256": "b91c7664c28d285e442892165603a51671245746bb3476b7e261b63f19ceb1b8",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7703647,
+      "raw_path": "validation/performance/recursive-v1/r30b-matrix-confirm.json",
+      "raw_sha256": "25daff469f1b25f96a8b8ae5789167e3a989645cffb33a1362235a87b94ed06b",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 33.012306188000366
+    },
+    {
+      "archive_bytes": 284066,
+      "archive_path": "validation/performance/recursive-v1/r30b-distinct-supplement.json.gz",
+      "archive_sha256": "512a8f132979f0c34693c281ee9260e344b2b126b03fe5f3cc8ebf056a0180d9",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject exact R30b on adopted R32: four fixed comparisons preserve proof/status and pass native477 (474 pass, 3 cgroup skips), but the original18 corpus has zero repeated >=5% gains and five repeated >5% adverse p95 cases, including dense2/dense3 prepared median reductions of -10.17% to -17.39%. Nine supplementary m4d8 gains cannot offset material repeated regressions. No null, reversal or further retry is authorized; all108 observations remain in r30b-decision.json. A new dispatch candidate requires separate qualification.",
+          "recorded_at": "2026-11-30T01:10:58.360984+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30b-distinct-supplement.manifest.json",
+      "manifest_sha256": "4eef156c2e0e8784b978b7b367d69e98a0f73378e2d0d06bf924d1ba5af79079",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15394575,
+      "raw_path": "validation/performance/recursive-v1/r30b-distinct-supplement.json",
+      "raw_sha256": "9526c6a88bdff55e619a8651622a34fd070720477c0a12a06fed5859f68e217f",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 154.4341980879999
+    },
+    {
+      "archive_bytes": 283934,
+      "archive_path": "validation/performance/recursive-v1/r30b-supplement-confirm.json.gz",
+      "archive_sha256": "582935ae7c063c8a5bdaf76899b85c69306c8ebe3120203e46bdf9a41d4f3b45",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject exact R30b on adopted R32: four fixed comparisons preserve proof/status and pass native477 (474 pass, 3 cgroup skips), but the original18 corpus has zero repeated >=5% gains and five repeated >5% adverse p95 cases, including dense2/dense3 prepared median reductions of -10.17% to -17.39%. Nine supplementary m4d8 gains cannot offset material repeated regressions. No null, reversal or further retry is authorized; all108 observations remain in r30b-decision.json. A new dispatch candidate requires separate qualification.",
+          "recorded_at": "2026-11-30T01:11:00.095655+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r30b-supplement-confirm.manifest.json",
+      "manifest_sha256": "43a1ac53a25c2fc7b4872d7bd966c7759251ebadb19743f4944ae10a0b8b91ce",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15394577,
+      "raw_path": "validation/performance/recursive-v1/r30b-supplement-confirm.json",
+      "raw_sha256": "de534533596e3c208dd035ff23ad42b74c48527366750bf3f8a64dd32640ec9f",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 153.4157201959988
     }
   ]
 }

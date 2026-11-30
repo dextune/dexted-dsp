@@ -1,0 +1,30 @@
+{
+  "actual_child_exit_status": 0,
+  "baseline_commit": "84d0fc5d8e0ba98f4d71b726eb66655e0d6d57f3",
+  "benchmarks_run": false,
+  "elapsed_seconds": 23.686,
+  "log": "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r30b-r32-native-suite.log",
+  "log_sha256": "048bdf00237c083b2b461b8457d0e53888b0e435983d1598702e10a1da09a8af",
+  "main_production_and_tests_diff": "",
+  "native_library": "/workspace/scratch/784914aa7981/native-build/libdexted_dsp.so",
+  "native_library_sha256": "ec98e29a723b3a334f76db7c082f2d44b62b5a8f4ea8b3ed1b559638226855d1",
+  "passed": 474,
+  "receipt": "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r30b-r32-native-suite.launcher.json",
+  "receipt_sha256": "a86fac519a87827f0e756c10c7e9e26d58c6b4e6a91eca9cd4ecf160f39631cb",
+  "recorded_at": "2026-11-30T00:55:33.917132+00:00",
+  "schema": "r30b-r32-native-validation-v1",
+  "skipped": 3,
+  "source_map": "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r30b-r32-source-map.json",
+  "source_map_sha256": "24316c4c444b5ce4131b7f08eb6a4dfcf32461a64a194dcd560b7217d6cdd3bc",
+  "source_sha256": {
+    "src/dexted_dsp/experimental/matrix_quotient.py": "bea0a8c22088fac9710c301556a7084ed9bd9fa24741b249fff00a7ebc027d4c",
+    "src/dexted_dsp/experimental/matrix_quotient_verify.py": "4ab15ecca1471d71f41cc5205ade4b43a525ac98888d476c0a6f1afa278d7d01",
+    "src/dexted_dsp/verify_hybrid.py": "de78c1e7f558c539eb97c8dde90d45b778432253f4e8218a9f021fb3c1839c99",
+    "tests/test_hybrid_integer_bernstein.py": "cdd3da76d3f95e5e05798abfbe0f653c62fa16bc0e763decbc510861c2342a29",
+    "tests/test_matrix_quotient_global_dyadic.py": "4d7c83d5dd341ea56765ab3bc3570095707a51dccf7e4144499c32092c44738e"
+  },
+  "sources_before_after_identical": true,
+  "status": "native full suite passed; frozen and ready for root performance decision",
+  "tests_run": 477,
+  "worktree": "/workspace/scratch/784914aa7981/dexted-dsp-r30b-restored"
+}
