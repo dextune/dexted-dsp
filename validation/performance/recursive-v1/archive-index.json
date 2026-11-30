@@ -3045,6 +3045,114 @@
         "candidate": 68544
       },
       "runtime_seconds": 153.4157201959988
+    },
+    {
+      "archive_bytes": 128500,
+      "archive_path": "validation/performance/recursive-v1/r31-bulk-norm.json.gz",
+      "archive_sha256": "0779dae88af5add23ac4d5c34b2acda4182c1d89e351cb39c14c28dd59dc9f7c",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "R31 has no workload with repeated paired median reduction >=5% in either full corpus; source/proof/status checks pass, but insufficient material gain. All adverse and positive observations retained; no extra timing reruns.",
+          "recorded_at": "2026-11-30T01:35:05.312572+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r31-bulk-norm.manifest.json",
+      "manifest_sha256": "f429ef82eb3406baa622e31e8f2f61db1c786822791114c63447b82370776059",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7703099,
+      "raw_path": "validation/performance/recursive-v1/r31-bulk-norm.json",
+      "raw_sha256": "d5c4b510fb3763fec7a8c4b32680a4fd52239c23de7356e21f93f6c0cec15045",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 32.33871448199898
+    },
+    {
+      "archive_bytes": 128717,
+      "archive_path": "validation/performance/recursive-v1/r31-matrix-confirm.json.gz",
+      "archive_sha256": "ae55ed5a5ef459079ad3c2e920a24c66361f1ffe25aed9bde19fd6e7feb600c3",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "R31 has no workload with repeated paired median reduction >=5% in either full corpus; source/proof/status checks pass, but insufficient material gain. All adverse and positive observations retained; no extra timing reruns.",
+          "recorded_at": "2026-11-30T01:35:05.627882+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r31-matrix-confirm.manifest.json",
+      "manifest_sha256": "04161d15507ea363c4c90b0d6cec890f33783320597255c798e2a82746007373",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7703067,
+      "raw_path": "validation/performance/recursive-v1/r31-matrix-confirm.json",
+      "raw_sha256": "8dd5e21ffa18ce2a12f43e67990b1716e186c9876192a92d2efae43d5dbe6bbe",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 33.01431783099906
+    },
+    {
+      "archive_bytes": 280981,
+      "archive_path": "validation/performance/recursive-v1/r31-distinct-supplement.json.gz",
+      "archive_sha256": "de1056e0e00a3204beba8cc8edc510cc2db45b5e8be3a024b0346086701e3eb4",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "R31 has no workload with repeated paired median reduction >=5% in either full corpus; source/proof/status checks pass, but insufficient material gain. All adverse and positive observations retained; no extra timing reruns.",
+          "recorded_at": "2026-11-30T01:35:06.170008+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r31-distinct-supplement.manifest.json",
+      "manifest_sha256": "8ca0e3332dc8125e246a4a0336f4715ab38de870ef5e929b5ec434830098203c",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15394150,
+      "raw_path": "validation/performance/recursive-v1/r31-distinct-supplement.json",
+      "raw_sha256": "096d80a849d35aa2b8827db326179c2b4b1e4b1524680d83a115a04835c892bf",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 161.8616185589999
+    },
+    {
+      "archive_bytes": 280865,
+      "archive_path": "validation/performance/recursive-v1/r31-supplement-confirm.json.gz",
+      "archive_sha256": "7e4ee94db5658c4421373b980f1f28e26af937dd398ca2c9934ce0c6f58e6617",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "R31 has no workload with repeated paired median reduction >=5% in either full corpus; source/proof/status checks pass, but insufficient material gain. All adverse and positive observations retained; no extra timing reruns.",
+          "recorded_at": "2026-11-30T01:35:06.617780+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/workspace/scratch/784914aa7981",
+      "manifest_path": "validation/performance/recursive-v1/r31-supplement-confirm.manifest.json",
+      "manifest_sha256": "bf096a487757631e2a9cc33f9c0224d6ccbf8f3287f1c7f7704ef41b352d7e76",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15394241,
+      "raw_path": "validation/performance/recursive-v1/r31-supplement-confirm.json",
+      "raw_sha256": "7bfe827d315bfee913108c635794d8030f4345b66b1c586e37612624709f0abe",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 163.33829987900026
     }
   ]
 }

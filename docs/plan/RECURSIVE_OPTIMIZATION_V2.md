@@ -639,3 +639,42 @@ not yet a performance-qualified optimization.
 The remaining structurally different, unmeasured routes and scope gaps are
 in [the continuation backlog](RECURSIVE_OPTIMIZATION_NEXT.md). Their existence
 prevents any claim of repository-wide performance exhaustion.
+
+
+## R31 decision: reject bulk norm squares for insufficient gain
+
+Reject frozen producer source `0a81047c` and test `e0ff6532` on R32
+baseline `84d0fc5`. All four fixed comparisons completed with actual exit 0.
+Independent audit verified all 108 case observations, source/driver identities,
+launcher receipts, exact proof bytes/statuses, the first/three-warmup/thirty-pair
+cadence, paired medians and p50/p95/p99. Native validation passed 480 of 483
+methods with three explicit cgroup skips and actual exit 0.
+
+Neither workload family has a repeated >=5% median improvement. Neither has
+a repeated >5% adverse p95, but that alone cannot meet the material-gain gate.
+
+| Corpus | Initial paired median reduction range | Confirmation range | Repeated negative medians | Isolated >5% p95 increases, initial / confirmation |
+|---|---:|---:|---:|---:|
+| Original 18 | -2.523% to +3.428% | -3.600% to +3.559% | 2 | 2 / 1 |
+| Supplement 36 | -4.161% to +4.432% | -5.200% to +1.214% | 13 | 10 / 6 |
+
+The untimed activation diagnostic also exits 0: the supplementary
+`distinct-m4-d8/one-shot/8` input makes 16 bulk admission attempts, accepts
+all 16 and returns 16 normal result pairs. Every selected proof matches the
+previously timed first-call proof. Original `dense3`, `dense4` and `zero`
+names describe the base matrix; their coefficient matrices have dimension 2
+and correctly retain the unchanged Gram path. The optimization applies only
+to producer coefficient norms of dimension 3/4; the independent consumer
+remains unchanged.
+
+Retained instrumented cumulative norm times of 0.118 s to 0.115 s are rounded
+diagnostic observations, not additional end-to-end measurements or a causal
+explanation. Actual activation supplies no ordinary-runtime admission failure
+to repair. Keep the measured identity rejected and run no further identical
+timing, null or reversal. All adverse observations remain in
+`r31-decision.json`; `r31-independent-audit.py` and its actual exit-0 receipt
+record the audit. The activation evidence and `r31-activation-analysis.md`
+retain the diagnostic scope. The earlier post-suite audit path typo and
+actual exit 2 remain preserved alongside the corrected exit-0 check.
+R32 remains the production baseline; a different strategy requires separate
+qualification.

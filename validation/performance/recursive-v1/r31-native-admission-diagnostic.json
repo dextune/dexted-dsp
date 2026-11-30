@@ -1,0 +1,184 @@
+{
+  "children": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r31-native-admission-diagnostic.py",
+        "--child",
+        "original"
+      ],
+      "cwd": "/workspace/scratch/784914aa7981/dexted-dsp-r31-restored",
+      "observed_exit_status": 0,
+      "result": {
+        "candidate_source_sha256": "0a81047cb509ceec88d1474ac4e737cfb04766114133548a828f832559090cb8",
+        "candidate_test_sha256": "e0ff6532e3b89878fc31d4bd1101b3e42f9b72711fd6366429101870895cd7ad",
+        "cohort": "original",
+        "cpu": 0,
+        "driver_sha256": "086294ac7bcc8fdd7c9139a91648b4339eb5416d3a2afc844f1342aec92d9bc5",
+        "initial_dependencies_native": true,
+        "observations": [
+          {
+            "base_dimension": 3,
+            "coefficient_dimension": 2,
+            "counts": {
+              "bulk_called": 0,
+              "bulk_other_return": 0,
+              "bulk_returned_none": 0,
+              "bulk_returned_pair": 0,
+              "gram_called": 24,
+              "norm_dimensions": {
+                "2": 24
+              },
+              "parts_accepted": 0,
+              "parts_attempted": 0,
+              "parts_returned_none": 0
+            },
+            "degree": 6,
+            "id": "matrix/dense3/one-shot/8",
+            "matches_retained_first_proofs": true,
+            "proof_sha256": [
+              "b01fa79a44a1032886b7950027d74370038fe3a0bfdfbe6f4e1d389699219ffd",
+              "cc69fa6364f316f964a31d79854fab1035ab641636603f536ecab178914be75b",
+              "c612d3b1d5015fbfc1e4fa3d8d0bceb3be10d42fc62f893296c88bd06e84d8a9",
+              "141fbebc98de8765c7034a1416eb6f130c075860255ee20d01296b4e1ccbbe9b",
+              "9fc8ec563fe55b42f311bc76d3132dad6ee11b0ccd225609617b9d94bd19840d",
+              "65c79dc7378173b01413f8fdd1c36c28ef63e0a2ca5e47ed2e0c249d5eb7ad34",
+              "6209ca84e1fd6fc91d95521ab8e5d7277ca5e67c107aeef2c1e55acf2b428ab6",
+              "47ff159d9c289d02a37fcc8af4c62d981fe29448211506f72673f460377a0f7a"
+            ]
+          },
+          {
+            "base_dimension": 3,
+            "coefficient_dimension": 2,
+            "counts": {
+              "bulk_called": 0,
+              "bulk_other_return": 0,
+              "bulk_returned_none": 0,
+              "bulk_returned_pair": 0,
+              "gram_called": 8,
+              "norm_dimensions": {
+                "2": 8
+              },
+              "parts_accepted": 0,
+              "parts_attempted": 0,
+              "parts_returned_none": 0
+            },
+            "degree": 8,
+            "id": "matrix/zero/one-shot/8",
+            "matches_retained_first_proofs": true,
+            "proof_sha256": [
+              "7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4",
+              "7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4",
+              "7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4",
+              "7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4",
+              "7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4",
+              "7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4",
+              "7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4",
+              "7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4"
+            ]
+          },
+          {
+            "base_dimension": 4,
+            "coefficient_dimension": 2,
+            "counts": {
+              "bulk_called": 0,
+              "bulk_other_return": 0,
+              "bulk_returned_none": 0,
+              "bulk_returned_pair": 0,
+              "gram_called": 32,
+              "norm_dimensions": {
+                "2": 32
+              },
+              "parts_accepted": 0,
+              "parts_attempted": 0,
+              "parts_returned_none": 0
+            },
+            "degree": 16,
+            "id": "matrix/dense4/one-shot/8",
+            "matches_retained_first_proofs": true,
+            "proof_sha256": [
+              "5f09faee90dc297587956dbfee74431c08cb441581671bc3ee21f59fd0cef3ec",
+              "bc9f10e89a182628e317a8cd9a53cc3b096b2fbe5811b1b612777301093afb0b",
+              "e6efa43f1c2f582514265eaf0773b940096300c032345ddf0b821cd7f2c5aedb",
+              "0aae37602bc6da98821f0aae9f4d0128b8128ee1a941989a3eba8d0fb9dcc7b8",
+              "f94c889e29590f0f151e6bbf8ec07c97cd7f3809545039d7e03925a227d55c7b",
+              "c33718fd73fe40858b619f2c7c27dda349a11d95feb9e3db31cf51ca9faaa1b6",
+              "2ca38bfd20d09401ebcc1499fd2c4483d683dff4e31234d57d2d0709535c6e20",
+              "455d07b73233588cd616e0d815af78f43b05bcbe93674f9b94582a1682fd09e5"
+            ]
+          }
+        ],
+        "production_bindings_replaced": false,
+        "retained_report": "r31-bulk-norm.json",
+        "retained_report_sha256": "d5c4b510fb3763fec7a8c4b32680a4fd52239c23de7356e21f93f6c0cec15045",
+        "source_unchanged": true,
+        "timers_used": false
+      },
+      "stderr": "",
+      "stdout": "{\"candidate_source_sha256\": \"0a81047cb509ceec88d1474ac4e737cfb04766114133548a828f832559090cb8\", \"candidate_test_sha256\": \"e0ff6532e3b89878fc31d4bd1101b3e42f9b72711fd6366429101870895cd7ad\", \"cohort\": \"original\", \"cpu\": 0, \"driver_sha256\": \"086294ac7bcc8fdd7c9139a91648b4339eb5416d3a2afc844f1342aec92d9bc5\", \"initial_dependencies_native\": true, \"observations\": [{\"base_dimension\": 3, \"coefficient_dimension\": 2, \"counts\": {\"bulk_called\": 0, \"bulk_other_return\": 0, \"bulk_returned_none\": 0, \"bulk_returned_pair\": 0, \"gram_called\": 24, \"norm_dimensions\": {\"2\": 24}, \"parts_accepted\": 0, \"parts_attempted\": 0, \"parts_returned_none\": 0}, \"degree\": 6, \"id\": \"matrix/dense3/one-shot/8\", \"matches_retained_first_proofs\": true, \"proof_sha256\": [\"b01fa79a44a1032886b7950027d74370038fe3a0bfdfbe6f4e1d389699219ffd\", \"cc69fa6364f316f964a31d79854fab1035ab641636603f536ecab178914be75b\", \"c612d3b1d5015fbfc1e4fa3d8d0bceb3be10d42fc62f893296c88bd06e84d8a9\", \"141fbebc98de8765c7034a1416eb6f130c075860255ee20d01296b4e1ccbbe9b\", \"9fc8ec563fe55b42f311bc76d3132dad6ee11b0ccd225609617b9d94bd19840d\", \"65c79dc7378173b01413f8fdd1c36c28ef63e0a2ca5e47ed2e0c249d5eb7ad34\", \"6209ca84e1fd6fc91d95521ab8e5d7277ca5e67c107aeef2c1e55acf2b428ab6\", \"47ff159d9c289d02a37fcc8af4c62d981fe29448211506f72673f460377a0f7a\"]}, {\"base_dimension\": 3, \"coefficient_dimension\": 2, \"counts\": {\"bulk_called\": 0, \"bulk_other_return\": 0, \"bulk_returned_none\": 0, \"bulk_returned_pair\": 0, \"gram_called\": 8, \"norm_dimensions\": {\"2\": 8}, \"parts_accepted\": 0, \"parts_attempted\": 0, \"parts_returned_none\": 0}, \"degree\": 8, \"id\": \"matrix/zero/one-shot/8\", \"matches_retained_first_proofs\": true, \"proof_sha256\": [\"7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4\", \"7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4\", \"7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4\", \"7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4\", \"7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4\", \"7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4\", \"7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4\", \"7ccd6a854814d241d5687c1cfa250fec2c94d4ab9430953a0ec1e17594cb54d4\"]}, {\"base_dimension\": 4, \"coefficient_dimension\": 2, \"counts\": {\"bulk_called\": 0, \"bulk_other_return\": 0, \"bulk_returned_none\": 0, \"bulk_returned_pair\": 0, \"gram_called\": 32, \"norm_dimensions\": {\"2\": 32}, \"parts_accepted\": 0, \"parts_attempted\": 0, \"parts_returned_none\": 0}, \"degree\": 16, \"id\": \"matrix/dense4/one-shot/8\", \"matches_retained_first_proofs\": true, \"proof_sha256\": [\"5f09faee90dc297587956dbfee74431c08cb441581671bc3ee21f59fd0cef3ec\", \"bc9f10e89a182628e317a8cd9a53cc3b096b2fbe5811b1b612777301093afb0b\", \"e6efa43f1c2f582514265eaf0773b940096300c032345ddf0b821cd7f2c5aedb\", \"0aae37602bc6da98821f0aae9f4d0128b8128ee1a941989a3eba8d0fb9dcc7b8\", \"f94c889e29590f0f151e6bbf8ec07c97cd7f3809545039d7e03925a227d55c7b\", \"c33718fd73fe40858b619f2c7c27dda349a11d95feb9e3db31cf51ca9faaa1b6\", \"2ca38bfd20d09401ebcc1499fd2c4483d683dff4e31234d57d2d0709535c6e20\", \"455d07b73233588cd616e0d815af78f43b05bcbe93674f9b94582a1682fd09e5\"]}], \"production_bindings_replaced\": false, \"retained_report\": \"r31-bulk-norm.json\", \"retained_report_sha256\": \"d5c4b510fb3763fec7a8c4b32680a4fd52239c23de7356e21f93f6c0cec15045\", \"source_unchanged\": true, \"timers_used\": false}\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r31-native-admission-diagnostic.py",
+        "--child",
+        "supplement"
+      ],
+      "cwd": "/workspace/scratch/784914aa7981/dexted-dsp-r31-restored",
+      "observed_exit_status": 0,
+      "result": {
+        "candidate_source_sha256": "0a81047cb509ceec88d1474ac4e737cfb04766114133548a828f832559090cb8",
+        "candidate_test_sha256": "e0ff6532e3b89878fc31d4bd1101b3e42f9b72711fd6366429101870895cd7ad",
+        "cohort": "supplement",
+        "cpu": 0,
+        "driver_sha256": "ef822d9ead860f77637005135df7e90f0d90bf1aa156143c87119995ace5a94b",
+        "initial_dependencies_native": true,
+        "observations": [
+          {
+            "base_dimension": 2,
+            "coefficient_dimension": 4,
+            "counts": {
+              "bulk_called": 16,
+              "bulk_other_return": 0,
+              "bulk_returned_none": 0,
+              "bulk_returned_pair": 16,
+              "gram_called": 0,
+              "norm_dimensions": {
+                "4": 16
+              },
+              "parts_accepted": 16,
+              "parts_attempted": 16,
+              "parts_returned_none": 0
+            },
+            "degree": 8,
+            "id": "matrix/distinct-m4-d8/one-shot/8",
+            "matches_retained_first_proofs": true,
+            "proof_sha256": [
+              "416e0a2e469ffc42a0f199d3c7c5f241e544960475c07f62d579caf1d043030d",
+              "78506397531dd534dccc3ce5465c558225443dc4638b8a448bc2bb09a2ad43b4",
+              "73b33e291d0fe6f78f522e0c2dc361c466496636e0d970c682372a2cc7023ca4",
+              "76098c1dde553cd8b5e271a6abc287f52a3274c1dd161d2beb19e441b3043bfe",
+              "d2d48104b34ae02b1309537de0caeaa80162ca808eee0f95eb3cfe21380b1a3c",
+              "b8b5bfb1343110f64f20c691e560ec52dbcd3b9c7c194f4102872575ae0c1049",
+              "2f550cffcf70e5915bd10954ffa1727e94d7d3c8dec0d82741ccdf3e4ba1bc10",
+              "7ff8f0273f5fabb5d46f211384df0e15b4bad5b9569ce1707ff32ce234d20fb3"
+            ]
+          }
+        ],
+        "production_bindings_replaced": false,
+        "retained_report": "r31-distinct-supplement.json",
+        "retained_report_sha256": "096d80a849d35aa2b8827db326179c2b4b1e4b1524680d83a115a04835c892bf",
+        "source_unchanged": true,
+        "timers_used": false
+      },
+      "stderr": "",
+      "stdout": "{\"candidate_source_sha256\": \"0a81047cb509ceec88d1474ac4e737cfb04766114133548a828f832559090cb8\", \"candidate_test_sha256\": \"e0ff6532e3b89878fc31d4bd1101b3e42f9b72711fd6366429101870895cd7ad\", \"cohort\": \"supplement\", \"cpu\": 0, \"driver_sha256\": \"ef822d9ead860f77637005135df7e90f0d90bf1aa156143c87119995ace5a94b\", \"initial_dependencies_native\": true, \"observations\": [{\"base_dimension\": 2, \"coefficient_dimension\": 4, \"counts\": {\"bulk_called\": 16, \"bulk_other_return\": 0, \"bulk_returned_none\": 0, \"bulk_returned_pair\": 16, \"gram_called\": 0, \"norm_dimensions\": {\"4\": 16}, \"parts_accepted\": 16, \"parts_attempted\": 16, \"parts_returned_none\": 0}, \"degree\": 8, \"id\": \"matrix/distinct-m4-d8/one-shot/8\", \"matches_retained_first_proofs\": true, \"proof_sha256\": [\"416e0a2e469ffc42a0f199d3c7c5f241e544960475c07f62d579caf1d043030d\", \"78506397531dd534dccc3ce5465c558225443dc4638b8a448bc2bb09a2ad43b4\", \"73b33e291d0fe6f78f522e0c2dc361c466496636e0d970c682372a2cc7023ca4\", \"76098c1dde553cd8b5e271a6abc287f52a3274c1dd161d2beb19e441b3043bfe\", \"d2d48104b34ae02b1309537de0caeaa80162ca808eee0f95eb3cfe21380b1a3c\", \"b8b5bfb1343110f64f20c691e560ec52dbcd3b9c7c194f4102872575ae0c1049\", \"2f550cffcf70e5915bd10954ffa1727e94d7d3c8dec0d82741ccdf3e4ba1bc10\", \"7ff8f0273f5fabb5d46f211384df0e15b4bad5b9569ce1707ff32ce234d20fb3\"]}], \"production_bindings_replaced\": false, \"retained_report\": \"r31-distinct-supplement.json\", \"retained_report_sha256\": \"096d80a849d35aa2b8827db326179c2b4b1e4b1524680d83a115a04835c892bf\", \"source_unchanged\": true, \"timers_used\": false}\n"
+    }
+  ],
+  "new_performance_comparisons": 0,
+  "recorded_at": "2026-11-30T01:30:18.198460+00:00",
+  "schema": "dexted-dsp/r31-untimed-native-admission/v1",
+  "script_sha256": "935af1f96d42d177bb8cd83a50076ce5e20c6cdb30b5be9201749a54cbfe3782",
+  "status": "passed",
+  "timers_used": false
+}

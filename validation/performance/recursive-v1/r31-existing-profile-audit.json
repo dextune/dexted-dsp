@@ -1,0 +1,989 @@
+{
+  "candidate_code_executed": false,
+  "candidate_source_sha256": "0a81047cb509ceec88d1474ac4e737cfb04766114133548a828f832559090cb8",
+  "candidate_test_sha256": "e0ff6532e3b89878fc31d4bd1101b3e42f9b72711fd6366429101870895cd7ad",
+  "driver_sha256": "086294ac7bcc8fdd7c9139a91648b4339eb5416d3a2afc844f1342aec92d9bc5",
+  "limitations": [
+    "Profiles are the already-retained instrumented batches, not new uninstrumented timing evidence.",
+    "Printed cumulative/self times are rounded to milliseconds and may overlap; do not add cumulative times.",
+    "Only the top 35 profile rows were retained; a missing helper row is not evidence of zero calls or zero cost.",
+    "Positive helper call counts equal producer norm call counts, but profiles alone do not record helper return values. See the separate untimed call/return diagnostic.",
+    "The retained profiles do not isolate protocol scan cost; no unique cancellation mechanism is inferred."
+  ],
+  "new_performance_comparisons": 0,
+  "observations": [
+    {
+      "conclusion": "Existing profile calls and source dispatch show the intended 2x2 route; R31 bulk has no target cells.",
+      "dimensions": {
+        "base_dimension": 3,
+        "coefficient_dimension": 2,
+        "degree": 6
+      },
+      "profile_rows": {
+        "baseline": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.018,
+            "ncalls": 12395,
+            "raw_line": "    12395    0.011    0.000    0.018    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.011
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 3334,
+            "raw_line": "     3334    0.002    0.000    0.010    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.002
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.012,
+            "ncalls": 9454,
+            "raw_line": "     9454    0.008    0.000    0.012    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.008
+          },
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.012,
+            "ncalls": 384,
+            "raw_line": "      384    0.007    0.000    0.012    0.000 matrix_tail.py:60(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.007
+          },
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.007,
+            "ncalls": 28783,
+            "raw_line": "    28783    0.007    0.000    0.007    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.007
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.022,
+            "ncalls": 384,
+            "raw_line": "      384    0.001    0.000    0.022    0.000 matrix_tail.py:108(_norm_upper)",
+            "self_seconds_rounded": 0.001
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 3151,
+            "raw_line": "     3151    0.001    0.000    0.010    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.001
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.007,
+            "ncalls": 898,
+            "raw_line": "      898    0.002    0.000    0.007    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.002
+          }
+        },
+        "candidate": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.018,
+            "ncalls": 12395,
+            "raw_line": "    12395    0.011    0.000    0.018    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.011
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 3334,
+            "raw_line": "     3334    0.002    0.000    0.010    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.002
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.011,
+            "ncalls": 9454,
+            "raw_line": "     9454    0.008    0.000    0.011    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.008
+          },
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 384,
+            "raw_line": "      384    0.006    0.000    0.010    0.000 matrix_tail.py:181(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.006
+          },
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.007,
+            "ncalls": 28783,
+            "raw_line": "    28783    0.007    0.000    0.007    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.007
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.02,
+            "ncalls": 384,
+            "raw_line": "      384    0.001    0.000    0.020    0.000 matrix_tail.py:307(_norm_upper)",
+            "self_seconds_rounded": 0.001
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 3151,
+            "raw_line": "     3151    0.001    0.000    0.010    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.001
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.007,
+            "ncalls": 898,
+            "raw_line": "      898    0.002    0.000    0.007    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.002
+          }
+        }
+      },
+      "report": "r31-bulk-norm.json",
+      "spec": {
+        "batch_size": 128,
+        "case": "dense3",
+        "family": "matrix",
+        "id": "matrix/dense3/prepared/128",
+        "mode": "prepared"
+      }
+    },
+    {
+      "conclusion": "Existing profile calls and source dispatch show the intended 2x2 route; R31 bulk has no target cells.",
+      "dimensions": {
+        "base_dimension": 4,
+        "coefficient_dimension": 2,
+        "degree": 16
+      },
+      "profile_rows": {
+        "baseline": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.022,
+            "ncalls": 16047,
+            "raw_line": "    16047    0.013    0.000    0.022    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.013
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.013,
+            "ncalls": 4408,
+            "raw_line": "     4408    0.002    0.000    0.013    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.002
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.016,
+            "ncalls": 12268,
+            "raw_line": "    12268    0.010    0.000    0.016    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.01
+          },
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.014,
+            "ncalls": 512,
+            "raw_line": "      512    0.009    0.000    0.014    0.000 matrix_tail.py:60(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.009
+          },
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.011,
+            "ncalls": 46250,
+            "raw_line": "    46250    0.011    0.000    0.011    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.011
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.027,
+            "ncalls": 512,
+            "raw_line": "      512    0.001    0.000    0.027    0.000 matrix_tail.py:108(_norm_upper)",
+            "self_seconds_rounded": 0.001
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.013,
+            "ncalls": 4256,
+            "raw_line": "     4256    0.002    0.000    0.013    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.002
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.009,
+            "ncalls": 1154,
+            "raw_line": "     1154    0.002    0.000    0.009    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.002
+          }
+        },
+        "candidate": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.023,
+            "ncalls": 16047,
+            "raw_line": "    16047    0.013    0.000    0.023    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.013
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.013,
+            "ncalls": 4408,
+            "raw_line": "     4408    0.002    0.000    0.013    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.002
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.017,
+            "ncalls": 12268,
+            "raw_line": "    12268    0.010    0.000    0.017    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.01
+          },
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.015,
+            "ncalls": 512,
+            "raw_line": "      512    0.009    0.000    0.015    0.000 matrix_tail.py:181(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.009
+          },
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.011,
+            "ncalls": 46250,
+            "raw_line": "    46250    0.011    0.000    0.011    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.011
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.027,
+            "ncalls": 512,
+            "raw_line": "      512    0.001    0.000    0.027    0.000 matrix_tail.py:307(_norm_upper)",
+            "self_seconds_rounded": 0.001
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.014,
+            "ncalls": 4256,
+            "raw_line": "     4256    0.002    0.000    0.014    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.002
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.009,
+            "ncalls": 1154,
+            "raw_line": "     1154    0.003    0.000    0.009    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.003
+          }
+        }
+      },
+      "report": "r31-bulk-norm.json",
+      "spec": {
+        "batch_size": 128,
+        "case": "dense4",
+        "family": "matrix",
+        "id": "matrix/dense4/prepared/128",
+        "mode": "prepared"
+      }
+    },
+    {
+      "conclusion": "Existing profile calls and source dispatch show the intended 2x2 route; R31 bulk has no target cells.",
+      "dimensions": {
+        "base_dimension": 3,
+        "coefficient_dimension": 2,
+        "degree": 8
+      },
+      "profile_rows": {
+        "baseline": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.005,
+            "ncalls": 3319,
+            "raw_line": "     3319    0.003    0.000    0.005    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.003
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.003,
+            "ncalls": 1414,
+            "raw_line": "     1414    0.001    0.000    0.003    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.001
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.002,
+            "ncalls": 1658,
+            "raw_line": "     1658    0.001    0.000    0.002    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.001
+          },
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.003,
+            "ncalls": 128,
+            "raw_line": "      128    0.002    0.000    0.003    0.000 matrix_tail.py:60(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.002
+          },
+          "math_gcd": null,
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.005,
+            "ncalls": 128,
+            "raw_line": "      128    0.000    0.000    0.005    0.000 matrix_tail.py:108(_norm_upper)",
+            "self_seconds_rounded": 0.0
+          },
+          "q_post_init": null,
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.002,
+            "ncalls": 258,
+            "raw_line": "      258    0.000    0.000    0.002    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.0
+          }
+        },
+        "candidate": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.005,
+            "ncalls": 3319,
+            "raw_line": "     3319    0.003    0.000    0.005    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.003
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.003,
+            "ncalls": 1414,
+            "raw_line": "     1414    0.001    0.000    0.003    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.001
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.002,
+            "ncalls": 1658,
+            "raw_line": "     1658    0.001    0.000    0.002    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.001
+          },
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.003,
+            "ncalls": 128,
+            "raw_line": "      128    0.002    0.000    0.003    0.000 matrix_tail.py:181(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.002
+          },
+          "math_gcd": null,
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.005,
+            "ncalls": 128,
+            "raw_line": "      128    0.000    0.000    0.005    0.000 matrix_tail.py:307(_norm_upper)",
+            "self_seconds_rounded": 0.0
+          },
+          "q_post_init": null,
+          "sqrt_upper": null
+        }
+      },
+      "report": "r31-bulk-norm.json",
+      "spec": {
+        "batch_size": 128,
+        "case": "zero",
+        "family": "matrix",
+        "id": "matrix/zero/prepared/128",
+        "mode": "prepared"
+      }
+    },
+    {
+      "conclusion": "Existing profile calls and source dispatch show the intended 2x2 route; R31 bulk has no target cells.",
+      "dimensions": {
+        "base_dimension": 3,
+        "coefficient_dimension": 2,
+        "degree": 6
+      },
+      "profile_rows": {
+        "baseline": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.017,
+            "ncalls": 12395,
+            "raw_line": "    12395    0.010    0.000    0.017    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.01
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 3334,
+            "raw_line": "     3334    0.002    0.000    0.010    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.002
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.012,
+            "ncalls": 9454,
+            "raw_line": "     9454    0.008    0.000    0.012    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.008
+          },
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 384,
+            "raw_line": "      384    0.006    0.000    0.010    0.000 matrix_tail.py:60(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.006
+          },
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.006,
+            "ncalls": 28783,
+            "raw_line": "    28783    0.006    0.000    0.006    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.006
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.019,
+            "ncalls": 384,
+            "raw_line": "      384    0.001    0.000    0.019    0.000 matrix_tail.py:108(_norm_upper)",
+            "self_seconds_rounded": 0.001
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 3151,
+            "raw_line": "     3151    0.001    0.000    0.010    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.001
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.007,
+            "ncalls": 898,
+            "raw_line": "      898    0.002    0.000    0.007    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.002
+          }
+        },
+        "candidate": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.018,
+            "ncalls": 12395,
+            "raw_line": "    12395    0.011    0.000    0.018    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.011
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 3334,
+            "raw_line": "     3334    0.002    0.000    0.010    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.002
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.012,
+            "ncalls": 9454,
+            "raw_line": "     9454    0.008    0.000    0.012    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.008
+          },
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 384,
+            "raw_line": "      384    0.006    0.000    0.010    0.000 matrix_tail.py:181(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.006
+          },
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.007,
+            "ncalls": 28783,
+            "raw_line": "    28783    0.007    0.000    0.007    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.007
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.02,
+            "ncalls": 384,
+            "raw_line": "      384    0.001    0.000    0.020    0.000 matrix_tail.py:307(_norm_upper)",
+            "self_seconds_rounded": 0.001
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 3151,
+            "raw_line": "     3151    0.001    0.000    0.010    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.001
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.007,
+            "ncalls": 898,
+            "raw_line": "      898    0.002    0.000    0.007    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.002
+          }
+        }
+      },
+      "report": "r31-matrix-confirm.json",
+      "spec": {
+        "batch_size": 128,
+        "case": "dense3",
+        "family": "matrix",
+        "id": "matrix/dense3/prepared/128",
+        "mode": "prepared"
+      }
+    },
+    {
+      "conclusion": "Existing profile calls and source dispatch show the intended 2x2 route; R31 bulk has no target cells.",
+      "dimensions": {
+        "base_dimension": 4,
+        "coefficient_dimension": 2,
+        "degree": 16
+      },
+      "profile_rows": {
+        "baseline": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.023,
+            "ncalls": 16047,
+            "raw_line": "    16047    0.014    0.000    0.023    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.014
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.014,
+            "ncalls": 4408,
+            "raw_line": "     4408    0.002    0.000    0.014    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.002
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.017,
+            "ncalls": 12268,
+            "raw_line": "    12268    0.010    0.000    0.017    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.01
+          },
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.015,
+            "ncalls": 512,
+            "raw_line": "      512    0.009    0.000    0.015    0.000 matrix_tail.py:60(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.009
+          },
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.011,
+            "ncalls": 46250,
+            "raw_line": "    46250    0.011    0.000    0.011    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.011
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.028,
+            "ncalls": 512,
+            "raw_line": "      512    0.001    0.000    0.028    0.000 matrix_tail.py:108(_norm_upper)",
+            "self_seconds_rounded": 0.001
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.013,
+            "ncalls": 4256,
+            "raw_line": "     4256    0.002    0.000    0.013    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.002
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.009,
+            "ncalls": 1154,
+            "raw_line": "     1154    0.003    0.000    0.009    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.003
+          }
+        },
+        "candidate": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.023,
+            "ncalls": 16047,
+            "raw_line": "    16047    0.013    0.000    0.023    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.013
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.013,
+            "ncalls": 4408,
+            "raw_line": "     4408    0.002    0.000    0.013    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.002
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.017,
+            "ncalls": 12268,
+            "raw_line": "    12268    0.010    0.000    0.017    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.01
+          },
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.017,
+            "ncalls": 512,
+            "raw_line": "      512    0.011    0.000    0.017    0.000 matrix_tail.py:181(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.011
+          },
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.012,
+            "ncalls": 46250,
+            "raw_line": "    46250    0.012    0.000    0.012    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.012
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.03,
+            "ncalls": 512,
+            "raw_line": "      512    0.001    0.000    0.030    0.000 matrix_tail.py:307(_norm_upper)",
+            "self_seconds_rounded": 0.001
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.014,
+            "ncalls": 4256,
+            "raw_line": "     4256    0.002    0.000    0.014    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.002
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.01,
+            "ncalls": 1154,
+            "raw_line": "     1154    0.003    0.000    0.010    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.003
+          }
+        }
+      },
+      "report": "r31-matrix-confirm.json",
+      "spec": {
+        "batch_size": 128,
+        "case": "dense4",
+        "family": "matrix",
+        "id": "matrix/dense4/prepared/128",
+        "mode": "prepared"
+      }
+    },
+    {
+      "conclusion": "Existing profile calls and source dispatch show the intended 2x2 route; R31 bulk has no target cells.",
+      "dimensions": {
+        "base_dimension": 3,
+        "coefficient_dimension": 2,
+        "degree": 8
+      },
+      "profile_rows": {
+        "baseline": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.005,
+            "ncalls": 3319,
+            "raw_line": "     3319    0.003    0.000    0.005    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.003
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.003,
+            "ncalls": 1414,
+            "raw_line": "     1414    0.001    0.000    0.003    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.001
+          },
+          "fraction_new": null,
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.003,
+            "ncalls": 128,
+            "raw_line": "      128    0.002    0.000    0.003    0.000 matrix_tail.py:60(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.002
+          },
+          "math_gcd": null,
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.006,
+            "ncalls": 128,
+            "raw_line": "      128    0.000    0.000    0.006    0.000 matrix_tail.py:108(_norm_upper)",
+            "self_seconds_rounded": 0.0
+          },
+          "q_post_init": null,
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.002,
+            "ncalls": 258,
+            "raw_line": "      258    0.000    0.000    0.002    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.0
+          }
+        },
+        "candidate": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.005,
+            "ncalls": 3319,
+            "raw_line": "     3319    0.003    0.000    0.005    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.003
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.003,
+            "ncalls": 1414,
+            "raw_line": "     1414    0.001    0.000    0.003    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.001
+          },
+          "fraction_new": null,
+          "integer_gram_2x2": {
+            "cumulative_seconds_rounded": 0.003,
+            "ncalls": 128,
+            "raw_line": "      128    0.002    0.000    0.003    0.000 matrix_tail.py:181(_integer_gram_2x2)",
+            "self_seconds_rounded": 0.002
+          },
+          "math_gcd": null,
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": null,
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.006,
+            "ncalls": 128,
+            "raw_line": "      128    0.000    0.000    0.006    0.000 matrix_tail.py:307(_norm_upper)",
+            "self_seconds_rounded": 0.0
+          },
+          "q_post_init": null,
+          "sqrt_upper": null
+        }
+      },
+      "report": "r31-matrix-confirm.json",
+      "spec": {
+        "batch_size": 128,
+        "case": "zero",
+        "family": "matrix",
+        "id": "matrix/zero/prepared/128",
+        "mode": "prepared"
+      }
+    },
+    {
+      "conclusion": "All 256 producer norm calls invoked the bulk helper. Direct admission/return observations are recorded separately; the profile alone does not record return values.",
+      "dimensions": {
+        "base_dimension": 2,
+        "coefficient_dimension": 4,
+        "degree": 8
+      },
+      "profile_rows": {
+        "baseline": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.049,
+            "ncalls": 33482,
+            "raw_line": "    33482    0.029    0.000    0.049    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.029
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.103,
+            "ncalls": 43367,
+            "raw_line": "    43367    0.016    0.000    0.103    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.016
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.032,
+            "ncalls": 24966,
+            "raw_line": "    24966    0.020    0.000    0.032    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.02
+          },
+          "integer_gram_2x2": null,
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.042,
+            "ncalls": 142391,
+            "raw_line": "   142391    0.042    0.000    0.042    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.042
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": {
+            "cumulative_seconds_rounded": 0.075,
+            "ncalls": 8197,
+            "raw_line": "     8197    0.007    0.000    0.075    0.000 _matrix_exact.py:58(norm_squared)",
+            "self_seconds_rounded": 0.007
+          },
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.118,
+            "ncalls": 256,
+            "raw_line": "      256    0.005    0.000    0.118    0.000 matrix_tail.py:108(_norm_upper)",
+            "self_seconds_rounded": 0.005
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.027,
+            "ncalls": 8242,
+            "raw_line": "     8242    0.003    0.000    0.027    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.003
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.033,
+            "ncalls": 4530,
+            "raw_line": "     4530    0.009    0.000    0.033    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.009
+          }
+        },
+        "candidate": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.049,
+            "ncalls": 33482,
+            "raw_line": "    33482    0.028    0.000    0.049    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.028
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.077,
+            "ncalls": 31079,
+            "raw_line": "    31079    0.011    0.000    0.077    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.011
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.039,
+            "ncalls": 29062,
+            "raw_line": "    29062    0.023    0.000    0.039    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.023
+          },
+          "integer_gram_2x2": null,
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.037,
+            "ncalls": 123946,
+            "raw_line": "   123946    0.037    0.000    0.037    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.037
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": {
+            "cumulative_seconds_rounded": 0.031,
+            "ncalls": 256,
+            "raw_line": "      256    0.007    0.000    0.031    0.000 matrix_tail.py:275(_native_norm_squares)",
+            "self_seconds_rounded": 0.007
+          },
+          "norm_squared": {
+            "cumulative_seconds_rounded": 0.04,
+            "ncalls": 4101,
+            "raw_line": "     4101    0.003    0.000    0.040    0.000 _matrix_exact.py:58(norm_squared)",
+            "self_seconds_rounded": 0.003
+          },
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.115,
+            "ncalls": 256,
+            "raw_line": "      256    0.002    0.000    0.115    0.000 matrix_tail.py:307(_norm_upper)",
+            "self_seconds_rounded": 0.002
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.027,
+            "ncalls": 8242,
+            "raw_line": "     8242    0.003    0.000    0.027    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.003
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.033,
+            "ncalls": 4530,
+            "raw_line": "     4530    0.008    0.000    0.033    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.008
+          }
+        }
+      },
+      "report": "r31-distinct-supplement.json",
+      "spec": {
+        "batch_size": 128,
+        "case": "distinct-m4-d8",
+        "family": "matrix",
+        "id": "matrix/distinct-m4-d8/prepared/128",
+        "mode": "prepared"
+      }
+    },
+    {
+      "conclusion": "All 256 producer norm calls invoked the bulk helper. Direct admission/return observations are recorded separately; the profile alone does not record return values.",
+      "dimensions": {
+        "base_dimension": 2,
+        "coefficient_dimension": 4,
+        "degree": 8
+      },
+      "profile_rows": {
+        "baseline": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.048,
+            "ncalls": 33482,
+            "raw_line": "    33482    0.028    0.000    0.048    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.028
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.102,
+            "ncalls": 43367,
+            "raw_line": "    43367    0.015    0.000    0.102    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.015
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.033,
+            "ncalls": 24966,
+            "raw_line": "    24966    0.020    0.000    0.033    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.02
+          },
+          "integer_gram_2x2": null,
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.042,
+            "ncalls": 142391,
+            "raw_line": "   142391    0.042    0.000    0.042    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.042
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": null,
+          "norm_squared": {
+            "cumulative_seconds_rounded": 0.075,
+            "ncalls": 8197,
+            "raw_line": "     8197    0.007    0.000    0.075    0.000 _matrix_exact.py:58(norm_squared)",
+            "self_seconds_rounded": 0.007
+          },
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.118,
+            "ncalls": 256,
+            "raw_line": "      256    0.005    0.000    0.118    0.000 matrix_tail.py:108(_norm_upper)",
+            "self_seconds_rounded": 0.005
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.026,
+            "ncalls": 8242,
+            "raw_line": "     8242    0.003    0.000    0.026    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.003
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.034,
+            "ncalls": 4530,
+            "raw_line": "     4530    0.009    0.000    0.034    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.009
+          }
+        },
+        "candidate": {
+          "bounded": {
+            "cumulative_seconds_rounded": 0.051,
+            "ncalls": 33482,
+            "raw_line": "    33482    0.030    0.000    0.051    0.000 _matrix_exact.py:27(bounded)",
+            "self_seconds_rounded": 0.03
+          },
+          "fraction_forward": {
+            "cumulative_seconds_rounded": 0.075,
+            "ncalls": 31079,
+            "raw_line": "    31079    0.012    0.000    0.075    0.000 fractions.py:613(forward)",
+            "self_seconds_rounded": 0.012
+          },
+          "fraction_new": {
+            "cumulative_seconds_rounded": 0.039,
+            "ncalls": 29062,
+            "raw_line": "    29062    0.024    0.000    0.039    0.000 fractions.py:186(__new__)",
+            "self_seconds_rounded": 0.024
+          },
+          "integer_gram_2x2": null,
+          "math_gcd": {
+            "cumulative_seconds_rounded": 0.036,
+            "ncalls": 123946,
+            "raw_line": "   123946    0.036    0.000    0.036    0.000 {built-in method math.gcd}",
+            "self_seconds_rounded": 0.036
+          },
+          "native_norm_parts": null,
+          "native_norm_squares": {
+            "cumulative_seconds_rounded": 0.031,
+            "ncalls": 256,
+            "raw_line": "      256    0.007    0.000    0.031    0.000 matrix_tail.py:275(_native_norm_squares)",
+            "self_seconds_rounded": 0.007
+          },
+          "norm_squared": {
+            "cumulative_seconds_rounded": 0.037,
+            "ncalls": 4101,
+            "raw_line": "     4101    0.003    0.000    0.037    0.000 _matrix_exact.py:58(norm_squared)",
+            "self_seconds_rounded": 0.003
+          },
+          "norm_upper": {
+            "cumulative_seconds_rounded": 0.115,
+            "ncalls": 256,
+            "raw_line": "      256    0.002    0.000    0.115    0.000 matrix_tail.py:307(_norm_upper)",
+            "self_seconds_rounded": 0.002
+          },
+          "q_post_init": {
+            "cumulative_seconds_rounded": 0.029,
+            "ncalls": 8242,
+            "raw_line": "     8242    0.004    0.000    0.029    0.000 _matrix_exact.py:38(__post_init__)",
+            "self_seconds_rounded": 0.004
+          },
+          "sqrt_upper": {
+            "cumulative_seconds_rounded": 0.033,
+            "ncalls": 4530,
+            "raw_line": "     4530    0.008    0.000    0.033    0.000 _matrix_exact.py:344(sqrt_upper)",
+            "self_seconds_rounded": 0.008
+          }
+        }
+      },
+      "report": "r31-supplement-confirm.json",
+      "spec": {
+        "batch_size": 128,
+        "case": "distinct-m4-d8",
+        "family": "matrix",
+        "id": "matrix/distinct-m4-d8/prepared/128",
+        "mode": "prepared"
+      }
+    }
+  ],
+  "recorded_at": "2026-11-30T01:30:12.623358+00:00",
+  "schema": "dexted-dsp/r31-retained-profile-inspection/v1",
+  "script_sha256": "4acd7d46c5876b6b13926efc20b349e94078a7387ec4d2ac801e18f41043ea72",
+  "source_reports": {
+    "r31-bulk-norm.json": {
+      "log_sha256": "27aff26b8520d2f4276f717b33194b929a019b641a4c22ca9113941bdf0a5d9b",
+      "observed_child_exit_status": 0,
+      "receipt_sha256": "c0a7d542b50bb281fd48e5fb5e82bad8a4f59e6170cc304329ce9ceac6f9389c",
+      "sha256": "d5c4b510fb3763fec7a8c4b32680a4fd52239c23de7356e21f93f6c0cec15045"
+    },
+    "r31-distinct-supplement.json": {
+      "log_sha256": "dd4f0a46f2f9fe391aeecc337f1b6c9446af7119046f0be4c8d5cae8bb253d8f",
+      "observed_child_exit_status": 0,
+      "receipt_sha256": "8e1754f1acf8ff72aef25c7a4113d1619cb81a83e4c616dc64dcbcacacef7ce4",
+      "sha256": "096d80a849d35aa2b8827db326179c2b4b1e4b1524680d83a115a04835c892bf"
+    },
+    "r31-matrix-confirm.json": {
+      "log_sha256": "cadea5ef43f5c47d6adf9160fa3e83154041d1558916ae016d11ddfd1fd7c2d3",
+      "observed_child_exit_status": 0,
+      "receipt_sha256": "1b5536469c22881aced53657e03bf9b84bb0f9df5752e38b1bd4ea0e68a0728a",
+      "sha256": "8dd5e21ffa18ce2a12f43e67990b1716e186c9876192a92d2efae43d5dbe6bbe"
+    },
+    "r31-supplement-confirm.json": {
+      "log_sha256": "8bb562276f9f6c849f2217628c9216a8f748102127073d5261076cc044ff1212",
+      "observed_child_exit_status": 0,
+      "receipt_sha256": "945d6a717c3e873b733d7c3e410f176495184fc0597507c0203f1741ccfb0187",
+      "sha256": "7bfe827d315bfee913108c635794d8030f4345b66b1c586e37612624709f0abe"
+    }
+  },
+  "status": "inspection passed; R31 remains rejected",
+  "supplement_sha256": "ef822d9ead860f77637005135df7e90f0d90bf1aa156143c87119995ace5a94b"
+}
