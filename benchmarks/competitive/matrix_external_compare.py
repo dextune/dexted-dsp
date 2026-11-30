@@ -154,21 +154,21 @@ def gram_psd(t,u):
     real=fmpq_mat(m,m,[r[x%n,y%n] if (x<n)==(y<n) else
                          (-i[x%n,y%n] if x<n else i[x%n,y%n])
                          for x in range(m) for y in range(m)])
-    g=-(real.transpose()*real);u2=fmpq(u.numerator,u.denominator)**2
-    for j in range(m):g[j,j]+=u2
+    gram=real.transpose()*real;u2=fmpq(u.numerator,u.denominator)**2
+    g=[[(u2 if x==y else 0)-gram[x,y] for y in range(m)] for x in range(m)]
     # Exact symmetric Schur complement. A zero pivot requires a zero row/column.
     for k in range(m):
-        pivot=g[k,k]
+        pivot=g[k][k]
         if pivot<0:return False
         if pivot==0:
-            if any(g[k,j]!=0 for j in range(k+1,m)):return False
+            if any(g[k][j]!=0 for j in range(k+1,m)):return False
             continue
         for x in range(k+1,m):
-            if g[x,k]==0:continue
-            multiplier=g[x,k]/pivot
+            if g[x][k]==0:continue
+            multiplier=g[x][k]/pivot
             for y in range(x,m):
-                value=g[x,y]-multiplier*g[k,y]
-                g[x,y]=value;g[y,x]=value
+                value=g[x][y]-multiplier*g[k][y]
+                g[x][y]=value;g[y][x]=value
     return True
 
 def independent_proof(a,b):
@@ -233,7 +233,7 @@ def audit(raw,result):
     ok=None
     if result["status"]=="certified":
         ok=gram_psd(pp,unpack(result["norm_upper"]))
-    exact_zero=all(x.is_zero() for x in pp)
+    exact_zero=all(x[i,j]==0 for x in pp for i in range(x.nrows()) for j in range(x.ncols()))
     payload=json.loads(bytes.fromhex(result["payload_hex"]))
     p,c=lane(result["method"])
     # All verifier paths must reject the wrong caller binding and negative bound.
