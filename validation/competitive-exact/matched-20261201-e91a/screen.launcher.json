@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "/home/dextune/project/dexted-dsp-competitive-2224-7fa2/_build/external-venv/bin/python",
+    "benchmarks/competitive/matched_target.py",
+    "--screen"
+  ],
+  "completed_at": "2026-11-30T16:26:22.728846+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-target-0123-e91a",
+  "exit_status": 0,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "21e73232ff56f92a46f1b266915a7cc8faedf859b67ff81f52f97dd34d4f8289",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T16:26:22.489524+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-target-0123-e91a/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

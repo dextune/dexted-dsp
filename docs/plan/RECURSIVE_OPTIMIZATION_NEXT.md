@@ -557,3 +557,16 @@ cases, measure tighter rigorous bounds and fraction-free external audit cost
 without changing existing scope. Complete separate exact SOS SymPy/FLINT
 comparison afterward. Recheck owner/main; no exhaustion, no production
 adoption and no audio acceleration claim.
+
+### 2026-12-01 01:27 KST checkpoint: matched exact norm target
+
+[Decision](../../validation/competitive-exact/matched-20261201-e91a/decision.md):
+N100 CPU0, 28 fixed targets, 560 measured observations, 112/112 child exits
+zero, 126/126 PSD screens, lossless raw audit. Quotient proves 8/14 original
+and 14/14 relaxed targets, FLINT checked proves all 28. Speed/p95 gate 2/14
+original and 8/14 relaxed. Six stricter targets unknown; no speed claim
+for them. No production changes or equally-tight bound claim for relaxed
+targets. Fresh regression blocked by Papercraft lock, no test child.
+Next complete regression/CI and existing exact SOS comparison; investigate
+target-aware tighter proofs for six unknowns separately. Recheck owner
+and remote main first; no exhaustion or audio throughput claim.

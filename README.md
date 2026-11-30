@@ -58,6 +58,16 @@ bounds; two Disk lanes did not finish external Gram audit within the CPU cap.
 These are not uniform superiority, audio throughput or independently
 reproduced claims. [Full matrix results and reproducible protocol](validation/competitive-exact/external-20261130-7fa2/decision.md).
 
+### Fixed norm target feasibility (2026-12-01)
+
+A separate single-core N100 comparison used 14 original matrix fixtures and
+two fixed targets per fixture. Quotient proved 8/14 original FLINT upper
+targets and all 14 relaxed targets; the custom FLINT checked decision
+proved all 28. Quotient passed the predeclared speed/p95 gate on 2/14
+original and 8/14 relaxed targets. Large relaxed-target speed ratios
+do not establish equally tight bounds, general FLINT superiority, or
+audio throughput. [Protocol, complete observations and limitations](validation/competitive-exact/matched-20261201-e91a/decision.md).
+
 ## 4. Reproduce the evidence
 
 Use **Python 3.13** for this pinned third-party benchmark (the Dexted core supports Python 3.10+). Copy the commands below; installation and full benchmark execution take longer than 30 seconds:
