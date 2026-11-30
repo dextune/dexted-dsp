@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "/home/dextune/project/dexted-dsp-r33-1218/validation/performance/recursive-v1/r33-1218-protocol-review.py"
+  ],
+  "completed_at": "2026-11-30T03:29:07.939372+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-r33-1218-candidate",
+  "exit_status": 0,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "f418cb8c8e14a4933e24c0a68049d62f3e0c4fff746e0e57d20234bd3f8f1b64",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T03:29:07.817420+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-r33-1218/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

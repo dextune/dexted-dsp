@@ -354,3 +354,18 @@ Their existence, the native coverage gap, and any unresolved queue item
 preclude a repository-wide exhaustion claim. A later practical stop report
 must state the measured scope and bounded routes actually closed, and list
 what remains untested.
+
+### 2026-11-30 12:29 KST checkpoint: R33-1218
+
+Current accepted-source profiling is now available (91 instrumented
+batches). P2 v1 was implemented, frozen and rejected at the independent
+correctness gate, before any timed comparisons; its callback/exception
+counterexamples, source patch, test logs and launcher receipts are
+preserved in the [R33 decision](../../validation/performance/recursive-v1/r33-1218-v1-decision.md).
+Do not reuse v1 as an eligible timing candidate. Investigate a separately
+declared integer-cover representation that preserves literal comparisons
+and debit/exception order, or a conservative comparison-elision admission
+with no speculative callback or ABC cache warming. If that boundary is
+not defensible or eliminates the benefit, select the distinct P3 signed
+fraction-free Sturm or P1 quotient-to-norm route based on current profiling.
+N1 remains unqualified. Re-read main and owner state before any new work.

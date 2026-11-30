@@ -1,0 +1,362 @@
+From 5d85c876a445d48493cf893f5bb17aa28e426cfc Mon Sep 17 00:00:00 2001
+From: OpenAI DSP optimization agent <codex@openai.com>
+Date: Mon, 30 Nov 2026 12:27:48 +0900
+Subject: [PATCH] prototype: preserve scaled integer Bernstein cover state
+
+---
+ src/dexted_dsp/verify_hybrid.py    | 189 ++++++++++++++++++++++++++++-
+ tests/test_hybrid_integer_cover.py | 135 +++++++++++++++++++++
+ 2 files changed, 323 insertions(+), 1 deletion(-)
+ create mode 100644 tests/test_hybrid_integer_cover.py
+
+diff --git a/src/dexted_dsp/verify_hybrid.py b/src/dexted_dsp/verify_hybrid.py
+index 29bfb49..0b45a1d 100644
+--- a/src/dexted_dsp/verify_hybrid.py
++++ b/src/dexted_dsp/verify_hybrid.py
+@@ -707,6 +707,177 @@ def _split(coefficients, budget):
+     return result
+ 
+ 
++# A separate candidate guard: cover traversal elides Fraction comparisons as
++# well as subdivision construction. Inspect raw module/class namespaces before
++# any optional lookup, and leave all instrumented calls on the literal path.
++import abc as _cover_abc
++import builtins as _cover_builtins
++import numbers as _cover_numbers
++import operator as _cover_operator
++
++_COVER_MODULES = (_cover_abc, _cover_builtins, _cover_numbers, _cover_operator)
++_COVER_SPLITTERS = (_bernstein, _split, _split_integer, _split_fraction,
++                    _bernstein_integer_coefficients, _bernstein_native_protocol)
++_COVER_MIN = min
++_COVER_ISINSTANCE = isinstance
++_COVER_COMPARE_NAMES = ('__lt__', '__le__', '_richcmp')
++
++
++def _cover_snapshot():
++    """Conservatively decline foreign comparison implementations at import."""
++    if any(type(module) is not _ModuleType for module in _COVER_MODULES):
++        return None
++    if type(_fractions) is not _ModuleType:
++        return None
++    abc_state, builtin_state, number_state, operator_state = (
++        _ModuleType.__getattribute__(module, '__dict__') for module in _COVER_MODULES)
++    fraction_state = _ModuleType.__getattribute__(_fractions, '__dict__')
++    if (fraction_state.get('numbers') is not _cover_numbers
++            or fraction_state.get('operator') is not _cover_operator
++            or not _BERNSTEIN_NATIVE_CAPABILITY):
++        return None
++    for name, function in (('min', _COVER_MIN), ('isinstance', _COVER_ISINSTANCE)):
++        if (builtin_state.get(name) is not function
++                or type(function) is not _BuiltinFunctionType
++                or function.__module__ != 'builtins' or function.__name__ != name):
++            return None
++    if fraction_state.get('isinstance', _COVER_ISINSTANCE) is not _COVER_ISINSTANCE:
++        return None
++    compare = tuple(type.__getattribute__(F, '__dict__').get(name)
++                    for name in _COVER_COMPARE_NAMES)
++    if any(type(fn) is not _FunctionType or fn.__module__ != 'fractions'
++           or fn.__globals__ is not fraction_state for fn in compare):
++        return None
++    operators = tuple(operator_state.get(name) for name in ('lt', 'le'))
++    if any(type(fn) is not _BuiltinFunctionType or fn.__module__ != '_operator'
++           or fn.__name__ != name for name, fn in zip(('lt', 'le'), operators)):
++        return None
++    rational = number_state.get('Rational')
++    meta = abc_state.get('ABCMeta')
++    if (type(rational) is not _BERNSTEIN_FRACTION_META or meta is not type(F)
++            or type.__getattribute__(rational, '__module__') != 'numbers'
++            or type.__getattribute__(rational, '__name__') != 'Rational'):
++        return None
++    mro = type.__getattribute__(rational, '__mro__')
++    if any('__subclasshook__' in type.__getattribute__(base, '__dict__')
++           for base in mro if base is not object):
++        return None
++    meta_functions = tuple(type.__getattribute__(meta, '__dict__').get(name)
++                           for name in ('__instancecheck__', '__subclasscheck__'))
++    if any(type(fn) is not _FunctionType or fn.__module__ != 'abc'
++           or fn.__globals__ is not abc_state for fn in meta_functions):
++        return None
++    abc_functions = tuple(abc_state.get(name) for name in
++                          ('_abc_instancecheck', '_abc_subclasscheck'))
++    if any(type(fn) is not _BuiltinFunctionType or fn.__module__ != '_abc'
++           or fn.__name__ != name for name, fn in zip(
++               ('_abc_instancecheck', '_abc_subclasscheck'), abc_functions)):
++        return None
++    return (compare, operators, rational, mro, meta_functions, abc_functions)
++
++
++try:
++    _COVER_COMPARISON = _cover_snapshot()
++except (AttributeError, TypeError, MemoryError):
++    _COVER_COMPARISON = None
++
++
++def _cover_native_protocol(budget):
++    if (_COVER_COMPARISON is None
++            or any(a is not b for a, b in zip(
++                (_cover_abc, _cover_builtins, _cover_numbers, _cover_operator), _COVER_MODULES))
++            or any(type(module) is not _ModuleType for module in _COVER_MODULES)
++            or any(a is not b for a, b in zip(
++                (_bernstein, _split, _split_integer, _split_fraction,
++                 _bernstein_integer_coefficients, _bernstein_native_protocol), _COVER_SPLITTERS))
++            or min is not _COVER_MIN or isinstance is not _COVER_ISINSTANCE):
++        return False
++    if not _bernstein_native_protocol(budget):
++        return False
++    compare, operators, rational, mro, meta_functions, abc_functions = _COVER_COMPARISON
++    abc_state, builtin_state, number_state, operator_state = (
++        _ModuleType.__getattribute__(module, '__dict__') for module in _COVER_MODULES)
++    fraction_state = _ModuleType.__getattribute__(_fractions, '__dict__')
++    if (builtin_state.get('min') is not _COVER_MIN
++            or builtin_state.get('isinstance') is not _COVER_ISINSTANCE
++            or fraction_state.get('isinstance', _COVER_ISINSTANCE) is not _COVER_ISINSTANCE
++            or fraction_state.get('numbers') is not _cover_numbers
++            or fraction_state.get('operator') is not _cover_operator
++            or number_state.get('Rational') is not rational
++            or abc_state.get('ABCMeta') is not type(F)
++            or type.__getattribute__(rational, '__mro__') is not mro):
++        return False
++    fraction_class = type.__getattribute__(F, '__dict__')
++    if any(fraction_class.get(name) is not fn
++           for name, fn in zip(_COVER_COMPARE_NAMES, compare)):
++        return False
++    if any(operator_state.get(name) is not fn
++           for name, fn in zip(('lt', 'le'), operators)):
++        return False
++    meta_state = type.__getattribute__(type(F), '__dict__')
++    if any(meta_state.get(name) is not fn for name, fn in
++           zip(('__instancecheck__', '__subclasscheck__'), meta_functions)):
++        return False
++    if any(abc_state.get(name) is not fn for name, fn in
++           zip(('_abc_instancecheck', '_abc_subclasscheck'), abc_functions)):
++        return False
++    return not any('__subclasshook__' in type.__getattribute__(base, '__dict__')
++                   for base in mro if base is not object)
++
++
++def _cover_split_scaled(values):
++    """Two midpoint edge vectors on the common implicit child denominator."""
++    degree = len(values)-1
++    level = values
++    left, right = [level[0] << degree], [level[-1] << degree]
++    for shift in range(degree-1, -1, -1):
++        level = [a+b for a, b in zip(level, level[1:])]
++        left.append(level[0] << shift)
++        right.append(level[-1] << shift)
++    return left, right[::-1]
++
++
++def _cover_scaled(root, cover, budget, max_nodes):
++    """Speculative traversal; no checker debit until the whole result exists.
++
++    Return (spent, state), where state is False or the completed
++    (position, visited, max_depth) tuple. None declines before debit.
++    """
++    degree = len(root)-1
++    height = max(item[1] for item in cover)
++    growth = degree*height
++    compiled = _bernstein_integer_coefficients(
++        root, min((budget.bits+1)//2-growth, budget.bits-growth),
++        budget.bits-growth)
++    if compiled is None:
++        return None
++    values, _ = compiled
++    stack = [(values, 0, 0)]
++    position = visited = max_depth = spent = 0
++    work = degree*(degree+1)
++    while stack:
++        if visited >= max_nodes or position >= len(cover):
++            return spent, False
++        values, index, depth = stack.pop()
++        visited += 1
++        max_depth = max(max_depth, depth)
++        target, target_depth = cover[position]
++        if target == index and target_depth == depth:
++            if min(values) <= 0:
++                return spent, False
++            position += 1
++            continue
++        if target_depth <= depth or target >> (target_depth-depth) != index:
++            return spent, False
++        if spent+work > budget.remaining:
++            return None
++        left, right = _cover_split_scaled(values)
++        spent += work
++        stack.append((right, 2*index+1, depth+1))
++        stack.append((left, 2*index, depth+1))
++    return spent, (position, visited, max_depth)
++
++
+ def _verify_cover(proof, p, resources, budget, max_nodes):
+     if type(proof) is not dict or set(proof) != {'kind', 'cover'}:
+         return False
+@@ -720,7 +891,23 @@ def _verify_cover(proof, p, resources, budget, max_nodes):
+         if (type(index) is not int or type(depth) is not int or not 0 <= depth <= 128
+                 or index < 0 or index.bit_length() > depth or index >= 1 << depth):
+             return False
+-    stack = [(_bernstein(p, budget), 0, 0)]
++    root = _bernstein(p, budget)
++    if len(cover) > 1 and type(root) is list and 4 <= len(root) <= 65:
++        try:
++            scaled = (_cover_scaled(root, cover, budget, max_nodes)
++                      if _cover_native_protocol(budget) else None)
++        except (AttributeError, MemoryError):
++            scaled = None
++        if scaled is not None:
++            spent, state = scaled
++            if spent:
++                budget.charge(spent)
++            if state is False:
++                return False
++            position, visited, max_depth = state
++            return (position == len(cover) and resources['bernstein_nodes'] == visited
++                    and resources['bernstein_max_depth'] == max_depth)
++    stack = [(root, 0, 0)]
+     position, visited, max_depth = 0, 0, 0
+     while stack:
+         if visited >= max_nodes or position >= len(cover):
+diff --git a/tests/test_hybrid_integer_cover.py b/tests/test_hybrid_integer_cover.py
+new file mode 100644
+index 0000000..d3203c4
+--- /dev/null
++++ b/tests/test_hybrid_integer_cover.py
+@@ -0,0 +1,135 @@
++"""R33 prototype: exact common-scale child vectors and bounded cover semantics."""
++from fractions import Fraction as F
++from pathlib import Path
++import json
++import random
++import unittest
++from unittest.mock import patch
++
++from dexted_dsp import Biquad
++from dexted_dsp.hybrid import certify_hybrid_cascade
++from dexted_dsp import verify_hybrid as c
++
++
++def result(p, cover, *, bits=262144, steps=1000000, nodes=100000, resources=None, literal=False):
++    budget=c._Budget(bits, steps)
++    if resources is None:
++        resources={'bernstein_nodes':2*len(cover)-1,'bernstein_max_depth':max(x[1] for x in cover)}
++    def run():
++        try:
++            return ('value',c._verify_cover({'kind':'bernstein','cover':cover},p,resources,budget,nodes),budget.remaining)
++        except (ArithmeticError, TypeError, ValueError, AttributeError, MemoryError) as e:
++            return ('error',type(e).__name__,str(e),budget.remaining)
++    if literal:
++        with patch.object(c,'_cover_native_protocol',return_value=False):
++            return run()
++    return run()
++
++
++class IntegerCoverTests(unittest.TestCase):
++    def test_scaled_children_equal_independent_old_split(self):
++        rng=random.Random(202611301218)
++        for n in (3,4,8,16,32,64):
++            for _ in range(5):
++                values=[rng.randint(-2**40,2**40) for _ in range(n+1)]
++                den=rng.randint(1,10000)
++                edges=c._cover_split_scaled(values)
++                expected=c._split_fraction([F(x,den) for x in values],c._Budget(262144,1000000))
++                self.assertEqual(tuple([F(x,den<<n) for x in edge] for edge in edges),expected)
++
++    def test_valid_malformed_and_resource_bounds(self):
++        polys=[[F(3),F(-1,2),F(1,3),F(1,7)],
++               [F(0),F(1),F(-3),F(1)], [F(1),F(0),F(0),F(0)]]
++        covers=[[[0,1],[1,1]],[[0,2],[1,2],[1,1]],
++                [[0,1],[2,2],[3,2]],[[0,2],[2,2]],
++                [[0,1],[0,1]],[[1,1],[0,1]],[[0,4],[1,4]],
++                [[0,128],[1,128]],[[0,0],[0,1]]]
++        for p in polys:
++            for cover in covers:
++                for bits in (2,8,16,32,64,262144):
++                    for nodes in (1,2,3,4,5,10,100000):
++                        a=result(p,cover,bits=bits,nodes=nodes)
++                        b=result(p,cover,bits=bits,nodes=nodes,literal=True)
++                        self.assertEqual(a,b,(p,cover,bits,nodes))
++                for steps in range(81):
++                    self.assertEqual(result(p,cover,steps=steps),
++                                     result(p,cover,steps=steps,literal=True),(p,cover,steps))
++        p=polys[0];cover=covers[1]
++        for resources in ({'bernstein_nodes':5,'bernstein_max_depth':2},
++                          {'bernstein_nodes':6,'bernstein_max_depth':2},
++                          {'bernstein_nodes':5,'bernstein_max_depth':1}):
++            self.assertEqual(result(p,cover,resources=resources),
++                             result(p,cover,resources=resources,literal=True))
++
++    def test_native_route_and_optional_failure(self):
++        p=[F(3),F(-1,2),F(1,3),F(1,7)]
++        cover=[[0,2],[1,2],[1,1]]
++        expected=result(p,cover,literal=True)
++        self.assertEqual(expected,('value',True,1000000-40-24))
++        self.assertTrue(c._cover_native_protocol(c._Budget(262144,1000000)))
++        with patch.object(c,'_cover_split_scaled',wraps=c._cover_split_scaled) as kernel:
++            self.assertEqual(result(p,cover),expected)
++            self.assertEqual(kernel.call_count,2)
++        with patch.object(c,'_cover_split_scaled',side_effect=MemoryError('optional')):
++            self.assertEqual(result(p,cover),expected)
++
++    def test_fraction_compare_hooks_keep_literal_order_and_failures(self):
++        p=[F(3),F(-1,2),F(1,3),F(1,7)]
++        cover=[[0,2],[1,2],[1,1]]
++        for method in ('__lt__','__le__','_richcmp'):
++            original=getattr(F,method)
++            for raising in (False,True):
++                def run(literal):
++                    trace=[]
++                    def hook(*args):
++                        trace.append(tuple(str(x) for x in args[:2]))
++                        if raising and len(trace)==2:raise ArithmeticError('comparison hook')
++                        return original(*args)
++                    with patch.object(F,method,hook):
++                        out=result(p,cover,literal=literal)
++                    return out,trace
++                expected=run(True)
++                self.assertTrue(expected[1])
++                self.assertEqual(run(False),expected,(method,raising))
++
++    def test_split_and_budget_hooks_keep_literal_path(self):
++        p=[F(3),F(-1,2),F(1,3),F(1,7)];cover=[[0,2],[1,2],[1,1]]
++        for target in ('_split','_split_integer','_split_fraction'):
++            original=getattr(c,target)
++            with patch.object(c,target,wraps=original) as hook:
++                self.assertEqual(result(p,cover),result(p,cover,literal=True))
++                self.assertFalse(c._cover_native_protocol(c._Budget(262144,1000000)))
++        old=c._Budget.charge
++        def run(literal):
++            seen=[]
++            def charge(self,count=1):
++                seen.append((self.remaining,count))
++                return old(self,count)
++            with patch.object(c._Budget,'charge',charge):
++                out=result(p,cover,literal=literal)
++            return out,seen
++        self.assertEqual(run(False),run(True))
++
++    def test_frozen_fixture_and_caps(self):
++        fixture=Path(__file__).resolve().parents[1]/'benchmarks/suites/fixtures/hybrid_pilot_v1.json'
++        hits=0
++        for case in json.loads(fixture.read_text())['cases']:
++            rows=tuple(Biquad.from_coefficients([float.fromhex(x) for x in row]) for row in case['sections_hex'])
++            gamma=float.fromhex(case['max_gain_hex'])
++            report=certify_hybrid_cascade(rows,gamma,precision=case['precision'])
++            self.assertEqual(report['status'],case['expected'])
++            wire=json.dumps(report,sort_keys=True,separators=(',',':'),allow_nan=False)
++            verifier=c.verify_hybrid_cascade if report['certified'] else c.verify_hybrid_rejection
++            for bits in (32,128,262144):
++                opts=dict(precision=case['precision'],max_integer_bits=bits)
++                with patch.object(c,'_cover_native_protocol',return_value=False):
++                    expected=verifier(json.loads(wire),rows,gamma,**opts)
++                with patch.object(c,'_cover_split_scaled',wraps=c._cover_split_scaled) as kernel:
++                    actual=verifier(json.loads(wire),rows,gamma,**opts)
++                    hits+=kernel.call_count
++                self.assertEqual(actual,expected,case['id'])
++                if bits==262144:self.assertTrue(actual,case['id'])
++        self.assertGreater(hits,0)
++
++
++if __name__=='__main__':unittest.main()
+-- 
+2.43.0
+

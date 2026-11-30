@@ -1,0 +1,11 @@
+test_fraction_compare_hooks_keep_literal_order_and_failures (test_hybrid_integer_cover.IntegerCoverTests.test_fraction_compare_hooks_keep_literal_order_and_failures) ... ok
+test_frozen_fixture_and_caps (test_hybrid_integer_cover.IntegerCoverTests.test_frozen_fixture_and_caps) ... ok
+test_native_route_and_optional_failure (test_hybrid_integer_cover.IntegerCoverTests.test_native_route_and_optional_failure) ... ok
+test_scaled_children_equal_independent_old_split (test_hybrid_integer_cover.IntegerCoverTests.test_scaled_children_equal_independent_old_split) ... ok
+test_split_and_budget_hooks_keep_literal_path (test_hybrid_integer_cover.IntegerCoverTests.test_split_and_budget_hooks_keep_literal_path) ... ok
+test_valid_malformed_and_resource_bounds (test_hybrid_integer_cover.IntegerCoverTests.test_valid_malformed_and_resource_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.182s
+
+OK

@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "completed_at": "2026-11-30T03:28:26.447312+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-r33-1218-candidate",
+  "exit_status": 0,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "94c45e4c1eba92c35e63c4e6944f02f109f830b23cf5762700f669b2d787bea0",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T03:27:48.831059+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-r33-1218-candidate/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

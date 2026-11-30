@@ -969,3 +969,19 @@ identify the archived candidate and validation. No R30d production change
 is merged; repaired R32 remains the accepted source. P1/P2/P3 and native
 qualification routes remain unmeasured, so this finite rejection establishes
 no repository-wide performance exhaustion.
+
+## R33-1218: current-baseline profiling and P2 correctness rejection
+
+The repaired R32 production source was independently profiled on N100
+CPython 3.12.3 CPU 0 (91 complete instrumented batches). This is a
+diagnostic, not a paired benchmark. The P2 scaled-integer cover prototype
+was separately frozen at 5d85c876; its six focused tests passed, and the
+full Python suite passed 437 of 466 methods with 29 explicit skips.
+Independent literal-versus-candidate review nevertheless found four
+callback/exception mismatches involving mutable Fraction comparison code
+and an Integral subclass hook. Reject this prototype before timing.
+See the [decision, raw evidence and patch](../../validation/performance/recursive-v1/r33-1218-v1-decision.md)
+and the [predeclared experiment](../../validation/performance/recursive-v1/r33-1218-plan.md).
+No new production change, paired timing, supported-version qualification,
+or native qualification is asserted. The accepted R32 repair remains
+the baseline; do not rerun the rejected candidate.

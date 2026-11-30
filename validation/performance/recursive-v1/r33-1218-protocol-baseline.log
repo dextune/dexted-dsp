@@ -1,0 +1,70 @@
+{
+  "comparison-code-False": {
+    "remaining": 999936,
+    "trace": [
+      [
+        "899/252",
+        "155/42"
+      ],
+      [
+        "433/126",
+        "899/252"
+      ],
+      [
+        "557/168",
+        "433/126"
+      ],
+      [
+        "115/36",
+        "557/168"
+      ],
+      [
+        "37/12",
+        "115/36"
+      ],
+      [
+        "3",
+        "37/12"
+      ],
+      [
+        "17/6",
+        "3"
+      ],
+      [
+        "25/9",
+        "17/6"
+      ],
+      [
+        "125/42",
+        "25/9"
+      ]
+    ],
+    "value": true
+  },
+  "comparison-code-True": {
+    "error": "ArithmeticError",
+    "message": "comparison code hook",
+    "remaining": 999936,
+    "trace": [
+      [
+        "899/252",
+        "155/42"
+      ]
+    ]
+  },
+  "integral-False": {
+    "remaining": 999936,
+    "trace": [
+      "int"
+    ],
+    "value": true
+  },
+  "integral-True": {
+    "error": "ArithmeticError",
+    "message": "Integral ABC hook",
+    "remaining": 999936,
+    "trace": [
+      "int"
+    ]
+  }
+}
