@@ -523,3 +523,21 @@ preserved; consider call-local scratch reuse or explicit independent
 certificate parallel scheduling with bounded resources and result/error
 order. Python literal scheduling remains an alternative if callback
 equivalence defensible. Recheck main and owner first. No exhaustion.
+
+### 2026-11-30 21:40 KST checkpoint: R41 cold batch diagnostic passed
+
+[Decision](../../validation/performance/recursive-v1/r41-2126-decision.md):
+fixed 66-case independent-certificate cold batches, one versus two
+cores, complete producer/JSON/both consumers. Two frozen comparisons
+repeat 26.56/26.64% batch median wall reductions and 23.61/29.12% p95
+reductions; total CPU increases 35.04/33.77% and worker peak RSS sum
+doubles. Exact ordered outcomes, 210 actual child exits zero, lossless
+audit passes. This is a separate positive feasibility result, not
+production adoption or original sequential nonregression. Production
+unchanged. Next predeclare a bounded persistent-worker protocol,
+separately quantify initialization, steady batch preparation/IPC and
+cleanup, retain timeout/cancellation/error order and worker memory
+limits, compare serial and two-worker policies without pooling cold
+results. Preserve the original scope and all adoption gates. Recheck
+latest main and owner; avoid overlapping Papercraft test/benchmark.
+P1/P3 and other native resource paths remain open. No exhaustion.

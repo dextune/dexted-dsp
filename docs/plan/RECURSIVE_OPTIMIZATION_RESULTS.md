@@ -1133,3 +1133,18 @@ repeated full p95 increases >5% (maximum observation among them 32.34%).
 All proof bytes and decisions match. Reject under frozen gate. Isolated
 allocation probe not whole-verifier memory. [Decision and retained
 evidence](../../validation/performance/recursive-v1/r40-2025-decision.md).
+
+## R41-2126 — separate cold-batch scheduling feasibility (not adoption)
+
+N100/CPython3.12.3, 66 fixed native proof fixtures per batch, one CPU0
+worker versus two CPU0/CPU1 workers. All producer canonical bytes and
+both independent decisions equal, with preparation, startup, IPC and
+teardown included. Two 30-pair comparisons: p50 365.652/365.690 ms serial
+versus 268.681/268.686 ms parallel; paired reductions 26.56/26.64%;
+p95 reductions 23.61/29.12%. Paired total CPU median increases
+35.04/33.77%, sum of worker peak RSS doubles (not simultaneous
+aggregate physical memory). All 7,920 measured and 9,240 total job
+observations retained, 210 actual worker exits zero.
+[Decision and evidence](../../validation/performance/recursive-v1/r41-2126-decision.md).
+Extra-core feasibility, not single-core or audio acceleration, no
+production adoption.

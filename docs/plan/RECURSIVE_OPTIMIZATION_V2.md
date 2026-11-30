@@ -1120,3 +1120,21 @@ Two complete comparisons (7,920 measured lane samples) pass equality and
 observed exits, eight repeat gains including four dense, but four repeat
 full p95 regressions. Reject under frozen gate; no production change or
 favorable reruns. [Decision and evidence](../../validation/performance/recursive-v1/r40-2025-decision.md).
+
+## R41-2126: distinct cold independent batch parallelism — diagnostic pass
+
+N100/CPython3.12.3, all 66 native proof fixtures, serial cold CPU0 versus
+two independent cold workers CPU0/CPU1. Waited until unrelated benchmark
+released its lock before any DSP experiment. Exact screen 260 valid
+outcomes and four expected malformed-input errors; two 30-pair batch
+comparisons (7,920 measured job observations, 9,240 total including
+first/warmup/screen), all canonical bytes and both decisions match,
+210 observed worker exits 0. Paired batch wall median reduction
+26.56/26.64%, p95 reduction 23.61/29.12%, but paired total CPU increases
+35.04/33.77%, worker peak RSS sum doubles. Separate scope, extra core;
+positive feasibility only, no production dispatch or qualification.
+[Decision](../../validation/performance/recursive-v1/r41-2126-decision.md)
+and [lossless evidence](../../validation/performance/recursive-v1/r41-2126-evidence-map.json).
+Original sequential scope and production unchanged. Next bounded
+persistent worker amortization with explicit resource/error/exit
+contracts and separately declared timing; no exhaustion.
