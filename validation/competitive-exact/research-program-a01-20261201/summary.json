@@ -1,0 +1,210 @@
+{
+  "schema": "research-program-a01/v1",
+  "source": "89ab38e632c836bb80bae565794cf420a82b4236",
+  "actual_exit": 0,
+  "cases": 14,
+  "screen_passed": true,
+  "advance_gate": true,
+  "new_strict_targets": 0,
+  "unresolved_cases_with_20pct_improvement": 3,
+  "rows": [
+    {
+      "id": "scalar-point-power8",
+      "old_pass": true,
+      "new_pass": true,
+      "old_conditional_pass": true,
+      "new_conditional_pass": true,
+      "old": 0.0,
+      "target": 0.0,
+      "new": [
+        0.0,
+        0.0
+      ],
+      "improvement": null
+    },
+    {
+      "id": "diagonal-power8",
+      "old_pass": true,
+      "new_pass": true,
+      "old_conditional_pass": true,
+      "new_conditional_pass": true,
+      "old": 2.3283064365386963e-10,
+      "target": 2.3283064365386963e-10,
+      "new": [
+        2.3283064365386963e-10,
+        2.3283064365386963e-10
+      ],
+      "improvement": 0.0
+    },
+    {
+      "id": "jordan-power8",
+      "old_pass": true,
+      "new_pass": true,
+      "old_conditional_pass": true,
+      "new_conditional_pass": true,
+      "old": 0.0,
+      "target": 0.0,
+      "new": [
+        0.0,
+        0.0
+      ],
+      "improvement": null
+    },
+    {
+      "id": "complex-matrix-power6",
+      "old_pass": true,
+      "new_pass": true,
+      "old_conditional_pass": true,
+      "new_conditional_pass": true,
+      "old": 5.342722340735449e-07,
+      "target": 6.635191466694118e-07,
+      "new": [
+        5.342722340735449e-07,
+        5.342722340735449e-07
+      ],
+      "improvement": 0.0
+    },
+    {
+      "id": "dense-tensor-power16",
+      "old_pass": false,
+      "new_pass": false,
+      "old_conditional_pass": false,
+      "new_conditional_pass": false,
+      "old": 1.1243935543571305e-21,
+      "target": 1.7653328367564598e-22,
+      "new": [
+        6.462008467207041e-22,
+        6.462008467207041e-22
+      ],
+      "improvement": 0.425289442280583
+    },
+    {
+      "id": "origin-control",
+      "old_pass": false,
+      "new_pass": false,
+      "old_conditional_pass": false,
+      "new_conditional_pass": false,
+      "old": 0.5024543664214922,
+      "target": 0.2110559899738478,
+      "new": [
+        0.5027022344606571,
+        0.5027022344606571
+      ],
+      "improvement": -0.000493314529098859
+    },
+    {
+      "id": "matrix-mixed-control",
+      "old_pass": false,
+      "new_pass": false,
+      "old_conditional_pass": false,
+      "new_conditional_pass": false,
+      "old": 1.9739528682229766,
+      "target": 1.1140011020457312,
+      "new": [
+        1.821536668089238,
+        1.821536668089238
+      ],
+      "improvement": 0.07721369774697266
+    },
+    {
+      "id": "constant-control",
+      "old_pass": true,
+      "new_pass": true,
+      "old_conditional_pass": true,
+      "new_conditional_pass": true,
+      "old": 0.573670443126683,
+      "target": 0.7124482588037377,
+      "new": [
+        0.573670443126683,
+        0.573670443126683
+      ],
+      "improvement": 0.0
+    },
+    {
+      "id": "zero-control",
+      "old_pass": true,
+      "new_pass": true,
+      "old_conditional_pass": true,
+      "new_conditional_pass": true,
+      "old": 0.0,
+      "target": 0.0,
+      "new": [
+        0.0,
+        0.0
+      ],
+      "improvement": null
+    },
+    {
+      "id": "dense-dyadic-n2-m2-d4",
+      "old_pass": false,
+      "new_pass": false,
+      "old_conditional_pass": false,
+      "new_conditional_pass": false,
+      "old": 2.8745768105846397,
+      "target": 1.4010754404523318,
+      "new": [
+        2.418248044671374,
+        2.418248044671374
+      ],
+      "improvement": 0.15874641590128757
+    },
+    {
+      "id": "dense-dyadic-n3-m3-d8",
+      "old_pass": false,
+      "new_pass": false,
+      "old_conditional_pass": false,
+      "new_conditional_pass": false,
+      "old": 8.616478655397678,
+      "target": 3.4467108893398106,
+      "new": [
+        6.249734582192883,
+        6.249734582192883
+      ],
+      "improvement": 0.27467648535543926
+    },
+    {
+      "id": "dense-dyadic-n4-m4-d16",
+      "old_pass": false,
+      "new_pass": false,
+      "old_conditional_pass": false,
+      "new_conditional_pass": false,
+      "old": 39.044597861968455,
+      "target": 8.121107729342727,
+      "new": [
+        16.32231826303938,
+        16.32231826303938
+      ],
+      "improvement": 0.5819570655909303
+    },
+    {
+      "id": "signed-zero-control",
+      "old_pass": true,
+      "new_pass": true,
+      "old_conditional_pass": true,
+      "new_conditional_pass": true,
+      "old": 0.25,
+      "target": 0.25,
+      "new": [
+        0.25,
+        0.25
+      ],
+      "improvement": 0.0
+    },
+    {
+      "id": "nonnormal-nilpotent-control",
+      "old_pass": true,
+      "new_pass": true,
+      "old_conditional_pass": true,
+      "new_conditional_pass": true,
+      "old": 0.0,
+      "target": 0.0,
+      "new": [
+        0.0,
+        0.0
+      ],
+      "improvement": null
+    }
+  ],
+  "performance_trials": 0,
+  "production_changes": false
+}

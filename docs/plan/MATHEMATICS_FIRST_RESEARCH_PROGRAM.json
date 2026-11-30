@@ -1,0 +1,27 @@
+{
+  "schema": "mathematics-first-research-program/v1",
+  "effective_checkpoints": 1,
+  "baseline": "2dcbc5441996886afb35cba443ef2f26cb8da82e",
+  "tracks": {
+    "Crouzeix": "active; constant two disabled",
+    "Exact DFT": "active; arithmetic model scoped; no implementation"
+  },
+  "tasks": {
+    "RP-A01": {
+      "status": "screen passed",
+      "advance_gate": true,
+      "evidence": "validation/competitive-exact/research-program-a01-20261201/summary.json",
+      "next": "preregister separate paired timing and new holdout"
+    },
+    "RP-A02": {
+      "status": "source retrieved; kernel and external review pending",
+      "next": "review DirectCrouzeix comparator solution and transitive dependency plan"
+    },
+    "RP-B01": {
+      "status": "paper model scoped",
+      "next": "derive small exact convolution feasibility experiment, compare FLINT and direct"
+    }
+  },
+  "production_changes": false,
+  "measurement_trials": 0
+}
