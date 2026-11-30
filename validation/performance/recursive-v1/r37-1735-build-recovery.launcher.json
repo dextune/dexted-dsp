@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "bash",
+    "validation/performance/recursive-v1/r37-1735-build.sh"
+  ],
+  "completed_at": "2026-11-30T08:38:12.992392+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-r37-1735-f82a",
+  "exit_status": 0,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "c58922054339f88c08753b486d60546fe54c70c78dcc5d28a1409e60a89fbae3",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T08:37:48.488694+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-r37-1735-f82a/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}
