@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/dextune/project/dexted-dsp-r34-1323/_build/qa-venv/bin/cmake",
+    "-S",
+    "/home/dextune/project/dexted-dsp-r40-2025-8c1e-candidate",
+    "-B",
+    "/home/dextune/project/dexted-dsp-r40-2025-8c1e-candidate/_build/native",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DBoost_INCLUDE_DIR=/home/dextune/project/dexted-dsp-r34-1323/_build/deps/usr/include"
+  ],
+  "completed_at": "2026-11-30T11:30:10.825310+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-r40-2025-8c1e",
+  "exit_status": 0,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "71b4ef32c7bbe07be67826fcbf52a5ad89bce494fb0ddcb3e67d85c6a198b1ba",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T11:30:10.405826+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-r40-2025-8c1e/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}
