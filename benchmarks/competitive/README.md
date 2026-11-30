@@ -77,3 +77,12 @@ The frozen source commit identified inside the archive is
 `0a2cf2865261795683cca8529056a40831b0ef63` (run ID `37728771239`).
 Subsequent documentation-only commits do not alter that benchmark source hash.
 Reproduction on different hardware will have different latency distributions.
+
+## Separate exact matrix benchmark (2026-11-30)
+
+The [public exact matrix protocol](matrix-external-protocol-v1.md) and
+[complete local result](../../validation/competitive-exact/external-20261130-7fa2/decision.md)
+compare full producer, canonical JSON and independently checked ideal tensor
+norm bounds with actual FLINT arithmetic. The original frequency sampling
+benchmark above is not pooled with these measurements. The exact SOS
+[separate protocol](exact-protocol-v1.md) and draft driver are not yet qualified.

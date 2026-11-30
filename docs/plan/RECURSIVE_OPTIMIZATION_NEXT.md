@@ -541,3 +541,19 @@ limits, compare serial and two-worker policies without pooling cold
 results. Preserve the original scope and all adoption gates. Recheck
 latest main and owner; avoid overlapping Papercraft test/benchmark.
 P1/P3 and other native resource paths remain open. No exhaustion.
+
+### 2026-11-30 22:46 KST checkpoint: public exact matrix comparison
+
+[Decision](../../validation/competitive-exact/external-20261130-7fa2/decision.md):
+local N100 / CPython 3.12.3 / FLINT 3.6.0, original scope 810 measured
+observations and 27 exact Gram checks. Expanded scope: 14 cases, four methods,
+1,620/1,680 measured observations, 108/112 child exits zero. Four Disk children
+reached CPU cap in the independent warmup Gram audit; no timed rerun. Quotient
+passes the dual-block speed, p95 and exact upper-quality gate on 5/14 versus
+FLINT direct and 2/14 versus independently checked FLINT. Dense speed-only
+ratios are large but upper bounds looser, not qualified wins. Source unchanged.
+Next: independently predeclare matched-upper threshold comparisons on dense
+cases, measure tighter rigorous bounds and fraction-free external audit cost
+without changing existing scope. Complete separate exact SOS SymPy/FLINT
+comparison afterward. Recheck owner/main; no exhaustion, no production
+adoption and no audio acceleration claim.

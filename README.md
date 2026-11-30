@@ -46,6 +46,18 @@ Dexted adds mathematical verification, **not speed**. Figures come from **30 tim
 
 [Raw observations, p95 and environment](benchmarks/competitive/results/run-20261008.json) · [Full protocol and limitations](benchmarks/competitive/README.md) · [Python-allocation chart](benchmarks/competitive/figures/memory.svg)
 
+### Separate exact matrix-polynomial comparison (2026-11-30)
+
+On one Intel N100 core, Python 3.12.3, FLINT 3.6.0 (python-flint 0.9.0),
+the experimental Quotient certificate workflow met a predeclared latency
+and no-looser-norm-upper gate on **5/14** synthetic cases against the
+FLINT-direct adapter and **2/14** against an independently checked FLINT
+adapter. For complex-matrix-power6, p50 was 1.921 ms vs 3.128 / 2.019 ms,
+with a 19.48% smaller verified upper. Other cases were slower or gave looser
+bounds; two Disk lanes did not finish external Gram audit within the CPU cap.
+These are not uniform superiority, audio throughput or independently
+reproduced claims. [Full matrix results and reproducible protocol](validation/competitive-exact/external-20261130-7fa2/decision.md).
+
 ## 4. Reproduce the evidence
 
 Use **Python 3.13** for this pinned third-party benchmark (the Dexted core supports Python 3.10+). Copy the commands below; installation and full benchmark execution take longer than 30 seconds:
