@@ -1,0 +1,57 @@
+{
+  "changed_markdown_sha256": {
+    "docs/plan/RECURSIVE_MODULE_GUARD_REPAIR_20261130.md": "cc5eb469479810ce3d733709e80ded75e91ece3cac902abc094bfeabed0ddea0",
+    "docs/plan/RECURSIVE_OPTIMIZATION_NEXT.md": "892846b50b9b585fe910684f5568533298df7f59c5a9a289c06f0d746b8e93b7",
+    "docs/plan/RECURSIVE_OPTIMIZATION_V2.md": "924843d01624523252ee947b4c58fb4ca30ea9835b64e40705d30283a2455fce",
+    "validation/performance/recursive-v1/r31-activation-analysis.md": "6bcb99ed413d80eadb6a25a1163a6511b0cf64995521dda1f52e701a075de760",
+    "validation/performance/recursive-v1/r32-design-and-review.md": "51da52d017910dae7eedcbbd6cc74ebef018a790acae77eb8c9ab2241443e237"
+  },
+  "checks": [
+    {
+      "actual_exit_status": 0,
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        ".",
+        ":!validation/performance/recursive-v1/*.patch",
+        ":!validation/performance/recursive-v1/r33-foreign-module-diagnostic.py"
+      ],
+      "output": ""
+    },
+    {
+      "actual_exit_status": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/check_links.py"
+      ],
+      "output": "997 local links checked; 0 missing; external URLs/anchors not tested\n"
+    },
+    {
+      "actual_exit_status": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/check_documentation.py"
+      ],
+      "output": "{\n  \"status\": \"passed\",\n  \"languages\": [\n    \"en\",\n    \"ko\",\n    \"zh-CN\",\n    \"ja\"\n  ],\n  \"primary_documents\": 28,\n  \"checked_python_snippets\": 16,\n  \"latency_rows_checked\": 32,\n  \"csv_rows_checked\": 16,\n  \"benchmark_sha256\": \"0332cbc6a22ebf2da482a043b3f206ae175bcab5d71f640417c96c46c7ac99a0\",\n  \"note\": \"Document structure/data consistency only; not a translation review or mathematical proof.\"\n}\n"
+    }
+  ],
+  "failures": [],
+  "known_immutable_evidence": {
+    "byte_identical_to_published_and_staged": true,
+    "path": "validation/performance/recursive-v1/r33-foreign-module-diagnostic.py",
+    "published_commit": "1969d00016f3b44ba46033113fe84c46860a8f65",
+    "sha256": "e443633983f516c2af912d4893eb354315ec29fb68ff8700b0782f755e5d4181"
+  },
+  "previous_attempt": "merge-publication-check.json",
+  "recheck_reason": "The initial broad whitespace check found a trailing blank line already present in a hash-bound published diagnostic. Preserve its bytes, verify equality to both published and staged blobs, and exempt only that exact file from the whitespace check. No production/test or performance criterion changed. The actual failed check and all its logs remain retained.",
+  "schema": "dexted-dsp/merge-publication-check/v1",
+  "scope": "Documentation/persistence checks only; no performance or regression tests rerun.",
+  "script_sha256": "48abadfa20995e50c0d7f07b1b0955bb1e5f2fc1cfca6323ee0e64cbd65f4280",
+  "source_and_tests_equal_to_remote_1969d00": true,
+  "status": "passed",
+  "unique_tracked_local_targets": 82,
+  "unpublished_raw_report_links": []
+}

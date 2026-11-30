@@ -3379,6 +3379,168 @@
         "candidate": 68544
       },
       "runtime_seconds": 160.65825940800096
+    },
+    {
+      "archive_bytes": 123361,
+      "archive_path": "validation/performance/recursive-v1/r32-module-guard-compare.json.gz",
+      "archive_sha256": "5fc636113cbb3d9aa8412f3b5b3d7cb4760daae2b2f153e720ad71f1805a38fe",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "adopted",
+          "reason": "Adopt the module-identity correctness repair. Exactly two declared hybrid37 comparisons preserve all canonical proofs and show no repeated protected p95 increase above 5 percent. No new speedup is claimed; all negative medians and isolated adverse tails remain retained.",
+          "recorded_at": "2026-11-30T01:41:01.698529+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/home/dextune/project/dexted-dsp-continue-20261130",
+      "manifest_path": "validation/performance/recursive-v1/r32-module-guard-compare.manifest.json",
+      "manifest_sha256": "1575aab2a00f6e231cda85f55db8d7c94f4aaa51f3ed1292c8e5c44350c7b516",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "adopted",
+      "raw_bytes": 3181493,
+      "raw_path": "validation/performance/recursive-v1/r32-module-guard-compare.json",
+      "raw_sha256": "caac5ee56a974da40cc91b87c00ef3a460b3474b6fb7b2ecb846f633b1fb2185",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 22.786674613133073
+    },
+    {
+      "archive_bytes": 123363,
+      "archive_path": "validation/performance/recursive-v1/r32-module-guard-confirm.json.gz",
+      "archive_sha256": "b173d1b50852beb7debad1a238b03e7f881508f6f72d4d806fd25ac24bf4c2d0",
+      "canonical_roundtrips_per_lane": 10064,
+      "decision_history": [
+        {
+          "decision": "adopted",
+          "reason": "Adopt the module-identity correctness repair. Exactly two declared hybrid37 comparisons preserve all canonical proofs and show no repeated protected p95 increase above 5 percent. No new speedup is claimed; all negative medians and isolated adverse tails remain retained.",
+          "recorded_at": "2026-11-30T01:41:01.950948+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/home/dextune/project/dexted-dsp-continue-20261130",
+      "manifest_path": "validation/performance/recursive-v1/r32-module-guard-confirm.manifest.json",
+      "manifest_sha256": "7fc72dbfdbd440eb62131c50bf5858694009412edbbb14f34ed8e736ba4ca37f",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "adopted",
+      "raw_bytes": 3182331,
+      "raw_path": "validation/performance/recursive-v1/r32-module-guard-confirm.json",
+      "raw_sha256": "3fa7afb3ff29ce753c5cbde13337861ac20590424f96311f815960fc9276341b",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 10064,
+        "candidate": 10064
+      },
+      "runtime_seconds": 22.838867977727205
+    },
+    {
+      "archive_bytes": 128785,
+      "archive_path": "validation/performance/recursive-v1/r30d-v1-matrix.json.gz",
+      "archive_sha256": "b9d7c066a8c4a32c99f6baaa0fcb7bee9683630496d7e5336d950c2e0bc481b6",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject frozen R30d-v1 under the predeclared performance gate. All four fixed comparisons pass canonical proof equality and source/receipt audits; three eligible m4-d8 targets repeat at least5percent paired median gains, but matrix/constant/prepared/32 repeats p95 increases6.512447percent and5.375624percent. Preserve all gains and adverse observations. No null, reversal, exclusion or further identical rerun was declared; target gains do not waive the protected control tail. Production remains accepted R32 module guard commit25c7592.",
+          "recorded_at": "2026-11-30T02:02:16.885145+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/home/dextune/project/dexted-dsp-r30d-measure-20261130",
+      "manifest_path": "validation/performance/recursive-v1/r30d-v1-matrix.manifest.json",
+      "manifest_sha256": "c4787a6afd0c9c2f45f483f11da60dc31a6e3b0b15d07dee480589d8d009f322",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7705339,
+      "raw_path": "validation/performance/recursive-v1/r30d-v1-matrix.json",
+      "raw_sha256": "a62067d26f457f83648198094f20700562edc0b52abc2001bc3695c9fef75c05",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 45.94475045707077
+    },
+    {
+      "archive_bytes": 128835,
+      "archive_path": "validation/performance/recursive-v1/r30d-v1-matrix-confirm.json.gz",
+      "archive_sha256": "ea4465ffceb980f6c0ccbbd4e49311ba7be1d1360dfc8ac6406935162fe5e33b",
+      "canonical_roundtrips_per_lane": 34272,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject frozen R30d-v1 under the predeclared performance gate. All four fixed comparisons pass canonical proof equality and source/receipt audits; three eligible m4-d8 targets repeat at least5percent paired median gains, but matrix/constant/prepared/32 repeats p95 increases6.512447percent and5.375624percent. Preserve all gains and adverse observations. No null, reversal, exclusion or further identical rerun was declared; target gains do not waive the protected control tail. Production remains accepted R32 module guard commit25c7592.",
+          "recorded_at": "2026-11-30T02:02:17.153873+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/home/dextune/project/dexted-dsp-r30d-measure-20261130",
+      "manifest_path": "validation/performance/recursive-v1/r30d-v1-matrix-confirm.manifest.json",
+      "manifest_sha256": "ae9349d510e4ac6188a8caafb0b262824237fb2c2c29bf48a12a32d73a5b768d",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 7706074,
+      "raw_path": "validation/performance/recursive-v1/r30d-v1-matrix-confirm.json",
+      "raw_sha256": "deb76ab079500f5ea610d5bf343ba532e066d39817411655c5e8d136461929fb",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 34272,
+        "candidate": 34272
+      },
+      "runtime_seconds": 45.45032098190859
+    },
+    {
+      "archive_bytes": 280158,
+      "archive_path": "validation/performance/recursive-v1/r30d-v1-supplement.json.gz",
+      "archive_sha256": "0c37b6a861543b77fbc54998b8ad5ad0d6af41db56616ff489d47db66dd6ad6f",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject frozen R30d-v1 under the predeclared performance gate. All four fixed comparisons pass canonical proof equality and source/receipt audits; three eligible m4-d8 targets repeat at least5percent paired median gains, but matrix/constant/prepared/32 repeats p95 increases6.512447percent and5.375624percent. Preserve all gains and adverse observations. No null, reversal, exclusion or further identical rerun was declared; target gains do not waive the protected control tail. Production remains accepted R32 module guard commit25c7592.",
+          "recorded_at": "2026-11-30T02:02:17.561054+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/home/dextune/project/dexted-dsp-r30d-measure-20261130",
+      "manifest_path": "validation/performance/recursive-v1/r30d-v1-supplement.manifest.json",
+      "manifest_sha256": "93c9bd712ca7813c174cf7889b6c06187a405c5390b62ee527324a069e140c60",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15397837,
+      "raw_path": "validation/performance/recursive-v1/r30d-v1-supplement.json",
+      "raw_sha256": "21e4b08a8701a072943797c09df4d54974100f2190c3f13e7f14b1ac6adac605",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 206.03888560226187
+    },
+    {
+      "archive_bytes": 280749,
+      "archive_path": "validation/performance/recursive-v1/r30d-v1-supplement-confirm.json.gz",
+      "archive_sha256": "b78ebfd0e766b091b10eea88ab6cbd3ae792c074e5229ff80b5e8197dbe76353",
+      "canonical_roundtrips_per_lane": 68544,
+      "decision_history": [
+        {
+          "decision": "rejected",
+          "reason": "Reject frozen R30d-v1 under the predeclared performance gate. All four fixed comparisons pass canonical proof equality and source/receipt audits; three eligible m4-d8 targets repeat at least5percent paired median gains, but matrix/constant/prepared/32 repeats p95 increases6.512447percent and5.375624percent. Preserve all gains and adverse observations. No null, reversal, exclusion or further identical rerun was declared; target gains do not waive the protected control tail. Production remains accepted R32 module guard commit25c7592.",
+          "recorded_at": "2026-11-30T02:02:17.970589+00:00"
+        }
+      ],
+      "manifest_experiment_root": "/home/dextune/project/dexted-dsp-r30d-measure-20261130",
+      "manifest_path": "validation/performance/recursive-v1/r30d-v1-supplement-confirm.manifest.json",
+      "manifest_sha256": "cf7bcf370218af5f3e74a87a273d64745c608e37877db67b9081f055ecc82c8c",
+      "passed_equality_and_completion": true,
+      "performance_adoption": "rejected",
+      "raw_bytes": 15398575,
+      "raw_path": "validation/performance/recursive-v1/r30d-v1-supplement-confirm.json",
+      "raw_sha256": "f7ef7a6f403de183ad57e4eada75756284fdf5846943ea5ee0afc17b25911d4f",
+      "roundtrip_count_scope": "recorded first/warmup/measured batches; excludes profiles/audits",
+      "roundtrips_by_lane": {
+        "baseline": 68544,
+        "candidate": 68544
+      },
+      "runtime_seconds": 211.51171070197597
     }
   ]
 }

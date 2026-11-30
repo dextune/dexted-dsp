@@ -8,6 +8,7 @@ from math import comb
 from pathlib import Path
 import random
 import sys
+from types import ModuleType
 import unittest
 from unittest.mock import patch
 
@@ -553,6 +554,176 @@ class HybridIntegerBernsteinTests(unittest.TestCase):
                 self.assertTrue(observations[0][2], name)
             finally:
                 sys.modules.pop(module_name, None)
+
+    def test_foreign_fraction_math_keeps_literal_lookup_trace_and_failure_prefix(self):
+        import math
+        native_gcd = math.gcd
+        p = [F(1), F(2), F(3), F(4)]
+        for kind in ('proxy', 'module', 'module-subclass'):
+            for mode in ('observe', 'raise', 'lower-cap'):
+                calls = []
+                budget = None
+
+                def lookup():
+                    calls.append(('gcd', budget.remaining))
+                    if mode == 'raise':
+                        raise ValueError('foreign math lookup')
+                    if mode == 'lower-cap':
+                        budget.bits = 3
+                    return native_gcd
+
+                class Proxy:
+                    gcd = property(lambda self: lookup())
+
+                class ForeignModule(ModuleType):
+                    gcd = property(lambda self: lookup())
+
+                    @property
+                    def __dict__(self):
+                        raise AssertionError('foreign namespace inspected')
+
+                if kind == 'proxy':
+                    replacement = Proxy()
+                elif kind == 'module-subclass':
+                    replacement = ForeignModule('foreign_math')
+                else:
+                    replacement = ModuleType('foreign_math')
+
+                    def missing(name):
+                        if name == 'gcd':
+                            return lookup()
+                        raise AttributeError(name)
+
+                    replacement.__getattr__ = missing
+                observations = []
+                with patch.object(checker._fractions, 'math', replacement):
+                    budget = checker._Budget(262144, 1000)
+                    self.assertFalse(checker._bernstein_native_protocol(budget))
+                    self.assertEqual(calls, [], (kind, mode))
+                    for function in (checker._bernstein_fraction, checker._bernstein):
+                        budget = checker._Budget(262144, 1000)
+                        calls.clear()
+                        try:
+                            result = ('value', function(p, budget))
+                        except (ArithmeticError, AttributeError, TypeError, ValueError) as exc:
+                            result = ('error', type(exc), str(exc))
+                        observations.append((result, budget.remaining, calls[:]))
+                self.assertTrue(observations[0][2], (kind, mode))
+                self.assertEqual(observations[0], observations[1], (kind, mode))
+                if mode == 'raise':
+                    self.assertEqual(observations[1],
+                                     (('error', ValueError, 'foreign math lookup'),
+                                      999, [('gcd', 999)]))
+
+    def test_math_module_class_change_declines_before_descriptors(self):
+        import math
+        native_gcd = math.gcd
+        original_type = type(math)
+        p = [F(1), F(2), F(3), F(4)]
+        for failing in (False, True):
+            calls = []
+            budget = None
+
+            class ObservedMath(ModuleType):
+                @property
+                def gcd(self):
+                    calls.append(('gcd', budget.remaining))
+                    if failing:
+                        raise ValueError('math class lookup')
+                    return native_gcd
+
+                @property
+                def __dict__(self):
+                    raise AssertionError('mutable math namespace inspected')
+
+            observations = []
+            math.__class__ = ObservedMath
+            try:
+                budget = checker._Budget(262144, 1000)
+                self.assertFalse(checker._bernstein_native_protocol(budget))
+                self.assertEqual(calls, [])
+                for function in (checker._bernstein_fraction, checker._bernstein):
+                    budget = checker._Budget(262144, 1000)
+                    calls.clear()
+                    try:
+                        result = ('value', function(p, budget))
+                    except (ArithmeticError, AttributeError, TypeError, ValueError) as exc:
+                        result = ('error', type(exc), str(exc))
+                    observations.append((result, budget.remaining, calls[:]))
+            finally:
+                math.__class__ = original_type
+            self.assertTrue(observations[0][2])
+            self.assertEqual(observations[0], observations[1], failing)
+            if failing:
+                self.assertEqual(observations[1][1:], (999, [('gcd', 999)]))
+
+    def test_fraction_module_class_change_does_not_probe_optional_metadata(self):
+        module = checker._fractions
+        original_type = type(module)
+        p = [F(1), F(2), F(3), F(4)]
+        expected = outcome(checker._bernstein_fraction, p, steps=1000)
+
+        class ObservedFractions(ModuleType):
+            @property
+            def math(self):
+                raise ValueError('fraction module math descriptor')
+
+            @property
+            def __dict__(self):
+                raise ValueError('fraction module namespace descriptor')
+
+        module.__class__ = ObservedFractions
+        try:
+            self.assertFalse(checker._bernstein_native_protocol(checker._Budget(262144, 1000)))
+            actual = outcome(checker._bernstein, p, steps=1000)
+        finally:
+            module.__class__ = original_type
+        self.assertEqual(actual, expected)
+
+    def test_preimport_foreign_math_is_not_observed_or_saved_as_native(self):
+        import math
+        native_gcd = math.gcd
+        p = [F(1), F(2), F(3), F(4)]
+        for index, base in enumerate((object, ModuleType)):
+            for failing in (False, True):
+                calls = []
+                budget = None
+
+                class ForeignMath(base):
+                    @property
+                    def gcd(self):
+                        calls.append(('gcd', None if budget is None else budget.remaining))
+                        if failing:
+                            raise ValueError('preimport math lookup')
+                        return native_gcd
+
+                    @property
+                    def __dict__(self):
+                        raise AssertionError('preimport foreign namespace inspected')
+
+                replacement = ForeignMath() if base is object else ForeignMath('foreign_math')
+                module_name = 'dexted_dsp._bernstein_foreign_math_'+str(index)+str(failing)
+                spec = importlib.util.spec_from_file_location(module_name, checker.__file__)
+                isolated = importlib.util.module_from_spec(spec)
+                sys.modules[module_name] = isolated
+                try:
+                    with patch.object(checker._fractions, 'math', replacement):
+                        spec.loader.exec_module(isolated)
+                        self.assertEqual(calls, [], (base, failing))
+                        self.assertFalse(isolated._BERNSTEIN_NATIVE_CAPABILITY)
+                        observations = []
+                        for function in (isolated._bernstein_fraction, isolated._bernstein):
+                            budget = isolated._Budget(262144, 1000)
+                            calls.clear()
+                            try:
+                                result = ('value', function(p, budget))
+                            except (ArithmeticError, AttributeError, TypeError, ValueError) as exc:
+                                result = ('error', type(exc), str(exc))
+                            observations.append((result, budget.remaining, calls[:]))
+                    self.assertTrue(observations[0][2])
+                    self.assertEqual(observations[0], observations[1], (base, failing))
+                finally:
+                    sys.modules.pop(module_name, None)
 
     def test_all_frozen_roundtrips_against_literal_bernstein_and_concurrent_ownership(self):
         fixture = Path(__file__).resolve().parents[1]/'benchmarks/suites/fixtures/hybrid_pilot_v1.json'

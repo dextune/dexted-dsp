@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "python3",
+    "tools/benchmark_recursive_optimization.py",
+    "--baseline",
+    "/home/dextune/project/dexted-dsp-r30d-measure-20261130/_build/r30d-baseline",
+    "--candidate",
+    "/home/dextune/project/dexted-dsp-r30d-measure-20261130",
+    "--family",
+    "matrix",
+    "--output",
+    "validation/performance/recursive-v1/r30d-v1-matrix-confirm.json"
+  ],
+  "completed_at": "2026-11-30T01:53:20.060003+00:00",
+  "cwd": "/home/dextune/project/dexted-dsp-r30d-measure-20261130",
+  "exit_status": 0,
+  "launcher_python": "/usr/bin/python3",
+  "log_sha256": "388ce1a3482c08b32dfff2f6462e300ec7a8f0939b43f9f30198625f4ceb2d21",
+  "schema": "dexted-dsp/observed-launcher/v1",
+  "started_at": "2026-11-30T01:52:34.414703+00:00",
+  "status": "finished",
+  "wrapper": "/home/dextune/project/dexted-dsp-r30d-measure-20261130/tools/launch_recursive_benchmark.py",
+  "wrapper_sha256_after": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37",
+  "wrapper_sha256_before": "d82aadbd92c97dbe9b457b0ce643f6264ff7000629a0b7cdf50bbb00eb44bb37"
+}

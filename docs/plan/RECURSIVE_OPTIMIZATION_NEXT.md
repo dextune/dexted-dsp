@@ -1,46 +1,112 @@
-# Bounded continuation after R29/R30b/R31/R32
+# Bounded continuation after the R32 repair and closed candidates
 
-Date: 2026-11-30 UTC. This is a source review and next-cycle backlog, not a
-performance result or an optimization-exhaustion finding. It changes no
+Date: 2026-11-30 UTC. This document reconciles the recorded qualification
+histories and preserves an untested next-cycle backlog. It supplies no new
+performance measurement or optimization-exhaustion finding, and changes no
 production code, test, workload, resource limit or adoption criterion.
 
 ## Baseline and evidence status
 
-Use **the latest accepted main recorded in
-[the continuation ledger](RECURSIVE_OPTIMIZATION_V2.md)** for every new
-experiment. Pin its complete source map before measuring. Do not silently
-reuse a worktree based on an earlier candidate, or add old gains to a new
+The retained production line is **R25 plus the R32 integer Bernstein
+transform, with the module guard correctness repair published in
+`25c759214edc89628bb991cc476f4d470d26f53d`**. The remote metadata checkpoint
+`1969d00016f3b44ba46033113fe84c46860a8f65` carries that source. Use the
+latest accepted main recorded in [the continuation ledger](RECURSIVE_OPTIMIZATION_V2.md)
+for the next experiment, and pin its complete source map before measuring.
+Do not reuse a rejected candidate worktree or add old gains to a new
 baseline's gains.
 
-Current qualification checkpoint:
+The current reconciliation joins local checkpoint
+`3907d686719f8ab359fd8812df4bb4a0f278fb0a` and remote checkpoint
+`1969d00016f3b44ba46033113fe84c46860a8f65`, preserving their common history
+once. The original R32 performance gains and local R30c decision belong to
+AMD EPYC / Python 3.12.14. The six incoming module guard/R30d reports belong
+to Intel N100 / Python 3.12.3. Keep their source and host identities attached
+to every result: timing samples, percentages and improvements from these
+campaigns must not be pooled or added together.
 
 | Work | Evidence status | Consequence for this backlog |
 |---|---|---|
-| R27 | Withdrawn after correctness repairs and failed finite performance qualification; production was restored byte-for-byte to R25. | Integer Jury gains are historical, not retained production gains. A larger row threshold alone is not a new structural strategy. |
-| R29 | Rejected after the two primary hybrid comparisons and the predeclared null/reversal. | The reviewed float32 implementation is preserved as evidence, not adopted. The source-following tangent tail and other failed exemption conditions remain adverse results. |
-| R32 | Adopted and published in commit `84d0fc5`. Two hybrid37 comparisons show at least 5% paired median reduction in both runs on 16 cases, with the largest reductions approximately 35–37%; no repeated p95 increase over 5% was observed. | These are measurements of the isolated basis transform, not of any route below. Negative medians and isolated adverse tails remain in the complete decision record. Follow V2 for the current baseline. |
-| R30b | Rejected after all four declared comparisons on R32: no repeated material gain on original18, repeated dense2/3 prepared slowdowns of approximately 10–17%, and nine repeated m4d8 supplementary gains. | Keep all improvements and regressions. No null/reversal or favorable rerun is used to rescue these material slowdowns. |
-| R31 | Rejected after all four matrix comparisons: no workload has a repeated median reduction of at least 5%, and no repeated p95 increase over 5% was observed. The R32-context native suite passes 483 tests with three explicit cgroup skips. | Preserve the exact source, supported-version evidence, all gains and losses. A source-asserted activation/profile diagnostic distinguishes actual native work from admission attempts; it is not another performance trial. |
-| R30c | Rejected after four primary comparisons and four predeclared null/reversal diagnostics. Nine m4d8 gains remain, but none of five repeated adverse p95 cases meets the declared exemption; two source-normalized reversal tails remain above 5%. Native suite: 478 tests, three explicit cgroup skips. | No more identical reruns or another threshold-only rescue of this source. The accepted production baseline remains R32. A future candidate must address a materially different mechanism and receive fresh qualification. |
+| R32 | The integer transform was adopted in `84d0fc5`; the module guard correctness repair was published in `25c7592`. The original EPYC experiment has 16 repeated >=5% gains and approximately 35–37% maximum reductions. The separate N100 repair qualification has 22 focused passes, five CTest passes, a 460-method native suite with three cgroup skips, two hybrid37 comparisons and three successful published GitHub workflows. | Retain the repaired source. The repair supplies no new speedup claim; its seven small repeated negative medians and two isolated adverse tails remain recorded. Neither experiment implies universal nonregression. |
+| R26 | Rejected after four complete matrix comparisons. | The per-column admission strategy did not pass qualification; its observed gains and losses remain evidence. |
+| R27 | Withdrawn after correctness repairs and failed finite performance qualification; production was restored byte-for-byte to R25 before R32. | Integer Jury gains are historical, not retained production gains. Another row threshold alone is not a new structural strategy. |
+| R28 | Rejected after four comparisons of the shared norm primitive. | Shared admission overhead and insufficient qualified gain cannot be hidden by reporting the arithmetic saving alone. |
+| R29 | Rejected after the two primary hybrid comparisons and the predeclared null/reversal. | Preserve the reviewed float32 source and every adverse result. The source-following tangent tail and failed exemption conditions remain part of the rejection. |
+| R30 | Rejected after a concrete protocol counterexample despite measured gains. | Its timings do not qualify a repaired successor; preserve the failed source and diagnostics. |
+| R30b | Rejected after four comparisons on R32: no repeated material original18 gain, repeated dense2/3 prepared slowdowns of approximately 10–17%, and nine repeated m4d8 supplementary gains. | Keep both gains and regressions. No favorable rerun or null/reversal rescued these material slowdowns. |
+| R30c | Rejected on EPYC after four primary comparisons and four predeclared null/reversal diagnostics. Nine m4d8 gains remain, but none of five repeated adverse p95 cases meets the exemption; two reversal tails remain above 5%. Its native suite has 478 methods, 475 passes and three cgroup skips. A later remote review also found the module-admission defect. | Preserve the completed performance rejection and the later correctness finding. Remote supersession for new execution by R30d does not cancel R30c's eight reports or final decision. No more identical reruns or another threshold-only rescue. |
+| R30d | Rejected on N100 after four separate comparisons against repaired R32: constant/prepared32 p95 increases +6.512447% / +5.375624%, despite three supplementary targets with repeated >=5% gains. Its own 25 focused tests and 485-method native suite pass with three cgroup skips; all 139 gate hashes match the timed integration. | Preserve its own source, gains, losses, raw reports and gates. R30c validation/timing cannot qualify this revision. No production merge or further timing of the closed identity. |
+| R31 | Rejected after four comparisons on original R32: no workload has repeated >=5% median gain, and none has repeated >5% adverse p95. The candidate's native suite has 483 methods, 480 passes and three cgroup skips. | The untimed return-value diagnostic confirms successful native bulk work on the examined m4 input; original dense3/dense4/zero coefficients are m2 controls. The separate remote module review reuses the same observations and adds no new timing campaign. |
 
-The R32 observations are in the
+The original R32 results are in the
 [first comparison](../../validation/performance/recursive-v1/r32-integer-bernstein.json.gz)
 and [confirmation](../../validation/performance/recursive-v1/r32-integer-bernstein-confirm.json.gz).
-R29's complete disposition is in its
-[decision record](../../validation/performance/recursive-v1/r29-decision.json)
-and V2. R30b's reviewed source is identified by its
-[source map](../../validation/performance/recursive-v1/r30b-v3-source-map.json).
-R31's final implementation and repair evidence are in its
-[frozen patch](../../validation/performance/recursive-v1/r31-initial-capability-final.patch)
-and [repair record](../../validation/performance/recursive-v1/r31-initial-capability-repair.json).
+The separate repair, published CI, and R30d decision are in the
+[module guard repair record](RECURSIVE_MODULE_GUARD_REPAIR_20261130.md).
+R29's [decision](../../validation/performance/recursive-v1/r29-decision.json),
+R30b's [source map](../../validation/performance/recursive-v1/r30b-v3-source-map.json),
+R30c's [final decision](../../validation/performance/recursive-v1/r30c-decision.json),
+and R31's [frozen patch](../../validation/performance/recursive-v1/r31-initial-capability-final.patch),
+[repair record](../../validation/performance/recursive-v1/r31-initial-capability-repair.json)
+and [activation analysis](../../validation/performance/recursive-v1/r31-activation-analysis.md)
+retain their separate identities and adverse evidence.
 
-All seven R31-prefixed evidence files in the candidate worktree were compared
-with the main worktree: five were already byte-identical, two were copied,
-and no destination was overwritten or conflicted. Later cold-capability
-evidence had already been recorded directly in main. The exact paths and
-hashes are in the
-[transfer manifest](../../validation/performance/recursive-v1/r31-evidence-transfer.json).
-This transfer did not integrate R31 production code.
+All seven R31-prefixed evidence files in its candidate worktree were compared
+with the then-current main: five were already byte-identical, two were copied,
+and none was overwritten or conflicted. Later cold-capability evidence had
+already been recorded directly in main. The
+[transfer manifest](../../validation/performance/recursive-v1/r31-evidence-transfer.json)
+retains the paths and hashes; this transfer did not integrate R31 production
+code. The later [remote review](../../validation/performance/recursive-v1/r31-module-review-20261130-audit.json)
+and [deduplication record](../../validation/performance/recursive-v1/r31-module-review-20261130-deduplication.json)
+confirm the same four original reports rather than another measurement set.
+
+R30d's [independent audit](../../validation/performance/recursive-v1/r30d-v1-independent-audit.json)
+checks its 108 report-case observations, 7,344 batch rows and 411,264 proof
+hashes. Its [archive index](../../validation/performance/recursive-v1/r30d-v1-archive-index.json)
+retains all four rejected comparisons. These are distinct N100 measurements;
+none replaces the completed EPYC R30c experiment.
+
+## Reconciled inventory and validation scope
+
+| Retained phase evidence | Reports | Report-case observations | Scope |
+|---|---:|---:|---|
+| Historical EPYC checkpoint through R30c | 47 | 1,477 | Includes original R32 adoption, rejected candidates and finite null/reversal controls. |
+| N100 R32 module guard repair | 2 | 74 | Separate correctness-repair nonregression qualification; no new speedup claim. |
+| N100 R30d | 4 | 108 | Separate repaired-candidate experiment, rejected. |
+| Phase union | 53 | 1,659 | Repeated/control observations are counted; this is not a count of distinct workloads. |
+
+The [index resolution](../../validation/performance/recursive-v1/merge-archive-index-resolution.json)
+preserves all disjoint reports and the R27 withdrawal labels. Its 134-entry
+global index also includes earlier phases; it is not a 134-report count for
+this continuation. The incoming
+[evidence audit](../../validation/performance/recursive-v1/merge-remote-evidence-audit.json)
+passes for the six new reports, all 182 added observations, their source and
+host identities, and the R31 deduplication. The R31 module review is not
+counted again in the 53-report union.
+
+The [incoming-source review](../../validation/performance/recursive-v1/merge-r32-source-after.json)
+approves the repair in the isolated `1969d00` tree: 140 source/test/tool/native
+hashes remain unchanged, and the native-enabled suite records 460 methods,
+457 passes and three explicit cgroup skips. The
+[review receipt](../../validation/performance/recursive-v1/merge-r32-independent-review.launcher.json)
+and [suite receipt](../../validation/performance/recursive-v1/merge-r32-native-suite.launcher.json)
+record actual exit 0. These are completed incoming-source checks, not a
+relabeled run of the old `84d0fc5` suite.
+
+The [pre-merge checkpoint audit](../../validation/performance/recursive-v1/final-checkpoint-integrity.json)
+remains unchanged historical evidence for its 47 reports, 331 artifacts,
+recorded document hashes and equality of 90 source/test files to `84d0fc5`.
+It does not certify the repaired source or the merged documentation/index.
+The separate [combined-checkpoint integrity audit](../../validation/performance/recursive-v1/merge-checkpoint-integrity.json)
+has passed with [actual exit 0](../../validation/performance/recursive-v1/merge-checkpoint-integrity.launcher.json):
+the merged 90 source/test files are byte-identical to 1969d00, all 53
+archives restore their original declared bytes, and both host cohorts remain
+separate. Its four adopted report entries represent two historical R32
+comparisons and two repair comparisons. The
+[current qualification snapshot](../../validation/performance/recursive-v1/qualification-status-20261130.json)
+and [unchanged prior snapshot](../../validation/performance/recursive-v1/qualification-status-20261130.pre-merge.json)
+preserve the source transition without relabeling old measurements.
 
 ## First action for the next cycle
 
@@ -89,9 +155,11 @@ not the repository's optimization space.
 [matrix_quotient.py](../../src/dexted_dsp/experimental/matrix_quotient.py),
 `_quotient_coefficients_ratios` performs exact integer contraction, constructs
 `Q(F(real, denominator), F(imag, denominator))` matrices, and `_certify` then
-passes each matrix to `_norm_upper`. R31's
-[matrix_tail.py](../../src/dexted_dsp/experimental/matrix_tail.py) route still
-extracts Fraction numerator/denominator pairs to build squared magnitudes.
+passes each matrix to the current
+[`_norm_upper`](../../src/dexted_dsp/experimental/matrix_tail.py). The rejected
+[R31 candidate](../../validation/performance/recursive-v1/r31-initial-capability-final.patch)
+also retained this boundary and extracted Fraction numerator/denominator
+pairs to build squared magnitudes; that candidate is not the production source.
 The consumer similarly materializes reduced matrices in
 [matrix_quotient_verify.py](../../src/dexted_dsp/experimental/matrix_quotient_verify.py)
 before `_check_norms` calls its independent
@@ -105,8 +173,9 @@ producer scales or receipts cannot certify consumer arithmetic. This
 eliminates an intermediate representation rather than optimizing another
 Fraction operator or repeating R30b's input compiler.
 
-**Decision questions.** After R30b/R31, are output Fraction construction,
-gcd normalization, Q construction and norm denominator recovery still a
+**Decision questions.** On the retained repaired-R32 source, are output
+Fraction construction, gcd normalization, Q construction and norm denominator
+recovery still a
 material combined cost? How many reduced matrices and nonzero cells are
 materialized per request? Is the remaining norm cost instead dominated by
 `sqrt_upper`, which this change would not remove? Measure the complete
@@ -234,24 +303,29 @@ These constraints come from the complete
 |---|---|
 | R08 value cache | Repetition-dependent savings did not justify miss/admission cost on the full corpus. Do not restore the same cache with tuned hit thresholds. |
 | R26 per-column admission | Repeated setup failed to provide sufficient broad gains. A new representation should amortize admission at an owned request boundary, and count its cost. |
-| R28 shared `Q.norm_squared` guard | Shared scalar dispatch overhead and tails defeated the narrow arithmetic saving. R31's producer-only bulk admission is already the separate proposed remedy. |
+| R28 shared `Q.norm_squared` guard | Shared scalar dispatch overhead and tails defeated the narrow arithmetic saving. R31 separately tested producer-only bulk admission and was also rejected for insufficient material gain. |
 | R14/R17 and R18b | Integer midpoint splitting and duplicate-factor reuse are already historical work; only the qualified composite was retained. P2 must remove a different cross-node conversion boundary. |
-| R22/R23/R24 | Local endpoint/remainder helpers and their Bernstein bundle had unresolved source-following tails; the standalone producer endpoint route lacked repeatable material gain. R32 is already testing basis-transform isolation. P3 must change the full chain, not rerun those helpers. |
+| R22/R23/R24 | Local endpoint/remainder helpers and their Bernstein bundle had unresolved source-following tails; the standalone producer endpoint route lacked repeatable material gain. R32 isolated the basis transform and was adopted with its later module guard repair. P3 must change the full chain, not rerun those helpers. |
 | R27/R29 | Large target gains and literal arithmetic on small controls did not establish nonregression. Full protected cohorts, source-normalized reversal and retained adverse observations remain necessary. Do not infer scheduler/GC causality from source shape. |
 | R30 versus R30b | A timed candidate with a concrete compatibility failure cannot qualify its repaired successor. Preserve failed sources, callbacks, diagnostics and receipts, then measure the repaired immutable identity afresh. |
+| R30c/R30d | Preserve both the EPYC R30c final rejection and the separate N100 R30d rejection. A module guard repair does not erase a failed tail, and changing host/source does not allow adding or pooling gains. |
 
 All fast-path admissions must account for the actual named constructor,
 accessor, arithmetic, metadata and primitive dependencies they skip.
 Pre-import hooks, raw descriptors, ABC registrations, deleted slots and
-finalizers have produced real counterexamples in this series. A snapshot
+finalizers and foreign module lookups have produced real counterexamples in
+this series. Admission must validate module identity/type before an optional
+namespace probe can invoke a caller accessor. A snapshot
 of a foreign initial hook is not evidence that it is the native protocol.
 The cost of preserving compatibility belongs in the measured candidate.
 
 ## Finite execution and stopping statements
 
-Complete R32's publication and the existing R30b/R31 decisions first. Then
-record a new baseline profile and choose at most one of P1, P2, P3 or the N1
-qualification task for the next cycle. Before implementation, record its
+R32 and its published module guard repair are retained. R27 is withdrawn;
+R26, R28, R29, R30, R30b, R30c, R30d and R31 are rejected. The
+combined-checkpoint integrity audit has passed. Record a new profile of the actual
+accepted source and choose at most one of P1, P2, P3 or the N1 qualification
+task for a separately declared next cycle. Before implementation, record its
 target, expected eliminated work, guard/fallback scope, exactness and
 resource argument, candidate source identity and finite evaluation plan.
 
@@ -274,7 +348,7 @@ cause when the evidence only establishes failure.
 Other untested ideas, such as exact bounded-radix packing of quotient dot
 products or proved pruning of a norm branch that cannot win, are not in this
 implementation queue. The former first needs evidence that contraction
-loops dominate after R30b; the latter must preserve the roots and resource
+loops dominate on the accepted source, without assuming rejected R30b gains; the latter must preserve the roots and resource
 checks that the current algorithm executes even on the losing branch.
 Their existence, the native coverage gap, and any unresolved queue item
 preclude a repository-wide exhaustion claim. A later practical stop report

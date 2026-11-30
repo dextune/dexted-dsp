@@ -1,12 +1,38 @@
 {
-  "schema": "dexted-dsp/recursive-qualification-checkpoint/v1",
+  "schema": "dexted-dsp/recursive-qualification-checkpoint/v2",
   "date": "2026-11-30",
   "user_timezone": "Asia/Seoul",
   "objective_status": "ongoing; practical exhaustion has not been established",
-  "evidence_head_before_this_checkpoint": "fd6c3a249a2c7892b69b2c9b91cbe67c0815960f",
-  "accepted_production_source_commit": "84d0fc5d8e0ba98f4d71b726eb66655e0d6d57f3",
-  "earlier_accepted_work": "Existing accepted production through R25/d7013e0 is retained. R32 is the only newly retained production optimization from this continuation.",
-  "newly_retained_optimization": {
+  "checkpoint_parents": [
+    "3907d686719f8ab359fd8812df4bb4a0f278fb0a",
+    "1969d00016f3b44ba46033113fe84c46860a8f65"
+  ],
+  "accepted_production_source_commit": "25c759214edc89628bb991cc476f4d470d26f53d",
+  "source_inherited_from_remote_main": "1969d00016f3b44ba46033113fe84c46860a8f65",
+  "current_bernstein_source_sha256": "da0ed302ce6dfffe4edc5029dc2cb909f7ddaf0857c48a1068bcf98ef54a426a",
+  "earlier_accepted_work": "Accepted production through R25/d7013e0 is retained; the continuation adds the R32 exact integer Bernstein transform and its module-protocol correctness repair.",
+  "current_r32_repair_qualification": {
+    "decision": "Correctness repair accepted under its two-run finite nonregression gate; no new speedup claim.",
+    "historical_epyc_results_not_pooled": true,
+    "historical_limit": "The original R32 16 repeated gains measured de78c1 on AMD EPYC/Python3.12.14 against R25. New da0ed302 repair compares to original R32 on Intel N100/Python3.12.3, not to R25. These are separate source/host experiments.",
+    "original_checker_sha256": "de78c1e7f558c539eb97c8dde90d45b778432253f4e8218a9f021fb3c1839c99",
+    "published_test_sha256": "cc111fdc41b5d76a02dbb9c33d15a0c9d23d0b0592203e2bbae97246f758c2c5",
+    "repair_baseline_commit": "0221839cc2439d56c9c204b01403564b4258bc6a",
+    "repaired_checker_sha256": "da0ed302ce6dfffe4edc5029dc2cb909f7ddaf0857c48a1068bcf98ef54a426a",
+    "repeat_negative_cases": 7,
+    "repeated_median_regression_gt_5pct": 0,
+    "repeated_p95_increase_gt_5pct": 0,
+    "host": "Intel N100 / Python 3.12.3",
+    "comparisons": [
+      "r32-module-guard-compare.json.gz",
+      "r32-module-guard-confirm.json.gz"
+    ],
+    "cases_per_comparison": 37,
+    "independent_evidence_audit": "merge-remote-evidence-audit.json",
+    "independent_source_audit": "merge-r32-source-after.json",
+    "speedup_claim": "No new speedup claim; source/host comparisons are not pooled."
+  },
+  "historical_r32_original_qualification": {
     "id": "R32",
     "description": "Independent exact integer Bernstein basis transform with literal fallback and unchanged logical budget",
     "comparisons": [
@@ -25,7 +51,10 @@
       3,
       5
     ],
-    "decision": "r32-decision.json"
+    "decision": "r32-decision.json",
+    "measured_source_commit": "84d0fc5d8e0ba98f4d71b726eb66655e0d6d57f3",
+    "host": "AMD EPYC 9V74 / Python 3.12.14",
+    "scope": "Original R32 versus restored R25; historical result only, not a direct R25 comparison of the current repaired source."
   },
   "current_candidate_status": {
     "R26": "rejected",
@@ -36,47 +65,61 @@
     "R30b": "rejected material original-corpus slowdown",
     "R31": "rejected insufficient repeatable material gain; native activation confirmed",
     "R30c": "rejected after all five finite-diagnosis exemptions failed",
-    "R32": "adopted"
+    "R32": "adopted with module guard correctness repair 25c7592",
+    "R30d": "rejected: protected constant/prepared/32 repeats p95 increases 6.512447% and 5.375624%"
   },
   "pending_measured_candidates": [],
   "phase_inventory": {
-    "complete_reports": 47,
-    "report_case_observations": 1477,
+    "complete_reports": 53,
+    "report_case_observations": 1659,
     "distinct_workloads_not_inferred_from_observation_count": true,
-    "current_adopted_report_entries": 2,
-    "current_rejected_report_entries": 40,
+    "original_epyc_reports": 47,
+    "new_n100_reports": 6,
+    "original_epyc_case_observations": 1477,
+    "new_n100_case_observations": 182,
+    "current_adopted_report_entries": 4,
+    "adopted_entry_scope": "Two historical R32 optimization reports plus two current module guard correctness-repair reports; not four independent optimizations.",
+    "current_rejected_report_entries": 44,
     "diagnostic_report_entries": 5,
-    "integrity_audit": "final-checkpoint-integrity.json",
-    "verified_artifacts": 331,
+    "r31_module_review_additional_reports": 0,
+    "integrity_audit": "merge-checkpoint-integrity.json",
+    "integrity_status": "passed; actual child exit 0",
     "all_observed_benchmark_child_exits": 0,
-    "lossless_raw_and_compressed_hashes_verified": true
+    "integrity_sha256": "bc3ce0d65a80b36e2bd221092ce03e76ae23da4331baffe8f0241458fbea6303",
+    "verified_persisted_artifacts": 319,
+    "virtual_raw_reports_restored_and_hash_checked": 53,
+    "integrity_receipt": "merge-checkpoint-integrity.launcher.json"
   },
   "retained_production_validation": {
-    "all_src_tests_files_byte_equal_to_accepted_commit": 90,
     "native_enabled_python_suite": {
-      "total": 456,
-      "passed": 453,
+      "total": 460,
+      "passed": 457,
       "skipped": 3,
       "skip_reason": "explicit delegated cgroup environment requirements",
       "actual_exit": 0,
-      "receipt": "r32-restored-native-suite.launcher.json"
+      "receipt": "merge-r32-native-suite.launcher.json",
+      "execution_checkout_commit": "1969d00016f3b44ba46033113fe84c46860a8f65"
     },
-    "supported_python_focused": [
-      "3.10.22",
-      "3.12.14",
-      "3.13.5"
-    ],
-    "github_ci": "r32-github-ci.json",
-    "local_document_links": 929,
-    "missing_document_links": 0,
-    "localized_document_languages": 4
+    "independent_protocol_review_receipt": "merge-r32-independent-review.launcher.json",
+    "source_test_tools_native_files_unchanged_during_review": 140,
+    "repair_github_ci": "r32-module-guard-ci-observed.json",
+    "remote_parent_live_ci": "merge-remote-parent-ci-observed.json",
+    "github_ci_scope": "Recorded successful workflows qualify their named commits; merge-commit status must be queried after push.",
+    "source_and_test_files_byte_equal_to_remote": 90
+  },
+  "historical_checkpoint": {
+    "file": "qualification-status-20261130.pre-merge.json",
+    "sha256": "be3384be6f7555c33742db2fdd6c3a7f072b421a045a20ccdb26d130cd189716",
+    "integrity_audit": "final-checkpoint-integrity.json",
+    "scope": "Unchanged local checkpoint 3907d68 inherited source84d0; historical, not current repaired source."
   },
   "historical_status_correction": "r27-withdrawal-archive-update.json preserves initial adopted manifests and original compressed measurement bytes while current manifest/index classification is rejected (withdrawn).",
   "scope_limits": [
     "Results concern the fixed internal offline certificate roundtrip workloads on the recorded host; no population-wide or repository-wide nonregression or optimality claim.",
     "All isolated adverse tails, negative medians, setup failures and source repairs remain in the retained evidence.",
     "Different host measurements are not pooled.",
-    "Native C ABI throughput, end-to-end representation changes, caching and parallel throughput are not exhausted."
+    "Native C ABI throughput, end-to-end representation changes, caching and parallel throughput are not exhausted.",
+    "The inherited R32 arithmetic and literal fallback are AST-identical to original R32, but current repair admission is separately qualified; the original speedup number is not promoted into a current source/host speedup claim."
   ],
   "next_cycle": {
     "backlog": "docs/plan/RECURSIVE_OPTIMIZATION_NEXT.md",

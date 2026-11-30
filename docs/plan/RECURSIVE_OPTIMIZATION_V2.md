@@ -7,7 +7,70 @@ This continuation inherits the exactness, independence, boundedness, ownership,
 proof-byte and nonregression contract in [the frozen v1 protocol](RECURSIVE_OPTIMIZATION_V1.md).
 The [earlier results](RECURSIVE_OPTIMIZATION_RESULTS.md), including rejected R20,
 R21, R22, R23 and R24 candidates and all adverse observations, remain evidence.
-Accepted R25 is the comparator; old gains are not counted again.
+Accepted R25 was the starting comparator; each later experiment below records
+its actual baseline, and old gains are not counted again.
+
+## Current checkpoint and reconciled histories
+
+This ledger preserves the shared history once and combines the local
+checkpoint `3907d686719f8ab359fd8812df4bb4a0f278fb0a` with the independently
+advanced remote checkpoint `1969d00016f3b44ba46033113fe84c46860a8f65`.
+The retained production line is R25 plus the R32 integer Bernstein transform
+from `84d0fc5`, with the module guard correctness repair published in
+`25c759214edc89628bb991cc476f4d470d26f53d`. R27 is withdrawn. R26, R28,
+R29, R30, R30b, R30c, R30d and R31 are rejected; their observations and
+counterexamples remain evidence, not retained optimizations.
+
+The original transform gains and the R30c final decision belong to the
+AMD EPYC / Python 3.12.14 campaign. The two module guard comparisons and
+four R30d comparisons belong to the separate Intel N100 / Python 3.12.3
+campaign. Do not pool their timings, add their gains, or treat differences
+between hosts and source baselines as a single controlled comparison.
+Statements of the current baseline inside the chronological records below
+describe the checkpoint at which that experiment was observed.
+
+The historical pre-merge audit covers 47 phase reports and 1,477 report-case
+observations. The remote continuation adds six distinct reports and 182
+observations: two hybrid37 repair reports and two original18 plus two
+supplement36 R30d reports. Their verified reconciled inventory contains
+53 phase reports and 1,659 report-case observations, not 1,659 distinct
+workloads. The global archive index contains earlier phases as well; its
+134 entries must not be confused with this phase's 53 reports. The R31
+module review reuses four byte-identical existing reports and adds no run
+to either count. The
+[index resolution](../../validation/performance/recursive-v1/merge-archive-index-resolution.json)
+preserves both histories and the corrected R27 withdrawal labels.
+
+The remote repair's published qualification remains recorded below. The
+incoming `1969d00` source has now passed an
+[independent source review](../../validation/performance/recursive-v1/merge-r32-source-after.json):
+all 140 source/test/tool/native hashes are unchanged, and its local
+native-enabled suite runs 460 methods, with 457 passes and three cgroup
+skips. The [review receipt](../../validation/performance/recursive-v1/merge-r32-independent-review.launcher.json)
+and [native-suite receipt](../../validation/performance/recursive-v1/merge-r32-native-suite.launcher.json)
+record actual exit 0; the suite ran in the isolated `1969d00` source tree.
+The [incoming-evidence audit](../../validation/performance/recursive-v1/merge-remote-evidence-audit.json)
+also passes for all six new reports and their 182 observations, including
+source identities, host-specific statistics and R31 deduplication.
+
+The [combined-checkpoint audit](../../validation/performance/recursive-v1/merge-checkpoint-integrity.json)
+has passed with [actual exit 0](../../validation/performance/recursive-v1/merge-checkpoint-integrity.launcher.json).
+All 90 production/test files match 1969d00 byte-for-byte, all 53 phase
+archives restore their declared original bytes, and the index retains 44
+rejected, five diagnostic and four adopted report entries. The four adopted
+entries are two original R32 comparisons and two separate correctness-repair
+comparisons, not four optimizations. No performance trials were repeated.
+The existing
+[pre-merge integrity audit](../../validation/performance/recursive-v1/final-checkpoint-integrity.json)
+is historical evidence for its recorded R32 `84d0fc5` source and archive;
+it does not certify the new merge or the repaired source. Its bytes and the
+[prior qualification snapshot](../../validation/performance/recursive-v1/qualification-status-20261130.pre-merge.json)
+remain unchanged. The [current qualification snapshot](../../validation/performance/recursive-v1/qualification-status-20261130.json)
+records the repaired source and distinguishes both historical campaigns.
+The [module guard repair record](RECURSIVE_MODULE_GUARD_REPAIR_20261130.md)
+and [next-cycle backlog](RECURSIVE_OPTIMIZATION_NEXT.md) distinguish retained
+work from remaining unmeasured routes. No repository-wide exhaustion has
+been established.
 
 ## Starting evidence and hypotheses
 
@@ -681,6 +744,10 @@ qualification.
 
 ## R30c primary comparisons and finite tail diagnosis
 
+These records belong to the AMD EPYC / Python 3.12.14 campaign on the
+unrepaired R32 baseline `84d0fc5`. They retain that source and environment;
+the later N100 module guard and R30d measurements do not replace them.
+
 All four fixed comparisons preserve exact proofs/status/source and exit 0.
 Nine m4d8 supplemental cases improve by at least 5% twice, while original18
 has no repeated material gain. Five literal-path controls have repeated p95
@@ -735,7 +802,170 @@ original bytes. `r30c-decision.json` and the actual exit-0
 `r30c-final-audit.py` receipt retain all gains, negative medians, isolated
 tails and finite controls. Six comparisons are rejected; the two identical
 source nulls are diagnostic. Native correctness remains 478 methods,
-475 pass and three explicit cgroup skips, actual exit 0. R32 remains the
-production baseline. Any further optimization must use a materially different
+475 pass and three explicit cgroup skips, actual exit 0. At this historical
+checkpoint R32 `84d0fc5` remained the production baseline. Any further
+optimization must use a materially different
 strategy with a new source identity and qualification; these finite results
 do not establish global performance exhaustion.
+
+## Historical pre-merge EPYC checkpoint: 47 reports retained
+
+The local checkpoint's
+[final integrity audit](../../validation/performance/recursive-v1/final-checkpoint-integrity.json)
+and [actual launcher receipt](../../validation/performance/recursive-v1/final-checkpoint-integrity.launcher.json)
+retain the completed R26–R32 phase inspection: 47 reports, 1,477 report-case
+observations, 331 checked artifacts and actual exit 0 for all 47 benchmark
+launchers. At that checkpoint the current report classifications were two
+adopted original R32 comparisons, 40 rejected comparisons and five diagnostic
+nulls. The reported equality of 90 production/test files was specifically to
+accepted source `84d0fc5`, observed from the then-current metadata revision
+`fd6c3a2`; it is not an equality claim for the later module guard repair.
+
+Preserve that audit's original source and archive hashes rather than rewrite
+it to describe the merged checkpoint. Its link/document checks likewise
+describe the files then inspected. The six separate N100 reports below are
+additional evidence, while the repeated R31 review is a deduplicated audit.
+
+## R32 module guard repair: correctness adopted and published
+
+The following repair and R30d records were produced by the independent
+Intel N100 / Python 3.12.3 continuation and arrived through remote
+`1969d00`. Their original comparison and gate revisions are retained.
+
+The continuation independently reproduced an admission-order defect in the
+accepted R32 source: a foreign `fractions.math.gcd` accessor ran before the
+old arithmetic's first debit. Forwarding yielded 71 lookups instead of 70;
+a raising property left 1000 work units instead of 999. The original exit-1
+diagnostic is preserved. The repaired guard checks exact module types and
+identities before raw namespace inspection; the repeated diagnostic exits 0
+with equal outcomes, callback traces and budget state. No integer/Fraction
+formula, work charge, degree policy or resource bound changes.
+
+Accept source SHA-256
+`da0ed302ce6dfffe4edc5029dc2cb909f7ddaf0857c48a1068bcf98ef54a426a`
+and regression-test SHA-256
+`cc111fdc41b5d76a02dbb9c33d15a0c9d23d0b0592203e2bbae97246f758c2c5`
+as a correctness repair, subsequently published as recorded below. The
+actual N100 repair-comparison baseline was
+`0221839cc2439d56c9c204b01403564b4258bc6a`; that continuation's incoming
+`fd6c3a249a2c7892b69b2c9b91cbe67c0815960f` has identical `src`, `tests`
+and `tools` and adds the earlier workflow's R31/R30c evidence. Its history
+is retained. Use the published main containing the repair for subsequent
+candidate comparisons.
+
+The repair is now published as
+`25c759214edc89628bb991cc476f4d470d26f53d`. Its CI, Core engineering
+specification audit and Competitive reproducibility workflows all completed
+successfully; the exact run identifiers and conclusions are retained in
+[the published CI observation](../../validation/performance/recursive-v1/r32-module-guard-ci-observed.json).
+This is the actual accepted comparator used for the R30d measurements below.
+
+Qualification on Intel N100 / logical CPU 0 / Python 3.12.3 passes all 22
+focused tests and all five CTest entries. The native-enabled Python suite
+runs 460 methods: 457 pass, three explicit cgroup skips, actual exit 0.
+The exact before/after source maps are unchanged. The two declared hybrid37
+comparisons retain all canonical proofs/statuses, 5,032 batch observations
+and 40,256 proof hashes. Both comparisons and their archive validation exit 0.
+
+Paired median reduction ranges are -0.774248..+1.678463% and
+-2.681552..+1.887634%. Seven cases have negative paired medians in both runs;
+none has a repeated median regression above 5% or a repeated p95 increase
+above 5%. Initial-run p95 has no >5% increase. Confirmation-only increases
+are `butter-lowpass-12-0.02` (+6.411761%) and `hidden-peak-adversarial`
+(+6.048717%). Every unfavorable observation is retained. No null, lane
+reversal, additional favorable-result retry, scheduler/GC attribution or new
+speedup claim is made. This repair's finite nonregression qualification is
+separate from the original R32 performance proposal and its EPYC results.
+
+The complete decision, all seven repeated negative cases, validation receipts
+and source identities are in
+[the module guard repair record](RECURSIVE_MODULE_GUARD_REPAIR_20261130.md).
+The [initial comparison](../../validation/performance/recursive-v1/r32-module-guard-compare.json.gz),
+[confirmation](../../validation/performance/recursive-v1/r32-module-guard-confirm.json.gz),
+[independent audit](../../validation/performance/recursive-v1/r32-module-guard-audit.json)
+and [archive index](../../validation/performance/recursive-v1/r32-module-guard-archive-index.json)
+retain the complete observations and provenance.
+
+### R31 remains closed; R30c rejection and the separate R30d revision
+
+The upstream R31 rejection above already closes its four declared runs.
+This continuation's independent audit agrees with that result and reuses the
+byte-identical upstream evidence, with the correspondence preserved in
+`r31-module-review-20261130-deduplication.json`. It does not create another
+R31 timing campaign or rescue the rejected identity.
+
+The frozen R30c producer and consumer contain the analogous optional module
+lookup defect. The remote continuation therefore treated R30c as superseded
+for new execution by R30d. The reconciled history also includes R30c's
+completed EPYC performance rejection above, with all eight reports and its
+478-method native suite (three explicit cgroup skips). Preserve both the
+rejection and the later compatibility finding; R30d neither cancels that
+decision nor replaces its evidence. R30d changes module guard compatibility
+while preserving independent
+producer/consumer arithmetic, every integer bound, literal fallback and the
+native 4x4 / degree-at-least-eight dispatch policy. Independent static review
+finds no arithmetic change. Its own correctness evidence and all four
+comparisons now exist; the final performance rejection below closes this
+revision. R30c evidence does not qualify it.
+
+The pre-execution declaration required the published R32 repair as comparator,
+a frozen R30d source map, focused and full native-enabled correctness gates,
+and the two original18 and two supplement36 comparisons. The v1/v2 conditions,
+proof equality, repeated >=5% median target gain and adverse-tail rule remain
+unchanged. No previous candidate gain is credited to this separate identity;
+the following decision closes its declared experiment.
+
+## R30d decision: reject after repeated adverse p95 on a protected control
+
+These four comparisons ran on Intel N100 / Python 3.12.3. Their gains and
+tails are not combined with the earlier EPYC R30c observations.
+
+Reject R30d on the published repaired-R32 baseline
+`25c759214edc89628bb991cc476f4d470d26f53d`. All four declared comparisons
+pass proof/status equality and execution/provenance checks with actual
+exit 0. Independent audit verifies 108 case observations, 7,344 recorded
+batch rows and 411,264 proof hashes. The protected control
+`matrix/constant/prepared/32` nevertheless has repeated >5% adverse p95:
+
+| Workload | Paired median reduction, initial / confirmation | p95 increase, initial / confirmation |
+|---|---:|---:|
+| constant / prepared32 | -1.034424% / -0.325371% | +6.512447% / +5.375624% |
+
+Three eligible supplementary targets have repeated >=5% gains. Keep them
+alongside the failed control; none overrides the unchanged nonregression gate.
+
+| Workload | Paired median reduction, initial / confirmation |
+|---|---:|
+| distinct-m4-d8 / prepared128 | +6.835904% / +5.348820% |
+| repeat-first-m4-d8 / prepared32 | +7.790425% / +6.116378% |
+| repeat-first-m4-d8 / prepared128 | +7.220027% / +6.367701% |
+
+Original18 paired median ranges are -1.819027..+0.636154% and
+-1.156613..+1.460778%, with 12/3 negative medians and three repeated
+negative cases. Supplement36 ranges are -1.705528..+7.790425% and
+-2.394157..+6.367701%, with 15/19 negative medians and 12 repeated negative
+cases. The supplement has no repeated >5% adverse p95. Single-run >5% p95
+counts are 3/3 for original18 and 5/2 for supplement36. Every case, including
+all favorable results and isolated adverse tails, is retained in the
+[independent audit](../../validation/performance/recursive-v1/r30d-v1-independent-audit.json).
+
+The repaired source separately passes all 25 focused tests and the full
+native-enabled suite: 485 methods, 482 passes and three explicit cgroup
+skips, actual exit 0. All 139 gate source/test/tool/native/configuration
+hashes agree before/after and with the timed integration. The gate's actual
+`fd6c3a2` metadata revision and the measurement's actual `25c7592` revision
+are retained, with identical relevant candidate bytes; neither receipt is
+relabeled. The native binary hash agrees. These correctness results do not
+overrule the measured performance rejection.
+
+No extra null, lane reversal or identical favorable-result retry was run or
+is authorized for this closed identity. No scheduler/GC cause is asserted.
+All four runs are retained as rejected in the
+[archive index](../../validation/performance/recursive-v1/r30d-v1-archive-index.json).
+The [complete decision](RECURSIVE_MODULE_GUARD_REPAIR_20261130.md),
+[source patch](../../validation/performance/recursive-v1/r30d-v1-production.patch)
+and [static review](../../validation/performance/recursive-v1/r30d-v1-static-review.json)
+identify the archived candidate and validation. No R30d production change
+is merged; repaired R32 remains the accepted source. P1/P2/P3 and native
+qualification routes remain unmeasured, so this finite rejection establishes
+no repository-wide performance exhaustion.

@@ -1,0 +1,35 @@
+{
+  "schema": "dexted-dsp/git-integration-observation/v1",
+  "action": "Normal push of checkpoint 3907d68 rejected because main advanced independently; preserve both histories by a normal two-parent merge.",
+  "attempted_commit": "3907d686719f8ab359fd8812df4bb4a0f278fb0a",
+  "observed_remote_commit": "1969d00016f3b44ba46033113fe84c46860a8f65",
+  "actual_result": {
+    "exit_code": 1,
+    "signal": null,
+    "stdout": "",
+    "stderr": "From /home/dextune/tmp/dsp-opt-20261130/recursive-final-checkpoint.bundle\n * branch            main       -> FETCH_HEAD\nTo https://github.com/dextune/dexted-dsp.git\n ! [rejected]        3907d686719f8ab359fd8812df4bb4a0f278fb0a -> main (fetch first)\nerror: failed to push some refs to 'https://github.com/dextune/dexted-dsp.git'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\nTraceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', 'push', 'origin', '3907d686719f8ab359fd8812df4bb4a0f278fb0a:main']' returned non-zero exit status 1.\n",
+    "timed_out": false,
+    "duration_ms": 1164,
+    "ok": false,
+    "target": "technobot-local",
+    "command": "python3 -c 'from pathlib import Path\nimport hashlib,subprocess\np=Path(\"/home/dextune/tmp/dsp-opt-20261130/recursive-final-checkpoint.bundle\");b=b'\\'''\\''.join(Path(str(p)+'\\''.part'\\''+str(i)).read_bytes() for i in range(27))\nassert len(b)==1250383 and hashlib.sha256(b).hexdigest()==\"c1e4e287f418aca8afe0e22e21339d311e163a288b66fe6f2f95795d657212de\"\nif p.exists(): assert p.read_bytes()==b\nelse:\n with p.open('\\''xb'\\'') as f:f.write(b)\nsubprocess.run(['\\''git'\\'','\\''fetch'\\'',str(p),'\\''main'\\''],check=True)\nsubprocess.run(['\\''git'\\'','\\''push'\\'','\\''origin'\\'',\"3907d686719f8ab359fd8812df4bb4a0f278fb0a:main\"],check=True)'"
+  },
+  "force_push_used": false,
+  "rollback_used": false,
+  "local_merge": {
+    "argv": [
+      "git",
+      "merge",
+      "--no-commit",
+      "--no-ff",
+      "refs/remotes/checkpoint/main"
+    ],
+    "actual_exit_status": 1,
+    "conflicts": [
+      "docs/plan/RECURSIVE_OPTIMIZATION_NEXT.md",
+      "docs/plan/RECURSIVE_OPTIMIZATION_V2.md",
+      "validation/performance/recursive-v1/archive-index.json"
+    ],
+    "interpretation": "Expected textual merge conflicts; production source/tests merged without conflict. No benchmark was rerun or altered."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "dexted-dsp/published-ci-observation/v1",
+  "observed_at_utc": "2026-11-30 02:32:56 UTC",
+  "commit": "1969d00016f3b44ba46033113fe84c46860a8f65",
+  "source": "https://api.github.com/repos/dextune/dexted-dsp/actions/runs?head_sha=1969d00016f3b44ba46033113fe84c46860a8f65",
+  "runs": [
+    {
+      "id": 46339041856,
+      "name": "CI",
+      "event": "push",
+      "head_sha": "1969d00016f3b44ba46033113fe84c46860a8f65",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/dextune/dexted-dsp/actions/runs/46339041856",
+      "created_at": "2026-11-30T02:08:44Z",
+      "updated_at": "2026-11-30T02:12:08Z"
+    },
+    {
+      "id": 46339041835,
+      "name": "Core engineering specification audit",
+      "event": "push",
+      "head_sha": "1969d00016f3b44ba46033113fe84c46860a8f65",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/dextune/dexted-dsp/actions/runs/46339041835",
+      "created_at": "2026-11-30T02:08:44Z",
+      "updated_at": "2026-11-30T02:09:03Z"
+    }
+  ],
+  "actual_read_exit_status": 0,
+  "scope": "Live read of remote evidence-only parent 1969d00; this is not a future merge-commit CI conclusion. Production source and tests are identical to repair 25c7592."
+}
