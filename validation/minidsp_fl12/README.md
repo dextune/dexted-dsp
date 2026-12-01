@@ -25,6 +25,14 @@ binary32 yields the published ordinary binary32 row exactly.
 
 ## Results (local reproduction, 2026-11-29)
 
+![Gain from 0 to 55 Hz for three published coefficient exports. The ordinary binary32 export crosses the 1.10× cap between the coarse grid samples.](fl12-response.svg)
+
+The curves evaluate the published coefficients as
+`|B(e^(-j 2πf/fs)) / A(e^(-j 2πf/fs))|`; only the ordinary row's first two
+coarse sample positions are shown. The peak marker uses the archived
+dense-grid refinement. This is a coefficient-response plot, not a trace from
+the physical unit.
+
 | Coefficient row | Dexted CLI / exact SymPy / C++20 | SciPy 1,024 points | SciPy 65,537 points | Dense plus local | SLICOT AB13DD |
 |---|---|---:|---:|---:|---:|
 | Reference binary64 | PASS / PASS / PASS | 1.000000× | 1.000000× | 1.000000× | 1.000000× |
@@ -48,10 +56,14 @@ driver hashes, environment, statuses and numeric comparison observations.
 
 ## Reproduce
 
-From a Git checkout, use Python 3.13 in a dedicated environment with wheels for
-SciPy and Slycot:
+The frozen driver targets [the original public case checkout](https://github.com/dextune/dexted-dsp/tree/00f2ffc3fc49c103fc0b75459712aab22d474c36).
+It does not run from a current-layout checkout. From a clone, first create a
+separate detached worktree, then use Python 3.13 with wheels for SciPy and
+Slycot in a dedicated environment:
 
 ```sh
+git worktree add --detach ../dexted-fl12-archive 00f2ffc3fc49c103fc0b75459712aab22d474c36
+cd ../dexted-fl12-archive
 python3.13 -m venv /tmp/dexted-fl12-env
 . /tmp/dexted-fl12-env/bin/activate
 python -m pip install --only-binary=:all: \
@@ -64,8 +76,11 @@ The driver uses the checkout's actual `python -m dexted_dsp check` and
 `verify` CLI entry points. Add `--output /tmp/fl12-new.json` to save a new
 result without modifying the archived file. Add `--cxx g++` to run the
 C++20 check using Boost.Multiprecision headers; if needed, provide
-`--boost-include /path/to/include`. Slycot is only required for this optional
-comparison, not by the Dexted package.
+`--boost-include /path/to/include`. The archived driver requires Slycot for its numerical baseline; the Dexted
+package itself does not.
+
+The [December 1 VM replay](../runs/case-replay/20261201-034855-minidsp-fl12-archive/README.md)
+verifies the pinned public checkout without changing the November 29 evidence.
 
 ## Scope limit
 

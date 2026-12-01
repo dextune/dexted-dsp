@@ -33,6 +33,8 @@ Verification increased median inspection time: **0.230 to 1.258 ms** with SciPy 
 
 These figures describe the tested inputs, not production failure rates or a speedup. [Raw data, p95 and environment](benchmarks/competitive/results/run-20261008.json) · [Protocol and reproduction](benchmarks/competitive/README.md).
 
+**Published-coefficient example:** In the [miniDSP FL12 case](validation/minidsp_fl12/README.md), ordinary binary32 rounding raised a narrow peak to about **1.398×**. The coarse grid reported **1.050×** against a test limit of **1.10×**. See the response plot, exact verdicts and replay. No hardware was tested.
+
 ## What it verifies
 
 - **Fixed filters:** Checks denominator stability and strict whole-band gain limits. It works alongside SciPy and python-control as an offline check, not as an audio-processing engine.

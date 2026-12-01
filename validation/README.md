@@ -24,6 +24,10 @@ Key original run: [benchmark_run.log](runs/v0.1.0/benchmark_run.log) · [origina
 | 2026-12-01 11:15 | [RP-B01 exact convolution](runs/exact-dft/20261201-021400-integer-convolution-feasibility/README.md) | 15 exact transform matches, 7 safe refusals; zero timing trials |
 | 2026-12-01 12:15 | [RP-B01 source-corpus coefficient growth](runs/exact-dft/20261201-031751-source-corpus-coefficient-growth/README.md) | 346 exact products matched on 20 source-derived chains; zero fit the wider prime |
 
+## Documentation replays
+
+- [miniDSP FL12 pinned-checkout replay](runs/case-replay/20261201-034855-minidsp-fl12-archive/README.md): archived case reproduced on the Dot VM. Three exact verdicts, both positive proof reverifications and all saved numerical observations matched. Not a new research checkpoint.
+
 ## Legacy benchmark paths
 
 New results use `validation/runs/<suite>/YYYYMMDD-HHMMSS-<title>/` (UTC). The [benchmark launcher](../dev/tools/benchmark/run_evidence.py) creates each uniquely named run; see the [benchmark index](../benchmarks/README.md) for current runners. Do not add new loose files directly under `validation/runs/` or a suite.

@@ -1,0 +1,40 @@
+{
+  "schema": "dexted-dsp/historical-case-replay/v1",
+  "suite": "case-replay",
+  "started_utc": "2026-12-01T03:48:55Z",
+  "tested_revision": "00f2ffc3fc49c103fc0b75459712aab22d474c36",
+  "status": "completed",
+  "process_exits": [
+    0
+  ],
+  "environment": {
+    "host": "designated Dot VM",
+    "cpu": "Intel Xeon Platinum 8573C",
+    "linux": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "affinity": [
+      0
+    ],
+    "python": "3.13.5",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "control": "0.10.2",
+      "slycot": "0.7.1"
+    },
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "input_sha256": {
+    "case.json": "da7f5327c943897679d97a04fb1534b08f0360a1a97191a18be1a8f218d599d7",
+    "reproduce.py": "e304153c8d94ede7dd5e3ecf13e280e7c9d55a279a66587027703875da2f825c",
+    "results-20261129.json": "055df2aff8ae0844106dcf2f1fa53b2ce5edca3053fc1d529675014022b5dcba"
+  },
+  "artifact_sha256": {
+    "raw.json": "7127d08eab7f9ccd2a9c273c00ee29aebeb68ad6964921ad7962f7fffa260e85",
+    "checks.log": "88b1611dd180a8b79f6c613f876d4ebe28b01a61c6b6e1eb87a5cb75cfeab3c7"
+  },
+  "measurement_trials": 0,
+  "counts_as_research_checkpoint": false
+}

@@ -28,5 +28,12 @@
   },
   "production_changes": false,
   "measurement_trials": 0,
-  "dot_vm_checkpoints": 4
+  "dot_vm_checkpoints": 4,
+  "maintenance_replays": [
+    {
+      "tested_revision": "00f2ffc3fc49c103fc0b75459712aab22d474c36",
+      "evidence": "validation/runs/case-replay/20261201-034855-minidsp-fl12-archive/README.md",
+      "counts_as_research_checkpoint": false
+    }
+  ]
 }
