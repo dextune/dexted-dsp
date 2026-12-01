@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-labelledby="title desc">
+  <title id="title">Dexted DSP</title>
+  <desc id="desc">Dexted DSP wordmark with a signal curve crossing a verification threshold.</desc>
+  <rect x="1" y="1" width="998" height="238" rx="32" fill="#F6F8FC" stroke="#D6DEEB" stroke-width="2"/>
+  <rect x="54" y="59" width="122" height="122" rx="30" fill="#111D34"/>
+  <path d="M76 122h78" stroke="#8395B2" stroke-width="2.5" stroke-dasharray="4 5"/>
+  <path d="M78 143h12c9 0 12-6 17-19l11-29c2-6 6-6 8 0l12 34c4 10 8 14 15 14h3" fill="none" stroke="#A6E8FB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="91" r="4" fill="#FFF"/>
+  <text x="214" y="137" font-family="Arial, Helvetica, sans-serif" font-size="99" font-weight="700" letter-spacing="-4.4" fill="#111D34">Dexted <tspan fill="#224DA0">DSP</tspan></text>
+  <text x="221" y="177" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="3.1" fill="#395070">EXACT FILTER VERIFICATION</text>
+  <path d="M913 186h34m-17-17v34" fill="none" stroke="#C1CDE0" stroke-width="2" stroke-linecap="round"/>
+</svg>
