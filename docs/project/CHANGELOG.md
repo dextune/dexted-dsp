@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.01 · 2026-12-01
+
+- Start the project version counter at 0.01; Python distribution metadata normalizes this to 0.1.
+- Add three installed-package workflows for preset checking, coefficient precision and independently rechecking an artifact bundle.
+- No numerical, proof schema or native ABI changes. This is a source revision, not an uploaded package release.
+
 ## Unreleased — Python v1 SOS verification
 
 - Reuse exact Bernstein controls across bounded dyadic covers in the default Python v1 consumer. Wider work retains the existing rational path.

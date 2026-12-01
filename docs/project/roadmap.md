@@ -1,6 +1,6 @@
 # Roadmap
 
-Dexted DSP v0.1.0 is a **research alpha**, not a complete safety certification suite.
+Dexted DSP is a **research alpha**, not a complete safety certification suite.
 
 1. Preserve rigorous fixed real biquad and serial-cascade predicates, independently verified certificates, and reproducible benchmark methodology.
 2. Improve end-user errors, integration examples, package metadata and cross-platform CI reliability.

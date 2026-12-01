@@ -1,6 +1,6 @@
 # Dexted DSP — documentation hub
 
-All detailed documentation lives under `docs/`. The [GitHub README](../README.md) is a short landing page; this index is the canonical navigation entry.
+Guides live under `docs/`; see the [practical examples](../examples/README.md) for runnable workflows. The [GitHub README](../README.md) is a short landing page; this index is the canonical navigation entry.
 
 ## Find the right document
 

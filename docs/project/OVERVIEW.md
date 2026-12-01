@@ -22,7 +22,7 @@ Offline verification for fixed digital filters · Python & C++20
 
 Python · C++20 · CLI · exact arithmetic · inspectable certificates · reproducible measurements
 
-**v0.1.0 · research alpha.** An independent, AI-assisted project maintained in [dextune/dexted-dsp](https://github.com/dextune/dexted-dsp). Not an OpenAI product, endorsed integration, or externally audited safety tool. Install from this repository; a PyPI release is not implied.
+**v0.01 · research alpha.** An independent, AI-assisted project maintained in [dextune/dexted-dsp](https://github.com/dextune/dexted-dsp). Not an OpenAI product, endorsed integration, or externally audited safety tool. Install from this repository; a PyPI release is not implied.
 
 ## What you can use today
 

@@ -7,13 +7,13 @@
 
 **Check EQ presets before they ship.** Dexted checks the exact coefficients of fixed IIR filters across the full frequency band. Every pass can produce a portable proof tied to those coefficients and the gain limit.
 
-[Try the CLI](#quick-start) · [See the benchmark](#scale-validation) · [Python & C++ API](docs/reference/README.md)
+[Try the CLI](#quick-start) · [See the benchmark](#scale-validation) · [Examples](examples/README.md) · [Python & C++ API](docs/reference/README.md)
 
 The chart summarizes two offline Linux runs on 48 published AutoEq presets. FLINT's exact decision was faster on short synthetic filters. In a separate 768-check preset suite, SciPy's peak search missed one violation and Dexted missed none. [Full timing table and raw data](validation/runs/performance/20261201-113309-scale-and-preset-validation/README.md#fixed-panel-latency).
 
 ## Quick start
 
-**Python 3.10+ · No mandatory runtime dependencies.** From the repository root:
+**Dexted DSP 0.01 · Python 3.10+ · No mandatory runtime dependencies.** From the repository root:
 
 ```bash
 python -m pip install ./src/python

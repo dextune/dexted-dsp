@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 
 ROOT = Path(__file__).resolve().parents[3]
 ROOT_FILES = {"README.md", "AGENTS.md", "LICENSE", ".gitignore", ".gitattributes"}
-ROOT_DIRS = {"docs", "src", "dev", "benchmarks", "validation"}
+ROOT_DIRS = {"docs", "src", "dev", "benchmarks", "validation", "examples"}
 GENERATED_DIRS = {".git", ".venv", ".wheel-test", ".pytest_cache", "build", "dist", "local-install", "_build", "__pycache__"}
 REQUIRED_DOCS = (
     "docs/README.md", "docs/project/OVERVIEW.md", "docs/project/RELEASING.md",
@@ -23,7 +23,7 @@ REQUIRED_DOCS = (
     "dev/github/README.md", "dev/tools/documentation/check_links.py",
     "docs/project/CITATION.cff", "src/cpp/CMakeLists.txt", "src/python/pyproject.toml",
     "src/python/MANIFEST.in", "src/python/packaging/_dexted_build_backend.py",
-    "benchmarks/README.md", "dev/tools/benchmark/run_evidence.py",
+    "benchmarks/README.md", "dev/tools/benchmark/run_evidence.py", "examples/README.md",
 )
 ROLE_DIRS = {
     "src": {"cpp", "python"},
@@ -156,6 +156,29 @@ def check_runs(root=ROOT):
     return failures
 
 
+def check_public_examples(root=ROOT):
+    failures = []
+    base = root / "examples"
+    for item in sorted(base.iterdir()):
+        if item.name == "README.md" and item.is_file() and not item.is_symlink():
+            continue
+        match = re.fullmatch(rf"([0-9]{{8}})-({SLUG})", item.name)
+        if not match or not item.is_dir() or item.is_symlink():
+            failures.append(f"invalid public example folder: {item.name}")
+            continue
+        try:
+            datetime.strptime(match[1], "%Y%m%d")
+        except ValueError:
+            failures.append(f"invalid public example date: {item.name}")
+        guide = item / f"{match[2]}.md"
+        if not guide.is_file() or guide.is_symlink():
+            failures.append(f"missing public example guide: {guide.relative_to(root)}")
+        elif not re.search(r"^\*\*Tested library:\*\* Dexted DSP `[0-9]+\.[0-9]+`",
+                           guide.read_text(encoding="utf-8"), re.MULTILINE):
+            failures.append(f"missing tested version: {guide.relative_to(root)}")
+    return failures
+
+
 def check():
     files = {p.name for p in ROOT.iterdir() if p.is_file() and p.name != ".git"}
     folders = {p.name for p in ROOT.iterdir() if p.is_dir() and p.name not in GENERATED_DIRS and not p.name.endswith('.egg-info')}
@@ -184,6 +207,8 @@ def check():
         if not (ROOT / path).is_file():
             failures.append(f"missing: {path}")
     failures.extend(check_runs())
+    if (ROOT / "examples").is_dir():
+        failures.extend(check_public_examples())
     if len((ROOT/'README.md').read_bytes())>8000:
         failures.append('root README should be a concise landing page')
     if failures: raise ValueError('; '.join(failures))
