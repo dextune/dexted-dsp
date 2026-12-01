@@ -59,11 +59,11 @@ git clone https://github.com/dextune/dexted-dsp.git
 cd dexted-dsp
 python -m pip install ./src/python 'numpy==2.3.5' 'scipy==1.17.0' 'control==0.10.2' 'sympy==1.14.0'
 dexted-dsp demo hidden-peak
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/competitive/run.py --out validation/my-competitive-run.json --trials 30 --memory-trials 30
-python dev/tools/benchmark/audit_competitive.py validation/my-competitive-run.json
+RUN=$(OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python dev/tools/benchmark/run_evidence.py --suite competitive --title reproduction -- --trials 30 --memory-trials 30)
+python dev/tools/benchmark/audit_competitive.py "$RUN/artifacts/competitive.json"
 ```
 
-The output directory must be unused.
+New evidence goes in `validation/runs/<suite>/YYYYMMDD-HHMMSS-<title>/` using the UTC start time and a lowercase hyphenated title. The [benchmark launcher](dev/tools/benchmark/run_evidence.py) reserves a new folder and never overwrites one. See the [benchmark index](benchmarks/README.md) for recorded artifacts and legacy paths.
 
 ## 5. Verify your deployed filter
 

@@ -21,3 +21,9 @@ Key original run: [benchmark_run.log](runs/v0.1.0/benchmark_run.log) · [origina
 |---|---|---|
 | 2026-12-01 09:15 | [RP-A02 VM baseline](runs/crouzeix/20261201-001500-vm-baseline/README.md) | 106 tests passed; 14 exposed cases replayed; zero new strict target passes |
 | 2026-12-01 10:15 | [RP-A02 application bridge](runs/crouzeix/20261201-011329-matrix-bridge-controls/README.md) | Six exact controls; polygon recovers 2/6 versus disk 0/6; no additional factor-2 passes; 106 tests pass |
+
+## Legacy benchmark paths
+
+New results use `validation/runs/<suite>/YYYYMMDD-HHMMSS-<title>/` (UTC). The [benchmark launcher](../dev/tools/benchmark/run_evidence.py) creates each uniquely named run; see the [benchmark index](../benchmarks/README.md) for current runners. Do not add new loose files directly under `validation/runs/` or a suite.
+
+The [original v0.1.0 reports](runs/v0.1.0/summary.json), [locked general benchmark](../benchmarks/results/benchmark.json), [competitive results](competitive-exact), [numerical pilot](../benchmarks/numerical/numerical-pilot-locked.json), and other previously named evidence directories stay at their original paths. The v0.1.0 folder accepts only its existing archive members. Older reports retain their tested code paths; replay from their pinned Git revision for exact reproduction. No historical timestamps were fabricated.

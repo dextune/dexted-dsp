@@ -21,8 +21,8 @@ These require the existing library and NumPy/SciPy. This specification revision 
 ```bash
 python -m pip install ./src/python
 python -m pip install -r docs/plan/tooling/requirements-tested.txt
-python docs/plan/tooling/longrun.py run --profile smoke --with-dexted --out validation/industrial/core-smoke-new
-python docs/plan/tooling/longrun.py run --profile pilot --with-dexted --out validation/industrial/core-pilot-new
+python docs/plan/tooling/longrun.py run --profile smoke --with-dexted --out "$(mktemp -d)/core-smoke-new"
+python docs/plan/tooling/longrun.py run --profile pilot --with-dexted --out "$(mktemp -d)/core-pilot-new"
 ```
 
 Smoke covers 6 records×2 seconds. The pilot covers 6 records×30 minutes but uses **only the same fixed 2-section reference SOS**. These results do not complete the 8-filter matrix, independent runtime engine, real customer data, or 24h/72h wall-clock soaks.

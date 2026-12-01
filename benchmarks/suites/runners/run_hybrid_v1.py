@@ -20,7 +20,7 @@ import subprocess
 import sys
 from time import perf_counter_ns
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT/'src/python'))
 
 from dexted_dsp import Biquad, certify, certify_cascade, verify_biquad, verify_cascade
@@ -101,7 +101,7 @@ def run(trials, *, single_biquad_baseline=False, native_library=None):
         'src/python/dexted_dsp/certification/'+name for name in
         ('reference.py', 'verify.py', 'prepared.py', '_exact_poly.py', 'hybrid.py', 'verify_hybrid.py')
     ]
-    source_files.extend(['benchmarks/suites/run_hybrid_v1.py', 'benchmarks/suites/generate_hybrid_fixtures.py'])
+    source_files.extend(['benchmarks/suites/runners/run_hybrid_v1.py', 'benchmarks/suites/fixtures/generate_hybrid_fixtures.py'])
     native, native_metadata, strict_parser = None, None, None
     if native_library is not None:
         from dexted_dsp.runtime.native import NativeCascade, NativeCascadeVerifier

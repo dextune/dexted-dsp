@@ -25,7 +25,7 @@ def restore() -> dict:
         import scipy
         if (np.__version__, scipy.__version__) != ('2.3.5', '1.17.0'):
             raise ValueError('Install requirements-bench-tested.txt to reconstruct the archived byte-identical fixtures')
-        spec = importlib.util.spec_from_file_location('dexted_benchmark_generator', ROOT/'benchmarks/run.py')
+        spec = importlib.util.spec_from_file_location('dexted_benchmark_generator', ROOT/'benchmarks/biquad/run.py')
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         buffer = io.BytesIO()

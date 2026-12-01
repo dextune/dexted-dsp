@@ -7,6 +7,8 @@ import math
 from pathlib import Path
 import statistics
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "runners"))
 from run_pilot_v2 import ROOT, FIXTURE, digest, percentile
 
 

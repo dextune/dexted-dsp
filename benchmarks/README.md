@@ -4,7 +4,7 @@
 
 **[9-case synthetic competitive protocol](competitive/README.md)** ·
 [untrimmed time/memory results](competitive/results/run-20261008.json) ·
-[replication script](competitive/run.py) ·
+[replication script](competitive/runners/run.py) ·
 [archive integrity auditor](../dev/tools/benchmark/audit_competitive.py).
 
 The two actual competitors incorrectly passed the **same** constructed high-Q
@@ -22,11 +22,10 @@ reproduction commands. Numbers refer to the unchanged original v0.1.0 run.
 
 ```bash
 python -m pip install './src/python[bench]'
-python -m pip install -r benchmarks/requirements-bench-tested.txt
+python -m pip install -r benchmarks/biquad/requirements-bench-tested.txt
 python dev/tools/benchmark/restore_fixtures.py
 python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/run.py --out validation/runs/biquad/20261201-001500-biquad-example
-python benchmarks/plot.py --results validation/runs/biquad/20261201-001500-biquad-example/benchmark.json --out validation/runs/biquad/20261201-001500-biquad-example/figures
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python dev/tools/benchmark/run_evidence.py --suite biquad --title reproduction --figures -- --n 1024 --trials 9
 ```
 
 Use a separate output directory. Do not overwrite old timing evidence or select only
@@ -45,3 +44,18 @@ calls/loops remain inside. Whiskers are observed min/max, not confidence interva
 ## Executing current tools versus replaying old artifacts
 
 Protocol documents retain original commands and paths from the revisions that produced the evidence. For exact historical reproduction, use that source revision in a full Git checkout. For new runs from the current checkout, use the [component paths](../docs/project/REPOSITORY_LAYOUT.md): `python -m pip install './src/python[bench]'`, `PYTHONPATH=src/python` where needed, and the [grouped benchmark tools](../dev/tools/benchmark). The independent root-count [oracle](../dev/tools/validation/sympy_oracle_audit.py) is in validation tooling. Use a new evidence location; do not overwrite protocol-pinned results.
+
+## Layout and new evidence
+
+| Path | Role |
+| --- | --- |
+| `biquad/` | General native/Python timing harness, C++ kernels, chart generator and pinned Python dependencies. |
+| `competitive/runners/`, `competitive/audits/` | Comparative harnesses, screens, plotter and independent evidence accounting. |
+| `numerical/runners/` | Extended numerical comparator, its tests and optional requirements. The locked report stays in `numerical/`. |
+| `suites/runners/`, `suites/audits/`, `suites/fixtures/` | Named suite drivers, separate auditors, and fixture catalog tools. |
+| `shared/`, `mathematics/` | Common validation dependencies and source-pin checker; mathematical protocols and exact fixed inputs. |
+| `archive/`, `results/`, `figures/` | Historical materials and published figures, not new output destinations. |
+
+New report paths use `validation/runs/<suite>/YYYYMMDD-HHMMSS-<title>/`, with the actual UTC start and a lowercase hyphenated title. The [launcher](../dev/tools/benchmark/run_evidence.py) prints the new path; it records outcomes, raw command logs, tools and source hashes, and artifact hashes without overwriting a folder. A failed attempt remains failed; an incomplete or interrupted attempt with a manifest and report remains evidence of an attempt, not a passing result. Direct runners are for external scratch paths or custom managed runs with the same repository evidence contract.
+
+Benchmark protocols, stored raw results, and source snapshots did not move. The original [pilot fixture generator](suites/generate_design_fixtures.py) remains at its linked path so the frozen [protocol](suites/PROTOCOL_V2.md) still resolves; do not regenerate tracked fixtures in place. See the [validation index](../validation/README.md#legacy-benchmark-paths) for legacy exceptions.

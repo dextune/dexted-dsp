@@ -26,7 +26,7 @@ Expected manifest totals: 24 records, 76 record-hours, 248 channel-hours, and 93
 ## 3. Quick smoke test: report the actual duration
 
 ```bash
-python docs/plan/tooling/longrun.py run --profile smoke --out validation/industrial/smoke-001
+python docs/plan/tooling/longrun.py run --profile smoke --out "$(mktemp -d)/smoke-001"
 ```
 
 Run each of the 6 scenarios for only **2 seconds**. The result records `profile=smoke`, the actual `duration_seconds=2`, and the originally planned duration separately. Do not count the smoke test as 3 hours of long-duration validation. The runner refuses an existing output directory.
@@ -34,7 +34,7 @@ Run each of the 6 scenarios for only **2 seconds**. The result records `profile=
 ## 4. Full pilot: generate and check all 6 records at 30 minutes each
 
 ```bash
-python docs/plan/tooling/longrun.py run --profile pilot --out validation/industrial/pilot-001
+python docs/plan/tooling/longrun.py run --profile pilot --out "$(mktemp -d)/pilot-001"
 ```
 
 By default, the runner generates, processes, and hashes every frame without retaining the raw waveform. Expect 6 records, 3 record-hours, and 1,036,800,000 scalar samples. Phase and counter-based noise use absolute indices across the full record rather than reusing a short clip. Processing time may be shorter than signal duration; it is not the wall-clock duration of a soak test.
@@ -45,7 +45,7 @@ In a full repository checkout, run:
 
 ```bash
 python -m pip install ./src/python
-python docs/plan/tooling/longrun.py run --profile pilot --with-dexted --out validation/industrial/pilot-with-core-001
+python docs/plan/tooling/longrun.py run --profile pilot --with-dexted --out "$(mktemp -d)/pilot-with-core-001"
 ```
 
 This option certifies the reference SOS used for each record with `certify_cascade`, then rechecks it with `verify_cascade`. SciPy still processes the waveform. The runner fails explicitly if the current Dexted package is not installed. Check the summary field `dexted_core_executed` to determine whether the recorded local pilot used this option. If it is false, do not claim that Dexted validated 3 hours of real data.
@@ -55,7 +55,7 @@ The runner fails if certification for the reference filter returns UNKNOWN or RE
 ## 6. Retain raw long-duration files when necessary
 
 ```bash
-python docs/plan/tooling/longrun.py run --profile pilot --retain-waveforms --out validation/industrial/pilot-materialized-001
+python docs/plan/tooling/longrun.py run --profile pilot --retain-waveforms --out "$(mktemp -d)/pilot-materialized-001"
 ```
 
 This generates about 4.1472GB of little-endian interleaved float32 input. Interpret filenames such as `A01.f32le` using the sample rate and channel count in the manifest. The raw files contain no audio container header. Do not upload them without authorization or add them to Git history unnecessarily.
@@ -65,7 +65,7 @@ To check SHA-256, compare the raw file bytes with the summary's input_sha256. If
 ## 7. Full 24-record, 76-hour profile
 
 ```bash
-python docs/plan/tooling/longrun.py run --profile qualification --confirm-long-run --out validation/industrial/full-001
+python docs/plan/tooling/longrun.py run --profile qualification --confirm-long-run --out "$(mktemp -d)/full-001"
 ```
 
 Retention of raw waveforms is enabled only by the separate `--retain-waveforms` option. Calculate storage requirements before running. To run selected records, use options such as `--record C01 --record D01`, and report the actual count. A subset does not complete qualification.

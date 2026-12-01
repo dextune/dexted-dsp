@@ -7,7 +7,7 @@ import sys
 import unittest
 
 ROOT=Path(__file__).resolve().parents[3]
-sys.path.insert(0,str(ROOT/'benchmarks'/'suites'))
+sys.path.insert(0,str(ROOT/'benchmarks'/'suites'/'fixtures'))
 from eq_catalog import (generate,canonical_bytes,design_biquad,f32,
                         DEFAULT_COUNT,DEFAULT_SEED)
 

@@ -19,7 +19,7 @@ python -m unittest discover -s dev/tests -v
 python dev/tools/documentation/documentation_smoke.py
 python dev/tools/documentation/check_documentation.py
 python dev/tools/documentation/check_links.py
-python -m pip install -r benchmarks/requirements-bench-tested.txt
+python -m pip install -r benchmarks/biquad/requirements-bench-tested.txt
 python dev/tools/benchmark/restore_fixtures.py
 python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
 cmake -S src/cpp -B build -DCMAKE_BUILD_TYPE=Release

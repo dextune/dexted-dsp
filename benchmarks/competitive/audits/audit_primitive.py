@@ -4,10 +4,12 @@ import json
 import statistics
 import sys
 from pathlib import Path
-from pinned_sources import matches_source
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
+from pinned_sources import matches_source, matches_competitive_driver
 from audit_matrix_external import archive, canonical, sha, stats
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 def main(d):
     raw = d / "timing.raw.jsonl"
@@ -20,7 +22,7 @@ def main(d):
                  and foot["source"] == h["source"]
                  and all(matches_source(k, v, archived=True, revision=h.get("commit")) for k,v in h["source"].items())
                  and sha((ROOT/"benchmarks/suites/fixtures/designed_sos_pilot_v1.json").read_bytes()) == h["fixture_sha256"]
-                 and matches_source("benchmarks/competitive/primitive_compare.py", h["driver_sha256"], archived=True, revision=h.get("commit")))
+                 and matches_competitive_driver("benchmarks/competitive/runners/primitive_compare.py", h["driver_sha256"], archived=True, revision=h.get("commit")))
     receipts = {}
     # The current audit launcher receipt is necessarily in progress. Audit only
     # completed measurement/regression receipts; preserve audit receipts separately.

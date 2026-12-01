@@ -12,7 +12,7 @@ from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'benchmarks'/'suites'))
+sys.path.insert(0,str(ROOT/'benchmarks'/'suites'/'fixtures'))
 from eq_catalog import design_biquad
 from dexted_dsp import inspect_sos, verify_inspection
 

@@ -10,7 +10,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/"dev/tools/benchmark"))
-sys.path.insert(0,str(ROOT/"benchmarks/competitive"))
+sys.path.insert(0,str(ROOT/"benchmarks/competitive/runners"))
 from audit_competitive import audit
 from plot import generate, hidden_peak_values
 
@@ -36,7 +36,7 @@ class CompetitiveEvidenceTests(unittest.TestCase):
         # Synthetic input for validator compatibility, not new measurements.
         example = copy.deepcopy(self.data)
         for key, rel in (
-            ("run_source_sha256", "benchmarks/competitive/run.py"),
+            ("run_source_sha256", "benchmarks/competitive/runners/run.py"),
             ("oracle_source_sha256", "dev/tools/validation/sympy_oracle_audit.py"),
         ):
             example["inputs"][key] = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()

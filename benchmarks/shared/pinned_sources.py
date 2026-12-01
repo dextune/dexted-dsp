@@ -37,3 +37,14 @@ def matches_source(path, expected, *, archived=False, revision=None):
     except (OSError, subprocess.CalledProcessError):
         return False
     return hashlib.sha256(blob).hexdigest() == expected
+
+
+def matches_competitive_driver(path, expected, *, archived=False, revision=None):
+    """Authenticate the current driver or its explicitly pinned old path."""
+    if matches_source(path, expected, archived=archived, revision=revision):
+        return True
+    prefix = "benchmarks/competitive/runners/"
+    if not archived or not path.startswith(prefix):
+        return False
+    legacy = "benchmarks/competitive/" + path[len(prefix):]
+    return matches_source(legacy, expected, archived=True, revision=revision)

@@ -35,7 +35,7 @@ Do not edit the old hash registry to pretend renamed code was the original timed
 
 ```bash
 python -m pip install './src/python[bench]'
-python -m pip install -r benchmarks/requirements-bench-tested.txt
+python -m pip install -r benchmarks/biquad/requirements-bench-tested.txt
 python dev/tools/benchmark/restore_fixtures.py
 python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
 ```
@@ -43,8 +43,7 @@ python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
 New measurements go in a separate output directory:
 
 ```bash
-python benchmarks/run.py --n 1024 --trials 9 --seed 20261007 --out validation/runs/biquad/20261201-001500-biquad-example
-python benchmarks/plot.py --results validation/runs/biquad/20261201-001500-biquad-example/benchmark.json --out validation/runs/biquad/20261201-001500-biquad-example/figures
+python dev/tools/benchmark/run_evidence.py --suite biquad --title reproduction --figures -- --n 1024 --trials 9 --seed 20261007
 ```
 
 Historical logs keep their former package names and paths intentionally. Current

@@ -4,23 +4,25 @@ import json
 import statistics
 import sys
 from pathlib import Path
-from pinned_sources import matches_source
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
+from pinned_sources import matches_source, matches_competitive_driver
 from audit_matrix_external import archive, canonical, sha, stats
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 def main(d):
     raw = d / "timing.raw.jsonl"
     records = [json.loads(x) for x in raw.read_bytes().splitlines()]
     h = records[0]
-    assert h["schema"] == "dexted-dsp/exact-ground-competitive/v1"
+    assert h["schema"] == "dexted-dsp/exact-competitive/v1"
     assert len(h["cases"]) == 33 and h["repeat"] == 15
     foot = records[-1]
     source_ok = (foot["event"] == "footer" and foot["source_unchanged"]
                  and foot["source"] == h["source"]
                  and all(matches_source(k, v, archived=True, revision=h.get("commit")) for k,v in h["source"].items())
                  and sha((ROOT/"benchmarks/suites/fixtures/designed_sos_pilot_v1.json").read_bytes()) == h["fixture_sha256"]
-                 and matches_source("benchmarks/competitive/ground_compare.py", h["driver_sha256"], archived=True, revision=h.get("commit")))
+                 and matches_competitive_driver("benchmarks/competitive/runners/exact_compare.py", h["driver_sha256"], archived=True, revision=h.get("commit")))
     receipts = {}
     # The current audit launcher receipt is necessarily in progress. Audit only
     # completed measurement/regression receipts; preserve audit receipts separately.
@@ -54,8 +56,6 @@ def main(d):
             inp=canonical({k:case[k] for k in ("sos","precision","max_gain")})
             assert events[0]["input_sha256"]==sha(inp) and events[0]["id"]==case["id"]
             assert events[0]["method"]==m and events[0]["affinity"]==[0] and events[0]["limits"]==h["limits"]
-            if m in ("sympy_decision", "sympy_flint_ground"):
-                assert events[0]["backend"]["ground"] == ("flint" if m == "sympy_flint_ground" else "python")
             assert events[-1]["event"]=="end"
             assert [t["trial"] for t in trials]==list(range(-1,15))
             assert len({t["status"] for t in trials})==1
@@ -63,7 +63,7 @@ def main(d):
                 status=t["status"]
                 assert status in ("certified","condition_failed","denominator_not_schur","unknown","invalid"),status
                 assert status!="invalid" or case.get("expected")=="invalid"
-                if m in ("dexted_proof",) and status!="invalid":
+                if m in ("dexted_proof","sympy_flint_checked") and status!="invalid":
                     payload=bytes.fromhex(t["payload_hex"]); p=json.loads(payload)
                     assert canonical(p)==payload and sha(payload)==t["payload_sha256"]
                     assert p["status"]==status
@@ -104,7 +104,7 @@ def main(d):
                 if m=="dexted_proof" and "producer_ns" in ts[0]:
                     lane["phases_ns"]={k:stats([t[k] for t in ts]) for k in ("producer_ns","json_ns","independent_ns")}
             lanes[m]=lane
-        exact=[lanes[m].get("status") for m in ("sympy_decision","flint_decision","sympy_flint_ground")]
+        exact=[lanes[m].get("status") for m in ("sympy_decision","flint_decision","sympy_flint_checked")]
         truth=exact[0] if all(x is not None and x==exact[0] for x in exact) else None
         known=case.get("expected")
         observed={m:l.get("status") for m,l in lanes.items() if l["complete"]}
@@ -122,7 +122,7 @@ def main(d):
             row["comparisons"][m]=dict(speed=f["wall_ns"]["p50"]/q["wall_ns"]["p50"],block_speed=ratios,p95_ratio=p95,
                                        win=bool(source_ok and min(ratios)>=1/.95 and p95<=1.05))
         rows.append(row)
-    result=dict(schema="dexted-dsp/exact-ground-summary/v1",source=h["commit"],source_ok=bool(source_ok),environment=h["environment"],
+    result=dict(schema="dexted-dsp/exact-sos-summary/v1",source=h["commit"],source_ok=bool(source_ok),environment=h["environment"],
                 expected_children=h["expected_children"],observed_children=sum(exits.values()),actual_exits=dict(exits),
                 measured=measured,warmup=warmup,failures=failures,disagreements=disagreements,rows=rows,receipts=receipts,
                 archives={raw.name:archive(raw)},stopped_on_overlap=foot.get("stopped_on_overlap"))

@@ -90,9 +90,8 @@ A changed measured source hash is a useful failure. Restore the original source 
 
 ```bash
 python -m pip install './src/python[bench]'
-python benchmarks/run.py --n 32 --trials 3 --out validation/my-smoke
-python benchmarks/run.py --n 1024 --trials 9 --seed 20261007 --out validation/my-run
-python benchmarks/plot.py --results validation/my-run/benchmark.json --out validation/my-run/figures
+python dev/tools/benchmark/run_evidence.py --suite biquad --title smoke -- --n 32 --trials 3
+python dev/tools/benchmark/run_evidence.py --suite biquad --title reproduction --figures -- --n 1024 --trials 9 --seed 20261007
 ```
 
 Use one thread for OpenBLAS/OMP when reproducing the recorded configuration. For native measurements use a supported C++ compiler and Boost; Windows users should use WSL for this script. Read [BENCHMARKS.md](../benchmarks/BENCHMARKS.md) for exact distributions, timing exclusions and library versions.
@@ -102,7 +101,7 @@ Successful reproduction means: no exact-reference discrepancy, valid output arti
 To redraw only the archived graphs without rerunning the experiment:
 
 ```bash
-python benchmarks/plot.py --results benchmarks/results/benchmark.json --out validation/redrawn-figures
+python benchmarks/biquad/plot.py --results benchmarks/results/benchmark.json --out "$(mktemp -d)/redrawn-figures"
 ```
 
 ## 7. Test the distributable rather than an editable checkout

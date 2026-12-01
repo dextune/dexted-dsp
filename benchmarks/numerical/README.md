@@ -15,10 +15,10 @@ DSP repo root, if the four source files in this directory are tracked under
 ```sh
 uv venv --python 3.13 .venv-numerical
 uv pip install --only-binary :all: --python .venv-numerical/bin/python \
-  -r benchmarks/numerical/numerical-compare-requirements.txt
+  -r benchmarks/numerical/runners/numerical-compare-requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-.venv-numerical/bin/python benchmarks/numerical/test_numerical_compare.py -v
-.venv-numerical/bin/python benchmarks/numerical/numerical_compare.py \
+.venv-numerical/bin/python benchmarks/numerical/runners/test_numerical_compare.py -v
+.venv-numerical/bin/python benchmarks/numerical/runners/numerical_compare.py \
   --repo . --out /tmp/dexted-numerical-pilot.json
 ```
 

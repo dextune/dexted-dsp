@@ -8,9 +8,9 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "benchmarks/competitive"))
+sys.path[:0] = [str(ROOT / "benchmarks/competitive/runners"), str(ROOT / "benchmarks/shared")]
 from run import CASE_IDS, METHODS, VERSION, q
-from pinned_sources import matches_source
+from pinned_sources import matches_source, matches_competitive_driver
 
 
 def audit(path, archived=False, oracle_recheck=False):
@@ -27,11 +27,12 @@ def audit(path, archived=False, oracle_recheck=False):
     revision = inputs.get("source_revision") or "43f2bf1938d4126df1abbc87d2019722ef8dd6c8"
     for key, file in (
         ("fixture_sha256", inputs["fixture"]),
-        ("run_source_sha256", "benchmarks/competitive/run.py"),
+        ("run_source_sha256", "benchmarks/competitive/runners/run.py"),
         ("oracle_source_sha256", "dev/tools/validation/sympy_oracle_audit.py"),
     ):
         expected = inputs[key]
-        if matches_source(file, expected, archived=archived, revision=revision):
+        matcher = matches_competitive_driver if key == "run_source_sha256" else matches_source
+        if matcher(file, expected, archived=archived, revision=revision):
             continue
         if archived and key == "oracle_source_sha256" and any(
             matches_source(legacy, expected, archived=True, revision=revision) for legacy in (

@@ -4,7 +4,7 @@
 
 ## 1. What the current pilot must improve
 
-At the baseline commit, `benchmarks/competitive/run.py` calls the actual SciPy and python-control implementations and retains raw timings. However, `proof_gate()` collapses UNKNOWN to `False` and aborts the entire run with an assertion on disagreement with the oracle's PASS decision. The small pilot succeeded within its own scope, but this behavior cannot faithfully report unresolved and failed rows in a large industrial corpus.
+At the baseline commit, `benchmarks/competitive/runners/run.py` calls the actual SciPy and python-control implementations and retains raw timings. However, `proof_gate()` collapses UNKNOWN to `False` and aborts the entire run with an assertion on disagreement with the oracle's PASS decision. The small pilot succeeded within its own scope, but this behavior cannot faithfully report unresolved and failed rows in a large industrial corpus.
 
 The new runner must distinguish `mathematical_status`, `execution_status`, `deployment_decision`, `oracle_status`, and `verification_status`. For each case, retain the reason, proof or failure witness, original input, budget, and errors. This chapter specifies the intended change; it does not claim the baseline issue is already fixed.
 

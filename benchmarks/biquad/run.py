@@ -25,7 +25,7 @@ from scipy import signal
 from dexted_dsp import Biquad, certify, certify_cascade, verify_cascade
 from dexted_dsp.certification.reference import reference_decision
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def generate(seed, count):
@@ -69,7 +69,7 @@ def cpu_model():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out',type=Path,default=ROOT/'benchmarks/results')
+    parser.add_argument('--out',type=Path,required=True,help='new output directory (never overwritten)')
     parser.add_argument('--n',type=int,default=1024)
     parser.add_argument('--trials',type=int,default=9)
     parser.add_argument('--seed',type=int,default=20261007)
@@ -77,11 +77,13 @@ def main():
     args=parser.parse_args()
     if not 16<=args.n<=16384 or not 3<=args.trials<=31:
         parser.error('n must be in [16,16384]; trials in [3,31]')
-    outdir=args.out.resolve();outdir.mkdir(parents=True,exist_ok=True)
+    if args.out.exists() or args.out.is_symlink():
+        parser.error("--out must be a new directory; existing evidence is immutable")
+    outdir=args.out.resolve();outdir.mkdir(parents=True,exist_ok=False)
     build=ROOT/'build/bench';build.mkdir(parents=True,exist_ok=True)
     # Linux/macOS g++/clang++ path. Windows users can run under WSL.
     library=build/('libbench.dylib' if sys.platform=='darwin' else 'libbench.so')
-    source=ROOT/'benchmarks/kernels.cpp'
+    source=ROOT/'benchmarks/biquad/kernels.cpp'
     command=[args.cxx,'-O3','-std=c++20','-shared','-fPIC','-ffp-contract=off',
              '-I',str(ROOT/'src/cpp/include'),str(source),'-o',str(library)]
     protocol={

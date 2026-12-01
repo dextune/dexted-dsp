@@ -27,7 +27,7 @@ SciPy documents `freqz` as frequency-response evaluation [SCIPY-FREQZ]. The nati
 
 ## 3. Dataset generation and precision
 
-Default NumPy RNG seed: **20261007**. `generate()` in [run.py](../../benchmarks/run.py) creates 1,024 rows per family, then casts each complete coefficient array to contiguous binary32. All families are synthetic, with no real recordings or product-frequency sampling.
+Default NumPy RNG seed: **20261007**. `generate()` in [run.py](../../benchmarks/biquad/run.py) creates 1,024 rows per family, then casts each complete coefficient array to contiguous binary32. All families are synthetic, with no real recordings or product-frequency sampling.
 
 | Family | Generation before final binary32 conversion |
 |---|---|
@@ -146,25 +146,22 @@ For `alpha=2^-14`, `H(z)=alpha(1-z^-2)/(1+(1-alpha)z^-2)` has magnitude 2 at `om
 
 ## 9. Reproduce without overwriting the baseline
 
-Install `.[bench]` in the project environment. `benchmarks/requirements-bench-tested.txt` records the historical versions; on a different Python version use compatible optional dependencies and record that difference.
+Install `./src/python[bench]` in the project environment. `benchmarks/biquad/requirements-bench-tested.txt` records the historical versions; on a different Python version use compatible optional dependencies and record that difference.
 
 ```bash
 python dev/tools/benchmark/audit_benchmark.py
 python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
-python benchmarks/run.py --n 32 --trials 3 --out validation/my-smoke
+python dev/tools/benchmark/run_evidence.py --suite biquad --title smoke -- --n 32 --trials 3
 ```
 
 Full local measurement on Linux/macOS:
 
 ```bash
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python benchmarks/run.py \
-  --n 1024 --trials 9 --seed 20261007 --out validation/my-run
-python benchmarks/plot.py --results validation/my-run/benchmark.json \
-  --out validation/my-run/figures
-python dev/tools/benchmark/audit_benchmark.py --results validation/my-run/benchmark.json --recheck-fixtures
+RUN=$(OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python dev/tools/benchmark/run_evidence.py --suite biquad --title reproduction --figures -- --n 1024 --trials 9 --seed 20261007)
+python dev/tools/benchmark/audit_benchmark.py --results "$RUN/artifacts/measurement/benchmark.json" --recheck-fixtures
 ```
 
-On Windows run the native benchmark in WSL. The default `run.py` output overwrites `benchmarks/results`, so use `--out` during review. The source audit intentionally fails when measured source files change; rerun the benchmark for changed algorithms, and do not simply edit the recorded hashes.
+On Windows run the native benchmark in WSL. The launcher creates a new timestamped run. The direct runner requires a new `--out` directory and refuses to overwrite evidence. The source audit intentionally fails when measured source files change; rerun the benchmark for changed algorithms, and do not simply edit the recorded hashes.
 
 Dependencies and platform details can change generated arrays and timings even with the same seed. To audit the original values, use the **saved NPZ**, not merely regenerated coefficients. NPZ container bytes may also differ after repacking without array changes; the audit verifies the distributed archive bytes.
 

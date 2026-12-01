@@ -24,7 +24,7 @@ except ImportError as exc:
     raise SystemExit("Requires: python -m pip install 'sympy>=1.13,<2'") from exc
 
 ROOT = Path(__file__).resolve().parents[3]
-SUITES = ROOT / 'benchmarks' / 'suites'
+SUITES = ROOT / 'benchmarks' / 'suites' / 'fixtures'
 CATALOG_DIGEST = '873ce092e2fe7fa7e8d16c8fd50b251f377c05c4a02ed267e6917d7599a69120'
 DEFAULT_COUNT = 1200
 DEFAULT_SEED = 20261008

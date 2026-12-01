@@ -1,11 +1,13 @@
 """Audit the separate fixed-target cohort and archive original bytes."""
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 from pinned_sources import matches_source
 from collections import defaultdict,Counter
 from fractions import Fraction
 import json,sys,statistics
 from audit_matrix_external import archive,sha,canonical,stats,frac
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[3]
 def main(d):
     report=d/"timing.raw.jsonl"
     records=[json.loads(x) for x in report.read_bytes().splitlines()]

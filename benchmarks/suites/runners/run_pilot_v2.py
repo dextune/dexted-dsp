@@ -26,11 +26,11 @@ from scipy import signal
 
 from dexted_dsp import certify_cascade, from_sos, inspect_sos, verify_cascade
 
-ROOT=Path(__file__).resolve().parents[2]
-FIXTURE=Path(__file__).resolve().parent/'fixtures/designed_sos_pilot_v1.json'
+ROOT=Path(__file__).resolve().parents[3]
+FIXTURE=Path(__file__).resolve().parents[1]/'fixtures/designed_sos_pilot_v1.json'
 SOURCES=['src/python/dexted_dsp/filters/biquad.py','src/python/dexted_dsp/filters/cascade.py',
          'src/python/dexted_dsp/filters/peak.py','src/python/dexted_dsp/filters/peak_region.py',
-         'src/python/dexted_dsp/certification/inspection.py','benchmarks/suites/run_pilot_v2.py']
+         'src/python/dexted_dsp/certification/inspection.py','benchmarks/suites/runners/run_pilot_v2.py']
 
 
 def digest(p:Path)->str:

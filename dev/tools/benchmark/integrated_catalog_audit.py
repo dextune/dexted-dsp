@@ -143,7 +143,7 @@ def audit(*, count=1200, split='all', seed=20261008, native_library=None):
                         'verified_rejections': sum(x.get('rejection_verified') is True for x in items),
                         'anomalies': sum(x['method'] == name for x in anomalies)}
     source_files = ['dev/tools/benchmark/integrated_catalog_audit.py', 'dev/tools/validation/sympy_oracle_audit.py',
-                    'benchmarks/suites/eq_catalog.py', 'src/python/dexted_dsp/certification/hybrid.py',
+                    'benchmarks/suites/fixtures/eq_catalog.py', 'src/python/dexted_dsp/certification/hybrid.py',
                     'src/python/dexted_dsp/certification/verify_hybrid.py', 'src/python/dexted_dsp/runtime/native.py',
                     'src/python/dexted_dsp/certification/verify.py']
     return {'schema': 'dexted-dsp/integrated-catalog-audit/v1',

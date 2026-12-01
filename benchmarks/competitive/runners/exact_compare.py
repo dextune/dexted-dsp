@@ -17,7 +17,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 DRIVER = Path(__file__).resolve()
 SCHEMA = "dexted-dsp/exact-competitive/v1"
 FIXTURE = ROOT / "benchmarks/suites/fixtures/designed_sos_pilot_v1.json"
@@ -266,7 +266,7 @@ def observe_child(method, idx, block):
 
 def source_identity():
     tracked=subprocess.check_output(["git","ls-files","-z","src","dev/tools/validation/sympy_oracle_audit.py",
-                                    "benchmarks/competitive/exact_compare.py",
+                                    "benchmarks/competitive/runners/exact_compare.py",
                                     "benchmarks/competitive/exact-protocol-v1.md"],cwd=ROOT).decode().split("\0")
     return {f:file_sha(ROOT/f) for f in tracked if f}
 

@@ -34,7 +34,7 @@ The **matrix-valued/complete** statement matters for noncommuting channel coeffi
 | `src/python/dexted_dsp/filters/biquad.py` and `src/cpp/include/dexted_dsp/biquad.hpp` | Elementary Schur/Jury conditions; quadratic positivity; exact binary-rational arithmetic | Executable, independent of OpenAI's new theorem |
 | `src/python/dexted_dsp/filters/cascade.py` | Product of magnitude-squared polynomials; Bernstein positivity/subdivision | Executable Python; sufficient, resource-limited certificate |
 | `reference.py` and `verify.py` | Separately expressed rational arithmetic and interval-cover checks | Rechecking, not external institutional verification |
-| `benchmarks/kernels.cpp` | Integer predicate, sampled-response baseline, float64 algebraic baseline | Benchmarked; no Crouzeix dependency |
+| `benchmarks/biquad/kernels.cpp` | Integer predicate, sampled-response baseline, float64 algebraic baseline | Benchmarked; no Crouzeix dependency |
 | [Conditional research note](proofs/crouzeix.md) | Assumes OAI-325 for general base matrices | Documentation only; no production API |
 
 The classical methods are not claimed as new inventions. The engineering contribution is the deployment-value contract, exact integer predicates, inspectable proof objects, independent-expression rechecking, interfaces, and reproducible comparisons.
@@ -51,7 +51,7 @@ This is a public account of the work products, not an undocumented claim about u
 | Build exact predicates | Convert binary rationals to integers; test stability, endpoints and any interior quadratic minimum | `biquad.py`; native header |
 | Extend to cascades | Prove whole-chain polynomial positivity without discarding frequency compensation | `cascade.py`; `verify.py` |
 | Test independently expressed arithmetic | Compare with `Fraction`; bind certificates to expected inputs; reject tampering and unknowns | `dev/tests/computation/test_dexted_dsp.py` |
-| Review benchmark fairness | Keep float64 algebraic baseline; cache grids before timing; allow early exits; validate inputs | `benchmarks/run.py`, `kernels.cpp`, `protocol.json` |
+| Review benchmark fairness | Keep float64 algebraic baseline; cache grids before timing; allow early exits; validate inputs | `benchmarks/biquad/run.py`, `kernels.cpp`, `protocol.json` |
 | Retain intermediate runs | Keep earlier review and input-validation measurements rather than choosing only favorable timings | `validation/runs/v0.1.0/benchmark_before_review*`, `benchmark_before_input_validation*` |
 | Package | Python/C++/CLI interfaces, installation tests and local logs | Original `validation/runs/v0.1.0/summary.json` and build logs |
 | Documentation refresh | Translate core docs, trace attribution, audit saved measurements, rerun command examples and a small benchmark smoke test | `validation/docs_refresh/`; source hashes unchanged |

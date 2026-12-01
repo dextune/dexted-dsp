@@ -16,7 +16,7 @@ import sys
 from time import perf_counter_ns
 import zlib
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT/'src/python'))
 from dexted_dsp import Biquad, certify_hybrid_cascade, verify_serialized_certificate
 from dexted_dsp.certification.verify_hybrid import verify_hybrid_rejection
@@ -25,8 +25,8 @@ from run_hybrid_v1 import cases, _quantile
 
 METHODS = ('json', 'compact-zlib-6')
 STATUSES = ('certified', 'condition_failed', 'denominator_not_schur', 'unknown', 'error')
-RUN_SOURCES = {'benchmarks/suites/run_proof_transport_v1.py',
-               'benchmarks/suites/run_hybrid_v1.py',
+RUN_SOURCES = {'benchmarks/suites/runners/run_proof_transport_v1.py',
+               'benchmarks/suites/runners/run_hybrid_v1.py',
                'benchmarks/mathematics/PROOF_TRANSPORT_PROTOCOL.md'}
 LEGACY_CRITICAL_SOURCES = RUN_SOURCES | {'src/dexted_dsp/'+p for p in (
     '__init__.py', 'model.py', 'biquad.py', 'cascade.py', 'hybrid.py', 'verify_hybrid.py', 'prepared.py',
@@ -95,7 +95,7 @@ def run(trials):
         raise ValueError('trials must be 1..10000')
     frozen, fixture_digest = cases()
     paths = sorted(str(p.relative_to(ROOT)) for p in (ROOT/'src/python/dexted_dsp').rglob('*.py'))
-    paths += ['benchmarks/suites/run_proof_transport_v1.py', 'benchmarks/suites/run_hybrid_v1.py',
+    paths += ['benchmarks/suites/runners/run_proof_transport_v1.py', 'benchmarks/suites/runners/run_hybrid_v1.py',
               'benchmarks/mathematics/PROOF_TRANSPORT_PROTOCOL.md']
     hashes = {p: sha256((ROOT/p).read_bytes()).hexdigest() for p in paths}
     revision = subprocess.check_output(['git','rev-parse','HEAD'], cwd=ROOT, text=True).strip()

@@ -6,8 +6,9 @@ Temporary build directories are ignored.
 """
 from pathlib import Path
 import json
+import hashlib
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 
 ROOT = Path(__file__).resolve().parents[3]
 ROOT_FILES = {"README.md", "AGENTS.md", "LICENSE", ".gitignore", ".gitattributes"}
@@ -22,29 +23,116 @@ REQUIRED_DOCS = (
     "dev/github/README.md", "dev/tools/documentation/check_links.py",
     "docs/project/CITATION.cff", "src/cpp/CMakeLists.txt", "src/python/pyproject.toml",
     "src/python/MANIFEST.in", "src/python/packaging/_dexted_build_backend.py",
+    "benchmarks/README.md", "dev/tools/benchmark/run_evidence.py",
 )
 ROLE_DIRS = {
     "src": {"cpp", "python"},
     "dev": {"examples", "github", "tests", "tools"},
     "dev/tests": {"computation", "proof", "runtime", "integration"},
     "dev/tools": {"benchmark", "build", "documentation", "validation"},
+    "benchmarks": {"archive", "biquad", "competitive", "figures", "mathematics", "numerical", "results", "shared", "suites"},
+    "benchmarks/competitive": {"audits", "figures", "results", "runners"},
+    "benchmarks/numerical": {"runners"},
+    "benchmarks/suites": {"audits", "fixtures", "runners"},
     "src/python/dexted_dsp": {"certification", "experimental", "filters", "io", "runtime"},
 }
 LOCALE_DIRS = {"en", "ko", "zh-CN", "ja"}
 LEGACY_RUNS = {"v0.1.0"}
+# Exact historical members only; new output may not be added to the archive.
+LEGACY_RUN_FILES = {
+    'benchmark_before_input_validation.json',
+    'benchmark_before_input_validation.log',
+    'benchmark_before_review.json',
+    'benchmark_before_review.log',
+    'benchmark_run.log',
+    'cli_safe.log',
+    'cli_verify.log',
+    'cmake_build.log',
+    'cmake_configure.log',
+    'cmake_consumer.log',
+    'cmake_install.log',
+    'ctest.log',
+    'installed_examples.log',
+    'installed_wheel_tests.log',
+    'links.log',
+    'native_wrapper.log',
+    'package_build.log',
+    'python_tests.log',
+    'safe_certificate.json',
+    'sanitizers.log',
+    'sdist_rebuild.log',
+    'summary.json',
+    'wheel_install.log',
+}
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 RUN_NAME = re.compile(rf"(?P<timestamp>[0-9]{{8}}-[0-9]{{6}})-{SLUG}")
 
 
-def check_runs():
+def _check_launcher_manifest(run, data, label):
+    if data.get("schema") != "dexted-dsp/benchmark-run/v1":
+        return []
+    errors = []
+    status = data.get("status")
+    try:
+        began = datetime.fromisoformat(data["started_utc"])
+        name = f'{began:%Y%m%d-%H%M%S}-{data["title"]}'
+        if began.utcoffset() != timedelta(0) or run.name != name or data.get("suite") != run.parent.name:
+            errors.append(f"run start/suite disagree with manifest: {label}")
+    except (KeyError, TypeError, ValueError):
+        errors.append(f"invalid launcher timestamp: {label}")
+    if status not in {"incomplete", "interrupted", "failed", "completed"}:
+        errors.append(f"invalid launcher outcome: {label}")
+    if status == "incomplete":
+        if data.get("process_exits") != []:
+            errors.append(f"incomplete run must not claim process exits: {label}")
+        return errors
+    exits = data.get("process_exits")
+    if status == "completed" and (not isinstance(exits, list) or not exits
+                                  or any(type(code) is not int or code != 0 for code in exits)):
+        errors.append(f"completed run lacks successful process exits: {label}")
+    artifacts = data.get("artifact_sha256")
+    if not isinstance(artifacts, dict):
+        return errors + [f"invalid run artifact manifest: {label}"]
+    if status == "completed":
+        expected_artifact = data.get("expected_artifact")
+        if not {"command-1.stdout.log", "command-1.stderr.log"} <= artifacts.keys():
+            errors.append(f"completed run lacks raw logs: {label}")
+        if not isinstance(expected_artifact, str) or expected_artifact not in artifacts:
+            errors.append(f"completed run lacks the expected result artifact: {label}")
+    for name, expected in artifacts.items():
+        rel = Path(name)
+        target = run / rel
+        if (rel.is_absolute() or ".." in rel.parts or target.is_symlink()
+                or not target.resolve().is_relative_to(run.resolve()) or not target.is_file()):
+            errors.append(f"invalid run artifact path: {label}/{name}")
+            continue
+        with target.open("rb") as raw:
+            digest = hashlib.sha256()
+            for block in iter(lambda: raw.read(65536), b""):
+                digest.update(block)
+        if digest.hexdigest() != expected:
+            errors.append(f"run artifact hash mismatch: {label}/{name}")
+    return errors
+
+
+def check_runs(root=ROOT):
     failures = []
-    for suite in sorted((ROOT / "validation/runs").iterdir()):
-        if not suite.is_dir() or suite.name in LEGACY_RUNS:
+    for suite in sorted((root / "validation/runs").iterdir()):
+        if not suite.is_dir() or suite.is_symlink():
+            failures.append(f"unexpected loose run item: {suite.relative_to(root)}")
+            continue
+        if suite.name in LEGACY_RUNS:
+            for item in suite.rglob("*"):
+                if (item.is_symlink() or not item.is_file()
+                        or item.relative_to(suite).as_posix() not in LEGACY_RUN_FILES):
+                    failures.append(f"unexpected new item in immutable legacy runs: {item.relative_to(root)}")
             continue
         if not re.fullmatch(SLUG, suite.name):
-            failures.append(f"invalid run suite: {suite.relative_to(ROOT)}")
+            failures.append(f"invalid run suite: {suite.relative_to(root)}")
         for run in sorted(suite.iterdir()):
-            if not run.is_dir():
+            label = run.relative_to(root)
+            if not run.is_dir() or run.is_symlink():
+                failures.append(f"unexpected loose run item: {label}")
                 continue
             match = RUN_NAME.fullmatch(run.name)
             try:
@@ -52,10 +140,19 @@ def check_runs():
                     raise ValueError
                 datetime.strptime(match.group("timestamp"), "%Y%m%d-%H%M%S")
             except ValueError:
-                failures.append(f"invalid UTC run path: {run.relative_to(ROOT)}")
+                failures.append(f"invalid UTC run path: {label}")
             for required in ("README.md", "manifest.json"):
-                if not (run / required).is_file():
-                    failures.append(f"missing: {(run / required).relative_to(ROOT)}")
+                file = run / required
+                if not file.is_file() or file.is_symlink():
+                    failures.append(f"missing: {file.relative_to(root)}")
+            try:
+                manifest = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
+                if not isinstance(manifest, dict):
+                    raise ValueError
+            except (OSError, ValueError):
+                failures.append(f"invalid run manifest: {label}")
+            else:
+                failures.extend(_check_launcher_manifest(run, manifest, label))
     return failures
 
 
@@ -72,6 +169,10 @@ def check():
         actual = {p.name for p in folder.iterdir() if p.is_dir() and p.name != "__pycache__"} if folder.is_dir() else set()
         if actual != expected:
             failures.append(f"{parent} role folders: unexpected={sorted(actual-expected)}, missing={sorted(expected-actual)}")
+        if parent == "benchmarks" and folder.is_dir():
+            flat = sorted(p.name for p in folder.iterdir() if not p.is_dir() and p.name != "README.md")
+            if flat:
+                failures.append(f"unclassified files in {parent}: {flat}")
         if parent in ("dev/tests", "dev/tools") and folder.is_dir():
             flat = sorted(p.name for p in folder.glob("*.py") if p.name != "__init__.py")
             if flat:

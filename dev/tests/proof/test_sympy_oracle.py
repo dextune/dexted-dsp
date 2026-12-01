@@ -7,7 +7,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'dev/tools/validation'))
-sys.path.insert(0,str(ROOT/'benchmarks'/'suites'))
+sys.path.insert(0,str(ROOT/'benchmarks'/'suites'/'fixtures'))
 HAS_SYMPY=importlib.util.find_spec('sympy') is not None
 
 

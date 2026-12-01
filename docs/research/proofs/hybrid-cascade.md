@@ -256,8 +256,8 @@ Commands:
 ```sh
 PYTHONPATH=src/python python -m unittest discover -s dev/tests -p test_hybrid_engine.py -v
 PYTHONPATH=src/python python -m unittest discover -s dev/tests -v
-python benchmarks/suites/generate_hybrid_fixtures.py --check
-PYTHONPATH=src/python python benchmarks/suites/run_hybrid_v1.py --trials 30 --output validation/hybrid/new-run.json
+python benchmarks/suites/fixtures/generate_hybrid_fixtures.py --check
+PYTHONPATH=src/python python dev/tools/benchmark/run_evidence.py --suite hybrid --title proof-reproduction -- --trials 30
 ```
 
 Sources: `src/python/dexted_dsp/certification/_exact_poly.py`, `prepared.py`, `hybrid.py`,

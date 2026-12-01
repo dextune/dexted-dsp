@@ -1,7 +1,7 @@
 """Primitive integer pseudo-remainder SOS comparator; fixed separate cohort."""
 import math, sys
 import exact_compare as base
-base.DRIVER = base.ROOT / "benchmarks/competitive/primitive_compare.py"
+base.DRIVER = base.ROOT / "benchmarks/competitive/runners/primitive_compare.py"
 base.SCHEMA = "dexted-dsp/exact-primitive-competitive/v1"
 base.METHODS = ("dexted_proof", "sympy_decision", "flint_decision", "flint_primitive")
 old_preload, old_call, old_identity = base.preload, base.run_call, base.source_identity
@@ -69,7 +69,7 @@ def call(m,raw):
 def identity():
     r=old_identity()
     for name in ("primitive_compare.py","primitive-protocol-v1.md","audit_primitive.py"):
-        p="benchmarks/competitive/"+name
+        p=("benchmarks/competitive/audits/" if name.startswith("audit_") else "benchmarks/competitive/runners/" if name.endswith(".py") else "benchmarks/competitive/") + name
         r[p]=base.file_sha(base.ROOT/p)
     return r
 

@@ -3,7 +3,7 @@ import os
 import sys
 import exact_compare as base
 
-base.DRIVER = base.ROOT / "benchmarks/competitive/ground_compare.py"
+base.DRIVER = base.ROOT / "benchmarks/competitive/runners/ground_compare.py"
 base.SCHEMA = "dexted-dsp/exact-ground-competitive/v1"
 base.METHODS = ("dexted_proof", "sympy_decision", "flint_decision", "sympy_flint_ground")
 original_preload = base.preload
@@ -38,7 +38,7 @@ def run_call(method, raw):
 def identity():
     result = original_identity()
     for name in ("ground_compare.py", "ground-protocol-v1.md", "audit_ground.py"):
-        path = "benchmarks/competitive/" + name
+        path = ("benchmarks/competitive/audits/" if name.startswith("audit_") else "benchmarks/competitive/runners/" if name.endswith(".py") else "benchmarks/competitive/") + name
         result[path] = base.file_sha(base.ROOT / path)
     return result
 

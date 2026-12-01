@@ -140,7 +140,7 @@ python3 dev/tools/benchmark/launch_recursive_benchmark.py \
   --log validation/performance/recursive-v1/NAME.log -- \
   python3 dev/tools/benchmark/benchmark_recursive_optimization.py \
   --baseline /absolute/baseline --candidate /absolute/candidate \
-  --family matrix --output validation/performance/recursive-v1/NAME.json
+  --family matrix --output "$(mktemp -d)/NAME.json"
 ```
 
 The supplementary driver uses the same arguments with `--family matrix`.

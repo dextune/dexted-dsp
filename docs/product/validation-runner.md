@@ -9,12 +9,12 @@ not an external mathematics review.
 ## Run from a clean checkout
 
 Use Git and CPython 3.13 in a fresh environment. Install the pinned
-[validation requirements](../../benchmarks/requirements-validation.txt) for
+[validation requirements](../../benchmarks/shared/requirements-validation.txt) for
 the baseline; the full exact profile needs only `sympy==1.14.0`.
 Choose a **new output directory outside the Git checkout** for each run:
 
 ```bash
-python -m pip install -r benchmarks/requirements-validation.txt
+python -m pip install -r benchmarks/shared/requirements-validation.txt
 python dev/tools/validation/validate_dsp.py baseline --out /tmp/dexted-baseline
 python dev/tools/validation/validate_dsp.py full --out /tmp/dexted-full
 ```

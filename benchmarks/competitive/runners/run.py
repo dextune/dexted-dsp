@@ -22,7 +22,7 @@ import time
 import tracemalloc
 from datetime import datetime, timezone
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 FIXTURE = ROOT / "benchmarks/suites/fixtures/designed_sos_pilot_v1.json"
 # All IDs chosen before inspecting outcomes. Keep both favorable/unfavorable.
 CASE_IDS = (

@@ -8,8 +8,10 @@ import statistics
 import sys
 from fractions import Fraction
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
 from pinned_sources import matches_source
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/"dev/tools/benchmark"))
 from archive_recursive_evidence import archive_bytes,publish_new_or_identical
 

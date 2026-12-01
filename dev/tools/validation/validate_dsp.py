@@ -18,7 +18,7 @@ import tempfile
 from time import perf_counter_ns
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(ROOT / 'src/python'), str(ROOT / 'benchmarks/suites'), str(Path(__file__).resolve().parent)]
+sys.path[:0] = [str(ROOT / 'src/python'), str(ROOT / 'benchmarks/suites' / 'fixtures'), str(Path(__file__).resolve().parent)]
 from eq_catalog import canonical_bytes, generate
 
 # The preexisting old release/benchmarks and frozen holdout remain unchanged.
@@ -37,8 +37,8 @@ PROFILES = {'baseline': (64, 'holdout'), 'full': (1200, 'all')}
 ORACLE = {'certified', 'gain_limit_not_met', 'denominator_not_schur'}
 PRODUCER = {'certified', 'condition_failed', 'denominator_not_schur', 'unknown'}
 SOURCES = (HOLDOUT, BENCHMARK_FIXTURE, 'dev/tools/validation/validate_dsp.py', 'dev/tools/validation/sympy_oracle_audit.py',
-           'dev/tools/benchmark/audit_competitive.py', 'benchmarks/competitive/run.py',
-           'benchmarks/suites/eq_catalog.py', 'benchmarks/requirements-validation.txt')
+           'dev/tools/benchmark/audit_competitive.py', 'benchmarks/competitive/runners/run.py',
+           'benchmarks/suites/fixtures/eq_catalog.py', 'benchmarks/shared/requirements-validation.txt')
 ASSERTION = ('For the pinned synthetic inputs, the shipped exact producer agrees with the '
              'SymPy exact-root oracle and every producer pass verifies independently.')
 SCOPE = ('Synthetic, ideal, fixed-coefficient real LTI only; no external data, human proof '

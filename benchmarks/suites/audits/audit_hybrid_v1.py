@@ -8,7 +8,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 FIXTURE_SHA256 = '500d2e106af784e28b777ce896d4d8d50ab8309d688235dabf2936cd516cf5a3'
 
 

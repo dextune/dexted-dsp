@@ -20,11 +20,11 @@ Use Python 3.13 on Linux with actual installed competitors. On a fresh checkout:
 
 ```bash
 python -m pip install ./src/python 'numpy==2.3.5' 'scipy==1.17.0' 'control==0.10.2' 'sympy==1.14.0'
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/competitive/run.py --out validation/competitive-local.json --trials 30 --memory-trials 30
-python dev/tools/benchmark/audit_competitive.py validation/competitive-local.json
+RUN=$(OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python dev/tools/benchmark/run_evidence.py --suite competitive --title reproduction -- --trials 30 --memory-trials 30)
+python dev/tools/benchmark/audit_competitive.py "$RUN/artifacts/competitive.json"
 ```
 
-The script refuses to overwrite earlier evidence. CI runs this protocol with
+The script refuses to overwrite earlier evidence. The original protocol uses
 30 untrimmed wall-time and 30 separate Python allocation observations **for
 each case/method**; it independently computes the exact mathematical oracle
 via SymPy QQ polynomial real-root counting. Performance is measured using

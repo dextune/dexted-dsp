@@ -6,7 +6,7 @@ import json
 import numpy as np
 import matplotlib.pyplot as plt
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 LABELS={'ordinary':'Ordinary filters','high_q':'High-Q stress filters',
         'near_threshold':'Near gain threshold','unstable':'Unstable denominators'}
 METHODS={'integer':'Exact integer', 'grid1024':'Grid: 1,024 points',
@@ -15,7 +15,7 @@ METHODS={'integer':'Exact integer', 'grid1024':'Grid: 1,024 points',
 
 def render(results, destination, show=False):
     data=json.loads(Path(results).read_text())
-    destination=Path(destination);destination.mkdir(parents=True,exist_ok=True)
+    destination=Path(destination);destination.mkdir(parents=True,exist_ok=False)
     def save(fig,name):
         fig.tight_layout()
         fig.savefig(destination/(name+'.png'),dpi=180,bbox_inches='tight')
@@ -81,6 +81,6 @@ def render(results, destination, show=False):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--results',type=Path,default=ROOT/'benchmarks/results/benchmark.json')
-    p.add_argument('--out',type=Path,default=ROOT/'benchmarks/figures')
+    p.add_argument('--out',type=Path,required=True,help='new output directory (never overwritten)')
     p.add_argument('--show',action='store_true')
     args=p.parse_args();render(args.results,args.out,args.show)
