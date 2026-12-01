@@ -15,8 +15,10 @@ from dexted_dsp.certification.headroom import (
     BiboL1Bound,
     HeadroomReport,
     StageGainBound,
+    StageOrderResult,
     bibo_l1_bound,
     compute_headroom,
+    optimize_stage_order,
 )
 from dexted_dsp.io.envelope import parse_certificate_json, verify_serialized_certificate
 from dexted_dsp.certification.prepared import PreparedCascade, prepare_cascade
@@ -34,6 +36,7 @@ from dexted_dsp.io.formats import (
     load_filter_file,
     parse_autoeq_txt,
     parse_camilladsp_yaml,
+    patch_autoeq_preamp,
 )
 from dexted_dsp.runtime.worker import WorkerLimits, IsolatedResult, run_isolated
 from dexted_dsp.runtime.worker_cgroup import CgroupMemoryPolicy, CgroupReceipt
@@ -55,13 +58,13 @@ __all__ = [
     'GainBounds', 'bound_peak_gain', 'bound_sos_peak_gain', 'InspectionReport', 'inspect_biquad', 'inspect_sos',
     'inspect_cascade', 'verify_inspection', 'PeakRegion', 'localize_peak',
     'CheckResult', 'check_sos', 'check_biquad', 'check_hybrid_sos',
-    'BiboL1Bound', 'HeadroomReport', 'StageGainBound', 'bibo_l1_bound', 'compute_headroom',
+    'BiboL1Bound', 'HeadroomReport', 'StageGainBound', 'StageOrderResult', 'bibo_l1_bound', 'compute_headroom', 'optimize_stage_order',
     'parse_certificate_json', 'verify_serialized_certificate',
     'PreparedCascade', 'prepare_cascade', 'certify_hybrid_cascade',
     'verify_hybrid_cascade', 'verify_hybrid_rejection',
     'PreparedFactorVerifier', 'prepare_factor_verifier',
     'FilterRequest', 'parse_filter_request',
-    'ParsedFilterInput', 'from_cmsis_q', 'load_filter_file', 'parse_autoeq_txt', 'parse_camilladsp_yaml',
+    'ParsedFilterInput', 'from_cmsis_q', 'load_filter_file', 'parse_autoeq_txt', 'parse_camilladsp_yaml', 'patch_autoeq_preamp',
     'WorkerLimits', 'IsolatedResult', 'run_isolated',
     'CgroupMemoryPolicy', 'CgroupReceipt',
     'ArtifactPolicy', 'ArtifactResult', 'PublicationResult',

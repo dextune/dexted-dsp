@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import itertools
 import math
 from typing import Sequence
 
@@ -164,6 +165,8 @@ def compute_headroom(
     rows = validate_sections(sections)
     target = finite_float(target_db)
     bounds = bound_sos_peak_gain(rows, precision_bits=peak_bits, max_depth=max_depth, max_nodes=max_nodes)
+    if bounds is None:
+        raise ValueError('filter cascade is unstable or unbounded; finite headroom does not exist')
     peak_upper_db = _linear_to_db(bounds.upper_bound, upper=True)
     peak_lower_db = _linear_to_db(bounds.lower_bound, upper=False)
 
@@ -184,6 +187,8 @@ def compute_headroom(
     if check_stages:
         for k in range(1, len(rows) + 1):
             st_bounds = bound_sos_peak_gain(rows[:k], precision_bits=peak_bits, max_depth=max_depth, max_nodes=max_nodes)
+            if st_bounds is None:
+                raise ValueError(f'prefix cascade through stage {k} is unstable or unbounded')
             stages_list.append(
                 StageGainBound(
                     stage=k,
@@ -203,4 +208,207 @@ def compute_headroom(
         passes_without_preamp=passes,
         stages=tuple(stages_list),
         bibo_l1=l1,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class StageOrderResult:
+    """Exact-verified SOS section reordering result minimizing internal stage peaks."""
+    original_order: tuple[int, ...]
+    optimized_order: tuple[int, ...]
+    optimized_sections: tuple[Biquad, ...]
+    original_stages: tuple[StageGainBound, ...]
+    optimized_stages: tuple[StageGainBound, ...]
+    original_max_internal_db: float | None
+    optimized_max_internal_db: float | None
+    improvement_db: float | None
+    search_method: str
+    candidates_evaluated: int
+
+    def as_dict(self) -> dict:
+        return {
+            'original_order': list(self.original_order),
+            'optimized_order': list(self.optimized_order),
+            'original_max_internal_db': self.original_max_internal_db,
+            'optimized_max_internal_db': self.optimized_max_internal_db,
+            'improvement_db': self.improvement_db,
+            'search_method': self.search_method,
+            'candidates_evaluated': self.candidates_evaluated,
+            'original_stages': [s.as_dict() for s in self.original_stages],
+            'optimized_stages': [s.as_dict() for s in self.optimized_stages],
+            'optimized_sos': [
+                [s.b[0], s.b[1], s.b[2], 1.0, s.a[1], s.a[2]]
+                for s in self.optimized_sections
+            ],
+        }
+
+
+def _section_mag_sq_grid(section: Biquad, grid_points: int = 128) -> tuple[float, ...]:
+    """Fast magnitude-squared estimate on a uniform frequency grid for candidate screening only."""
+    b0, b1, b2 = section.b
+    a1, a2 = section.a[1], section.a[2]
+    vals: list[float] = []
+    step = math.pi / (grid_points - 1)
+    for i in range(grid_points):
+        w = i * step
+        c1 = math.cos(w)
+        c2 = math.cos(2.0 * w)
+        num = b0 * b0 + b1 * b1 + b2 * b2 + 2.0 * (b0 * b1 + b1 * b2) * c1 + 2.0 * b0 * b2 * c2
+        den = 1.0 + a1 * a1 + a2 * a2 + 2.0 * (a1 + a1 * a2) * c1 + 2.0 * a2 * c2
+        vals.append(num / max(den, 1e-30))
+    return tuple(vals)
+
+
+def _screen_order_peak_sq(order: tuple[int, ...], grids: list[tuple[float, ...]]) -> tuple[float, float]:
+    """Return (max_stage_peak_sq, sum_stage_peak_sq) for screening candidate orders."""
+    n_pts = len(grids[0])
+    cum = [1.0] * n_pts
+    worst = 0.0
+    total = 0.0
+    for idx in order:
+        g = grids[idx]
+        stage_max = 0.0
+        for p in range(n_pts):
+            v = cum[p] * g[p]
+            cum[p] = v
+            if v > stage_max:
+                stage_max = v
+        if stage_max > worst:
+            worst = stage_max
+        total += stage_max
+    return worst, total
+
+
+def _evaluate_exact_stages(
+    sections: Sequence[Biquad],
+    *,
+    peak_bits: int,
+    max_depth: int,
+    max_nodes: int,
+) -> tuple[tuple[StageGainBound, ...], float | None]:
+    stages: list[StageGainBound] = []
+    worst_db: float | None = -math.inf
+    for k in range(1, len(sections) + 1):
+        st = bound_sos_peak_gain(sections[:k], precision_bits=peak_bits, max_depth=max_depth, max_nodes=max_nodes)
+        if st is None:
+            raise ValueError(f'prefix cascade through stage {k} is unstable or unbounded')
+        db = _linear_to_db(st.upper_bound, upper=True)
+        stages.append(StageGainBound(stage=k, bounds=st, peak_upper_db=db))
+        if db is None:
+            worst_db = None
+        elif worst_db is not None and db > worst_db:
+            worst_db = db
+    if worst_db == -math.inf:
+        worst_db = None
+    return tuple(stages), worst_db
+
+
+def optimize_stage_order(
+    sections: Sequence[Biquad],
+    *,
+    peak_bits: int = 10,
+    max_depth: int = 48,
+    max_nodes: int = 20000,
+    top_candidates: int = 6,
+    beam_width: int = 8,
+) -> StageOrderResult:
+    """Find an SOS section ordering that minimizes worst-case intermediate stage peak gain.
+
+    Uses fast frequency-grid screening to shortlist candidate permutations and verifies
+    every shortlisted ordering with Dexted DSP's exact H-infinity bounder so the
+    reported stage peaks and improvement are mathematically certified.
+    """
+    rows = validate_sections(sections)
+    n = len(rows)
+    original_order = tuple(range(n))
+    orig_stages, orig_worst = _evaluate_exact_stages(
+        rows, peak_bits=peak_bits, max_depth=max_depth, max_nodes=max_nodes
+    )
+    if n <= 1:
+        return StageOrderResult(
+            original_order=original_order,
+            optimized_order=original_order,
+            optimized_sections=tuple(rows),
+            original_stages=orig_stages,
+            optimized_stages=orig_stages,
+            original_max_internal_db=orig_worst,
+            optimized_max_internal_db=orig_worst,
+            improvement_db=0.0 if orig_worst is not None else None,
+            search_method='trivial',
+            candidates_evaluated=1,
+        )
+
+    grids = [_section_mag_sq_grid(s) for s in rows]
+    candidate_orders: list[tuple[int, ...]] = []
+    if n <= 6:
+        search_method = 'exhaustive-screen-exact-verify'
+        scored = [
+            (_screen_order_peak_sq(perm, grids), perm)
+            for perm in itertools.permutations(range(n))
+        ]
+        scored.sort(key=lambda item: item[0])
+        candidate_orders = [perm for _, perm in scored[:max(1, top_candidates)]]
+    else:
+        search_method = 'beam-screen-exact-verify'
+        n_pts = len(grids[0])
+        # Beam state: (worst_so_far, total_so_far, order_tuple, cum_grid_list)
+        beam: list[tuple[float, float, tuple[int, ...], list[float]]] = [
+            (0.0, 0.0, (), [1.0] * n_pts)
+        ]
+        for _ in range(n):
+            next_beam: list[tuple[float, float, tuple[int, ...], list[float]]] = []
+            for worst_prev, total_prev, prefix, cum_prev in beam:
+                used = set(prefix)
+                for idx in range(n):
+                    if idx in used:
+                        continue
+                    g = grids[idx]
+                    cum_new = [cum_prev[p] * g[p] for p in range(n_pts)]
+                    stage_max = max(cum_new)
+                    next_beam.append((
+                        max(worst_prev, stage_max),
+                        total_prev + stage_max,
+                        prefix + (idx,),
+                        cum_new,
+                    ))
+            next_beam.sort(key=lambda item: (item[0], item[1]))
+            beam = next_beam[:max(1, beam_width)]
+        candidate_orders = [item[2] for item in beam[:max(1, top_candidates)]]
+
+    best_order = original_order
+    best_stages = orig_stages
+    best_worst = orig_worst
+    evaluated = 1
+    seen = {original_order}
+
+    for order in candidate_orders:
+        if order in seen:
+            continue
+        seen.add(order)
+        ordered_rows = tuple(rows[i] for i in order)
+        st, worst = _evaluate_exact_stages(
+            ordered_rows, peak_bits=peak_bits, max_depth=max_depth, max_nodes=max_nodes
+        )
+        evaluated += 1
+        if worst is not None and (best_worst is None or worst < best_worst - 1e-9):
+            best_order = order
+            best_stages = st
+            best_worst = worst
+
+    improvement = (
+        max(0.0, orig_worst - best_worst)
+        if orig_worst is not None and best_worst is not None
+        else None
+    )
+    return StageOrderResult(
+        original_order=original_order,
+        optimized_order=best_order,
+        optimized_sections=tuple(rows[i] for i in best_order),
+        original_stages=orig_stages,
+        optimized_stages=best_stages,
+        original_max_internal_db=orig_worst,
+        optimized_max_internal_db=best_worst,
+        improvement_db=improvement,
+        search_method=search_method,
+        candidates_evaluated=evaluated,
     )

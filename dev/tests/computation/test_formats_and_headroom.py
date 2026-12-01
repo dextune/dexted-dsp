@@ -13,8 +13,10 @@ from dexted_dsp import (
     compute_headroom,
     from_cmsis_q,
     load_filter_file,
+    optimize_stage_order,
     parse_autoeq_txt,
     parse_camilladsp_yaml,
+    patch_autoeq_preamp,
 )
 from dexted_dsp.io.cli import main as cli_main
 
@@ -126,6 +128,48 @@ class FormatAndHeadroomTests(unittest.TestCase):
             parsed_sos = load_filter_file(p_sos)
             self.assertEqual(parsed_sos.format, 'scipy-sos-json')
             self.assertEqual(len(parsed_sos.sections), 1)
+
+    def test_autoeq_preamp_patch_and_cli_apply(self):
+        patched = patch_autoeq_preamp(AUTOEQ_SAMPLE, -5.56)
+        self.assertIn('Preamp: -5.56 dB', patched)
+        self.assertNotIn('Preamp: -2.0 dB', patched)
+
+        no_preamp = "Filter 1: ON PK Fc 100 Hz Gain 6.0 dB Q 1.41\n"
+        inserted = patch_autoeq_preamp(no_preamp, -6.05)
+        self.assertTrue(inserted.startswith('Preamp: -6.05 dB\n'))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p_in = Path(tmp) / 'in.txt'
+            p_out = Path(tmp) / 'patched.txt'
+            p_in.write_text(AUTOEQ_SAMPLE, encoding='utf-8')
+            rc = cli_main(['headroom', str(p_in), '--apply-output', str(p_out)])
+            self.assertEqual(rc, 0)
+            reloaded = load_filter_file(p_out)
+            self.assertTrue(check_sos(reloaded.sections, max_gain=1.0).verified)
+
+    def test_optimize_stage_order_eliminates_interstage_overflow(self):
+        # Boost (+12 dB) followed by cut (-14 dB): bad order peaks at +12 dB internally,
+        # reversed order stays below 0 dB at every stage.
+        boost = Biquad.from_coefficients([4.0, 0.0, 0.0, 0.0, 0.0])
+        cut = Biquad.from_coefficients([0.2, 0.0, 0.0, 0.0, 0.0])
+        opt = optimize_stage_order([boost, cut])
+        self.assertEqual(opt.optimized_order, (1, 0))
+        self.assertGreater(opt.original_max_internal_db, 11.9)
+        self.assertLess(opt.optimized_max_internal_db, 0.0)
+        self.assertGreater(opt.improvement_db, 12.0)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p_in = Path(tmp) / 'bad_order.json'
+            p_out = Path(tmp) / 'opt.json'
+            p_in.write_text(json.dumps([
+                [4.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+                [0.2, 0.0, 0.0, 1.0, 0.0, 0.0],
+            ]), encoding='utf-8')
+            rc = cli_main(['optimize-stages', str(p_in), '--output', str(p_out)])
+            self.assertEqual(rc, 0)
+            data = json.loads(p_out.read_text(encoding='utf-8'))
+            self.assertEqual(data['optimized_order'], [1, 0])
+            self.assertGreater(data['improvement_db'], 12.0)
 
 
 if __name__ == '__main__':

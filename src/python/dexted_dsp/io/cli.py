@@ -61,7 +61,18 @@ def main(argv=None):
     headroom.add_argument('--check-stages', action='store_true', help='check cumulative peak gain after every section')
     headroom.add_argument('--bibo-l1', action='store_true', help='include time-domain BIBO L1 impulse-response norm bound')
     headroom.add_argument('--no-preamp', action='store_true', help='ignore preamp lines in AutoEq/CamillaDSP inputs')
+    headroom.add_argument('--apply', action='store_true', help='patch certified safe Preamp into AutoEq .txt file')
+    headroom.add_argument('--apply-output', type=Path, help='write patched AutoEq file to a new path (implies --apply)')
     headroom.add_argument('--output', type=Path, help='write JSON headroom report to file')
+
+    opt_stages = subs.add_parser('optimize-stages', help='reorder SOS sections to minimize worst-case internal stage peak gain')
+    opt_stages.add_argument('input', type=Path)
+    opt_stages.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
+    opt_stages.add_argument('--sample-rate', type=float, help='sample rate in Hz (default 48000 for parametric formats)')
+    opt_stages.add_argument('--precision', choices=['float32', 'float64'], default='float64')
+    opt_stages.add_argument('--peak-bits', type=int, default=10, help='bisection refinement bits (default 10)')
+    opt_stages.add_argument('--no-preamp', action='store_true', help='ignore preamp lines in AutoEq/CamillaDSP inputs')
+    opt_stages.add_argument('--output', type=Path, help='write JSON optimization report to file')
 
     verify = subs.add_parser('verify', help='recheck a PASS certificate against original input')
     verify.add_argument('input', type=Path)
@@ -95,16 +106,17 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == 'headroom':
-            from dexted_dsp.io.formats import load_filter_file
+            from dexted_dsp.io.formats import load_filter_file, patch_autoeq_preamp
             from dexted_dsp.certification.headroom import compute_headroom
             if args.output is not None and _same_file(args.output, args.input):
                 raise ValueError('output must not overwrite input')
+            do_apply = bool(args.apply or args.apply_output is not None)
             parsed = load_filter_file(
                 args.input,
                 fmt=args.format,
                 sample_rate_hz=args.sample_rate,
                 precision=args.precision,
-                apply_preamp=not args.no_preamp,
+                apply_preamp=False if do_apply else (not args.no_preamp),
             )
             rep = compute_headroom(
                 parsed.sections,
@@ -117,11 +129,45 @@ def main(argv=None):
             payload['format'] = parsed.format
             payload['precision'] = parsed.precision
             payload['sample_rate_hz'] = parsed.sample_rate_hz
+            if do_apply:
+                if parsed.format != 'autoeq':
+                    raise ValueError('--apply currently supports AutoEq / Equalizer APO .txt files only')
+                if rep.required_preamp_db is None:
+                    raise ValueError('cannot apply preamp when peak gain bound is undecided')
+                raw_text = args.input.read_text(encoding='utf-8')
+                patched_text = patch_autoeq_preamp(raw_text, rep.required_preamp_db)
+                dest = args.apply_output if args.apply_output is not None else args.input
+                dest.write_text(patched_text, encoding='utf-8')
+                payload['applied_preamp_db'] = rep.required_preamp_db
+                payload['applied_path'] = str(dest)
             text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
             if args.output is not None:
                 args.output.write_text(text, encoding='utf-8')
             print(text, end='')
             return 0 if rep.peak_bounds.status == 'bounded' else 3
+
+        if args.command == 'optimize-stages':
+            from dexted_dsp.io.formats import load_filter_file
+            from dexted_dsp.certification.headroom import optimize_stage_order
+            if args.output is not None and _same_file(args.output, args.input):
+                raise ValueError('output must not overwrite input')
+            parsed = load_filter_file(
+                args.input,
+                fmt=args.format,
+                sample_rate_hz=args.sample_rate,
+                precision=args.precision,
+                apply_preamp=not args.no_preamp,
+            )
+            opt = optimize_stage_order(parsed.sections, peak_bits=args.peak_bits)
+            payload = opt.as_dict()
+            payload['format'] = parsed.format
+            payload['precision'] = parsed.precision
+            payload['sample_rate_hz'] = parsed.sample_rate_hz
+            text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+            if args.output is not None:
+                args.output.write_text(text, encoding='utf-8')
+            print(text, end='')
+            return 0 if opt.optimized_max_internal_db is not None else 3
 
         if args.command in ('artifact-check', 'artifact-verify'):
             from dexted_dsp.io.artifact import (ArtifactPolicy, MAX_POLICY_BYTES, MAX_ARTIFACT_PROOF_BYTES,

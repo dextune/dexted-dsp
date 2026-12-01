@@ -1,11 +1,11 @@
 name: 'Dexted DSP Filter Gate'
-description: 'Verify IIR/SOS filter gain bounds and headroom in CI with zero-dependency exact arithmetic'
+description: 'Verify IIR/SOS filter gain bounds, compute safe headroom, and optimize stage ordering in CI with zero-dependency exact arithmetic'
 inputs:
   filter-file:
     description: 'Path to filter file (Dexted JSON, SciPy SOS JSON, AutoEq .txt, or CamillaDSP .yml)'
     required: true
   mode:
-    description: 'Action mode: check (strict pass/fail gate) or headroom (report safe preamp dB)'
+    description: 'Action mode: check (strict pass/fail gate), headroom (report safe preamp dB), or optimize-stages (minimize internal peaks)'
     required: false
     default: 'check'
   format:
@@ -33,19 +33,74 @@ runs:
     - name: Install Dexted DSP
       shell: bash
       run: python -m pip install --quiet "${{ github.action_path }}/src/python"
-    - name: Run Dexted DSP verification
+    - name: Run Dexted DSP verification and publish Step Summary
       shell: bash
+      env:
+        DEXTED_MODE: ${{ inputs.mode }}
+        DEXTED_FILE: ${{ inputs.filter-file }}
+        DEXTED_FORMAT: ${{ inputs.format }}
+        DEXTED_SR: ${{ inputs.sample-rate }}
+        DEXTED_PREC: ${{ inputs.precision }}
+        DEXTED_MAX_GAIN: ${{ inputs.max-gain }}
       run: |
-        if [ "${{ inputs.mode }}" = "headroom" ]; then
-          dexted-dsp headroom "${{ inputs.filter-file }}" \
-            --format "${{ inputs.format }}" \
-            --sample-rate "${{ inputs.sample-rate }}" \
-            --precision "${{ inputs.precision }}" \
-            --check-stages --bibo-l1
+        set +e
+        OUT_FILE=$(mktemp)
+        if [ "$DEXTED_MODE" = "headroom" ]; then
+          dexted-dsp headroom "$DEXTED_FILE" \
+            --format "$DEXTED_FORMAT" \
+            --sample-rate "$DEXTED_SR" \
+            --precision "$DEXTED_PREC" \
+            --check-stages --bibo-l1 > "$OUT_FILE"
+          RC=$?
+        elif [ "$DEXTED_MODE" = "optimize-stages" ]; then
+          dexted-dsp optimize-stages "$DEXTED_FILE" \
+            --format "$DEXTED_FORMAT" \
+            --sample-rate "$DEXTED_SR" \
+            --precision "$DEXTED_PREC" > "$OUT_FILE"
+          RC=$?
         else
-          dexted-dsp check "${{ inputs.filter-file }}" \
-            --format "${{ inputs.format }}" \
-            --sample-rate "${{ inputs.sample-rate }}" \
-            --precision "${{ inputs.precision }}" \
-            --max-gain "${{ inputs.max-gain }}"
+          dexted-dsp check "$DEXTED_FILE" \
+            --format "$DEXTED_FORMAT" \
+            --sample-rate "$DEXTED_SR" \
+            --precision "$DEXTED_PREC" \
+            --max-gain "$DEXTED_MAX_GAIN" > "$OUT_FILE"
+          RC=$?
         fi
+        cat "$OUT_FILE"
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          python - "$OUT_FILE" "$RC" <<'PY' >> "$GITHUB_STEP_SUMMARY"
+        import json, os, sys
+        path, rc = sys.argv[1], int(sys.argv[2])
+        mode = os.environ["DEXTED_MODE"]
+        flt = os.environ["DEXTED_FILE"]
+        prec = os.environ["DEXTED_PREC"]
+        try:
+            data = json.loads(open(path, encoding="utf-8").read())
+        except Exception:
+            data = {}
+        badge = "PASS" if rc == 0 else "FAIL"
+        print(f"## Dexted DSP `{mode}` — **{badge}**\n")
+        print(f"- **Filter:** `{flt}` · **Precision:** `{prec}` · **Exit code:** `{rc}`\n")
+        if mode == "headroom" and "peak_upper_db" in data:
+            print("| Metric | Value |")
+            print("| :--- | :--- |")
+            print(f"| Sections | {data.get('sections_count')} |")
+            print(f"| Exact Peak Gain (upper) | `{data.get('peak_upper_db'):.3f} dB` |")
+            print(f"| Required Preamp | `{data.get('required_preamp_db')} dB` |")
+            if "max_internal_stage_db" in data:
+                print(f"| Max Internal Stage | Stage {data.get('max_internal_stage')} (`{data.get('max_internal_stage_db'):.3f} dB`) |")
+            if "bibo_l1" in data:
+                print(f"| BIBO L1 Transient Bound | `{data['bibo_l1']['l1_upper_db']:.3f} dB` |")
+        elif mode == "optimize-stages" and "optimized_order" in data:
+            print("| Metric | Original | Optimized |")
+            print("| :--- | :--- | :--- |")
+            print(f"| Section Order | `{data.get('original_order')}` | `{data.get('optimized_order')}` |")
+            print(f"| Max Internal Peak | `{data.get('original_max_internal_db'):.3f} dB` | `{data.get('optimized_max_internal_db'):.3f} dB` |")
+            print(f"\n**Internal headroom improvement:** `{data.get('improvement_db'):.3f} dB`")
+        else:
+            status = data.get("status", "certified" if rc == 0 else "failed")
+            print(f"- **Status:** `{status}` · **Max Gain Cap:** `{os.environ['DEXTED_MAX_GAIN']}`")
+        PY
+        fi
+        rm -f "$OUT_FILE"
+        exit "$RC"

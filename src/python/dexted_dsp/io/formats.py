@@ -210,6 +210,24 @@ def parse_autoeq_txt(
     )
 
 
+def patch_autoeq_preamp(text: str, preamp_db: float) -> str:
+    """Return AutoEq / Equalizer APO text with `Preamp: <val> dB` updated or inserted."""
+    val = finite_float(preamp_db)
+    preamp_line = f'Preamp: {val:.2f} dB'
+    lines = text.splitlines()
+    replaced = False
+    out: list[str] = []
+    for line in lines:
+        if not replaced and _PREAMP_RE.match(line.strip()):
+            out.append(preamp_line)
+            replaced = True
+        else:
+            out.append(line)
+    if not replaced:
+        out.insert(0, preamp_line)
+    return '\n'.join(out) + ('\n' if text.endswith('\n') or out else '')
+
+
 def parse_camilladsp_yaml(
     text: str,
     *,

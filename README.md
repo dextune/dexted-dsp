@@ -1,94 +1,216 @@
-# Dexted DSP
+<p align="center">
+  <img src="docs/project/assets/dexted-dsp-readme-banner.png" alt="Dexted DSP — A plot can pass. A filter can still fail." width="100%">
+</p>
 
-**Zero-dependency exact $H_\infty$ verifier, headroom calculator, and proof-carrying CI gate for IIR/SOS filters.**
+<h1 align="center">Dexted DSP</h1>
 
-[![CI](https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml/badge.svg)](https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](src/python/pyproject.toml)
+<p align="center">
+  <strong>Exact whole-band $H_\infty$ verification, safe headroom calculation, and proof-carrying CI gates for IIR/SOS filters.</strong><br>
+  Zero runtime dependencies · Exact integer arithmetic · Python 3.10+ &amp; C++20
+</p>
 
-Dexted DSP proves exact whole-band gain bounds ($|H(e^{j\omega})| \le \gamma$ across all $\omega \in [0, \pi]$) for fixed real IIR/SOS cascades using integer Bernstein subdivision—catching narrow hidden peaks that `scipy.signal.sosfreqz` grid sampling misses, running **5–7× faster than exact FLINT Sturm checks** on multi-section EQ chains, and exporting independently verifiable JSON proof certificates with **zero runtime dependencies**.
+<p align="center">
+  <a href="https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml"><img src="https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="src/python/pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+"></a>
+  <img src="https://img.shields.io/badge/dependencies-zero-brightgreen.svg" alt="Zero Dependencies">
+  <img src="https://img.shields.io/badge/C%2B%2B-20-00599C.svg" alt="C++20">
+</p>
 
-## Why use Dexted DSP?
+---
 
-- **Catch coefficient quantization regressions in CI:** Detect hidden gain blowups introduced by `float64 → float32` or fixed-point `Q15/Q31` export before firmware or presets ship.
-- **Compute exact safe preamp headroom:** `dexted-dsp headroom` returns the certified worst-case peak gain, the minimum preamp attenuation in dB, cumulative **inter-stage** peak bounds (`--check-stages`), and conservative **time-domain BIBO $L_1$** transient bounds (`--bibo-l1`).
-- **Native DSP format support (zero dependencies):** Directly reads **SciPy 6-column SOS**, **AutoEq / Equalizer APO `.txt`**, **CamillaDSP `.yml`**, **CMSIS-DSP `Q15`/`Q31`**, and Dexted JSON.
-- **Portable proof-carrying artifacts:** Bind exact coefficient bytes (SHA-256) to a separately checkable mathematical proof (`dexted-dsp artifact-check` / `artifact-verify`) for regulated or audited release gates.
+## The Problem: Frequency Grids Lie
 
-## Quick start
+When shipping IIR / biquad cascades (SOS), most teams verify gain limits by sampling `scipy.signal.sosfreqz` on a 512- or 1,024-point grid. **That check only proves the filter behaves at the points you sampled—not between them.**
 
-```bash
-pip install ./src/python   # or: pip install dexted-dsp (once published to PyPI)
-```
-
-### 1. Compute safe preamp headroom, inter-stage peaks, and BIBO $L_1$ bound
-
-```bash
-dexted-dsp headroom my_preset.txt --sample-rate 48000 --check-stages --bibo-l1
-dexted-dsp headroom camilladsp_eq.yml --precision float32 --check-stages
-```
-
-### 2. Strict CI pass/fail gate with portable proof
-
-```bash
-dexted-dsp check dev/examples/compensating_cascade.json --output proof.json
-dexted-dsp verify dev/examples/compensating_cascade.json proof.json
-```
-
-### 3. Reproduce a hidden peak missed by 1,024-point grid sampling
+A narrow high-$Q$ resonance or a `float64 → float32 / Q15` quantization shift can slip right between grid bins, causing silent **digital clipping**, **fixed-point intermediate overflow**, or **runaway feedback** in production firmware.
 
 ```bash
 dexted-dsp demo hidden-peak
 ```
 
+| Verification Method | Reported Max Gain ($\gamma = 1.0$) | Verdict |
+| :--- | :---: | :---: |
+| 1,024-point frequency grid (`0..π`) | `0.03974` | **FALSE PASS** |
+| **Dexted DSP (Exact Integer Bernstein)** | **`[2.000000, 2.0000001]`** | **VIOLATION CAUGHT** |
+
+Dexted DSP mathematically proves $|H(e^{j\omega})| \le \gamma$ across the **entire continuous frequency band** $\omega \in [0, \pi]$ using exact integer Bernstein subdivision—running **5–7× faster than exact FLINT Sturm checks** on multi-section EQ chains and emitting independently re-verifiable JSON proof certificates with **zero runtime dependencies**.
+
+---
+
+## Where Dexted DSP Fits Best
+
+If your pipeline exports, quantizes, or ships IIR/SOS filter coefficients, Dexted DSP acts as an automated mathematical safety net:
+
+| Domain | The Real-World Failure Mode | How Dexted DSP Solves It |
+| :--- | :--- | :--- |
+| **Embedded & Fixed-Point DSP**<br>*(ARM Cortex-M, CMSIS-DSP, Hearing Aids, Automotive)* | Filters designed in `float64` silently overflow or clip when exported to `float32` or `Q15`/`Q31` fixed-point—especially inside intermediate biquad stages. | Audits exact `float32` and **CMSIS-DSP `Q15`/`Q31`** coefficients, checks **every intermediate stage** (`--check-stages`), and bounds time-domain transients (`--bibo-l1`). |
+| **Audio EQ & Room Correction**<br>*(AutoEq, Equalizer APO, CamillaDSP, miniDSP)* | User or automated EQ presets clip on specific frequencies because grid-based preamp calculators underestimate narrow peaks. | Directly reads **AutoEq `.txt`** and **CamillaDSP `.yml`** to compute the exact worst-case peak and minimum safe preamp attenuation in dB. |
+| **CI/CD Firmware & Preset Gates**<br>*(GitHub Actions, Release Pipelines)* | A subtle filter-tuning PR passes unit tests but ships an unstable or over-gain cascade to devices. | Drops into CI as a **3-line GitHub Action** that fails the build unless an exact whole-band gain bound is mathematically proven. |
+| **Regulated & Audited Systems**<br>*(WebRTC, Medical Audio, Aerospace/Control)* | "Our test script passed" is not auditable evidence for an external reviewer or compliance gate. | Emits **proof-carrying artifacts** binding exact coefficient bytes (SHA-256) to a portable JSON proof (`artifact-check` / `artifact-verify`). |
+
+---
+
+## Real-World Audit: What Breaks on Realistic EQ Chains?
+
+Even on ordinary 4–6 band EQ designs (no adversarial tricks), grid checks and fixed-point exports silently fail. Measured directly with `python dev/tools/validation/audit_practical_eq.py` ([full audit report](docs/benchmarks/PRACTICAL_EQ_AUDIT.md)):
+
+| Realistic Filter Chain | 1,024-pt Grid Error | CMSIS `Q15` Export | Internal Stage Overflow → After `optimize-stages` | BIBO $\ell_1$ Transient |
+| :--- | :---: | :---: | :---: | :---: |
+| **Studio Room-Mode EQ (48 kHz)** | **`-0.44 dB` missed** | **UNSTABLE (pole ≥ 1)** | `0.00 dB` (already optimal) | `+4.18 dB` |
+| **Smart Speaker Bass + Subsonic (48 kHz)** | **`-0.52 dB` missed** | **UNSTABLE (pole ≥ 1)** | **`+12.63 dB` → `+6.96 dB` (`-5.68 dB` saved)** | `+11.40 dB` |
+| **Boost-First Mastering Cascade (48 kHz)** | `-0.002 dB` | **`+2.29 dB` gain blowup** | **`+13.77 dB` → `+0.01 dB` (`-13.77 dB` saved)** | `+3.05 dB` |
+| **Harman Over-Ear EQ (6-band, 48 kHz)** | `-0.002 dB` | **Crosses `0 dB` (`+0.01 dB`)** | `-0.20 dB` (already optimal) | `+3.52 dB` |
+
+---
+
+## Quick Start
+
+### Installation
+
+```bash
+pip install ./src/python   # or: pip install dexted-dsp (once published to PyPI)
+```
+
+> **Zero dependencies:** The Python package uses only the Python standard library (`>= 3.10`). No NumPy, SciPy, or native compiler is required.
+
+### 1. Compute Certified Preamp Headroom & Auto-Patch AutoEq Files
+
+```bash
+# AutoEq / Equalizer APO preset — exact preamp dB + inter-stage overflow + BIBO L1 transient bound
+dexted-dsp headroom my_preset.txt --sample-rate 48000 --check-stages --bibo-l1
+
+# Automatically patch the certified safe Preamp back into an AutoEq .txt file
+dexted-dsp headroom my_preset.txt --apply-output my_preset_safe.txt
+
+# CamillaDSP YAML — simulate float32 export quantization before flashing
+dexted-dsp headroom camilladsp_eq.yml --precision float32 --check-stages
+```
+
+### 2. Eliminate Hidden Inter-Stage Overflow (`optimize-stages`)
+
+```bash
+# Reorder SOS sections to minimize intermediate stage peaks (exact transfer function preserved)
+dexted-dsp optimize-stages my_cascade.json --output optimized.json
+```
+
+### 3. Strict CI Pass/Fail Gate with Portable Proof
+
+```bash
+# Produce an independently verifiable mathematical proof certificate
+dexted-dsp check dev/examples/compensating_cascade.json --output proof.json
+
+# Re-verify the certificate independently against the original coefficients
+dexted-dsp verify dev/examples/compensating_cascade.json proof.json
+```
+
+### 4. Reproduce the Hidden-Peak Failure in 1 Second
+
+```bash
+dexted-dsp demo hidden-peak
+```
+
+---
+
 ## Python API
 
 ```python
-from dexted_dsp import check_sos, compute_headroom, from_sos, from_cmsis_q, parse_autoeq_txt
+from dexted_dsp import (
+    check_sos,
+    compute_headroom,
+    from_cmsis_q,
+    from_sos,
+    optimize_stage_order,
+    parse_autoeq_txt,
+)
 
-# 1. Verify a SciPy-layout SOS cascade
+# 1. Verify a SciPy-layout 6-column SOS cascade across all ω ∈ [0, π]
 sections = from_sos([[0.25, 0.125, 0.0625, 1.0, -0.125, 0.0625]])
 result = check_sos(sections, max_gain=1.0)
 assert result.verified
 
-# 2. Compute certified headroom + inter-stage peaks + time-domain BIBO L1 bound
-parsed = parse_autoeq_txt("Filter 1: ON PK Fc 100 Hz Gain +6.0 dB Q 1.41", sample_rate_hz=48000)
-report = compute_headroom(parsed.sections, check_stages=True, include_bibo_l1=True)
-print(report.required_preamp_db)  # Safe attenuation in dB
+# 2. Compute certified headroom, inter-stage peaks, and time-domain BIBO L1 bound
+parsed = parse_autoeq_txt(
+    "Filter 1: ON PK Fc 100 Hz Gain +6.0 dB Q 1.41",
+    sample_rate_hz=48000,
+)
+report = compute_headroom(
+    parsed.sections,
+    check_stages=True,
+    include_bibo_l1=True,
+)
+print(f"Required preamp: {report.required_preamp_db:.2f} dB")
 
-# 3. Audit CMSIS-DSP Q31 fixed-point coefficients
+# 3. Reorder SOS sections to minimize worst-case internal stage overflow
+opt = optimize_stage_order(parsed.sections)
+print(f"Optimized order: {opt.optimized_order}, saved: {opt.improvement_db:.2f} dB")
+
+# 4. Audit CMSIS-DSP Q31 fixed-point coefficients directly
 q31_sections = from_cmsis_q([[536870912, 0, 0, 0, 0]], fmt="q31", post_shift=0)
 assert check_sos(q31_sections, max_gain=1.0).verified
 ```
 
-## GitHub Action (3-line CI gate)
+---
 
-Add Dexted DSP to any firmware, audio, or filter-design repository:
+## GitHub Action (3-Line CI Gate)
+
+Block coefficient quantization regressions or unsafe EQ presets directly in pull requests:
 
 ```yaml
 - name: Verify IIR filter headroom & quantization
   uses: dextune/dexted-dsp@v0.1.0
   with:
     filter-file: presets/eq.yml
-    mode: check
-    precision: float32
+    mode: check          # 'check', 'headroom', or 'optimize-stages' (writes Markdown Step Summary)
+    precision: float32   # verify quantized float32 representation
     max-gain: "1.0"
 ```
 
-## Scope and honest guarantees
+---
 
-| Capability | Status | Notes |
-| :-- | :-- | :-- |
+## Native Formats Supported Out of the Box
+
+| Format | CLI / API Support | Typical Ecosystem |
+| :--- | :--- | :--- |
+| **SciPy SOS** (6-column `[b0, b1, b2, a0, a1, a2]`) | `from_sos()` / JSON | SciPy, MATLAB, Python DSP pipelines |
+| **AutoEq / Equalizer APO** (`.txt`) | `parse_autoeq_txt()` / `--format autoeq` | Headphone EQ, desktop audio, Peace EQ |
+| **CamillaDSP** (`.yml` / `.yaml`) | `parse_camilladsp_yaml()` / `--format camilladsp` | Raspberry Pi DSP, Linux/macOS room EQ |
+| **CMSIS-DSP Fixed-Point** (`Q15` / `Q31`) | `from_cmsis_q()` | ARM Cortex-M microcontrollers |
+| **Dexted JSON & Proof Bundles** | `check`, `verify`, `artifact-check`, `artifact-verify` | Audited CI/CD & release gates |
+
+---
+
+## Scope & Honest Guarantees
+
+Dexted DSP is built with mathematical rigor and explicit boundaries—no hidden heuristics, no overstated claims:
+
+| Capability | Guarantee | Notes |
+| :--- | :---: | :--- |
 | Ideal fixed-coefficient $H_\infty$ bound ($1$–$64$ sections) | **Exact** | Integer Bernstein / Sturm proofs; zero floating-point sign heuristics |
 | Portable proof re-verification (`verify`, `artifact-verify`) | **Exact** | Independently rechecks serialized JSON proofs bound to coefficient hex/SHA-256 |
-| Inter-stage cumulative gain (`--check-stages`) | **Exact** | Checks prefix cascades $1 \dots k$ to catch intermediate overflow |
-| Time-domain transient bound (`--bibo-l1`) | **Conservative** | Impulse-response $L_1$ sum + geometric pole-radius tail bound |
+| Inter-stage cumulative gain (`--check-stages`) | **Exact** | Verifies every prefix cascade $1 \dots k$ to catch intermediate overflow |
+| Time-domain transient bound (`--bibo-l1`) | **Conservative** | Impulse-response $\ell_1$ sum + geometric pole-radius tail bound |
 | Runtime hardware roundoff / DAC inter-sample overs | **Out of scope** | Certifies the mathematical filter model, not target silicon execution |
 
-## Browser demo & C++20 native library
+---
 
-- **Zero-install browser demo:** Static Pyodide web verifier in [`docs/web-demo/index.html`](docs/web-demo/index.html) (ready for GitHub Pages).
-- **C++20 native library:** Build via `cmake -S src/cpp -B build -DBUILD_TESTING=ON && cmake --build build && ctest --test-dir build` (requires Boost headers ≥ 1.74).
-- **Documentation & benchmarks:** See [`docs/README.md`](docs/README.md), [`examples/README.md`](examples/README.md), and [`benchmarks/README.md`](benchmarks/README.md).
+## End-to-End Workflows, Web Demo & C++20 Library
+
+- **Practical Workflows:**
+  - [CamillaDSP Headroom Verification](examples/20261201-camilladsp-headroom/camilladsp-headroom.md)
+  - [miniDSP Precision Export Audit](examples/20261201-minidsp-precision-audit/minidsp-precision-audit.md)
+  - [WebRTC Proof-Carrying Bundle](examples/20261201-webrtc-proof-bundle/webrtc-proof-bundle.md)
+- **Zero-Install Browser Demo:** Static Pyodide web verifier in [`docs/web-demo/index.html`](docs/web-demo/index.html) (ready for GitHub Pages).
+- **C++20 Native Library:** Build and test the native engine (requires Boost headers ≥ 1.74):
+  ```bash
+  cmake -S src/cpp -B build -DBUILD_TESTING=ON
+  cmake --build build
+  ctest --test-dir build --output-on-failure
+  ```
+- **Deep Dive:** [Documentation Index](docs/README.md) · [Mathematical Foundations](docs/research/MATHEMATICS.md) · [Benchmarks & Protocols](benchmarks/README.md) · [Examples](examples/README.md)
+
+---
+
+## License
 
 MIT License — see [`LICENSE`](LICENSE).
