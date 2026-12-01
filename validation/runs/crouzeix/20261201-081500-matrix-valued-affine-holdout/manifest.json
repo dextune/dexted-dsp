@@ -1,0 +1,47 @@
+{
+  "schema": "dexted-dsp/crouzeix-matrix-affine-run/v1",
+  "suite": "crouzeix",
+  "started_utc": "2026-12-01T08:15:00Z",
+  "scheduled_kst": "2026-12-01T17:15:00+09:00",
+  "tested_revision": "4215ba0c35adeb3ec61a380a89718496f31d27d9",
+  "tested_tree": "362e684e50a295739b3d5e4e81def1e96127544e",
+  "process_exits": {
+    "generate": 0,
+    "driver": 0,
+    "tests": 0,
+    "documentation_and_artifact_checks": 0
+  },
+  "address_space_limit_bytes": 1073741824,
+  "cpu_limit_seconds": 95,
+  "wall_clock_limit_seconds": 120,
+  "measurement_trials": 0,
+  "production_changes": false,
+  "environment": [
+    "model name\t: AMD EPYC 9V74 80-Core Processor",
+    "MemTotal:       10206448 kB",
+    "Linux 6.18.64 x86_64",
+    "Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "0.9.0 3.6.0",
+    "Cpus_allowed_list:\t0"
+  ],
+  "artifact_sha256": {
+    "README.md": "5f4af0e9979fbf7ba1ca8be9659fa9d16e7ca31b0be61b5eb22a618bdb216cd4",
+    "docs-check.log": "e2325c422fd759c2097a7c23eeaf9c73f42e27a6e53faba6c976bb70d71beef3",
+    "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "driver.txt": "6e94531c07e9ed834f84a1194c64392619c9f19b59ec9d5414679b96f7311cdd",
+    "environment.txt": "9aef9cc1eb49e092406dafa8aadb182e432307fa9c167f1f40d35e0ed2266015",
+    "fixture.sha256": "fb5e8ebb778743cf21eead8f9fd7a604fbe9b01d0cb5828fe3515dd9ac076b20",
+    "fixtures.json": "a530d71134f8f7cd1e5938746dc2325738bffbe0a208a9d0ffe79c192d42476e",
+    "frozen.sha256": "62e1e496d3247fcc734af50f9ae97e997506d10a00ab00f9676435251889ad28",
+    "generate.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "generate.txt": "c51f33e1a68fbb195ee6c8b787f9c9b63148c043dc84d01a7c2e4d83cb11c76e",
+    "preregistration.md": "f0624b7a51831380ba9c4862395036139350bf331db317273307558b664f8442",
+    "reproduce.txt": "f8f09c53a8b0c7a198a53295e04f70c6fe1a1cebd15d7ee4ba7a0b357ad15f0c",
+    "results.jsonl": "c80d1f7b4f23ee3554ce11b15884c97d8078cc88c7d7b73bb6e078c838cbd318",
+    "source.sha256": "68732e975e177f08765b2e68bcb5fd18f4a159970216f0018511ad16776ef18c",
+    "summary.json": "99c4dd9d9cea2c0e08e4d4a1cc91138604690cbc3c60f74f072d739fd4d3e31b",
+    "tenth-checkpoint-review.md": "5db552d4ae25f35f0a447fe51ca78436cdb2aa5829621c538655437a6a85512c",
+    "tests.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "tests.log": "ca56ff48454340ddfcd97403afc4710d949c693614fdeb4f99c1a170452f3315"
+  }
+}

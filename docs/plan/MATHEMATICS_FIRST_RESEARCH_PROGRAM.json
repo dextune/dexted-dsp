@@ -1,6 +1,6 @@
 {
   "schema": "mathematics-first-research-program/v1",
-  "effective_checkpoints": 9,
+  "effective_checkpoints": 10,
   "baseline": "2dcbc5441996886afb35cba443ef2f26cb8da82e",
   "tracks": {
     "Crouzeix": "active; constant two disabled",
@@ -14,10 +14,10 @@
       "next": "preregister separate paired timing and new holdout"
     },
     "RP-A02": {
-      "status": "checked factor-1 harness recovers four strict passes, no false passes on six designed tuples; no production candidate",
-      "next": "preregister matrix-valued affine-Hermitian cases including borderline and forged witnesses; then design a separate wire consumer",
-      "evidence": "validation/runs/crouzeix/20261201-051255-affine-hermitian-controls/controls.jsonl",
-      "previous_evidence": "validation/runs/crouzeix/20261201-042134-degenerate-enclosure-controls/controls.jsonl"
+      "status": "checked factor 1: 12 strict positives, 12 beyond general geometry on chosen matrix-valued families; no false accepts or production claim",
+      "next": "freeze independent research-only byte-consumer contract and hostile resource and wire tests",
+      "evidence": "validation/runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/summary.json",
+      "previous_evidence": "validation/runs/crouzeix/20261201-051255-affine-hermitian-controls/controls.jsonl"
     },
     "RP-B01": {
       "status": "same-contract FLINT preserved all exact outputs but missed 5% primary gate (end-to-end p50 -0.05% and +0.20%); direct production unchanged",
@@ -28,7 +28,7 @@
   },
   "production_changes": false,
   "measurement_trials": 60,
-  "dot_vm_checkpoints": 8,
+  "dot_vm_checkpoints": 9,
   "maintenance_replays": [
     {
       "tested_revision": "00f2ffc3fc49c103fc0b75459712aab22d474c36",
@@ -41,5 +41,12 @@
       "counts_as_research_checkpoint": false
     }
   ],
-  "measurement_trials_definition": "Cumulative primary end-to-end paired batches on this ledger; kernel, null and arithmetic-only batches are recorded separately per run."
+  "measurement_trials_definition": "Cumulative primary end-to-end paired batches on this ledger; kernel, null and arithmetic-only batches are recorded separately per run.",
+  "adversarial_reviews": [
+    {
+      "effective_checkpoint": 10,
+      "externally_reviewed": false,
+      "evidence": "validation/runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/tenth-checkpoint-review.md"
+    }
+  ]
 }

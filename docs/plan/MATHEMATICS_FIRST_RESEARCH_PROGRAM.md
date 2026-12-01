@@ -58,3 +58,8 @@ Every effective checkpoint records hypothesis, source identity, artifacts, actua
 ## Dot VM checkpoint 08 (RP-B01)
 
 [Paired exact SOS multiplication](../../validation/runs/exact-dft/20261201-071820-paired-sos-multiplication/README.md) keeps exact outputs and proof bytes but does not meet the preregistered 5% end-to-end gate: median changes -0.05% and +0.20%. Keep production direct multiplication. Prioritize RP-A02 matrix-valued holdout next; revisit crossover only for preregistered longer/reusable workloads and unchanged proof contracts.
+
+
+## Dot VM checkpoint 09 (RP-A02)
+
+[Matrix-valued controls](../../validation/runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/README.md) closed all 12 exact positives, including 12 not closed by either general lane. No speed or production claim. [Tenth effective checkpoint review](../../validation/runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/tenth-checkpoint-review.md) retains both tracks and the established safety constants. Next: independent research wire consumer and hostile controls.

@@ -60,6 +60,6 @@ For a verification gate, accept only exit code `0`. The Python core has no manda
 
 ### Latest VM research checkpoint
 
-2026-12-01 16:15 KST checkpoint (tested `29e425b`): guarded FLINT matched all 346 exact products and 20 v1 reports but missed the 5% end-to-end timing gate in paired VM tests (-0.05% and +0.20% median elapsed time). No production change. [Run report](validation/runs/exact-dft/20261201-071820-paired-sos-multiplication/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
+2026-12-01 17:15 KST checkpoint (tested 4215ba0): checked normal-matrix geometry closed all 12 strict positives on 12 candidate-frozen matrix-valued pairs, 12 more than either general bound on these inputs, with no false accepts. Exact direct FLINT matched all positives. No timing or production change. [Run report](validation/runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/README.md) · [Tenth-checkpoint review](validation/runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/tenth-checkpoint-review.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
 
 [Proof notes](docs/research/proofs/biquad.md) · [EQ integration example](docs/product/eq-workflow.md) · [Citation](docs/project/CITATION.cff) · [MIT License](LICENSE)
