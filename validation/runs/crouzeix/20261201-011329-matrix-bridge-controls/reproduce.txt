@@ -1,0 +1,42 @@
+PYTHONPATH=src:benchmarks/competitive OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 150 taskset -c 0 "$PYTHON" - <<'PY'
+import json
+from fractions import Fraction as F
+import matrix_external_compare as m
+from research_polygon_screen import screen
+from dexted_dsp.experimental._matrix_exact import unpack
+
+def entry(z):
+    return [z, 0.0]
+
+for i in range(6):
+    j = F(i+2, 4)
+    t = (i-2)/8
+    case = dict(id=f"shifted-jordan-{i}", a=[[entry(t),entry(float(j))],[entry(0.),entry(t)]],
+        polynomial=dict(kind="explicit",coefficients=[
+            [[entry(t*t/8),entry(1/8)],[entry(-t/2),entry(t*t/8)]],
+            [[entry(-t/4),entry(0.)],[entry(1/2),entry(-t/4)]],
+            [[entry(1/8),entry(0.)],[entry(0.),entry(1/8)]]]))
+    a,b = m.inputs(m.h.canonical(case))
+    pa,pb,_,_ = m.exact_inputs(a,b)
+    p = m.powers(pa,pb)
+    expected = j/2
+    # Compare every tensor entry, not just a norm or a verdict.
+    for r in range(4):
+        for c in range(4):
+            v = {(0,1):F(1,8),(1,2):expected,(2,3):F(1,8)}.get((r,c),F(0))
+            assert m.as_fraction(p[0][r,c]) == v and p[1][r,c] == 0
+    assert p == m.horner(pa,pb)
+    assert m.gram_psd(p,expected) and not m.gram_psd(p,expected-F(1,64))
+    row = screen(case, {"methods":{"flint-direct":{"norm_upper":m.pack(expected)}}})
+    last = row["levels"][-1]
+    bounds = [unpack(row["old_upper"]),unpack(row["old_conditional_2"]),
+              unpack(last["upper"]),unpack(last["conditional_2"])]
+    cut = F(1,2)
+    verdicts = [x < cut for x in bounds]
+    assert all(x>=expected for x in bounds) and (not any(verdicts) or expected<cut)
+    assert bounds[1]<=bounds[0] and bounds[3]<=bounds[2]
+    print(json.dumps(dict(id=case["id"],input=case,exact_tensor_norm=str(expected),target=str(cut),
+        gram_at_norm=True,gram_below_norm=False,oracle_strict=expected<cut,
+        reduced_true_disk_symbol=str(j/4),bounds=[str(x) for x in bounds],
+        strict=verdicts,polygon_looser=[bounds[2]>bounds[0],bounds[3]>bounds[1]])),flush=True)
+PY

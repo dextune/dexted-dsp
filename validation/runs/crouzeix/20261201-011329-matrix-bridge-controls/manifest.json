@@ -1,0 +1,30 @@
+{
+  "tested_revision": "43f2bf1938d4126df1abbc87d2019722ef8dd6c8",
+  "scheduled_utc": "2026-12-01T01:15:00Z",
+  "actual_start_utc": "2026-12-01T01:13:29Z",
+  "validation_host": "Dot cloud VM",
+  "test_cpu": 0,
+  "execution": {
+    "known_answer_controls": 0,
+    "matrix_quotient_regression": 0,
+    "layout": 0,
+    "links": 0,
+    "documentation": 0,
+    "whitespace": 0,
+    "evidence_consistency": 0
+  },
+  "timing_trials": 0,
+  "artifacts": {
+    "README.md": "4520e0feb32ff40ce0c8d283086fe2497cd1d9a8d408b0bb23fd69d387ed6956",
+    "controls.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "controls.jsonl": "590a228e73f16a04480c12f50f294e675506fb0d1e741cb9e40eb250ef0fd98a",
+    "controls.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "documentation-check.log": "83bbed7ec98117ecb2f238e4b43d413d9d0052ccc903e869f5cb9f6495a328ef",
+    "environment.txt": "325784bcbca3aa95493b5dd0bc8c4a16e48f52e07fcfcf573fa0d261e5d96d4e",
+    "input-sha256.txt": "e4e63b1c6aa181b3d3029c8826bcc99a10795f664eb7570f4d43528c857f827a",
+    "preregistration.md": "db422a2b4e7c87e31f2d3a2571130ee844a26bb471104a007c3d6784608cad8d",
+    "reproduce.txt": "d22d1f7eaff0baf0b52eed2cc3c065e123c064d256b3c12100e8cd42c7db8339",
+    "tests.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "tests.log": "b83f1585b160f1faeb3c2c74631f36826223d0fb80e5f5e971d4faff7692ebec"
+  }
+}

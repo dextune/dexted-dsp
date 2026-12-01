@@ -93,7 +93,7 @@ Only exit code **0** passes. Nonconforming inputs fail closed; resource-limited 
 
 ### Latest VM research checkpoint
 
-2026-12-01 09:15 KST (tested `ee77de0`): 106 regression tests passed and 14 exposed bounds replayed exactly; the conditional constant added no strict target passes. No performance comparison or production change. [Run report](validation/runs/crouzeix/20261201-001500-vm-baseline/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
+2026-12-01 10:15 KST checkpoint (tested `43f2bf1`): the polygon bound recovered 2/6 strict target passes versus 0/6 with the disk on synthetic controls; factor 2 added no passes. All 106 quotient regression tests passed. No timing or production change. [Run report](validation/runs/crouzeix/20261201-011329-matrix-bridge-controls/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
 
 ## 6. Project maturity and validation
 

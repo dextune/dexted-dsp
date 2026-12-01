@@ -23,3 +23,8 @@ Every effective checkpoint records hypothesis, source identity, artifacts, actua
 ## Dot VM checkpoint 01 (RP-A02)
 
 [VM baseline and controlled ablation](../../validation/runs/crouzeix/20261201-001500-vm-baseline/README.md): preserved exact outputs on 14 exposed cases and did not add strict passes. Published upstream dual-kernel evidence is available for the exact release; application proof and independent validation remain open. Keep both research tracks and predeclare a fresh holdout next. VM results are not pooled with N100.
+
+
+## Dot VM checkpoint 02 (RP-A02)
+
+[Application bridge and controls](../../validation/runs/crouzeix/20261201-011329-matrix-bridge-controls/README.md): the matrix-valued boundary-to-interior argument uses scalarization with two independent unit vectors and handles degenerate enclosures separately. In six frozen known-answer cases, polygon geometry added two strict passes; factor 2 added none. No timing or release gate. Broader candidate-frozen validation, serialized polygon consumer, and external review remain open. RP-B01 stays active.

@@ -1,6 +1,6 @@
 {
   "schema": "mathematics-first-research-program/v1",
-  "effective_checkpoints": 2,
+  "effective_checkpoints": 3,
   "baseline": "2dcbc5441996886afb35cba443ef2f26cb8da82e",
   "tracks": {
     "Crouzeix": "active; constant two disabled",
@@ -14,9 +14,10 @@
       "next": "preregister separate paired timing and new holdout"
     },
     "RP-A02": {
-      "status": "upstream dual-kernel evidence identified; VM exposed replay complete; application bridge pending",
-      "next": "write application bridge and preregister a candidate-frozen holdout",
-      "evidence": "validation/runs/crouzeix/20261201-001500-vm-baseline/summary.json"
+      "status": "application bridge documented; six exact synthetic controls complete; external audit and serialization open",
+      "next": "preregister a richer candidate-frozen target suite with FLINT and degenerate geometry controls; reproduce current proof controls using the linked command",
+      "evidence": "validation/runs/crouzeix/20261201-011329-matrix-bridge-controls/controls.jsonl",
+      "previous_evidence": "validation/runs/crouzeix/20261201-001500-vm-baseline/summary.json"
     },
     "RP-B01": {
       "status": "paper model scoped",
@@ -25,5 +26,5 @@
   },
   "production_changes": false,
   "measurement_trials": 0,
-  "dot_vm_checkpoints": 1
+  "dot_vm_checkpoints": 2
 }
