@@ -1,4 +1,4 @@
-![Dexted DSP | Exact filter verification](docs/project/assets/dexted-dsp-wordmark.svg)
+![Dexted DSP | Exact filter verification](docs/project/assets/dexted-dsp-readme-banner.png)
 
 # Your frequency plot says PASS. The filter can still fail.
 
