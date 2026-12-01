@@ -61,8 +61,8 @@ def main(argv=None):
     headroom.add_argument('--check-stages', action='store_true', help='check cumulative peak gain after every section')
     headroom.add_argument('--bibo-l1', action='store_true', help='include time-domain BIBO L1 impulse-response norm bound')
     headroom.add_argument('--no-preamp', action='store_true', help='ignore preamp lines in AutoEq/CamillaDSP inputs')
-    headroom.add_argument('--apply', action='store_true', help='patch certified safe Preamp into AutoEq .txt file')
-    headroom.add_argument('--apply-output', type=Path, help='write patched AutoEq file to a new path (implies --apply)')
+    headroom.add_argument('--apply', action='store_true', help='patch certified safe Preamp into AutoEq .txt or CamillaDSP .yml file')
+    headroom.add_argument('--apply-output', type=Path, help='write patched AutoEq/CamillaDSP file to a new path (implies --apply)')
     headroom.add_argument('--output', type=Path, help='write JSON headroom report to file')
 
     opt_stages = subs.add_parser('optimize-stages', help='reorder SOS sections to minimize worst-case internal stage peak gain')
@@ -73,6 +73,18 @@ def main(argv=None):
     opt_stages.add_argument('--peak-bits', type=int, default=10, help='bisection refinement bits (default 10)')
     opt_stages.add_argument('--no-preamp', action='store_true', help='ignore preamp lines in AutoEq/CamillaDSP inputs')
     opt_stages.add_argument('--output', type=Path, help='write JSON optimization report to file')
+
+    exp_cmsis = subs.add_parser('export-cmsis', help='quantize, mathematically verify, and export a CMSIS-DSP C header (.h)')
+    exp_cmsis.add_argument('input', type=Path)
+    exp_cmsis.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
+    exp_cmsis.add_argument('--sample-rate', type=float, help='sample rate in Hz (default 48000 for parametric formats)')
+    exp_cmsis.add_argument('--fmt', choices=['q15', 'q31', 'f32'], default='q31', help='target CMSIS-DSP numeric format (default q31)')
+    exp_cmsis.add_argument('--symbol', default='dexted_eq', help='C identifier prefix for generated arrays and macros')
+    exp_cmsis.add_argument('--post-shift', type=int, help='override automatic CMSIS-DSP postShift (for q15/q31)')
+    exp_cmsis.add_argument('--max-gain', type=float, default=1.0, help='linear max gain cap for post-quantization verification')
+    exp_cmsis.add_argument('--no-optimize-stages', action='store_true', help='keep original section ordering instead of minimizing internal peaks')
+    exp_cmsis.add_argument('--safe-preamp', action='store_true', help='fold certified preamp attenuation before quantization')
+    exp_cmsis.add_argument('--output', type=Path, help='write generated C header to file (JSON summary always printed to stdout)')
 
     verify = subs.add_parser('verify', help='recheck a PASS certificate against original input')
     verify.add_argument('input', type=Path)
@@ -106,7 +118,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == 'headroom':
-            from dexted_dsp.io.formats import load_filter_file, patch_autoeq_preamp
+            from dexted_dsp.io.formats import load_filter_file, patch_autoeq_preamp, patch_camilladsp_preamp
             from dexted_dsp.certification.headroom import compute_headroom
             if args.output is not None and _same_file(args.output, args.input):
                 raise ValueError('output must not overwrite input')
@@ -130,12 +142,16 @@ def main(argv=None):
             payload['precision'] = parsed.precision
             payload['sample_rate_hz'] = parsed.sample_rate_hz
             if do_apply:
-                if parsed.format != 'autoeq':
-                    raise ValueError('--apply currently supports AutoEq / Equalizer APO .txt files only')
+                if parsed.format not in ('autoeq', 'camilladsp'):
+                    raise ValueError('--apply supports AutoEq .txt and CamillaDSP .yml/.yaml files only')
                 if rep.required_preamp_db is None:
                     raise ValueError('cannot apply preamp when peak gain bound is undecided')
                 raw_text = args.input.read_text(encoding='utf-8')
-                patched_text = patch_autoeq_preamp(raw_text, rep.required_preamp_db)
+                patched_text = (
+                    patch_autoeq_preamp(raw_text, rep.required_preamp_db)
+                    if parsed.format == 'autoeq'
+                    else patch_camilladsp_preamp(raw_text, rep.required_preamp_db)
+                )
                 dest = args.apply_output if args.apply_output is not None else args.input
                 dest.write_text(patched_text, encoding='utf-8')
                 payload['applied_preamp_db'] = rep.required_preamp_db
@@ -145,6 +161,38 @@ def main(argv=None):
                 args.output.write_text(text, encoding='utf-8')
             print(text, end='')
             return 0 if rep.peak_bounds.status == 'bounded' else 3
+
+        if args.command == 'export-cmsis':
+            from dexted_dsp.io.cmsis import export_cmsis_c_header
+            from dexted_dsp.io.formats import load_filter_file
+            if args.output is not None and _same_file(args.output, args.input):
+                raise ValueError('output must not overwrite input')
+            parsed = load_filter_file(
+                args.input,
+                fmt=args.format,
+                sample_rate_hz=args.sample_rate,
+                precision='float64',
+                apply_preamp=True,
+            )
+            exp = export_cmsis_c_header(
+                parsed.sections,
+                fmt=args.fmt,
+                symbol=args.symbol,
+                post_shift=args.post_shift,
+                max_gain=args.max_gain,
+                optimize_stages=not args.no_optimize_stages,
+                apply_safe_preamp=args.safe_preamp,
+            )
+            payload = exp.as_dict()
+            payload['input_format'] = parsed.format
+            payload['sample_rate_hz'] = parsed.sample_rate_hz
+            if args.output is not None:
+                args.output.write_text(exp.header_text, encoding='utf-8')
+                payload['header_path'] = str(args.output)
+            else:
+                payload['header_text'] = exp.header_text
+            print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
+            return 0 if exp.verified else 1
 
         if args.command == 'optimize-stages':
             from dexted_dsp.io.formats import load_filter_file

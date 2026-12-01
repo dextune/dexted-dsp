@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/project/assets/dexted-dsp-readme-banner.png" alt="Dexted DSP — A plot can pass. A filter can still fail." width="100%">
+  <img src="docs/project/assets/dexted-dsp-wordmark.svg" alt="Dexted DSP — Exact Filter Verification" width="720">
 </p>
 
 <h1 align="center">Dexted DSP</h1>
@@ -74,24 +74,25 @@ pip install ./src/python   # or: pip install dexted-dsp (once published to PyPI)
 
 > **Zero dependencies:** The Python package uses only the Python standard library (`>= 3.10`). No NumPy, SciPy, or native compiler is required.
 
-### 1. Compute Certified Preamp Headroom & Auto-Patch AutoEq Files
+### 1. Compute Certified Preamp Headroom & Auto-Patch EQ Files
 
 ```bash
 # AutoEq / Equalizer APO preset — exact preamp dB + inter-stage overflow + BIBO L1 transient bound
 dexted-dsp headroom my_preset.txt --sample-rate 48000 --check-stages --bibo-l1
 
-# Automatically patch the certified safe Preamp back into an AutoEq .txt file
+# Automatically patch the certified safe Preamp into AutoEq (.txt) or CamillaDSP (.yml)
 dexted-dsp headroom my_preset.txt --apply-output my_preset_safe.txt
-
-# CamillaDSP YAML — simulate float32 export quantization before flashing
-dexted-dsp headroom camilladsp_eq.yml --precision float32 --check-stages
+dexted-dsp headroom camilladsp_eq.yml --apply-output camilladsp_eq_safe.yml
 ```
 
-### 2. Eliminate Hidden Inter-Stage Overflow (`optimize-stages`)
+### 2. Eliminate Hidden Inter-Stage Overflow & Export Certified CMSIS-DSP C Headers
 
 ```bash
 # Reorder SOS sections to minimize intermediate stage peaks (exact transfer function preserved)
 dexted-dsp optimize-stages my_cascade.json --output optimized.json
+
+# Optimize stages, quantize to CMSIS-DSP Q31 (auto postShift), re-verify, and emit a C header
+dexted-dsp export-cmsis my_preset.txt --fmt q31 --symbol my_eq --safe-preamp --output my_eq.h
 ```
 
 ### 3. Strict CI Pass/Fail Gate with Portable Proof
@@ -175,7 +176,7 @@ Block coefficient quantization regressions or unsafe EQ presets directly in pull
 | **SciPy SOS** (6-column `[b0, b1, b2, a0, a1, a2]`) | `from_sos()` / JSON | SciPy, MATLAB, Python DSP pipelines |
 | **AutoEq / Equalizer APO** (`.txt`) | `parse_autoeq_txt()` / `--format autoeq` | Headphone EQ, desktop audio, Peace EQ |
 | **CamillaDSP** (`.yml` / `.yaml`) | `parse_camilladsp_yaml()` / `--format camilladsp` | Raspberry Pi DSP, Linux/macOS room EQ |
-| **CMSIS-DSP Fixed-Point** (`Q15` / `Q31`) | `from_cmsis_q()` | ARM Cortex-M microcontrollers |
+| **CMSIS-DSP Fixed-Point & Float32** (`Q15` / `Q31` / `f32`) | `from_cmsis_q()`, `export_cmsis_c_header()`, `export-cmsis` | ARM Cortex-M microcontrollers |
 | **Dexted JSON & Proof Bundles** | `check`, `verify`, `artifact-check`, `artifact-verify` | Audited CI/CD & release gates |
 
 ---

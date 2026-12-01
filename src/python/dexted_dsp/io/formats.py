@@ -345,6 +345,73 @@ def parse_camilladsp_yaml(
     )
 
 
+def patch_camilladsp_preamp(text: str, preamp_db: float) -> str:
+    """Update the first `type: Gain` filter in CamillaDSP YAML or insert a `dexted_preamp` filter."""
+    val = finite_float(preamp_db)
+    lines = text.splitlines()
+    in_filters = False
+    filters_indent = -1
+    filters_line_idx = -1
+    child_indent: int | None = None
+    in_gain_filter = False
+    gain_filter_indent = -1
+
+    for idx, raw in enumerate(lines):
+        stripped = raw.split('#', 1)[0].rstrip()
+        if not stripped.strip():
+            continue
+        indent = len(stripped) - len(stripped.lstrip(' '))
+        content = stripped.strip()
+
+        if not in_filters:
+            if content == 'filters:' or content.startswith('filters:'):
+                in_filters = True
+                filters_indent = indent
+                filters_line_idx = idx
+            continue
+
+        if indent <= filters_indent:
+            break
+
+        if child_indent is None and indent > filters_indent:
+            child_indent = indent
+
+        if ':' not in content:
+            continue
+        key, _, v = content.partition(':')
+        key = key.strip()
+        v = v.strip().strip('"').strip("'")
+
+        if indent == child_indent:
+            in_gain_filter = False
+            gain_filter_indent = indent
+            continue
+
+        if key == 'type' and v == 'Gain':
+            in_gain_filter = True
+            continue
+
+        if in_gain_filter and key == 'gain' and indent > gain_filter_indent:
+            prefix = raw[:len(raw) - len(raw.lstrip(' '))]
+            lines[idx] = f'{prefix}gain: {val:.2f}'
+            return '\n'.join(lines) + ('\n' if text.endswith('\n') else '')
+
+    if filters_line_idx < 0:
+        raise ValueError('no `filters:` block found in CamillaDSP YAML')
+
+    pad1 = ' ' * (filters_indent + 2)
+    pad2 = ' ' * (filters_indent + 4)
+    pad3 = ' ' * (filters_indent + 6)
+    block = [
+        f'{pad1}dexted_preamp:',
+        f'{pad2}type: Gain',
+        f'{pad2}parameters:',
+        f'{pad3}gain: {val:.2f}',
+    ]
+    out = lines[:filters_line_idx + 1] + block + lines[filters_line_idx + 1:]
+    return '\n'.join(out) + ('\n' if text.endswith('\n') or out else '')
+
+
 def load_filter_file(
     path: Path,
     *,

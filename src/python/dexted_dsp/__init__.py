@@ -37,7 +37,9 @@ from dexted_dsp.io.formats import (
     parse_autoeq_txt,
     parse_camilladsp_yaml,
     patch_autoeq_preamp,
+    patch_camilladsp_preamp,
 )
+from dexted_dsp.io.cmsis import CmsisExportResult, export_cmsis_c_header
 from dexted_dsp.runtime.worker import WorkerLimits, IsolatedResult, run_isolated
 from dexted_dsp.runtime.worker_cgroup import CgroupMemoryPolicy, CgroupReceipt
 from dexted_dsp.io.artifact import (
@@ -64,7 +66,9 @@ __all__ = [
     'verify_hybrid_cascade', 'verify_hybrid_rejection',
     'PreparedFactorVerifier', 'prepare_factor_verifier',
     'FilterRequest', 'parse_filter_request',
-    'ParsedFilterInput', 'from_cmsis_q', 'load_filter_file', 'parse_autoeq_txt', 'parse_camilladsp_yaml', 'patch_autoeq_preamp',
+    'ParsedFilterInput', 'from_cmsis_q', 'load_filter_file', 'parse_autoeq_txt', 'parse_camilladsp_yaml',
+    'patch_autoeq_preamp', 'patch_camilladsp_preamp',
+    'CmsisExportResult', 'export_cmsis_c_header',
     'WorkerLimits', 'IsolatedResult', 'run_isolated',
     'CgroupMemoryPolicy', 'CgroupReceipt',
     'ArtifactPolicy', 'ArtifactResult', 'PublicationResult',

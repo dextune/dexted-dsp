@@ -11,12 +11,14 @@ from dexted_dsp import (
     bibo_l1_bound,
     check_sos,
     compute_headroom,
+    export_cmsis_c_header,
     from_cmsis_q,
     load_filter_file,
     optimize_stage_order,
     parse_autoeq_txt,
     parse_camilladsp_yaml,
     patch_autoeq_preamp,
+    patch_camilladsp_preamp,
 )
 from dexted_dsp.io.cli import main as cli_main
 
@@ -170,6 +172,70 @@ class FormatAndHeadroomTests(unittest.TestCase):
             data = json.loads(p_out.read_text(encoding='utf-8'))
             self.assertEqual(data['optimized_order'], [1, 0])
             self.assertGreater(data['improvement_db'], 12.0)
+
+    def test_camilladsp_preamp_patch_and_cli_apply(self):
+        patched = patch_camilladsp_preamp(CAMILLA_SAMPLE, -4.52)
+        self.assertIn('gain: -4.52', patched)
+        self.assertNotIn('gain: -1.5', patched)
+
+        no_gain_yaml = """
+filters:
+  bass:
+    type: Biquad
+    parameters:
+      type: Peaking
+      freq: 100
+      gain: 5.0
+      q: 1.4
+"""
+        inserted = patch_camilladsp_preamp(no_gain_yaml, -5.05)
+        self.assertIn('dexted_preamp:', inserted)
+        self.assertIn('gain: -5.05', inserted)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p_in = Path(tmp) / 'eq.yml'
+            p_out = Path(tmp) / 'eq_safe.yml'
+            p_in.write_text(CAMILLA_SAMPLE, encoding='utf-8')
+            rc = cli_main(['headroom', str(p_in), '--apply-output', str(p_out)])
+            self.assertEqual(rc, 0)
+            reloaded = load_filter_file(p_out)
+            self.assertTrue(check_sos(reloaded.sections, max_gain=1.0).verified)
+
+    def test_export_cmsis_c_header_q31_and_f32_and_cli(self):
+        parsed = parse_autoeq_txt(AUTOEQ_SAMPLE, sample_rate_hz=48000.0, apply_preamp=True)
+        # With apply_safe_preamp=True and optimize_stages=True, Q31 export must certify under 1.0
+        exp_q31 = export_cmsis_c_header(
+            parsed.sections,
+            fmt='q31',
+            symbol='my_headphone_eq',
+            max_gain=1.0,
+            optimize_stages=True,
+            apply_safe_preamp=True,
+        )
+        self.assertTrue(exp_q31.verified)
+        self.assertTrue(exp_q31.stable)
+        self.assertGreaterEqual(exp_q31.post_shift, 1)
+        self.assertEqual(exp_q31.num_stages, 2)
+        self.assertIn('#define MY_HEADPHONE_EQ_NUM_STAGES (2U)', exp_q31.header_text)
+        self.assertIn('#define MY_HEADPHONE_EQ_VERIFIED (1)', exp_q31.header_text)
+        self.assertIn('static const int32_t my_headphone_eq_coeffs[10]', exp_q31.header_text)
+        self.assertEqual(len(exp_q31.coefficients_sha256), 64)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p_in = Path(tmp) / 'preset.txt'
+            p_hdr = Path(tmp) / 'eq_filter.h'
+            p_in.write_text(AUTOEQ_SAMPLE, encoding='utf-8')
+            rc = cli_main([
+                'export-cmsis', str(p_in),
+                '--fmt', 'f32',
+                '--symbol', 'eq_f32',
+                '--safe-preamp',
+                '--output', str(p_hdr),
+            ])
+            self.assertEqual(rc, 0)
+            hdr = p_hdr.read_text(encoding='utf-8')
+            self.assertIn('static const float eq_f32_coeffs[10]', hdr)
+            self.assertIn('#define EQ_F32_VERIFIED (1)', hdr)
 
 
 if __name__ == '__main__':
