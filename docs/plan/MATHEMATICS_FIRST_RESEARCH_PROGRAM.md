@@ -53,3 +53,8 @@ Every effective checkpoint records hypothesis, source identity, artifacts, actua
 ## Dot VM checkpoint 07 (RP-B01)
 
 [Exact content normalization](../../validation/runs/exact-dft/20261201-061819-content-normalization/README.md) restores all direct/FLINT arrays and reproduces canonical v1 reports. Extracting content does not add single-prime coverage; the largest reduced product is 763 bits. Preregister a direct versus FLINT same-contract timing comparison without compromising either research axis.
+
+
+## Dot VM checkpoint 08 (RP-B01)
+
+[Paired exact SOS multiplication](../../validation/runs/exact-dft/20261201-071820-paired-sos-multiplication/README.md) keeps exact outputs and proof bytes but does not meet the preregistered 5% end-to-end gate: median changes -0.05% and +0.20%. Keep production direct multiplication. Prioritize RP-A02 matrix-valued holdout next; revisit crossover only for preregistered longer/reusable workloads and unchanged proof contracts.

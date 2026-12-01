@@ -1,0 +1,187 @@
+import json,struct
+from fractions import Fraction
+from hashlib import sha256
+from pathlib import Path
+from math import lcm,gcd
+from unittest.mock import patch
+import resource,os
+import dexted_dsp.filters.cascade as cascade
+from dexted_dsp.certification.verify import verify_cascade
+from dexted_dsp.io._wire import canonical_json_bytes
+from flint import fmpz_poly
+from dexted_dsp import from_sos
+from dexted_dsp.filters.biquad import integer_coefficients, squared_coefficients
+from dexted_dsp.filters.cascade import gap_polynomial, mul
+
+resource.setrlimit(resource.RLIMIT_AS,(1024**3,)*2)
+assert os.sched_getaffinity(0)=={0}
+
+def load(p): return json.loads(Path(p).read_text())
+def emit(**d): print(json.dumps(d,sort_keys=True),flush=True)
+def stable_digest(x): return sha256(json.dumps(x,separators=(",",":")).encode()).hexdigest()
+
+B=load("validation/beocreate_banks/results-20261129.json")
+W=load("validation/webrtc_highpass/case.json")
+unit=2**24
+def signed(w):
+    assert 0 <= w < 2**32
+    return w if w < 2**31 else w-2**32
+def beorow(r):
+    b2,b1,b0,m2,m1=map(signed,r)
+    return [x/unit for x in (b0,b1,b2,unit,-m1,-m2)]
+
+keys={}
+nonempty=0
+for row in B["raw"]:
+    bank=tuple(tuple(w) for w in row["raw_words"] if tuple(w)!=(0,0,unit,0,0))
+    if not bank: continue
+    nonempty+=1
+    keys.setdefault(stable_digest(bank),bank)
+assert (len(B["raw"]),nonempty,len(keys))==(40,36,17)
+assert {k:len(v) for k,v in keys.items()}=={r["id"]:r["sections"] for r in B["banks"]}
+assert len(W["cases"])==3 and {r["sample_rate_hz"] for r in W["cases"]}=={16000,32000,48000}
+def wrow(r): return [struct.unpack(">f",bytes.fromhex(x))[0] for x in r]
+
+def exact_square(x,y,z):
+    # Independent expansion of lag terms using cos(2w) = 2 cos(w)^2 - 1.
+    return [sum(c*c for c in (x,y,z))-2*x*z,2*(x*y+y*z),4*x*z]
+
+def direct3(a,b):
+    assert len(b)==3 and a
+    # Output-indexed formula, structurally separate from Dexted's scatter loop.
+    def at(i): return a[i] if 0<=i<len(a) else 0
+    return [at(k)*b[0]+at(k-1)*b[1]+at(k-2)*b[2] for k in range(len(a)+2)]
+
+def flint_padded(a,b):
+    out=list(map(int,(fmpz_poly(a)*fmpz_poly(b)).coeffs()))
+    return out+[0]*(len(a)+len(b)-1-len(out))
+
+
+import gzip, random, sys, time
+from contextlib import contextmanager
+from collections import Counter
+
+archive=Path("validation/runs/exact-dft/20261201-061819-content-normalization/controls.jsonl.gz")
+archived={}
+with gzip.open(archive,"rt") as src:
+    for line in src:
+        rec=json.loads(line)
+        if rec["event"]=="chain":
+            archived[(rec["cohort"],rec["case"])]=(rec["proof_sha256"],rec["status"])
+
+def guarded_flint(a,b):
+    if not a or not b:
+        raise ValueError("polynomial must be nonempty")
+    cascade._check_bits(a)
+    cascade._check_bits(b)
+    if (max(abs(x).bit_length() for x in a) +
+            max(abs(x).bit_length() for x in b) +
+            min(len(a),len(b)).bit_length() + 1 > cascade.MAX_INTEGER_BITS):
+        raise cascade.ResourceLimitError("multiplication estimate exceeds bit budget")
+    out=flint_padded(a,b)
+    cascade._check_bits(out)
+    return out
+
+def outcome(f,a,b):
+    try: return ("value",f(a,b))
+    except (ValueError,cascade.ResourceLimitError) as exc: return (type(exc).__name__,str(exc))
+
+for a,b in (([0],[0,0,0]),([-6,0,12],[2,-4,0]),([8,0],[0,0,4]),
+            ([],[1]),([1],[]),([1<<262144],[1]),([1<<131072],[1<<131072])):
+    assert outcome(mul,a,b)==outcome(guarded_flint,a,b)
+emit(event="guard-controls",count=7)
+
+cases=[]
+for key,bank in sorted(keys.items()):
+    cases.append((("beocreate",key),from_sos([beorow(r) for r in bank],precision="float64"),2.0))
+for case in W["cases"]:
+    cases.append((("webrtc",str(case["sample_rate_hz"])),
+                  from_sos([wrow(r) for r in case["sections_binary32_be_hex"]],precision="float32"),1.0))
+pairs_by_case={}
+for key,sections,gamma in cases:
+    num,den=[1],[1]
+    records=[]
+    for sec in sections:
+        (b0,b1,b2,a1,a2),scale=integer_coefficients(sec.coefficients)
+        bn,bd=exact_square(b0,b1,b2),exact_square(scale,a1,a2)
+        assert tuple(bn)==squared_coefficients(b0,b1,b2)
+        assert tuple(bd)==squared_coefficients(scale,a1,a2)
+        records.extend(((num,bn),(den,bd)))
+        updated=[]
+        for x,y in ((num,bn),(den,bd)):
+            out=direct3(x,y)
+            assert mul(x,y)==guarded_flint(x,y)==out
+            updated.append(out)
+        num,den=updated
+    pairs_by_case[key]=records
+digest=stable_digest([[k,pairs_by_case[k]] for k,_,_ in cases])
+assert sum(map(len,pairs_by_case.values()))==346 and len(cases)==20
+
+@contextmanager
+def backend(fn):
+    before=cascade.mul
+    cascade.mul=fn
+    try: yield
+    finally: cascade.mul=before
+
+statuses=Counter()
+for key,sections,gamma in cases:
+    default=cascade.certify_cascade(sections,gamma)
+    with backend(guarded_flint):
+        result=cascade.certify_cascade(sections,gamma)
+    wire=canonical_json_bytes(default)
+    assert wire==canonical_json_bytes(result)
+    assert (sha256(wire).hexdigest(),default["status"])==archived[key]
+    assert verify_cascade(json.loads(wire),sections,gamma)==default["certified"]
+    statuses[default["status"]]+=1
+assert len(archived)==20 and statuses["certified"]==18 and sum(statuses.values())==20
+ordered=list(cases)
+random.Random(20261201).shuffle(ordered)
+pairs=[ab for k,_,_ in ordered for ab in pairs_by_case[k]]
+prepared=[(fmpz_poly(a),fmpz_poly(b)) for a,b in pairs]
+emit(event="preflight",ordered_operand_sha256=digest,case_order=[k for k,_,_ in ordered],
+     products=len(pairs),reports=len(archived),status_counts=statuses,
+     affinity=sorted(os.sched_getaffinity(0)), python=sys.version.split()[0],rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+import flint
+emit(event="runtime",flint=flint.__version__,flint_c=flint.__FLINT_VERSION__ if hasattr(flint,"__FLINT_VERSION__") else "not exposed")
+if sys.argv[1]=="freeze": sys.exit(0)
+assert sys.argv[2]==digest
+run=int(sys.argv[1])
+
+def workflow():
+    for _,sections,gamma in ordered:
+        report=cascade.certify_cascade(sections,gamma)
+        decoded=json.loads(canonical_json_bytes(report))
+        if decoded["certified"] and not verify_cascade(decoded,sections,gamma):
+            raise RuntimeError("consumer disagrees")
+
+def kernel(fn):
+    for a,b in pairs: fn(a,b)
+
+def arithmetic():
+    for a,b in prepared: a*b
+
+def timed(call):
+    start_cpu=time.process_time_ns()
+    start=time.perf_counter_ns()
+    call()
+    return [time.perf_counter_ns()-start,time.process_time_ns()-start_cpu]
+
+def measurement(lane,fn):
+    if lane in ("workflow","null"):
+        with backend(fn):
+            return timed(workflow)
+    return timed(lambda:kernel(fn))
+
+for lane in ("workflow","kernel","null"):
+    funcs=(mul,mul) if lane=="null" else (mul,guarded_flint)
+    for idx in range(-2,30):
+        first=(idx+run)%2
+        seq=(first,1-first)
+        out={i:measurement(lane,funcs[i]) for i in seq}
+        if idx>=0:
+            emit(event="pair",lane=lane,iteration=idx,order="AB" if first==0 else "BA",a=out[0],b=out[1])
+for idx in range(-2,30):
+    reading=timed(arithmetic)
+    if idx>=0: emit(event="arithmetic-only",iteration=idx,reading=reading)
+emit(event="done",peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)

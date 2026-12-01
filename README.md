@@ -60,6 +60,6 @@ For a verification gate, accept only exit code `0`. The Python core has no manda
 
 ### Latest VM research checkpoint
 
-2026-12-01 15:15 KST checkpoint (tested `65315a9`): exact coefficient normalization preserved v1 proof bytes on 20 SOS chains but added no single-prime coverage across 346 products. The largest normalized product still needed 763 bits. No timing or production change. [Run report](validation/runs/exact-dft/20261201-061819-content-normalization/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
+2026-12-01 16:15 KST checkpoint (tested `29e425b`): guarded FLINT matched all 346 exact products and 20 v1 reports but missed the 5% end-to-end timing gate in paired VM tests (-0.05% and +0.20% median elapsed time). No production change. [Run report](validation/runs/exact-dft/20261201-071820-paired-sos-multiplication/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
 
 [Proof notes](docs/research/proofs/biquad.md) · [EQ integration example](docs/product/eq-workflow.md) · [Citation](docs/project/CITATION.cff) · [MIT License](LICENSE)

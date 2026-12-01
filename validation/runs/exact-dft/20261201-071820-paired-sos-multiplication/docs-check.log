@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "root_file_count": 5,
+  "root_folder_count": 5,
+  "documentation_language": "en"
+}
+check_repository_layout exit 0
+870 local links checked; 0 missing; external URLs/anchors not tested
+check_links exit 0
+{
+  "status": "passed",
+  "documentation_language": "en",
+  "primary_documents": 7,
+  "checked_planning_language_paths": 39,
+  "checked_python_snippets": 4,
+  "latency_rows_checked": 8,
+  "csv_rows_checked": 16,
+  "benchmark_sha256": "0332cbc6a22ebf2da482a043b3f206ae175bcab5d71f640417c96c46c7ac99a0",
+  "note": "Document structure/data consistency only; not an editorial review or mathematical proof."
+}
+check_documentation exit 0
+git diff --check and git diff --cached --check exit 0
+validation/beocreate_banks/results-20261129.json: OK
+validation/webrtc_highpass/case.json: OK
+validation/runs/exact-dft/20261201-061819-content-normalization/controls.jsonl.gz: OK
+src/python/dexted_dsp/filters/cascade.py: OK
+src/python/dexted_dsp/filters/biquad.py: OK
+src/python/dexted_dsp/filters/model.py: OK
+src/python/dexted_dsp/certification/verify.py: OK
+src/python/dexted_dsp/certification/reference.py: OK
+src/python/dexted_dsp/io/_wire.py: OK
+driver.txt: OK
+preregistration.md: OK
+reproduce.txt: OK
+driver.txt: OK
+preregistration.md: OK
+reproduce.txt: OK
+README anchor, report values, evidence links and original banner checked

@@ -1,0 +1,57 @@
+{
+  "schema": "dexted-dsp/paired-sos-multiplication-run/v1",
+  "suite": "exact-dft",
+  "scheduled_kst": "2026-12-01T16:15:00+09:00",
+  "started_utc": "2026-12-01T07:18:20Z",
+  "tested_revision": "29e425be9673e6a31c148894366cce55f5fe79b4",
+  "tested_tree": "b350b38e5d52218cf405dda95da458cfab046a1d",
+  "status": "completed; primary performance gate not met",
+  "environment": {
+    "cpu": "AMD EPYC 9V74",
+    "affinity": [
+      0
+    ],
+    "mem_total_kib": 10206448,
+    "python": "3.12.14",
+    "python-flint": "0.9.0",
+    "flint": "3.6.0",
+    "address_space_limit_bytes": 1073741824
+  },
+  "process_exits": {
+    "freeze": 0,
+    "pass-0": 0,
+    "pass-1": 0,
+    "tests": 5,
+    "focused": 0,
+    "initial_documentation_git_diff": 2,
+    "layout_links_docs_and_hashes": 0
+  },
+  "primary_paired_batches": 60,
+  "focused_count": 35,
+  "initial_regression_selected": 0,
+  "ordered_operand_sha256": "1a4c61574ea1ca5c34315dc0cb0c7870f9c0721b0ac8bb984e39969aebfdb535",
+  "original_driver_sha256": "6464732e7934ddb53693eacbb08ec0fede08d1709de7396e16a209d332429ed1",
+  "artifact_sha256": {
+    "README.md": "69401c0bdf1d2b066d910d5de6743b5c5fabd0141f17f1a57342e00635ced049",
+    "docs-check.log": "0913022ad06d681d48166dd4db35baa50cd2f008a6f92ab065f4831b528fb633",
+    "docs-preflight.log": "343a6ef203cf22888ad4aafb803b6857aa805ae7734cd988bcfbb9409ea36732",
+    "driver.sha256": "2ae7030057f602f123fdcf604ff7e8a8b8d3f8e871196ff327cf94520cfcc9d9",
+    "driver.txt": "f5722166fb61c4e562d53b23523b781462b7273741ea4f207d68d90db30ff390",
+    "environment.txt": "903a7aaa8c43605d57774234bdf28d47d1af51284bc74850c77ba5a38683e5d1",
+    "focused.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "focused.log": "1dd79977ab07d625d9fdd32e29dd6510c6efaba9fac446b7430e53b59d92b7f4",
+    "freeze.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "freeze.jsonl": "1ec568117c70366291d9910328d5d4aef5bee6408bb128793413221509cb628b",
+    "frozen.sha256": "2deb357de150ea610e84060fafb4f9ca22e3577312482a8671b22cf58ade41a6",
+    "inputs.sha256": "c30023bab83aacb39371af182dc8c5e58f2e40601f61a8a93d636d34f5e68261",
+    "pass-0.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "pass-0.jsonl": "458093beedd8b16a5c2553e367d925e1027359f65e4201f6fff81c100f611f56",
+    "pass-1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "pass-1.jsonl": "bb1ada008806eee9b46034407008c7593670391e59438e8b14a94e25989f003f",
+    "preregistration.md": "7a063fa0a7a8366ee2206ce1005c0b87393208d73d9e2b5050dfc3cfde709b43",
+    "reproduce.txt": "9bdc6ad70a402dba491d53cdd3ef2860fb27e29e1ae5460efc5b92eb240cf0ad",
+    "summary.json": "71d38289c34b04eb1fe70f5de31fcc50546166f4096981379d33d65a6e7ff6f9",
+    "tests.exit": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+    "tests.log": "e70fec2825d9bf206d27463a792768195039599cb39bcca66339f47283f84cce"
+  }
+}

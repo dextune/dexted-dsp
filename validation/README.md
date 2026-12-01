@@ -26,6 +26,7 @@ Key original run: [benchmark_run.log](runs/v0.1.0/benchmark_run.log) · [origina
 | 2026-12-01 13:15 | [RP-A02 complex and degenerate controls](runs/crouzeix/20261201-042134-degenerate-enclosure-controls/README.md) | 2/7 strict passes for both bounds versus 4/7 direct FLINT; 106 regression tests passed |
 | 2026-12-01 14:15 | [RP-A02 checked affine-Hermitian controls](runs/crouzeix/20261201-051255-affine-hermitian-controls/README.md) | Four strict passes versus zero with the general bounds; same four direct FLINT passes; nonnormal claim refused |
 | 2026-12-01 15:15 | [RP-B01 exact content normalization](runs/exact-dft/20261201-061819-content-normalization/README.md) | 346 exact products; no added prime coverage, unchanged v1 proof bytes for all 20 chains |
+| 2026-12-01 16:15 | [RP-B01 paired exact SOS multiplication](runs/exact-dft/20261201-071820-paired-sos-multiplication/README.md) | Same 346 products and 20 reports; end-to-end p50 changes -0.05% and +0.20%; below the 5% gate |
 
 ## Documentation replays
 
