@@ -55,10 +55,12 @@
       "same-host paired source baseline",
       "exact dyadic candidate"
     ],
-    "evidence": "validation/runs/performance/20261201-083844-dyadic-sos-verifier/summary.json",
+    "evidence": "validation/runs/performance/20261201-090959-integrated-sos-verifier/summary.json",
     "latest_tested_revision": "2763006651f27b7161cadb2225d2e5d0bd10bc0f",
     "research_gate_passed": true,
-    "production_changes": false,
-    "next": "qualify separately implemented source candidate and wider held-out cohorts"
+    "production_changes": true,
+    "next": "prefer integration, wider usability and replication work over repeated speed tuning on the exposed cohort",
+    "prototype_evidence": "validation/runs/performance/20261201-083844-dyadic-sos-verifier/summary.json",
+    "adopted_scope": "bounded exact dyadic optimization in Python v1 SOS proof verification; no native or v2 change"
   }
 }

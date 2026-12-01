@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Python v1 SOS verification
+
+- Reuse exact Bernstein controls across bounded dyadic covers in the default Python v1 consumer. Wider work retains the existing rational path.
+- Preserve proof bytes, public imports, strict limits and the separate producer/consumer contract. No changes to the native ABI or the optional v2 verifier.
+
 ## Unreleased — 9.5-plan implementation
 
 See [the source implementation changelog](HOOK_CHANGELOG.md). Historical v0.1.0 benchmarks remain frozen and do not measure this unreleased code revision.

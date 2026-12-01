@@ -47,12 +47,20 @@ From a clone, using Python 3.10 or newer:
 
 ```bash
 python -m pip install ./src/python
-dexted-dsp demo hidden-peak
-dexted-dsp inspect dev/examples/safe.json --output proof.json
-dexted-dsp verify dev/examples/safe.json proof.json
+dexted-dsp check dev/examples/compensating_cascade.json --output proof.json
+dexted-dsp verify dev/examples/compensating_cascade.json proof.json
 ```
 
-For a verification gate, accept only exit code `0`. The Python core has no mandatory third-party dependencies. [Install and verify your own filter](docs/guides/USER_GUIDE.md) · [C++ integration](docs/reference/cpp-api.md).
+To use the same whole-band gain check from Python:
+
+    from dexted_dsp import check_sos, from_sos
+
+    sections = from_sos([[0.25, 0.125, 0.0625, 1.0, -0.125, 0.0625]])
+    result = check_sos(sections, max_gain=1.0)
+    if not result.verified:
+        raise SystemExit(result.reason)
+
+For a CLI verification gate, accept only exit code 0. For untrusted input, use the [supervised worker](docs/guides/USER_GUIDE.md) with explicit resource limits; a mathematically valid proof does not grant deployment permission. The Python core has no mandatory third-party dependencies. [See the hidden-peak demo](dev/examples/hidden_peak/README.md) · [C++ integration](docs/reference/cpp-api.md).
 
 ## Research status
 
@@ -60,6 +68,6 @@ For a verification gate, accept only exit code `0`. The Python core has no manda
 
 ### Latest VM research checkpoint
 
-2026-12-01 continuous VM checkpoint (tested 2763006): research-only exact SOS verifier shares work across dyadic intervals. Full verification workflow p50: 867.342 → 49.648 ms (17.47×); 865.465 → 50.508 ms (17.14×) on the frozen 20-chain batch. Research gate passed. No public engine change. [Report and raw evidence](validation/runs/performance/20261201-083844-dyadic-sos-verifier/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
+2026-12-01: the bounded exact dyadic fast path is now part of the default Python v1 SOS verifier. Full proof workflow p50: **868.592 → 52.557 ms (16.53×); 894.727 → 52.691 ms (16.98×)** across two matched comparisons on the same 20-chain VM batch. v1 proof bytes are unchanged. A clean wheel install built from the source distribution exercised the Python API, CLI and isolated verification. [Integrated benchmark and install evidence](validation/runs/performance/20261201-090959-integrated-sos-verifier/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
 
 [Proof notes](docs/research/proofs/biquad.md) · [EQ integration example](docs/product/eq-workflow.md) · [Citation](docs/project/CITATION.cff) · [MIT License](LICENSE)

@@ -1,0 +1,18 @@
+set -eu
+: "${REPO:?set absolute Git checkout}"
+: "${EVIDENCE:?set absolute archive or scratch path}"
+# Requires pip and setuptools >=77.0.3 in the build interpreter; no downloads.
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+mkdir "$WORK/wheels" "$WORK/dist"
+(
+  cd "$REPO/src/python"
+  PYTHONPATH=packaging python3 -c 'import sys,_dexted_build_backend as b; print(b.build_sdist(sys.argv[1]))' "$WORK/dist"
+)
+python3 -m pip --disable-pip-version-check --no-cache-dir wheel --no-index --no-deps --no-build-isolation \
+  --wheel-dir "$WORK/wheels" "$WORK"/dist/*.tar.gz
+python3 -m venv "$WORK/clean"
+"$WORK/clean/bin/python" -m pip --disable-pip-version-check --no-cache-dir install --no-index --no-deps "$WORK"/wheels/*.whl
+(cd "$WORK" && env -u PYTHONPATH "$WORK/clean/bin/python" "$EVIDENCE/package-smoke.txt" "$REPO")
+(cd "$WORK" && "$WORK/clean/bin/python" -m pip check)
+sha256sum "$WORK"/dist/*.tar.gz "$WORK"/wheels/*.whl | sed 's@  .*/@  @'

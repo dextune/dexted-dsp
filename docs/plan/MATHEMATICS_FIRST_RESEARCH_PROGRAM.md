@@ -68,3 +68,8 @@ Every effective checkpoint records hypothesis, source identity, artifacts, actua
 ## Continuous VM performance campaign: exact SOS consumer
 
 [Paired runtime experiment](../../validation/runs/performance/20261201-083844-dyadic-sos-verifier/README.md): 867.342 → 49.648 ms (17.47×); 865.465 → 50.508 ms (17.14×) on the 20-chain batch; the preregistered vm research gate passed. The prototype preserves exact tests and uses package code as an unchanged producer and reference oracle. Do not equate the measured proof workflow with general audio speed or public package performance. Next: stress wide/deep/long cases and use the required implementation model for any production design.
+
+
+## Integrated Python SOS consumer
+
+[Integrated implementation and clean-install evidence](../../validation/runs/performance/20261201-090959-integrated-sos-verifier/README.md) passed the matched performance and correctness gates on the recorded VM. The default Python v1 verifier adopts the bounded exact shared path, with the existing Fraction fallback. Preserve both research tracks without making them a release claim. Prioritize compatibility and external reproducibility rather than repeated tuning on the same cohort.

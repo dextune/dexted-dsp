@@ -5,6 +5,10 @@ Current mathematics-first execution is tracked in the
 [committed master plan](../plan/MATHEMATICS_FIRST_95_MASTER_PLAN.md). This page
 retains the earlier implementation and benchmark record below.
 
+## 2026-12-01 Python v1 SOS consumer
+
+The default Python v1 checker reuses exact Bernstein work for bounded dyadic covers. The existing Fraction verifier remains the fallback. The producer, proof schema and native ABI are unchanged. [Installed-package verification and matched VM benchmarks](../../validation/runs/performance/20261201-090959-integrated-sos-verifier/README.md) apply only to the documented configuration and workload; the research-alpha and external validation restrictions below still apply.
+
 ## 2026-11-29 source update
 
 The main branch now includes binary64 native predicates, portable native proof

@@ -1,0 +1,111 @@
+import copy,json,os,random,resource,runpy,sys,time
+from collections import Counter
+from fractions import Fraction as F
+from hashlib import sha256
+from math import comb
+from pathlib import Path
+from dexted_dsp.certification import reference
+from dexted_dsp.filters.cascade import certify_cascade
+from dexted_dsp.certification.verify import verify_cascade
+from dexted_dsp.io._wire import canonical_json_bytes
+from dexted_dsp import from_sos
+D=Path(sys.argv[1])
+from dexted_dsp.certification._dyadic_cover import _shared_cover_positive
+B=verify_cascade
+A=runpy.run_path(D/"baseline-verifier.txt")["verify_cascade"]
+cases=runpy.run_path(D/"fixtures.txt")["cases"]
+assert len(cases)==20 and os.sched_getaffinity(0)=={0}
+resource.setrlimit(resource.RLIMIT_CPU,(110,)*2)
+seed=202612010837
+rng=random.Random(seed)
+def rows(xs): return from_sos(xs,precision="float64")
+one=[.5,0,0,1,0,0]
+tiny=[("short-0",rows([one]),1.),("short-1",rows([[.25,.125,.0625,1,-.125,.0625]]),1.),
+      ("short-2",rows([one,[.25,.125,.0625,1,-.125,.0625]]),1.)]
+hold=[]
+for j in range(24):
+    n=[1,2,3,5,12,18,32][j%7]
+    xs=[]
+    for i in range(n):
+        a=rng.randint(1,11)/16; b=rng.randint(0,3)/16
+        xs.append([0.6875,-0.6875*a,0.6875*b,1,-a,b])
+    # The represented exact transfer is constant 11/16 per section.
+    # This synthetic family exercises degree/bit growth, not real-device prevalence.
+    gain=F(11,16)**n
+    for k,target in enumerate((float(gain)*1.125,1.0)):
+        hold.append((f"seed-{j}-{k}",rows(xs),target))
+def emit(**d): print(json.dumps(d,sort_keys=True),flush=True)
+def decoded(r): return json.loads(canonical_json_bytes(r))
+
+def positive_to_dyadic(p,i,d):
+    n=len(p)-1
+    lo,hi=F(i,1<<d),F(i+1,1<<d)
+    h,m=hi-lo,hi+lo-1
+    return reference.bernstein([sum((p[j]*comb(j,k)*h**k*m**(j-k) for j in range(k,n+1)),F(0)) for k in range(n+1)])
+
+def differential():
+    records=[]; eq=0; neg=0; mutations=0
+    for key,r,g in cases+tiny+hold:
+        report=certify_cascade(r,g)
+        raw=canonical_json_bytes(report)
+        a=A(json.loads(raw),r,g); b=B(json.loads(raw),r,g)
+        assert a is b and a is report["certified"]
+        eq+=1
+        if not a: neg+=1
+        records.append(dict(case=key,status=report["status"],raw_sha256=sha256(raw).hexdigest(),degree=report.get("degree"),leaves=len(report.get("cover",[]))))
+        if a:
+            for field,val in (("strict",False),("nodes",0),("degree",65),("cover",[[0,1]]),
+                              ("cover",[[0,0],[0,0]]),("cover",[[True,0]]),("cover",[[0,129]])):
+                z=copy.deepcopy(report); z[field]=val
+                assert not A(z,r,g) and not B(z,r,g); mutations+=1
+            z=copy.deepcopy(report); z["unexpected"]=1
+            assert not A(z,r,g) and not B(z,r,g); mutations+=1
+            assert not A(report,r,2*g) and not B(report,r,2*g); mutations+=1
+    pos=rows([one])
+    minus=rows([[.5,-0.,0,1,0,0]])
+    assert pos[0].hex_coefficients()!=minus[0].hex_coefficients()
+    q=certify_cascade(pos,1.)
+    assert not A(q,minus,1.) and not B(q,minus,1.); mutations+=1
+    for r,g in [(rows([[1,0,0,1,0,0]]),1.),(rows([[2,0,0,1,0,0]]),1.),(rows([[.5,0,0,1,0,1]]),1.)]:
+        a=certify_cascade(r,g)
+        assert not A(a,r,g) and not B(a,r,g); mutations+=1
+    for key,r,g in cases:
+        q=certify_cascade(r,g,max_depth=0)
+        if q["status"]=="unknown":
+            assert not A(q,r,g) and not B(q,r,g); mutations+=1
+    for j in range(120):
+        d=rng.randrange(4); n=rng.randrange(9)
+        p=[F(rng.randrange(-24,25),1<<rng.randrange(5)) for _ in range(n+1)]
+        leaves=[[i,d] for i in range(1<<d)]
+        want=all(min(positive_to_dyadic(p,i,d))>0 for i,d in leaves)
+        assert _shared_cover_positive(p,leaves,d) is want
+        broken=leaves[:-1]
+        assert not _shared_cover_positive(p,broken,d)
+    emit(event="differential",cases=eq,not_certified=neg,mutations=mutations,algebra_cases=120,records=records)
+
+def work(fn, const):
+    for _,r,g in const:
+        x=certify_cascade(r,g); y=decoded(x)
+        if y["certified"] and not fn(y,r,g): raise AssertionError("proof")
+def timed(fn,const):
+    t0=time.perf_counter_ns(); c0=time.process_time_ns()
+    work(fn,const)
+    return [time.perf_counter_ns()-t0,time.process_time_ns()-c0]
+
+mode=sys.argv[2]
+if mode=="preflight":
+    differential()
+elif mode.startswith("rss"):
+    fn=A if mode=="rss-a" else B
+    for _ in range(3):
+        work(fn,cases)
+        work(fn,tiny)
+    emit(event="process-rss",mode=mode,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+else:
+    passno=int(mode)
+    for lane,const,cts,fns in (("full",cases,30,(A,B)),("short",tiny,30,(A,B)),("null",cases,8,(A,A))):
+        for j in range(-2,cts):
+            first=(j+passno)%2
+            runs={i:timed(fns[i],const) for i in (first,1-first)}
+            if j>=0: emit(event="pair",lane=lane,idx=j,order="AB" if first==0 else "BA",a_ns=runs[0],b_ns=runs[1])
+    emit(event="done",run=passno)

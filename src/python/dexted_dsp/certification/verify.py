@@ -4,6 +4,7 @@ from math import comb
 from dexted_dsp.filters.model import Biquad, positive_gamma
 from dexted_dsp.io.request import bounded_take
 from dexted_dsp.certification import reference
+from dexted_dsp.certification._dyadic_cover import _shared_cover_positive, _use_shared_cover
 
 
 def _strict_wire_equal(actual, expected):
@@ -81,6 +82,9 @@ def verify_cascade(report: dict, expected_sections, max_gain=1.0) -> bool:
             return False
         if any(max(abs(x.numerator).bit_length(),x.denominator.bit_length())>262144 for x in p):
             return False
+        if _use_shared_cover(p,len(cover),md):
+            return _shared_cover_positive(p,cover,md)
+        # Preserve the independently expressed Fraction path outside the shared-work window.
         intervals=sorted((F(i,1<<d),F(i+1,1<<d)) for i,d in cover)
         last=F(0)
         for lo,hi in intervals:

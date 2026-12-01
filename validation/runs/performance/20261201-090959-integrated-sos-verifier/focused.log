@@ -1,0 +1,9 @@
+test_exact_controls_against_direct_rational_interval_transform (test_dyadic_cover.DyadicCoverTests.test_exact_controls_against_direct_rational_interval_transform) ... ok
+test_guard_width_and_cover_boundaries_preserve_fraction_path (test_dyadic_cover.DyadicCoverTests.test_guard_width_and_cover_boundaries_preserve_fraction_path) ... ok
+test_maximum_degree_and_depth_with_strict_cap (test_dyadic_cover.DyadicCoverTests.test_maximum_degree_and_depth_with_strict_cap) ... ok
+test_public_check_retains_bytes_and_fail_closed_limits (test_dyadic_cover.DyadicCoverTests.test_public_check_retains_bytes_and_fail_closed_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.260s
+
+OK
