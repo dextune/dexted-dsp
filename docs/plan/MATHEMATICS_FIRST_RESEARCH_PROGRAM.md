@@ -28,3 +28,8 @@ Every effective checkpoint records hypothesis, source identity, artifacts, actua
 ## Dot VM checkpoint 02 (RP-A02)
 
 [Application bridge and controls](../../validation/runs/crouzeix/20261201-011329-matrix-bridge-controls/README.md): the matrix-valued boundary-to-interior argument uses scalarization with two independent unit vectors and handles degenerate enclosures separately. In six frozen known-answer cases, polygon geometry added two strict passes; factor 2 added none. No timing or release gate. Broader candidate-frozen validation, serialized polygon consumer, and external review remain open. RP-B01 stays active.
+
+
+## Dot VM checkpoint 03 (RP-B01)
+
+[Exact convolution feasibility controls](../../validation/runs/exact-dft/20261201-021400-integer-convolution-feasibility/README.md) verify a conventional small finite-field baseline against direct DFT and FLINT. In two fixed synthetic SOS chains, five integer products exceed the chosen signed interval, including four denominator products. Next quantify bit growth and preregister a wider range and equal-contract comparison. This is not the pinned exact-complex DFT construction. RP-A02 and its separate held-out targets remain active.

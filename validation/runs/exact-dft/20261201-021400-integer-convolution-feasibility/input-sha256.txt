@@ -1,0 +1,4 @@
+eaa7dfc7a5c2240f624fa66053e1b915b5f7363f6cd4bb28cced8fd6141f5558  validation/runs/exact-dft/20261201-021400-integer-convolution-feasibility/preregistration.md
+de2b7bdb573d370fea7386144c2e1fd8854f1c6e8145db43caa7ce502f691fc7  validation/runs/exact-dft/20261201-021400-integer-convolution-feasibility/reproduce.txt
+08172a8e023ed38ab29f2e3b4bc895b920808e63d1b63a5c54ee9b2074ac47da  src/python/dexted_dsp/filters/biquad.py
+d351bd2b599292a4dec22f3e1907fed7d289844c0644544b6205e488f63d7868  src/python/dexted_dsp/filters/cascade.py

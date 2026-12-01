@@ -93,7 +93,7 @@ Only exit code **0** passes. Nonconforming inputs fail closed; resource-limited 
 
 ### Latest VM research checkpoint
 
-2026-12-01 10:15 KST checkpoint (tested `43f2bf1`): the polygon bound recovered 2/6 strict target passes versus 0/6 with the disk on synthetic controls; factor 2 added no passes. All 106 quotient regression tests passed. No timing or production change. [Run report](validation/runs/crouzeix/20261201-011329-matrix-bridge-controls/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
+2026-12-01 11:15 KST checkpoint (tested `14c6738`): exact convolution matched direct DFT, FLINT and Dexted on all 15 admitted synthetic products; the remaining seven were refused and matched the exact baseline using fallback. No timing, new paper implementation or production change. [Run report](validation/runs/exact-dft/20261201-021400-integer-convolution-feasibility/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
 
 ## 6. Project maturity and validation
 

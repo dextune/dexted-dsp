@@ -21,6 +21,7 @@ Key original run: [benchmark_run.log](runs/v0.1.0/benchmark_run.log) · [origina
 |---|---|---|
 | 2026-12-01 09:15 | [RP-A02 VM baseline](runs/crouzeix/20261201-001500-vm-baseline/README.md) | 106 tests passed; 14 exposed cases replayed; zero new strict target passes |
 | 2026-12-01 10:15 | [RP-A02 application bridge](runs/crouzeix/20261201-011329-matrix-bridge-controls/README.md) | Six exact controls; polygon recovers 2/6 versus disk 0/6; no additional factor-2 passes; 106 tests pass |
+| 2026-12-01 11:15 | [RP-B01 exact convolution](runs/exact-dft/20261201-021400-integer-convolution-feasibility/README.md) | 15 exact transform matches, 7 safe refusals; zero timing trials |
 
 ## Legacy benchmark paths
 

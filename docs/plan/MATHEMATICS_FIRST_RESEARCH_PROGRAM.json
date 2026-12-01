@@ -1,10 +1,10 @@
 {
   "schema": "mathematics-first-research-program/v1",
-  "effective_checkpoints": 3,
+  "effective_checkpoints": 4,
   "baseline": "2dcbc5441996886afb35cba443ef2f26cb8da82e",
   "tracks": {
     "Crouzeix": "active; constant two disabled",
-    "Exact DFT": "active; arithmetic model scoped; no implementation"
+    "Exact DFT": "active; arithmetic model scoped; conventional exact convolution baseline tested, manuscript algorithm unimplemented"
   },
   "tasks": {
     "RP-A01": {
@@ -20,11 +20,12 @@
       "previous_evidence": "validation/runs/crouzeix/20261201-001500-vm-baseline/summary.json"
     },
     "RP-B01": {
-      "status": "paper model scoped",
-      "next": "derive small exact convolution feasibility experiment, compare FLINT and direct"
+      "status": "single-prime conventional baseline verified on its finite admitted cases; magnitude fallback observed",
+      "next": "preregister a wider-range exact candidate with signed reconstruction and conversion costs; compare fairly with FLINT before a timing claim",
+      "evidence": "validation/runs/exact-dft/20261201-021400-integer-convolution-feasibility/raw.jsonl"
     }
   },
   "production_changes": false,
   "measurement_trials": 0,
-  "dot_vm_checkpoints": 2
+  "dot_vm_checkpoints": 3
 }
