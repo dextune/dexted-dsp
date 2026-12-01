@@ -63,3 +63,8 @@ Every effective checkpoint records hypothesis, source identity, artifacts, actua
 ## Dot VM checkpoint 09 (RP-A02)
 
 [Matrix-valued controls](../../validation/runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/README.md) closed all 12 exact positives, including 12 not closed by either general lane. No speed or production claim. [Tenth effective checkpoint review](../../validation/runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/tenth-checkpoint-review.md) retains both tracks and the established safety constants. Next: independent research wire consumer and hostile controls.
+
+
+## Continuous VM performance campaign: exact SOS consumer
+
+[Paired runtime experiment](../../validation/runs/performance/20261201-083844-dyadic-sos-verifier/README.md): 867.342 → 49.648 ms (17.47×); 865.465 → 50.508 ms (17.14×) on the 20-chain batch; the preregistered vm research gate passed. The prototype preserves exact tests and uses package code as an unchanged producer and reference oracle. Do not equate the measured proof workflow with general audio speed or public package performance. Next: stress wide/deep/long cases and use the required implementation model for any production design.

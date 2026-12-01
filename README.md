@@ -60,6 +60,6 @@ For a verification gate, accept only exit code `0`. The Python core has no manda
 
 ### Latest VM research checkpoint
 
-2026-12-01 17:15 KST checkpoint (tested 4215ba0): checked normal-matrix geometry closed all 12 strict positives on 12 candidate-frozen matrix-valued pairs, 12 more than either general bound on these inputs, with no false accepts. Exact direct FLINT matched all positives. No timing or production change. [Run report](validation/runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/README.md) · [Tenth-checkpoint review](validation/runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/tenth-checkpoint-review.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
+2026-12-01 continuous VM checkpoint (tested 2763006): research-only exact SOS verifier shares work across dyadic intervals. Full verification workflow p50: 867.342 → 49.648 ms (17.47×); 865.465 → 50.508 ms (17.14×) on the frozen 20-chain batch. Research gate passed. No public engine change. [Report and raw evidence](validation/runs/performance/20261201-083844-dyadic-sos-verifier/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
 
 [Proof notes](docs/research/proofs/biquad.md) · [EQ integration example](docs/product/eq-workflow.md) · [Citation](docs/project/CITATION.cff) · [MIT License](LICENSE)
