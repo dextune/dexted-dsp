@@ -60,6 +60,6 @@ For a verification gate, accept only exit code `0`. The Python core has no manda
 
 ### Latest VM research checkpoint
 
-2026-12-01 14:15 KST checkpoint (tested `ca44a8e`): the checked scalar and affine-Hermitian screen passed four strict targets that the general bounds missed, matching direct FLINT on those passes. It refused a nonnormal impostor. Six synthetic target checks; no timing or production change. [Run report](validation/runs/crouzeix/20261201-051255-affine-hermitian-controls/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
+2026-12-01 15:15 KST checkpoint (tested `65315a9`): exact coefficient normalization preserved v1 proof bytes on 20 SOS chains but added no single-prime coverage across 346 products. The largest normalized product still needed 763 bits. No timing or production change. [Run report](validation/runs/exact-dft/20261201-061819-content-normalization/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
 
 [Proof notes](docs/research/proofs/biquad.md) · [EQ integration example](docs/product/eq-workflow.md) · [Citation](docs/project/CITATION.cff) · [MIT License](LICENSE)

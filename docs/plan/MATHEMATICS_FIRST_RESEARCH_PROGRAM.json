@@ -1,6 +1,6 @@
 {
   "schema": "mathematics-first-research-program/v1",
-  "effective_checkpoints": 7,
+  "effective_checkpoints": 8,
   "baseline": "2dcbc5441996886afb35cba443ef2f26cb8da82e",
   "tracks": {
     "Crouzeix": "active; constant two disabled",
@@ -20,15 +20,15 @@
       "previous_evidence": "validation/runs/crouzeix/20261201-042134-degenerate-enclosure-controls/controls.jsonl"
     },
     "RP-B01": {
-      "status": "source-derived corpus magnitude and shape profiled; single-prime negative on current representation",
-      "next": "preregister same-contract three-term direct/FLINT comparison and examine exact common-factor normalization and proof bytes before multi-prime transforms",
-      "evidence": "validation/runs/exact-dft/20261201-031751-source-corpus-coefficient-growth/summary.json",
-      "previous_evidence": "validation/runs/exact-dft/20261201-021400-integer-convolution-feasibility/raw.jsonl"
+      "status": "exact normalization and canonical proof replay passed; no gain in single-prime coverage",
+      "next": "preregister same-contract output-indexed direct three-term vs FLINT timing, including representation transfer and restored canonical proof/recheck costs",
+      "evidence": "validation/runs/exact-dft/20261201-061819-content-normalization/summary.json",
+      "previous_evidence": "validation/runs/exact-dft/20261201-031751-source-corpus-coefficient-growth/summary.json"
     }
   },
   "production_changes": false,
   "measurement_trials": 0,
-  "dot_vm_checkpoints": 6,
+  "dot_vm_checkpoints": 7,
   "maintenance_replays": [
     {
       "tested_revision": "00f2ffc3fc49c103fc0b75459712aab22d474c36",

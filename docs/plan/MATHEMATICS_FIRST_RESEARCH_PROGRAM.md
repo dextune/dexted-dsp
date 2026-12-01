@@ -48,3 +48,8 @@ Every effective checkpoint records hypothesis, source identity, artifacts, actua
 ## Dot VM checkpoint 06 (RP-A02)
 
 [Checked affine-Hermitian controls](../../validation/runs/crouzeix/20261201-051255-affine-hermitian-controls/README.md) recover four strict passes in six designed target checks, including the two exposed point and segment cases. Direct FLINT passes the same four. The rotated interior peak is not missed, and the nonnormal claim is refused. No production change. Interleave RP-B01 normalization while preparing a larger matrix-valued holdout and independent consumer.
+
+
+## Dot VM checkpoint 07 (RP-B01)
+
+[Exact content normalization](../../validation/runs/exact-dft/20261201-061819-content-normalization/README.md) restores all direct/FLINT arrays and reproduces canonical v1 reports. Extracting content does not add single-prime coverage; the largest reduced product is 763 bits. Preregister a direct versus FLINT same-contract timing comparison without compromising either research axis.

@@ -1,0 +1,57 @@
+{
+  "chains": 20,
+  "products": 346,
+  "statuses": {
+    "certified": 18,
+    "condition_failed": 2
+  },
+  "baseline": {
+    "max_bits": 774,
+    "safe_998244353": 0,
+    "safe_61bit": 40,
+    "actual_998244353": 0,
+    "actual_61bit": 40
+  },
+  "power_of_two": {
+    "max_bits": 763,
+    "safe_998244353": 0,
+    "safe_61bit": 40,
+    "actual_998244353": 0,
+    "actual_61bit": 40,
+    "smaller_products": 297
+  },
+  "full_content": {
+    "max_bits": 763,
+    "safe_998244353": 0,
+    "safe_61bit": 40,
+    "actual_998244353": 0,
+    "actual_61bit": 40,
+    "smaller_products": 298
+  },
+  "restored_byte_mismatches": 0,
+  "measurement_trials": 0,
+  "uncompressed_controls_sha256": "c08c921bf4360320d0ee2d6c92f07c545f9100c6fb27d553d09c7fdc4f522f5a",
+  "product_record_fields": [
+    "section",
+    "lane",
+    "left_length",
+    "baseline_actual_bits",
+    "baseline_bound_bits",
+    "baseline_safe_998244353",
+    "baseline_safe_61bit",
+    "baseline_actual_998244353",
+    "baseline_actual_61bit",
+    "power_of_two_record",
+    "full_content_record"
+  ],
+  "normalization_record_fields": [
+    "actual_bits",
+    "bound_bits",
+    "safe_998244353",
+    "safe_61bit",
+    "actual_998244353",
+    "left_content_bits",
+    "right_content_bits",
+    "actual_61bit"
+  ]
+}

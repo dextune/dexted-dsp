@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "root_file_count": 5,
+  "root_folder_count": 5,
+  "documentation_language": "en"
+}
+853 local links checked; 0 missing; external URLs/anchors not tested
+{
+  "status": "passed",
+  "documentation_language": "en",
+  "primary_documents": 7,
+  "checked_planning_language_paths": 39,
+  "checked_python_snippets": 4,
+  "latency_rows_checked": 8,
+  "csv_rows_checked": 16,
+  "benchmark_sha256": "0332cbc6a22ebf2da482a043b3f206ae175bcab5d71f640417c96c46c7ac99a0",
+  "note": "Document structure/data consistency only; not an editorial review or mathematical proof."
+}
+preregistration.md: OK
+reproduce.txt: OK
+validation/beocreate_banks/results-20261129.json: OK
+validation/webrtc_highpass/case.json: OK
+src/python/dexted_dsp/filters/cascade.py: OK
+src/python/dexted_dsp/filters/biquad.py: OK
+src/python/dexted_dsp/io/_wire.py: OK
+src/python/dexted_dsp/certification/verify.py: OK
+## Dot VM research checkpoints
