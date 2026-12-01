@@ -1,6 +1,6 @@
 {
   "schema": "mathematics-first-research-program/v1",
-  "effective_checkpoints": 5,
+  "effective_checkpoints": 6,
   "baseline": "2dcbc5441996886afb35cba443ef2f26cb8da82e",
   "tracks": {
     "Crouzeix": "active; constant two disabled",
@@ -14,10 +14,10 @@
       "next": "preregister separate paired timing and new holdout"
     },
     "RP-A02": {
-      "status": "application bridge documented; six exact synthetic controls complete; external audit and serialization open",
-      "next": "preregister a richer candidate-frozen target suite with FLINT and degenerate geometry controls; reproduce current proof controls using the linked command",
-      "evidence": "validation/runs/crouzeix/20261201-011329-matrix-bridge-controls/controls.jsonl",
-      "previous_evidence": "validation/runs/crouzeix/20261201-001500-vm-baseline/summary.json"
+      "status": "complex and degenerate controls complete; direct FLINT leads by two strict passes; conditional factor adds none",
+      "next": "preregister exact scalar and affine-Hermitian factor-1 screening with nonnormal and forged-decomposition reversals; keep arbitrary-matrix proof constant unchanged",
+      "evidence": "validation/runs/crouzeix/20261201-042134-degenerate-enclosure-controls/controls.jsonl",
+      "previous_evidence": "validation/runs/crouzeix/20261201-011329-matrix-bridge-controls/controls.jsonl"
     },
     "RP-B01": {
       "status": "source-derived corpus magnitude and shape profiled; single-prime negative on current representation",
@@ -28,7 +28,7 @@
   },
   "production_changes": false,
   "measurement_trials": 0,
-  "dot_vm_checkpoints": 4,
+  "dot_vm_checkpoints": 5,
   "maintenance_replays": [
     {
       "tested_revision": "00f2ffc3fc49c103fc0b75459712aab22d474c36",

@@ -1,0 +1,71 @@
+PYTHONPATH=src/python:benchmarks/competitive/runners:dev/tools/benchmark OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 150 taskset -c 0 "${PYTHON:-python}" - <<'PY'
+import copy
+import json
+import os
+import resource
+from fractions import Fraction as F
+import matrix_external_compare as m
+from research_polygon_screen import bernstein, check, edge_set, screen
+from dexted_dsp.experimental.matrix import certify_numerical_range
+from dexted_dsp.experimental.matrix._matrix_exact import Q, ONE, ZERO, unpack
+from dexted_dsp.experimental.matrix.matrix_verify import verify_numerical_range
+
+resource.setrlimit(resource.RLIMIT_AS, (1024**3, 1024**3))
+resource.setrlimit(resource.RLIMIT_CPU, (120, 120))
+assert os.sched_getaffinity(0) == {0}
+c = complex(1/8, 3/16)
+target = F(1, 4)
+def enc(z):
+    return [float(z.real), float(z.imag)]
+def matrix(a):
+    return [[enc(v) for v in row] for row in a]
+def case(label, a, coeff):
+    return dict(id=label, a=matrix(a), polynomial=dict(kind="explicit", coefficients=list(map(matrix, coeff))))
+
+rows = []
+for j in (F(1, 4), F(3, 8), F(1, 2), F(3, 4)):
+    J = float(j)
+    rows.append((case(f"complex-jordan-{j}", [[c,J,0],[0,c,J],[0,0,c]], [[[c*c]],[[-2*c]],[[1]]]), "polygon", j*j))
+rows += [
+    (case("complex-two-channels", [[c,1/4],[0,c]], [[[0,-c],[0,0]], [[0,1],[0,0]]]), "polygon", target),
+    (case("complex-constant-point", [[c,0],[0,c]], [[[1/8]], [[-c]], [[1]]]), "point", F(1, 8)),
+    (case("complex-diagonal-segment", [[c-3/8,0],[0,c+3/8]], [[[-c/2]], [[1/2]]]), "segment", F(3, 16)),
+]
+
+for row, dim, norm in rows:
+    a,b = m.inputs(m.h.canonical(row))
+    pa,pb,_,_ = m.exact_inputs(a,b)
+    h = m.horner(pa,pb)
+    assert h == m.powers(pa,pb)
+    assert m.gram_psd(h,norm) and not m.gram_psd(h,norm-F(1,1024))
+    assert m.gram_psd(h,target)==(norm<=target)
+    result = screen(row, {"methods":{"flint-direct":{"norm_upper":m.pack(norm)}}})
+    nr = result["numerical_range"]
+    k = len(nr["vertices"])
+    assert (dim=="point" and k==1) or (dim=="segment" and k==2) or (dim=="polygon" and k>=3)
+    assert len(edge_set(nr)) == (k if dim=="polygon" else 1)
+    dropped = copy.deepcopy(nr)
+    dropped["vertices"].pop()
+    assert not verify_numerical_range(dropped,a)
+    dropped = copy.deepcopy(nr)
+    dropped["supports"].pop()
+    assert not verify_numerical_range(dropped,a)
+    level = result["levels"][-1]
+    ordered = [unpack(result["old_upper"]),unpack(result["old_conditional_2"]),unpack(level["upper"]),unpack(level["conditional_2"])]
+    assert all(u >= norm for u in ordered)
+    assert ordered[1] <= ordered[0] and ordered[3] <= ordered[2]
+    strict = [u<target for u in ordered]
+    assert not any(strict) or norm<target
+    print(json.dumps(dict(id=row["id"],case=row,geometry=dim,vertices=k,known_norm=str(norm),target=str(target),oracle_strict=norm<target,bounds=list(map(str,ordered)),strict=strict,missing_support_rejected=True,missing_vertex_rejected=True)), flush=True)
+
+red = (((ZERO,),),((ONE,),))
+a,b = Q(F(0),F(0)), Q(F(1),F(0))
+coeff = bernstein(red,a,b)
+check(red,coeff,a,b)
+try:
+    check(red,(((ONE,),),coeff[1]),a,b)
+except ArithmeticError:
+    print(json.dumps(dict(id="bernstein-coefficient-mutation",rejected=True)),flush=True)
+else:
+    raise AssertionError("tampered Bernstein control accepted")
+PY

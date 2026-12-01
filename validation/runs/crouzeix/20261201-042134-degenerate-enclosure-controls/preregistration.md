@@ -1,0 +1,7 @@
+# RP-A02 frozen complex and degenerate controls
+
+The unmodified candidate is public revision 96b0be31a76c02d209511657ed12b6cc3c4ddd6c. Freeze the recipe and budget of 1/4 before evaluating. This is a new synthetic candidate-frozen validation set authored internally, not external or blinded. Use four 3-by-3 complex-centered Jordan blocks with a quadratic shifted polynomial, a two-channel nonnormal coefficient block (nilpotent channel), a horizontal diagonal segment and a complex point. The recipe in reproduce.txt fixes all represented dyadic inputs.
+
+Each exact closed-form tensor norm must have a same-contract FLINT power/Horner agreement, Gram acceptance at the analytical norm, and rejection below it. Count only strict bounds less than 1/4. A verified FLINT bound or analytical result equal to 1/4 does not pass. Separately compare radial versus four-way polygon and established versus conditional factor 2 at each geometry. Reject any baseline mismatch, false pass, range-certificate acceptance with a missing vertex, a missing support or a corrupted Bernstein coefficient, or unintended geometry in the exact point and segment cases. Do not require factor 2 to improve. Treat zero marginal passes as a result, not a reason to tune fixtures.
+
+Use only one CPU on the designated Dot VM, an execution timeout and 1 GiB address-space budget for the experiment. No timing, serialized polygon certificate, external mathematical review, production change, releases or CI.

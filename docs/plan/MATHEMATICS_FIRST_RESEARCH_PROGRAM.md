@@ -38,3 +38,8 @@ Every effective checkpoint records hypothesis, source identity, artifacts, actua
 ## Dot VM checkpoint 04 (RP-B01)
 
 [Source-derived coefficient growth](../../validation/runs/exact-dft/20261201-031751-source-corpus-coefficient-growth/README.md) verifies 346 direct/FLINT products across 20 archived chains. No actual coefficient group fits the wider trial prime; the shorter operand still contains at most three coefficients. Test direct three-term/FLINT and coefficient normalization boundaries before investing in multi-prime transforms. No timing or production changes.
+
+
+## Dot VM checkpoint 05 (RP-A02)
+
+[Complex and degenerate enclosure controls](../../validation/runs/crouzeix/20261201-042134-degenerate-enclosure-controls/README.md): both bound geometries pass the same 2/7 strict targets; direct FLINT passes 4/7. Point and segment controls point to a narrower checked normal-matrix path. Factor 2 remains conditional and added no passes. No production change.

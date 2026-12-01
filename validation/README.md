@@ -23,6 +23,7 @@ Key original run: [benchmark_run.log](runs/v0.1.0/benchmark_run.log) · [origina
 | 2026-12-01 10:15 | [RP-A02 application bridge](runs/crouzeix/20261201-011329-matrix-bridge-controls/README.md) | Six exact controls; polygon recovers 2/6 versus disk 0/6; no additional factor-2 passes; 106 tests pass |
 | 2026-12-01 11:15 | [RP-B01 exact convolution](runs/exact-dft/20261201-021400-integer-convolution-feasibility/README.md) | 15 exact transform matches, 7 safe refusals; zero timing trials |
 | 2026-12-01 12:15 | [RP-B01 source-corpus coefficient growth](runs/exact-dft/20261201-031751-source-corpus-coefficient-growth/README.md) | 346 exact products matched on 20 source-derived chains; zero fit the wider prime |
+| 2026-12-01 13:15 | [RP-A02 complex and degenerate controls](runs/crouzeix/20261201-042134-degenerate-enclosure-controls/README.md) | 2/7 strict passes for both bounds versus 4/7 direct FLINT; 106 regression tests passed |
 
 ## Documentation replays
 

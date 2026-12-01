@@ -60,6 +60,6 @@ For a verification gate, accept only exit code `0`. The Python core has no manda
 
 ### Latest VM research checkpoint
 
-2026-12-01 12:15 KST checkpoint (tested `8b99b0f`): all 346 exact products from 20 source-derived SOS chains agreed with FLINT. None fit the wider trial prime; the largest output reached 774 bits. No timing or production change. [Run report](validation/runs/exact-dft/20261201-031751-source-corpus-coefficient-growth/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
+2026-12-01 13:15 KST checkpoint (tested `96b0be3`): in seven exact matrix controls, both geometry bounds passed 2 strict targets versus 4 with direct FLINT. Factor 2 added no passes. The point and segment cases reveal an opportunity for a checked normal-matrix path. No timing or production change. [Run report](validation/runs/crouzeix/20261201-042134-degenerate-enclosure-controls/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
 
 [Proof notes](docs/research/proofs/biquad.md) · [EQ integration example](docs/product/eq-workflow.md) · [Citation](docs/project/CITATION.cff) · [MIT License](LICENSE)
