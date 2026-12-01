@@ -1,6 +1,6 @@
 {
   "schema": "mathematics-first-research-program/v1",
-  "effective_checkpoints": 4,
+  "effective_checkpoints": 5,
   "baseline": "2dcbc5441996886afb35cba443ef2f26cb8da82e",
   "tracks": {
     "Crouzeix": "active; constant two disabled",
@@ -20,12 +20,13 @@
       "previous_evidence": "validation/runs/crouzeix/20261201-001500-vm-baseline/summary.json"
     },
     "RP-B01": {
-      "status": "single-prime conventional baseline verified on its finite admitted cases; magnitude fallback observed",
-      "next": "preregister a wider-range exact candidate with signed reconstruction and conversion costs; compare fairly with FLINT before a timing claim",
-      "evidence": "validation/runs/exact-dft/20261201-021400-integer-convolution-feasibility/raw.jsonl"
+      "status": "source-derived corpus magnitude and shape profiled; single-prime negative on current representation",
+      "next": "preregister same-contract three-term direct/FLINT comparison and examine exact common-factor normalization and proof bytes before multi-prime transforms",
+      "evidence": "validation/runs/exact-dft/20261201-031751-source-corpus-coefficient-growth/summary.json",
+      "previous_evidence": "validation/runs/exact-dft/20261201-021400-integer-convolution-feasibility/raw.jsonl"
     }
   },
   "production_changes": false,
   "measurement_trials": 0,
-  "dot_vm_checkpoints": 3
+  "dot_vm_checkpoints": 4
 }

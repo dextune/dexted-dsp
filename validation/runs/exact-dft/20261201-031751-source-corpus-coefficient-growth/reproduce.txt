@@ -1,0 +1,82 @@
+PYTHONPATH=src/python OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 45 taskset -c 0 "$PYTHON" - <<'PY'
+import json,struct
+from fractions import Fraction
+from hashlib import sha256
+from pathlib import Path
+from math import lcm
+from flint import fmpz_poly
+from dexted_dsp import from_sos
+from dexted_dsp.filters.biquad import integer_coefficients, squared_coefficients
+from dexted_dsp.filters.cascade import gap_polynomial, mul
+
+def load(p): return json.loads(Path(p).read_text())
+def emit(**d): print(json.dumps(d,sort_keys=True),flush=True)
+def stable_digest(x): return sha256(json.dumps(x,separators=(",",":")).encode()).hexdigest()
+
+B=load("validation/beocreate_banks/results-20261129.json")
+W=load("validation/webrtc_highpass/case.json")
+unit=2**24
+def signed(w):
+    assert 0 <= w < 2**32
+    return w if w < 2**31 else w-2**32
+def beorow(r):
+    b2,b1,b0,m2,m1=map(signed,r)
+    return [x/unit for x in (b0,b1,b2,unit,-m1,-m2)]
+
+keys={}
+nonempty=0
+for row in B["raw"]:
+    bank=tuple(tuple(w) for w in row["raw_words"] if tuple(w)!=(0,0,unit,0,0))
+    if not bank: continue
+    nonempty+=1
+    keys.setdefault(stable_digest(bank),bank)
+assert (len(B["raw"]),nonempty,len(keys))==(40,36,17)
+assert {k:len(v) for k,v in keys.items()}=={r["id"]:r["sections"] for r in B["banks"]}
+assert len(W["cases"])==3 and {r["sample_rate_hz"] for r in W["cases"]}=={16000,32000,48000}
+def wrow(r): return [struct.unpack(">f",bytes.fromhex(x))[0] for x in r]
+
+def exact_square(x,y,z):
+    # Independent expansion of lag terms using cos(2w) = 2 cos(w)^2 - 1.
+    return [sum(c*c for c in (x,y,z))-2*x*z,2*(x*y+y*z),4*x*z]
+
+def profile(cohort,key,sos,gamma,precision):
+    sections=from_sos(sos,precision=precision)
+    num,den=[1],[1]
+    stable=True
+    for idx,sec in enumerate(sections,1):
+        rat=[Fraction(c) for c in sec.coefficients]
+        scale=lcm(*(v.denominator for v in rat))
+        b0,b1,b2,a1,a2=[int(v*scale) for v in rat]
+        assert integer_coefficients(sec.coefficients)==((b0,b1,b2,a1,a2),scale)
+        stable=stable and abs(a2)<scale and scale+a1+a2>0 and scale-a1+a2>0
+        vals=[]
+        for lane,a,triple in (("num",num,(b0,b1,b2)),("den",den,(scale,a1,a2))):
+            b=exact_square(*triple)
+            assert tuple(b)==squared_coefficients(*triple)
+            n=len(a)+len(b)-1
+            f=list(map(int,(fmpz_poly(a)*fmpz_poly(b)).coeffs()))
+            f += [0]*(n-len(f))
+            assert f==mul(a,b)
+            exact=max(map(abs,f))
+            bound=min(len(a),len(b))*max(map(abs,a))*max(map(abs,b))
+            assert exact <= bound
+            length=1<<(n-1).bit_length()
+            emit(event="product",cohort=cohort,case=key,stage=idx,lane=lane,
+                 operand_lengths=[len(a),len(b)],padded_length=length,max_abs=exact,
+                 exact_bits=exact.bit_length(),bound=bound,bound_bits=bound.bit_length(),
+                 h65537=length<=64 and bound<=32768,h998244353=length<=64 and bound<=499122176,
+                 value_61bit=exact<=(2**61-1)//2,bound_61bit=bound<=(2**61-1)//2)
+            vals.append(f)
+        num,den=vals
+    gn,gd=Fraction(gamma).as_integer_ratio()
+    gap=[gn**2*d-gd**2*n for n,d in zip(num,den)]
+    while len(gap)>1 and not gap[-1]: gap.pop()
+    assert gap_polynomial(sections,gamma)==(gap,stable)
+    emit(event="chain",cohort=cohort,case=key,section_count=len(sections),stable=stable,
+         gap_degree=len(gap)-1,gap_sha256=stable_digest(gap))
+
+for key,bank in sorted(keys.items()):
+    profile("beocreate",key,[beorow(r) for r in bank],2.0,"float64")
+for case in W["cases"]:
+    profile("webrtc",str(case["sample_rate_hz"]),[wrow(r) for r in case["sections_binary32_be_hex"]],1.0,"float32")
+PY

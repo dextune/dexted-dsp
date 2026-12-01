@@ -15,7 +15,23 @@
 
 With the same float32 coefficients and a strict gain limit of **1.0**, the sampled grid observed **0.03974**. The exact whole-band check proved a peak of **2.0** and rejected the filter. [Reproduce the hidden peak](dev/examples/hidden_peak/README.md).
 
-Both SciPy and python-control missed that same case in a nine-filter synthetic benchmark. Dexted matched an independent exact-root oracle on all nine. Verification added about **1 ms to median inspection time** in this comparison. These results describe the tested fixtures, not production failure rates. [Protocol and exact timing results](benchmarks/competitive/README.md).
+## Measured accuracy and cost
+
+In a fixed **nine-filter synthetic test**, SciPy and python-control missed the **same one filter** on the 1,024-point grid. Adding Dexted reduced false passes from **1 to 0** for each baseline. Its decisions matched the independent SymPy exact-root reference on **9/9** cases.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/competitive/figures/decision-mobile.svg">
+  <img src="benchmarks/competitive/figures/decision.svg" alt="In nine synthetic filters, each sampling baseline falsely passes one case. With Dexted verification, neither does.">
+</picture>
+
+Verification increased median inspection time: **0.230 to 1.258 ms** with SciPy and **0.217 to 1.142 ms** with python-control. This test used **30 repetitions per case and method** on one shared Linux host.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/competitive/figures/runtime-mobile.svg">
+  <img src="benchmarks/competitive/figures/runtime.svg" alt="Median latency, before and after adding verification: SciPy 0.230 to 1.258 milliseconds; python-control 0.217 to 1.142 milliseconds.">
+</picture>
+
+These figures describe the tested inputs, not production failure rates or a speedup. [Raw data, p95 and environment](benchmarks/competitive/results/run-20261008.json) · [Protocol and reproduction](benchmarks/competitive/README.md).
 
 ## What it verifies
 
@@ -42,6 +58,6 @@ For a verification gate, accept only exit code `0`. The Python core has no manda
 
 ### Latest VM research checkpoint
 
-2026-12-01 11:15 KST checkpoint (tested `14c6738`): exact convolution matched direct DFT, FLINT and Dexted on all 15 admitted synthetic products; the remaining seven were refused and matched the exact baseline using fallback. No timing, new paper implementation or production change. [Run report](validation/runs/exact-dft/20261201-021400-integer-convolution-feasibility/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
+2026-12-01 12:15 KST checkpoint (tested `8b99b0f`): all 346 exact products from 20 source-derived SOS chains agreed with FLINT. None fit the wider trial prime; the largest output reached 774 bits. No timing or production change. [Run report](validation/runs/exact-dft/20261201-031751-source-corpus-coefficient-growth/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
 
 [Proof notes](docs/research/proofs/biquad.md) · [EQ integration example](docs/product/eq-workflow.md) · [Citation](docs/project/CITATION.cff) · [MIT License](LICENSE)

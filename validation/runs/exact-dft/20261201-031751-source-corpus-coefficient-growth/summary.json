@@ -1,0 +1,56 @@
+{
+  "beocreate": {
+    "chains": 17,
+    "products": 328,
+    "cap_65537": 0,
+    "cap_998244353": 0,
+    "bound_generic_61bit": 34,
+    "actual_generic_61bit": 34,
+    "by_padded_length": {
+      "4": 34,
+      "8": 68,
+      "16": 134,
+      "32": 92
+    },
+    "max_exact_bits": 774,
+    "max_conservative_bits": 774,
+    "max_shorter_operand": 3,
+    "exact_values_inside_998244353": 0,
+    "by_lane": {
+      "num": {
+        "exact_bits": 746,
+        "bound_bits": 747
+      },
+      "den": {
+        "exact_bits": 774,
+        "bound_bits": 774
+      }
+    }
+  },
+  "webrtc": {
+    "chains": 3,
+    "products": 18,
+    "cap_65537": 0,
+    "cap_998244353": 0,
+    "bound_generic_61bit": 6,
+    "actual_generic_61bit": 6,
+    "by_padded_length": {
+      "4": 6,
+      "8": 12
+    },
+    "max_exact_bits": 155,
+    "max_conservative_bits": 156,
+    "max_shorter_operand": 3,
+    "exact_values_inside_998244353": 0,
+    "by_lane": {
+      "num": {
+        "exact_bits": 155,
+        "bound_bits": 155
+      },
+      "den": {
+        "exact_bits": 155,
+        "bound_bits": 156
+      }
+    }
+  }
+}

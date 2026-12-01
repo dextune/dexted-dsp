@@ -33,3 +33,8 @@ Every effective checkpoint records hypothesis, source identity, artifacts, actua
 ## Dot VM checkpoint 03 (RP-B01)
 
 [Exact convolution feasibility controls](../../validation/runs/exact-dft/20261201-021400-integer-convolution-feasibility/README.md) verify a conventional small finite-field baseline against direct DFT and FLINT. In two fixed synthetic SOS chains, five integer products exceed the chosen signed interval, including four denominator products. Next quantify bit growth and preregister a wider range and equal-contract comparison. This is not the pinned exact-complex DFT construction. RP-A02 and its separate held-out targets remain active.
+
+
+## Dot VM checkpoint 04 (RP-B01)
+
+[Source-derived coefficient growth](../../validation/runs/exact-dft/20261201-031751-source-corpus-coefficient-growth/README.md) verifies 346 direct/FLINT products across 20 archived chains. No actual coefficient group fits the wider trial prime; the shorter operand still contains at most three coefficients. Test direct three-term/FLINT and coefficient normalization boundaries before investing in multi-prime transforms. No timing or production changes.
