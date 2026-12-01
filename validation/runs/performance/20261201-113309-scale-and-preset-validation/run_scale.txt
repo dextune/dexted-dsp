@@ -1,0 +1,150 @@
+from pathlib import Path
+import csv, hashlib, json, math, os, random, runpy, signal, struct, sys, time, platform
+from fractions import Fraction
+import flint
+from sympy.external.gmpy import GROUND_TYPES
+repo=Path.cwd()
+here=Path(__file__).resolve().parent
+old=repo/'validation/runs/performance/20261201-112302-external-verifier-comparison'
+E=runpy.run_path(str(old/'strong.txt'))
+X=E['exp']
+flt,grid,gen=E['flint_primitive'],X['numgrid'],X['generate']
+from dexted_dsp import from_sos, certify_cascade, verify_cascade
+from dexted_dsp.io._wire import canonical_json_bytes
+from dexted_dsp.io.request import parse_filter_request
+flint.ctx.threads=1
+assert GROUND_TYPES=='flint' and os.sched_getaffinity(0)=={0}
+def f32(x):return struct.unpack('!f',struct.pack('!f',x))[0]
+def precision(sos,p):return [list(map(f32 if p=='float32' else float,x)) for x in sos]
+def band(typ,fc,db,q,fs):
+    ang=2*math.pi*fc/fs
+    c=math.cos(ang); alpha=math.sin(ang)/(2*q)
+    a=10**(db/40)
+    if typ=='PK':
+        n=(1+alpha*a,-2*c,1-alpha*a)
+        d=(1+alpha/a,-2*c,1-alpha/a)
+    else:
+        m=a-1; p=a+1; k=2*math.sqrt(a)*alpha
+        if typ=='LSC':
+            n=(a*(p-m*c+k),2*a*(m-p*c),a*(p-m*c-k))
+            d=(p+m*c+k,-2*(m+p*c),p+m*c-k)
+        elif typ=='HSC':
+            n=(a*(p+m*c+k),-2*a*(m+p*c),a*(p+m*c-k))
+            d=(p-m*c+k,2*(m-p*c),p-m*c-k)
+        else: raise ValueError(typ)
+    return [x/d[0] for x in n]+[1.,d[1]/d[0],d[2]/d[0]]
+def case(kind,key,sos,cap,p,truth=None):
+    return dict(group=kind,key=key,sos=sos,cap=cap,p=p,gold=truth)
+def cases():
+    for x in gen(seed=7195122026,count=8192)['cases']:
+        yield case('eq',x['id'],x['sos'],x['max_gain'],x['precision'])
+    inp=json.loads((here/'autoeq.json').read_text())
+    assert len({x['blob'] for x in inp['profiles']})==96
+    for i,prof in enumerate(inp['profiles']):
+        for fs in (44100,48000):
+            raw=[[10**(prof['preamp']/20),0,0,1,0,0]]+[band(*x,fs) for x in prof['bands']]
+            for p in ('float32','float64'):
+                s=precision(raw,p)
+                for g in (1.,1.125):
+                    yield case('autoeq',f'{i}/{fs}/{p}/{g}',s,g,p)
+    rng=random.Random(1202601)
+    fs=48000
+    for i in range(128):
+        f=2**rng.uniform(math.log2(70),math.log2(18500))
+        q=2**rng.uniform(math.log2(2000),math.log2(7e6))
+        db=(3,6,9,12)[i%4]
+        sos=[band('PK',f,db,q,fs)]
+        for j in (-1,1):
+            cap=10**(db/20)*(1+j*2**-22)
+            yield case('highq',f'{i}/{j}',sos,cap,'float64')
+    rng=random.Random(8326438)
+    for n in (4,8,16,24,32):
+        for i in range(32):
+            den=set(); num=set(); rows=[]
+            while len(rows)<n:
+                r,s=rng.randint(65,420),rng.randint(13,85)
+                add1,add2=rng.randint(27,120),rng.randint(9,71)
+                if (r,s) in den or (add1,add2) in num: continue
+                den.add((r,s));num.add((add1,add2))
+                # Difference between denominator roots and numerator roots: d has a positive and
+                # a negative root in z; n has a complex-conjugate pair (negative discriminant).
+                b0=(1024-r-s-add1-add2+rng.randint(-14,14))/1024
+                if (add1/1024)**2>=4*b0*(add2/1024): continue
+                rows.append([b0,add1/1024,add2/1024,1.,-r/1024,-s/1024])
+            peak=Fraction(1)
+            for x in rows:
+                b0,b1,b2,a0,a1,a2=map(Fraction,x)
+                assert b0>0 and b1>0 and b2>0 and a1<0 and a2<0 and a0+a1+a2>0
+                peak*=(b0+b1+b2)/(a0+a1+a2)
+            for j in (-1,1):
+                cap=float(peak)*(1+j*2**-36)
+                truth='pass' if Fraction(cap)>peak else 'reject'
+                assert (truth=='pass')==(j==1)
+                yield case(f'long-{n}',f'{i}/{j}',rows,cap,'float32' if i%2==0 else 'float64',truth)
+def sig(*a): raise TimeoutError('strict reference time budget')
+signal.signal(signal.SIGALRM,sig)
+def exact(c):
+    if c['gold'] is not None:return c['gold']
+    try:
+        signal.setitimer(signal.ITIMER_REAL,2)
+        return flt(c['sos'],c['cap'])
+    except TimeoutError:return 'unknown'
+    finally:signal.setitimer(signal.ITIMER_REAL,0)
+def dexted(c,rows,mutate=False):
+    cap=c['cap']
+    proof=certify_cascade(rows,cap)
+    raw=canonical_json_bytes(proof)
+    parsed=json.loads(raw)
+    if parsed['status']=='certified':
+        if not verify_cascade(parsed,rows,cap): return 'unverified',0,0,'proof recheck failed'
+        if mutate:
+            # Alter only the caller's cap. A positive proof must bind the exact represented limit.
+            assert not verify_cascade(parsed,rows,math.nextafter(cap,math.inf))
+        return 'pass',len(raw),int(mutate),'verified'
+    return ('unknown' if parsed['status']=='unknown' else 'reject'),0,0,parsed.get('reason',parsed['status'])
+def attempt_lengths():
+    for n in (33,64,256,1024):
+        x={'type':'cascade','precision':'float64','max_gain':1.25,'sections':[[1.,0.,0.,0.,0.]]*n}
+        try: parse_filter_request(json.dumps(x).encode())
+        except ValueError as e: print(json.dumps([n,'rejected',str(e)]),flush=True)
+        else:raise AssertionError('unsupported length accepted')
+def obs(fn):
+    t=time.perf_counter_ns(); r=fn(); return r,time.perf_counter_ns()-t
+def coarse(c,n=1024,polish=False):
+    return grid(c['sos'],c['cap'],n,polish)[0]
+def main():
+    mode=sys.argv[1]
+    if mode=='length':return attempt_lengths()
+    fields=['group','key','sections','precision','cap','reference','dexted','coarse','dense','adaptive','bytes','mutations','reason','reference_ns','dexted_ns','coarse_ns','dense_ns','adaptive_ns']
+    out=csv.writer(sys.stdout,lineterminator='\n')
+    counts={}
+    if mode=='quality':out.writerow(fields)
+    for c in cases():
+        k=c['group']; i=counts.get(k,0); counts[k]=i+1
+        if mode=='quality':
+            truth,tn=obs(lambda: exact(c))
+            rows=from_sos(c['sos'],precision=c['p'])
+            (outcome,size,mutation,reason),dn=obs(lambda:dexted(c,rows,True))
+            co,cn=obs(lambda:coarse(c))
+            de=ad='';den=an=''
+            if k in ('autoeq','highq') or (k=='eq' and i%32==0) or (k.startswith('long-') and i%4==0):
+                de,den=obs(lambda:coarse(c,65537))
+                ad,an=obs(lambda:coarse(c,16385,True))
+            out.writerow([k,c['key'],len(rows),c['p'],c['cap'],truth,outcome,co,de,ad,size,mutation,reason,tn,dn,cn,den,an])
+            if i%128==0:sys.stdout.flush()
+        else:
+            budget={'autoeq':48,'eq':48,'highq':40}.get(k,16)
+            if i>=budget:continue
+            sos=from_sos(c['sos'],precision=c['p'])
+            funcs={'dexted':lambda:dexted(c,sos)[0],'coarse':lambda:coarse(c),
+                  'dense':lambda:coarse(c,65537),'adaptive':lambda:coarse(c,16385,True)}
+            if c['gold'] is None:funcs['flint']=lambda:exact(c)
+            rng=random.Random(7733+int(mode)+sum(map(ord,k+'/'+c['key'])))
+            for j in range(-2,5):
+                order=list(funcs);rng.shuffle(order)
+                for m in order:
+                    v,ns=obs(funcs[m])
+                    if j>=0:out.writerow([k,c['key'],len(sos),j,m,v,ns])
+            sys.stdout.flush()
+    assert counts=={'eq':8192,'autoeq':768,'highq':256,**{f'long-{n}':64 for n in (4,8,16,24,32)}}
+if __name__=='__main__':main()

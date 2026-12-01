@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="368" viewBox="0 0 760 368" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">Presets: false passes</title><desc id="desc">False passes for four methods are counted against an exact reference on the same 768 requests.</desc>
+<rect x="1" y="1" width="758" height="366" fill="#edf3fb" rx="25"/>
+<rect x="11" y="11" width="738" height="346" fill="#ffffff" rx="19"/>
+<text x="38" y="48" font-size="15" fill="#1b53cf" font-weight="700" text-anchor="start">01 / DECISION QUALITY</text>
+<text x="38" y="84" font-size="30" fill="#142744" font-weight="700" text-anchor="start">Presets: false passes</text>
+<text x="38" y="112" font-size="17" fill="#3c5473" font-weight="400" text-anchor="start">768 policy checks across 96 published AutoEq presets.</text>
+<text x="38" y="165" font-size="20" fill="#142744" font-weight="400" text-anchor="start">SciPy · 1,024 points</text>
+<rect x="335" y="145" width="350" height="26" fill="#f0f4fa" rx="5"/>
+<rect x="335" y="145" width="338.0" height="26" fill="#df8c60" rx="5"/>
+<text x="683.0" y="165" font-size="18" fill="#b64a17" font-weight="700" text-anchor="start">7</text>
+<text x="38" y="215" font-size="20" fill="#142744" font-weight="400" text-anchor="start">SciPy · 65,537 points</text>
+<rect x="335" y="195" width="350" height="26" fill="#f0f4fa" rx="5"/>
+<rect x="335" y="195" width="48.285714285714285" height="26" fill="#eea47e" rx="5"/>
+<text x="393.2857142857143" y="215" font-size="18" fill="#b64a17" font-weight="700" text-anchor="start">1</text>
+<text x="38" y="265" font-size="20" fill="#142744" font-weight="400" text-anchor="start">SciPy · grid + peaks</text>
+<rect x="335" y="245" width="350" height="26" fill="#f0f4fa" rx="5"/>
+<rect x="335" y="245" width="48.285714285714285" height="26" fill="#eea47e" rx="5"/>
+<text x="393.2857142857143" y="265" font-size="18" fill="#b64a17" font-weight="700" text-anchor="start">1</text>
+<text x="38" y="315" font-size="20" fill="#142744" font-weight="700" text-anchor="start">Dexted DSP · exact proof</text>
+<rect x="335" y="295" width="350" height="26" fill="#f0f4fa" rx="5"/>
+<text x="345.0" y="315" font-size="18" fill="#08756d" font-weight="700" text-anchor="start">0</text>
+<text x="38" y="349" font-size="15" fill="#3c5473" font-weight="400" text-anchor="start">False pass = below limit numerically, but not in exact arithmetic.</text>
+</svg>

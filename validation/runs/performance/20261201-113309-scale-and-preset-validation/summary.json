@@ -1,0 +1,2315 @@
+{
+  "all_unresolved": [],
+  "numeric_disagreements": [
+    {
+      "group": "eq",
+      "key": "eq-0628-peaking-2s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "eq",
+      "key": "eq-0844-peaking-2s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "eq",
+      "key": "eq-2880-peaking-1s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "eq",
+      "key": "eq-2988-peaking-2s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "eq",
+      "key": "eq-4969-notch-2s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "eq",
+      "key": "eq-5800-peaking-1s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "eq",
+      "key": "eq-6132-peaking-1s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "eq",
+      "key": "eq-6492-peaking-1s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "eq",
+      "key": "eq-6589-notch-2s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "eq",
+      "key": "eq-6720-peaking-1s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "eq",
+      "key": "eq-6804-peaking-2s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "eq",
+      "key": "eq-7808-peaking-2s",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "autoeq",
+      "key": "5/44100/float32/1.0",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "autoeq",
+      "key": "5/44100/float64/1.0",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "autoeq",
+      "key": "5/48000/float32/1.0",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "autoeq",
+      "key": "5/48000/float64/1.0",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "autoeq",
+      "key": "59/48000/float64/1.0",
+      "methods": {
+        "adaptive": "pass",
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "autoeq",
+      "key": "82/48000/float32/1.0",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "autoeq",
+      "key": "82/48000/float64/1.0",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "0/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "1/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "2/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "3/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "4/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "5/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "6/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "7/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "8/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "9/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "10/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "11/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "12/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "13/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "14/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "15/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "16/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "17/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "18/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "19/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "20/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "21/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "22/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "23/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "24/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "25/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "26/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "27/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "28/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "29/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "30/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "31/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "32/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "33/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "34/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "35/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "36/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "37/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "38/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "39/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "40/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "41/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "42/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "43/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "44/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "45/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "46/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "47/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "48/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "49/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "50/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "51/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "52/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "53/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "54/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "55/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "56/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "57/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "58/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "59/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "60/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "61/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "62/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "63/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "64/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "65/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "66/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "67/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "68/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "69/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "70/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "71/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "72/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "73/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "74/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "75/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "76/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "77/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "78/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "79/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "80/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "81/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "82/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "83/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "84/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "85/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "86/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "87/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "88/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "89/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "90/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "91/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "92/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "93/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "94/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "95/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "96/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "97/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "98/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "99/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "100/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "101/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "102/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "103/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "104/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "105/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "106/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "107/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "108/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "109/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "110/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "111/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "112/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "113/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "114/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "115/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "116/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "117/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "118/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "119/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "120/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "121/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "122/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "123/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "124/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "125/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "126/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "highq",
+      "key": "127/-1",
+      "methods": {
+        "coarse": "pass",
+        "dense": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-16",
+      "key": "0/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-16",
+      "key": "1/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-16",
+      "key": "2/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-16",
+      "key": "3/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-16",
+      "key": "4/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-16",
+      "key": "6/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-16",
+      "key": "7/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-16",
+      "key": "12/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-16",
+      "key": "17/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-16",
+      "key": "20/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-16",
+      "key": "23/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-24",
+      "key": "1/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-24",
+      "key": "4/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-24",
+      "key": "5/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-24",
+      "key": "8/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-24",
+      "key": "10/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-24",
+      "key": "11/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-24",
+      "key": "13/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-24",
+      "key": "15/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-24",
+      "key": "17/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-24",
+      "key": "21/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-24",
+      "key": "22/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-32",
+      "key": "2/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-32",
+      "key": "3/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-32",
+      "key": "5/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-32",
+      "key": "6/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-32",
+      "key": "8/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-32",
+      "key": "15/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-32",
+      "key": "16/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-32",
+      "key": "20/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-32",
+      "key": "21/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-32",
+      "key": "22/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    },
+    {
+      "group": "layered-32",
+      "key": "23/lower",
+      "methods": {
+        "coarse": "pass"
+      },
+      "reference": "reject"
+    }
+  ],
+  "quality": {
+    "all": {
+      "adaptive": {
+        "cases": 1504,
+        "false_pass": 1,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "cap_mutations_rejected": 4085,
+      "cases": 9680,
+      "coarse": {
+        "cases": 9680,
+        "false_pass": 180,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dense": {
+        "cases": 1504,
+        "false_pass": 129,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dexted": {
+        "cases": 9680,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "proofs_rechecked": 4085,
+      "reference_unknown": 0,
+      "same": 9680
+    },
+    "autoeq": {
+      "adaptive": {
+        "cases": 768,
+        "false_pass": 1,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "cap_mutations_rejected": 499,
+      "cases": 768,
+      "coarse": {
+        "cases": 768,
+        "false_pass": 7,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dense": {
+        "cases": 768,
+        "false_pass": 1,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dexted": {
+        "cases": 768,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "proofs_rechecked": 499,
+      "reference_unknown": 0,
+      "same": 768
+    },
+    "eq": {
+      "adaptive": {
+        "cases": 256,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "cap_mutations_rejected": 3226,
+      "cases": 8192,
+      "coarse": {
+        "cases": 8192,
+        "false_pass": 12,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dense": {
+        "cases": 256,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dexted": {
+        "cases": 8192,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "proofs_rechecked": 3226,
+      "reference_unknown": 0,
+      "same": 8192
+    },
+    "highq": {
+      "adaptive": {
+        "cases": 256,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "cap_mutations_rejected": 128,
+      "cases": 256,
+      "coarse": {
+        "cases": 256,
+        "false_pass": 128,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dense": {
+        "cases": 256,
+        "false_pass": 128,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dexted": {
+        "cases": 256,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "proofs_rechecked": 128,
+      "reference_unknown": 0,
+      "same": 256
+    },
+    "layered": {
+      "adaptive": {
+        "cases": 144,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "cap_mutations_rejected": 72,
+      "cases": 144,
+      "coarse": {
+        "cases": 144,
+        "false_pass": 33,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dense": {
+        "cases": 144,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dexted": {
+        "cases": 144,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "proofs_rechecked": 72,
+      "reference_unknown": 0,
+      "same": 144
+    },
+    "long": {
+      "adaptive": {
+        "cases": 80,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "cap_mutations_rejected": 160,
+      "cases": 320,
+      "coarse": {
+        "cases": 320,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dense": {
+        "cases": 80,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "dexted": {
+        "cases": 320,
+        "false_pass": 0,
+        "false_reject": 0,
+        "on_unknown_reference": 0,
+        "unknown": 0
+      },
+      "proofs_rechecked": 160,
+      "reference_unknown": 0,
+      "same": 320
+    }
+  },
+  "timing": {
+    "1": {
+      "autoeq": {
+        "adaptive": {
+          "cases": 48,
+          "p50_ms": 8.002162,
+          "p95_ms": 9.2037473,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 48,
+          "p50_ms": 1.0261140000000002,
+          "p95_ms": 1.2435972,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 48,
+          "p50_ms": 23.5388485,
+          "p95_ms": 25.49176975,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 48,
+          "p50_ms": 2.5828465,
+          "p95_ms": 6.0854726999999995,
+          "unknown_timing_cases": 0
+        },
+        "flint": {
+          "cases": 48,
+          "p50_ms": 25.454732,
+          "p95_ms": 92.3735891,
+          "unknown_timing_cases": 0
+        }
+      },
+      "autoeq-balanced": {
+        "adaptive": {
+          "cases": 48,
+          "p50_ms": 7.837733500000001,
+          "p95_ms": 8.42217235,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 48,
+          "p50_ms": 1.0539355000000001,
+          "p95_ms": 1.20658435,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 48,
+          "p50_ms": 23.175722999999998,
+          "p95_ms": 24.66558595,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 48,
+          "p50_ms": 3.5606020000000003,
+          "p95_ms": 5.8958701,
+          "unknown_timing_cases": 0
+        },
+        "flint": {
+          "cases": 48,
+          "p50_ms": 26.6442915,
+          "p95_ms": 92.55681265,
+          "unknown_timing_cases": 0
+        }
+      },
+      "eq": {
+        "adaptive": {
+          "cases": 48,
+          "p50_ms": 1.1279325,
+          "p95_ms": 2.2694436999999996,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 48,
+          "p50_ms": 0.177056,
+          "p95_ms": 0.30480345,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 48,
+          "p50_ms": 2.9280559999999998,
+          "p95_ms": 6.04234505,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 48,
+          "p50_ms": 0.16409200000000002,
+          "p95_ms": 0.31760064999999993,
+          "unknown_timing_cases": 0
+        },
+        "flint": {
+          "cases": 48,
+          "p50_ms": 0.090406,
+          "p95_ms": 0.20251450000000001,
+          "unknown_timing_cases": 0
+        }
+      },
+      "highq": {
+        "adaptive": {
+          "cases": 40,
+          "p50_ms": 3.2228645,
+          "p95_ms": 4.8034290499999965,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 40,
+          "p50_ms": 0.183752,
+          "p95_ms": 0.22350149999999996,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 40,
+          "p50_ms": 2.7371835,
+          "p95_ms": 3.3289271499999993,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 40,
+          "p50_ms": 0.30580050000000003,
+          "p95_ms": 0.5624321499999999,
+          "unknown_timing_cases": 0
+        },
+        "flint": {
+          "cases": 40,
+          "p50_ms": 0.091758,
+          "p95_ms": 0.15572754999999994,
+          "unknown_timing_cases": 0
+        }
+      },
+      "long-16": {
+        "adaptive": {
+          "cases": 16,
+          "p50_ms": 8.2444815,
+          "p95_ms": 8.828826,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 16,
+          "p50_ms": 1.3294205,
+          "p95_ms": 1.46369975,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 16,
+          "p50_ms": 32.983641000000006,
+          "p95_ms": 35.38007975,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 16,
+          "p50_ms": 2.7530324999999998,
+          "p95_ms": 4.82732925,
+          "unknown_timing_cases": 0
+        }
+      },
+      "long-24": {
+        "adaptive": {
+          "cases": 16,
+          "p50_ms": 12.3431945,
+          "p95_ms": 13.33146425,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 16,
+          "p50_ms": 1.9615665,
+          "p95_ms": 2.109097,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 16,
+          "p50_ms": 49.3923335,
+          "p95_ms": 53.332598250000004,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 16,
+          "p50_ms": 6.374573,
+          "p95_ms": 11.3288635,
+          "unknown_timing_cases": 0
+        }
+      },
+      "long-32": {
+        "adaptive": {
+          "cases": 16,
+          "p50_ms": 15.814989,
+          "p95_ms": 18.350450000000002,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 16,
+          "p50_ms": 2.5424965000000004,
+          "p95_ms": 2.78461025,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 16,
+          "p50_ms": 64.15781899999999,
+          "p95_ms": 71.41965225,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 16,
+          "p50_ms": 12.1649215,
+          "p95_ms": 23.182139,
+          "unknown_timing_cases": 0
+        }
+      },
+      "long-4": {
+        "adaptive": {
+          "cases": 16,
+          "p50_ms": 2.7686565,
+          "p95_ms": 3.06670725,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 16,
+          "p50_ms": 0.487078,
+          "p95_ms": 0.599487,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 16,
+          "p50_ms": 10.351161999999999,
+          "p95_ms": 11.20408525,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 16,
+          "p50_ms": 0.39485950000000003,
+          "p95_ms": 0.60989825,
+          "unknown_timing_cases": 0
+        }
+      },
+      "long-8": {
+        "adaptive": {
+          "cases": 16,
+          "p50_ms": 4.345179,
+          "p95_ms": 4.7033375,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 16,
+          "p50_ms": 0.733699,
+          "p95_ms": 0.814158,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 16,
+          "p50_ms": 16.752726000000003,
+          "p95_ms": 18.62207325,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 16,
+          "p50_ms": 0.8542160000000001,
+          "p95_ms": 1.3762029999999998,
+          "unknown_timing_cases": 0
+        }
+      }
+    },
+    "2": {
+      "autoeq": {
+        "adaptive": {
+          "cases": 48,
+          "p50_ms": 7.8443895,
+          "p95_ms": 8.58350285,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 48,
+          "p50_ms": 1.034687,
+          "p95_ms": 1.21402035,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 48,
+          "p50_ms": 23.4276155,
+          "p95_ms": 24.7567458,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 48,
+          "p50_ms": 2.5519350000000003,
+          "p95_ms": 5.930401099999999,
+          "unknown_timing_cases": 0
+        },
+        "flint": {
+          "cases": 48,
+          "p50_ms": 24.9585295,
+          "p95_ms": 89.22537075,
+          "unknown_timing_cases": 0
+        }
+      },
+      "autoeq-balanced": {
+        "adaptive": {
+          "cases": 48,
+          "p50_ms": 7.853936,
+          "p95_ms": 8.6934778,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 48,
+          "p50_ms": 1.010915,
+          "p95_ms": 1.2674521,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 48,
+          "p50_ms": 23.439544,
+          "p95_ms": 25.60438055,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 48,
+          "p50_ms": 3.607563,
+          "p95_ms": 5.83906875,
+          "unknown_timing_cases": 0
+        },
+        "flint": {
+          "cases": 48,
+          "p50_ms": 26.893565000000002,
+          "p95_ms": 93.43588425,
+          "unknown_timing_cases": 0
+        }
+      },
+      "eq": {
+        "adaptive": {
+          "cases": 48,
+          "p50_ms": 1.218764,
+          "p95_ms": 2.38314775,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 48,
+          "p50_ms": 0.179991,
+          "p95_ms": 0.31554345,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 48,
+          "p50_ms": 2.9087870000000002,
+          "p95_ms": 5.8457528,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 48,
+          "p50_ms": 0.171323,
+          "p95_ms": 0.36363639999999986,
+          "unknown_timing_cases": 0
+        },
+        "flint": {
+          "cases": 48,
+          "p50_ms": 0.0821785,
+          "p95_ms": 0.18779875,
+          "unknown_timing_cases": 0
+        }
+      },
+      "highq": {
+        "adaptive": {
+          "cases": 40,
+          "p50_ms": 3.376341,
+          "p95_ms": 4.3244830499999996,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 40,
+          "p50_ms": 0.19109700000000002,
+          "p95_ms": 0.25749999999999995,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 40,
+          "p50_ms": 2.828577,
+          "p95_ms": 3.36616975,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 40,
+          "p50_ms": 0.31658600000000003,
+          "p95_ms": 0.53661275,
+          "unknown_timing_cases": 0
+        },
+        "flint": {
+          "cases": 40,
+          "p50_ms": 0.0947875,
+          "p95_ms": 0.18187845,
+          "unknown_timing_cases": 0
+        }
+      },
+      "long-16": {
+        "adaptive": {
+          "cases": 16,
+          "p50_ms": 8.938796,
+          "p95_ms": 10.29719625,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 16,
+          "p50_ms": 1.4039675,
+          "p95_ms": 1.7168465,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 16,
+          "p50_ms": 35.87679,
+          "p95_ms": 41.5198845,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 16,
+          "p50_ms": 2.8671595,
+          "p95_ms": 5.21865325,
+          "unknown_timing_cases": 0
+        }
+      },
+      "long-24": {
+        "adaptive": {
+          "cases": 16,
+          "p50_ms": 11.9717995,
+          "p95_ms": 12.833643,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 16,
+          "p50_ms": 1.9149565000000002,
+          "p95_ms": 2.04663225,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 16,
+          "p50_ms": 47.7646285,
+          "p95_ms": 51.9200845,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 16,
+          "p50_ms": 6.2481275,
+          "p95_ms": 11.1673905,
+          "unknown_timing_cases": 0
+        }
+      },
+      "long-32": {
+        "adaptive": {
+          "cases": 16,
+          "p50_ms": 16.7270065,
+          "p95_ms": 17.4127515,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 16,
+          "p50_ms": 2.59891,
+          "p95_ms": 2.8347585,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 16,
+          "p50_ms": 67.42350350000001,
+          "p95_ms": 74.673557,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 16,
+          "p50_ms": 12.3728035,
+          "p95_ms": 23.781513750000002,
+          "unknown_timing_cases": 0
+        }
+      },
+      "long-4": {
+        "adaptive": {
+          "cases": 16,
+          "p50_ms": 2.636052,
+          "p95_ms": 2.765917,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 16,
+          "p50_ms": 0.428034,
+          "p95_ms": 0.5050607500000001,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 16,
+          "p50_ms": 9.4240315,
+          "p95_ms": 9.97726225,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 16,
+          "p50_ms": 0.3692205,
+          "p95_ms": 0.564232,
+          "unknown_timing_cases": 0
+        }
+      },
+      "long-8": {
+        "adaptive": {
+          "cases": 16,
+          "p50_ms": 4.755121,
+          "p95_ms": 5.1659885,
+          "unknown_timing_cases": 0
+        },
+        "coarse": {
+          "cases": 16,
+          "p50_ms": 0.765572,
+          "p95_ms": 0.85431275,
+          "unknown_timing_cases": 0
+        },
+        "dense": {
+          "cases": 16,
+          "p50_ms": 17.791609,
+          "p95_ms": 20.192084,
+          "unknown_timing_cases": 0
+        },
+        "dexted": {
+          "cases": 16,
+          "p50_ms": 0.8795485,
+          "p95_ms": 1.50270425,
+          "unknown_timing_cases": 0
+        }
+      }
+    }
+  },
+  "unsupported_lengths": [
+    33,
+    64,
+    256,
+    1024
+  ]
+}

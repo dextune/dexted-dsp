@@ -1,0 +1,26 @@
+"""Two profile-balanced AutoEq timing replicates, supplementing the fixed first panel."""
+import csv,random,runpy,sys
+from pathlib import Path
+s=runpy.run_path(str(Path(__file__).with_name('run_scale.txt')))
+out=csv.writer(sys.stdout,lineterminator='\n')
+rep=int(sys.argv[1]);n=0
+for c in s['cases']():
+    if c['group']!='autoeq':continue
+    i,fs,p,cap=c['key'].split('/')
+    i=int(i)
+    if i%2:continue
+    slot=(int(fs)==48000)*4+(p=='float64')*2+(float(cap)==1.125)
+    if slot!=i//2%8:continue
+    n+=1
+    sos=s['from_sos'](c['sos'],precision=p)
+    obs,coarse=s['obs'],s['coarse']
+    funcs={'dexted':lambda:s['dexted'](c,sos)[0],'coarse':lambda:coarse(c),
+           'dense':lambda:coarse(c,65537),'adaptive':lambda:coarse(c,16385,True),'flint':lambda:s['exact'](c)}
+    rng=random.Random(19901+i+rep*317)
+    for j in range(-2,5):
+        order=list(funcs);rng.shuffle(order)
+        for m in order:
+            v,ns=obs(funcs[m])
+            if j>=0:out.writerow(['autoeq',c['key'],len(sos),j,m,v,ns])
+    sys.stdout.flush()
+assert n==48

@@ -1,0 +1,4 @@
+[33, "rejected", "one to 32 sections are required"]
+[64, "rejected", "one to 32 sections are required"]
+[256, "rejected", "one to 32 sections are required"]
+[1024, "rejected", "one to 32 sections are required"]

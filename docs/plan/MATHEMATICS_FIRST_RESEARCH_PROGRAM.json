@@ -73,6 +73,12 @@
       "evidence": "validation/runs/performance/20261201-112302-external-verifier-comparison/summary.json",
       "counts_as_research_checkpoint": false,
       "production_changes": false
+    },
+    "scale_validation": {
+      "tested_revision": "45d5513ddd038badb51d5c8080e9b528ca782709",
+      "evidence": "validation/runs/performance/20261201-113309-scale-and-preset-validation/summary.json",
+      "production_changes": false,
+      "counts_as_research_checkpoint": false
     }
   }
 }

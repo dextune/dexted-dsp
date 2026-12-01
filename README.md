@@ -7,11 +7,11 @@
 
 **Prove the limit, not the plot.** Dexted DSP verifies denominator stability and strict gain limits for fixed IIR filters and second-order section (SOS) cascades. It works on the exact represented coefficients across the entire frequency band and produces a proof that can be checked independently.
 
-[Quick start](#quick-start) · [Benchmarks](#benchmarks-on-current-main) · [Python & C++ API](docs/reference/README.md) · [Documentation](docs/README.md)
+[Quick start](#quick-start) · [Scale validation](#scale-validation) · [Benchmarks](#benchmarks-on-current-main) · [Python & C++ API](docs/reference/README.md) · [Documentation](docs/README.md)
 
 | Proof workflow speedup | Exact-reference agreement | Coarse-grid false passes found |
 | :-- | :-- | :-- |
-| **16.52–16.90×** vs. prior Dexted | **66/66** matched · **0** unresolved | **2** on published inputs |
+| **16.52–16.90×** vs. prior Dexted | **9,680/9,680** matched · **0** unresolved | **7** in 768 published-preset checks |
 
 ## Quick start
 
@@ -42,6 +42,27 @@ For a bounded Linux CLI run, use a [supervised worker](docs/reference/API.md#res
 dexted-dsp check dev/examples/compensating_cascade.json --isolated --timeout 5 --address-space-mib 256
 ```
 
+## Scale validation
+
+The scale suite tests **96 published AutoEq presets** at two sample rates, two coefficient precisions and two gain caps, plus fresh synthetic and long-chain controls. A policy check is not a device. The longest supported chain has **32 sections**; larger inputs were rejected rather than silently truncated.
+
+| Input family | Checks | Exact matches | Unresolved (ref / DSP) | Proofs rechecked |
+| :-- | --: | --: | --: | --: |
+| AutoEq presets | 768 | 768 | 0 / 0 | 499 |
+| Synthetic EQ | 8,192 | 8,192 | 0 / 0 | 3,226 |
+| High-Q stress | 256 | 256 | 0 / 0 | 128 |
+| Analytic chains · 4–32 sections | 320 | 320 | 0 / 0 | 160 |
+| Preset-derived chains · 16–32 sections | 144 | 144 | 0 / 0 | 72 |
+| Total | 9,680 | 9,680 | 0 / 0 | 4,085 |
+
+![False passes on 768 AutoEq checks: SciPy coarse 7, dense 1, grid plus peak search 1, Dexted zero.](validation/runs/performance/20261201-113309-scale-and-preset-validation/preset-accuracy.svg)
+
+![Proof runtime as chain length grows from 4 to 32 sections, with median and p95.](validation/runs/performance/20261201-113309-scale-and-preset-validation/chain-scaling.svg)
+
+At **32 sections**, the full Dexted workflow took **12.16–12.37 ms p50** and **23.18–23.78 ms p95** across the two pinned runs on the timed analytic panel. On the balanced AutoEq panel, Dexted took **3.56–3.61 ms p50**, versus **26.64–26.89 ms** for the exact decision-only FLINT benchmark and **7.84–7.85 ms** for SciPy with local peak search. These workflows return different artifacts: only Dexted exports a separately checkable positive proof.
+
+[Full benchmark report and raw data](validation/runs/performance/20261201-113309-scale-and-preset-validation/README.md) · [Protocols](validation/runs/performance/20261201-113309-scale-and-preset-validation/protocol.md) · [Machine-readable summary](validation/runs/performance/20261201-113309-scale-and-preset-validation/summary.json)
+
 ## Benchmarks on current main
 
 ### Compared with other libraries
@@ -64,30 +85,11 @@ Two pinned Linux runs, **66 checks**: 25 published-input checks, nine historical
 
 ### Previous vs. current Dexted verifier
 
-![Median full proof workflow on two pinned Linux runs: 856.61 to 51.84 ms, and 861.99 to 51.02 ms.](validation/runs/performance/20261201-110550-published-filter-comparison/latency.svg)
-
-Median time in milliseconds, **previous verifier → current verifier**. Each run uses the same coefficients and proof producer, and includes proof generation, a JSON round-trip and verification of every positive proof.
-
-| Workload | Run 1 p50 | Run 2 p50 |
-| :-- | --: | --: |
-| Beocreate + WebRTC · 20 chains | **856.61 → 51.84** | **861.99 → 51.02** |
-| Beocreate · 17 speaker EQ banks | 836.70 → 48.94 | 836.52 → 49.99 |
-| WebRTC · 3 high-pass filters | 17.44 → 1.44 | 18.24 → 1.50 |
-| miniDSP + CamillaDSP · 5 preset checks | 4.79 → 0.812 | 5.10 → 0.820 |
-
-[Protocol, p95 and raw timings](validation/runs/performance/20261201-110550-published-filter-comparison/README.md) · [Earlier integrated run and memory measurements](validation/runs/performance/20261201-090959-integrated-sos-verifier/README.md)
+Across 20 published-source Beocreate and WebRTC chains, median proof workflow time fell from **857–862 ms to 51–52 ms** in two runs. [Comparison chart, raw timings and per-family breakdown](validation/runs/performance/20261201-110550-published-filter-comparison/README.md) · [Earlier memory measurements](validation/runs/performance/20261201-090959-integrated-sos-verifier/README.md)
 
 ### What sampling missed
 
-| Published coefficient case | 1,024-point SciPy grid | Dexted DSP |
-| :-- | :-- | :-- |
-| [miniDSP FL12](validation/minidsp_fl12/README.md) · ordinary float32, cap 1.10× | Pass · 1.050× estimate | **Reject** |
-| [WebRTC high-pass](validation/webrtc_highpass/README.md) · 32 kHz, cap 1.0× | Pass · 0.999949× estimate | **Reject** |
-| [CamillaDSP v4.1.0 Free biquad](validation/runs/performance/20261201-110550-published-filter-comparison/camilladsp.json) | Reject at 1.0×, pass at 1.125× | Same decisions; 1.125× proof rechecked from the installed CLI |
-
-Across **25 published-input checks and nine synthetic controls**, every exact verdict matched a separate SymPy root-counting reference. A 65,537-point grid caught both published-input misses in this cohort; sampling still estimates the response rather than proving a bound. These are offline coefficient replays, not independent device tests; the caps are test policies, not vendor specifications.
-
-[View the full miniDSP response plot](validation/minidsp_fl12/fl12-response.svg) · [Decision data and installed CLI replay](validation/runs/performance/20261201-110550-published-filter-comparison/README.md#decision-checks) · [Run the hidden-peak demo](dev/examples/hidden_peak/README.md)
+The 1,024-point grid missed violations in [miniDSP FL12](validation/minidsp_fl12/README.md) and [WebRTC 32 kHz](validation/webrtc_highpass/README.md). The denser grid caught both in that cohort. The [hidden-peak demo](dev/examples/hidden_peak/README.md) reproduces the difference with a minimal filter.
 
 ## Scope and status
 

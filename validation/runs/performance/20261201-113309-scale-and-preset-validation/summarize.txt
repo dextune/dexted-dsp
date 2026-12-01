@@ -1,0 +1,59 @@
+from collections import Counter,defaultdict
+from pathlib import Path
+import csv,gzip,json,statistics as st,sys
+p=Path(sys.argv[1])
+def op(name):
+    raw=p/(name+'.raw')
+    if raw.exists(): return raw.open()
+    return gzip.open(p/(name+'.csv.gz'),'rt')
+a=list(csv.DictReader(op('quality'))); b=list(csv.DictReader(op('layered')))
+assert len(a)==9536 and len(b)==144
+rows=a+b
+assert len({(x['group'],x['key']) for x in rows})==9680
+def quantile(a,q):
+    a=sorted(a); k=(len(a)-1)*q; i=int(k)
+    return a[i]+(k-i)*(a[min(i+1,len(a)-1)]-a[i])
+def group(x):
+    return 'long' if x.startswith('long-') else 'layered' if x.startswith('layered-') else x
+groups={k:[x for x in rows if group(x['group'])==k] for k in ('autoeq','eq','highq','long','layered')}
+quality={}
+for k,g in [('all',rows),*groups.items()]:
+    z={'cases':len(g),'same':sum(x['dexted']==x['reference']!='unknown' for x in g),
+       'reference_unknown':sum(x['reference']=='unknown' for x in g),
+       'proofs_rechecked':sum(x['dexted']=='pass' for x in g),
+       'cap_mutations_rejected':sum(int(x['mutations']) for x in g)}
+    for method in ('dexted','coarse','dense','adaptive'):
+        v=[x for x in g if x[method]]
+        z[method]=dict(cases=len(v),false_pass=sum(x['reference']=='reject' and x[method]=='pass' for x in v),
+                      false_reject=sum(x['reference']=='pass' and x[method]=='reject' for x in v),
+                      unknown=sum(x[method] not in ('pass','reject') for x in v),
+                      on_unknown_reference=sum(x['reference']=='unknown' for x in v))
+    quality[k]=z
+t={}
+for i in range(2):
+    d=defaultdict(list); balanced=defaultdict(list)
+    def consume(source, dest):
+        for g,key,n,s,m,v,ns in csv.reader(source):
+            dest[g,key,m].append((v,int(ns)))
+    consume(op(str(i)),d)
+    consume(op(f'balanced-{i}'),balanced)
+    assert len(d)==1000 and len(balanced)==240
+    s=defaultdict(dict)
+    for records,add in [(d,''),(balanced,'-balanced')]:
+        for (g,key,m),vals in records.items():
+            assert len(vals)==5 and len({v for v,_ in vals})==1
+            s[g+add].setdefault(m,[]).append((vals[0][0],st.median([ns for _,ns in vals])/1e6))
+    t[str(i+1)]={}
+    for g,methods in s.items():
+        t[str(i+1)][g]={}
+        for m,vals in methods.items():
+            values=[ns for v,ns in vals]
+            t[str(i+1)][g][m]={'cases':len(vals),'p50_ms':st.median(values),'p95_ms':quantile(values,.95),
+                                 'unknown_timing_cases':sum(v=='unknown' for v,_ in vals)}
+out={'quality':quality,'timing':t,'unsupported_lengths':[33,64,256,1024],
+     'all_unresolved':[x for x in rows if x['dexted'] not in ('pass','reject') or x['reference']=='unknown'],
+     'numeric_disagreements':[{'group':x['group'],'key':x['key'],'reference':x['reference'],
+                              'methods':{m:x[m] for m in ('coarse','dense','adaptive') if x[m] not in ('',x['reference'])}}
+                             for x in rows if x['reference'] in ('pass','reject') and
+                             any(x[m] not in ('',x['reference']) for m in ('coarse','dense','adaptive'))]}
+(p/'summary.json').write_text(json.dumps(out,sort_keys=True,indent=2)+'\n')
