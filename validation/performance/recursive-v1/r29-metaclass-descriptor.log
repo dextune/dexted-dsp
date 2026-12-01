@@ -1,6 +1,0 @@
-{"scenario": "metaclass method descriptor rejects class-level access but accepts literal instance checks", "baseline": "d7013e0e28a69d31ab535c82272d9486ade2c860", "patch_sha256": "d722d634760b6bea08661036ae2f051604083ee6cc49f2913da401c94b770a11", "source_hashes_checked": true, "literal": ["value", null], "candidate": ["error", "ValueError", "class metaclass descriptor"], "equal": false}
-Traceback (most recent call last):
-  File "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r29-metaclass-descriptor-diagnostic.py", line 67, in <module>
-    assert actual == expected, 'candidate speculatively invoked a metaclass method descriptor'
-           ^^^^^^^^^^^^^^^^^^
-AssertionError: candidate speculatively invoked a metaclass method descriptor

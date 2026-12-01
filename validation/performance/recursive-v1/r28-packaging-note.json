@@ -1,6 +1,0 @@
-{
-  "initial_staged_check_exit": 2,
-  "reason": "Literal .patch files contain single-space unified-diff blank context lines. Do not modify evidence bytes to satisfy an outer diff whitespace check.",
-  "candidate_source_diff_check_exit": 0,
-  "subsequent_staged_check_scope": "All staged files except literal *.patch evidence"
-}

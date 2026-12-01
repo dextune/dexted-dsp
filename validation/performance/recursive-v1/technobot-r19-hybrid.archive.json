@@ -1,9 +1,0 @@
-{
-  "raw_sha256": "d905551adf855eeb1eb6321e4702c6a1516f384e06b132d486fd81caf209ecd6",
-  "raw_bytes": 3176937,
-  "archive_sha256": "2880bc7d739b9d928a9594955f4fa0f9d5c006b408bcb636bb86f7eb1af5a908",
-  "archive_bytes": 132323,
-  "observed_launcher_exit_status": 0,
-  "checkpoint": "original 4ecbace vs accepted R19 source; independent Intel N100/Python3.12.3 host; no cross-host pooling",
-  "provenance": "unchanged driver report plus durable observed launcher and lossless post-run archive; not a local v2 bounded-runner manifest"
-}

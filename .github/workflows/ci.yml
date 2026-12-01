@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ['3.10', '3.12', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: python -m pip install --upgrade pip && python -m pip install ./src/python
+      - name: Verify version alignment
+        run: |
+          python -c "import importlib.metadata, dexted_dsp; assert dexted_dsp.__version__ == importlib.metadata.version('dexted-dsp'), (dexted_dsp.__version__, importlib.metadata.version('dexted-dsp'))"
+      - name: Run Python unit tests
+        run: python -m unittest discover -s dev/tests/computation -v && python -m unittest discover -s dev/tests/proof -v && python -m unittest discover -s dev/tests/runtime -v
+      - name: Smoke test CLI workflows
+        run: |
+          dexted-dsp --version
+          dexted-dsp demo hidden-peak
+          dexted-dsp check dev/examples/compensating_cascade.json --output proof.json
+          dexted-dsp verify dev/examples/compensating_cascade.json proof.json
+          dexted-dsp headroom dev/examples/compensating_cascade.json --check-stages --bibo-l1
+
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Boost headers
+        run: sudo apt-get update && sudo apt-get install -y libboost-dev cmake ninja-build
+      - name: Configure and build C++20 native library
+        run: |
+          cmake -S src/cpp -B build-cpp -G Ninja -DBUILD_TESTING=ON
+          cmake --build build-cpp
+          ctest --test-dir build-cpp --output-on-failure

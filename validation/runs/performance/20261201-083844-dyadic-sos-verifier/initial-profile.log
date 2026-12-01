@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "<evidence>/profile.txt", line 19, in <module>
-    reports[key]=(r["status"],r["degree"],r["cover"])
-                                          ~^^^^^^^^^
-KeyError: 'cover'

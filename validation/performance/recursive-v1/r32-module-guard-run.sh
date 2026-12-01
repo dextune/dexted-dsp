@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-cd '/home/dextune/project/dexted-dsp-continue-20261130'
-python3 tools/launch_recursive_benchmark.py --receipt validation/performance/recursive-v1/r32-module-guard-after.launcher.json --log validation/performance/recursive-v1/r32-module-guard-after.log -- python3 -B validation/performance/recursive-v1/r33-foreign-module-diagnostic.py --source '/home/dextune/project/dexted-dsp-continue-20261130'
-git worktree add --detach _build/module-guard-baseline 0221839cc2439d56c9c204b01403564b4258bc6a
-python3 tools/launch_recursive_benchmark.py --receipt validation/performance/recursive-v1/r32-module-guard-compare.launcher.json --log validation/performance/recursive-v1/r32-module-guard-compare.log -- python3 tools/benchmark_recursive_optimization.py --baseline '/home/dextune/project/dexted-dsp-continue-20261130/_build/module-guard-baseline' --candidate '/home/dextune/project/dexted-dsp-continue-20261130' --family hybrid --output validation/performance/recursive-v1/r32-module-guard-compare.json
-python3 tools/launch_recursive_benchmark.py --receipt validation/performance/recursive-v1/r32-module-guard-confirm.launcher.json --log validation/performance/recursive-v1/r32-module-guard-confirm.log -- python3 tools/benchmark_recursive_optimization.py --baseline '/home/dextune/project/dexted-dsp-continue-20261130/_build/module-guard-baseline' --candidate '/home/dextune/project/dexted-dsp-continue-20261130' --family hybrid --output validation/performance/recursive-v1/r32-module-guard-confirm.json

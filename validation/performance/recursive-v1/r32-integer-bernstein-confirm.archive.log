@@ -1,2 +1,0 @@
-valid evidence record (run status: completed); mathematical interpretation requires review
-{"archive_sha256": "ebb57ba1e53eab4afd06fb36f0f756cf400627d38205429a0916452a07094c37", "decision": "adopted", "manifest": "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r32-integer-bernstein-confirm.manifest.json", "raw_sha256": "e844a8ed6dcf55e1d6e198c029866f1ae7e5fccfcc01f83ff7e8185ffe91b9b5", "run_status": "completed"}

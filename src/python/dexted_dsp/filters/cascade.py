@@ -10,7 +10,7 @@ from dexted_dsp.filters.model import Biquad, positive_gamma
 from dexted_dsp.filters.biquad import integer_coefficients, squared_coefficients
 from dexted_dsp.io.request import bounded_take
 
-MAX_SECTIONS = 32
+MAX_SECTIONS = 64
 MAX_INTEGER_BITS = 262144
 SCHEMA = 'dexted-dsp/cascade/v1'
 
@@ -69,8 +69,8 @@ def gap_polynomial(sections, gamma):
 
 
 def to_bernstein_scaled(p: list[int]) -> list[int]:
-    if not p or len(p) > 65:
-        raise ValueError('polynomial degree must be 0..64')
+    if not p or len(p) > 129:
+        raise ValueError('polynomial degree must be 0..128')
     _check_bits(p)
     n = len(p)-1
     choose = [comb(n, k) for k in range(n+1)]
@@ -108,7 +108,7 @@ def prove_positive(p: list[int], max_depth: int = 60,
     if (type(max_depth) is not int or not 0 <= max_depth <= 128
             or type(max_nodes) is not int or not 1 <= max_nodes <= 100000):
         raise ValueError('invalid depth or node budget')
-    if not isinstance(p, (tuple, list)) or not p or len(p) > 65 or any(type(v) is not int for v in p):
+    if not isinstance(p, (tuple, list)) or not p or len(p) > 129 or any(type(v) is not int for v in p):
         raise ValueError('invalid integer polynomial')
     try:
         stack = [(to_bernstein_scaled(list(p)), 0, 0)]

@@ -80,8 +80,8 @@ def parse_filter_request(payload: bytes, *, max_bytes: int = 131_072) -> FilterR
     if not isinstance(data, list):
         raise ValueError(f'{field} must be a JSON array')
     raw_rows = [data] if kind == 'biquad' else data
-    if not 1 <= len(raw_rows) <= 32:
-        raise ValueError('one to 32 sections are required')
+    if not 1 <= len(raw_rows) <= 64:
+        raise ValueError('one to 64 sections are required')
     if any(not isinstance(row, list) or len(row) != 5 for row in raw_rows):
         raise ValueError('each section must contain five coefficients')
     rows = tuple(Biquad.from_coefficients(row, precision=precision) for row in raw_rows)

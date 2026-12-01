@@ -36,7 +36,7 @@ class CoreInputHardening(unittest.TestCase):
                 yield [0, 0, 0, 1, 0, 0]
         with self.assertRaises(ValueError):
             from_sos(source())
-        self.assertEqual(len(consumed), 33)
+        self.assertEqual(len(consumed), 65)
 
     def test_ct01_sos_row_iterator_consumes_only_seven(self):
         consumed = []
@@ -56,7 +56,7 @@ class CoreInputHardening(unittest.TestCase):
                 yield biquad()
         with self.assertRaises(ValueError):
             validate_sections(rows())
-        self.assertEqual(len(consumed), 33)
+        self.assertEqual(len(consumed), 65)
 
     def test_ct04_owning_numeric_copy(self):
         values = [0.5, 0, 0, 0, 0]

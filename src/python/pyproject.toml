@@ -1,21 +1,26 @@
 [build-system]
-requires = ["setuptools>=77.0.3"]
-build-backend = "_dexted_build_backend"
-backend-path = ["packaging"]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "dexted-dsp"
-version = "0.01"
-description = "Proof-carrying offline IIR/SOS gain verification with exact peak enclosures"
+version = "0.1.0"
+description = "Zero-dependency exact H-infinity verifier, headroom calculator, and proof-carrying CI gate for IIR/SOS filters"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
-license-files = ["packaging/LICENSE", "packaging/NOTICE"]
+license = {text = "MIT"}
 authors = [{name = "DEXTUNE and Dexted DSP contributors"}]
-keywords = ["dsp", "biquad", "verification", "audio", "exact-arithmetic"]
+keywords = ["dsp", "biquad", "iir-filter", "verification", "audio-dsp", "exact-arithmetic", "scipy"]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering :: Mathematics",
   "Topic :: Multimedia :: Sound/Audio",
 ]
@@ -42,4 +47,3 @@ namespaces = false
 
 [tool.setuptools.package-data]
 dexted_dsp = ["py.typed", "*.pyi"]
-"dexted_dsp.experimental" = ["*.pyi"]

@@ -159,7 +159,7 @@ class CascadeTests(unittest.TestCase):
         for options in [{'max_depth':-1},{'max_nodes':0},{'max_depth':True},{'max_nodes':100001}]:
             with self.assertRaises(ValueError):certify_cascade(self.rows,**options)
         with self.assertRaises(ValueError):certify_cascade([])
-        with self.assertRaises(ValueError):certify_cascade(self.rows*17)
+        with self.assertRaises(ValueError):certify_cascade(self.rows*33)
 
     def test_proof_tampering(self):
         p=certify_cascade(self.rows)

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dexted DSP — Browser Exact IIR/SOS Verifier (Pyodide)</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px; color: #0f172a; background: #f8fafc; line-height: 1.6; }
+  h1 { margin-bottom: 6px; }
+  .sub { color: #475569; margin-top: 0; }
+  textarea { width: 100%; height: 170px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  select, input, button { padding: 8px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #cbd5e1; }
+  button { background: #1d4ed8; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+  button:disabled { background: #94a3b8; cursor: wait; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  #status { font-size: 13px; color: #475569; }
+</style>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+</head>
+<body>
+  <h1>Dexted DSP — Zero-Install Browser Verifier</h1>
+  <p class="sub">Runs 100% client-side via Pyodide (WebAssembly). Paste an AutoEq <code>.txt</code>, CamillaDSP <code>.yml</code>, or SciPy 6-column SOS JSON array to compute certified worst-case peak gain, safe preamp attenuation, inter-stage peaks, and BIBO L1 bounds.</p>
+
+  <div class="row">
+    <label>Format:
+      <select id="fmt">
+        <option value="autoeq">AutoEq / Equalizer APO (.txt)</option>
+        <option value="camilladsp">CamillaDSP (.yml)</option>
+        <option value="json">SciPy / Dexted JSON</option>
+      </select>
+    </label>
+    <label>Sample Rate (Hz): <input id="fs" type="number" value="48000" style="width:96px"></label>
+    <label>Precision:
+      <select id="prec">
+        <option value="float64">float64</option>
+        <option value="float32">float32</option>
+      </select>
+    </label>
+    <button id="runBtn" disabled>Loading Pyodide...</button>
+    <span id="status"></span>
+  </div>
+
+  <textarea id="input">Preamp: -2.0 dB
+Filter 1: ON LSC Fc 105 Hz Gain 5.5 dB Q 0.71
+Filter 2: ON PK Fc 2500 Hz Gain -3.0 dB Q 2.0</textarea>
+
+  <pre id="output">Waiting for Python runtime...</pre>
+
+<script>
+let pyodide = null;
+async function init() {
+  const btn = document.getElementById('runBtn');
+  const status = document.getElementById('status');
+  try {
+    pyodide = await loadPyodide();
+    await pyodide.loadPackage('micropip');
+    status.textContent = 'Installing dexted-dsp wheel...';
+    await pyodide.runPythonAsync(`
+      import micropip
+      await micropip.install("dexted-dsp")
+    `);
+    btn.disabled = false;
+    btn.textContent = 'Verify & Compute Headroom';
+    status.textContent = 'Ready (zero server upload).';
+  } catch (e) {
+    status.textContent = 'Publish dexted-dsp to PyPI (or point micropip.install to your local .whl URL) to activate.';
+    btn.textContent = 'Awaiting PyPI Wheel';
+  }
+}
+
+document.getElementById('runBtn').addEventListener('click', async () => {
+  const fmt = document.getElementById('fmt').value;
+  const fs = parseFloat(document.getElementById('fs').value) || 48000;
+  const prec = document.getElementById('prec').value;
+  const text = document.getElementById('input').value;
+  pyodide.globals.set('USER_TEXT', text);
+  pyodide.globals.set('USER_FMT', fmt);
+  pyodide.globals.set('USER_FS', fs);
+  pyodide.globals.set('USER_PREC', prec);
+  try {
+    const out = await pyodide.runPythonAsync(`
+      import json
+      from dexted_dsp import compute_headroom, parse_autoeq_txt, parse_camilladsp_yaml, from_sos
+      if USER_FMT == 'autoeq':
+          sections = parse_autoeq_txt(USER_TEXT, sample_rate_hz=USER_FS, precision=USER_PREC).sections
+      elif USER_FMT == 'camilladsp':
+          sections = parse_camilladsp_yaml(USER_TEXT, sample_rate_hz=USER_FS, precision=USER_PREC).sections
+      else:
+          sections = from_sos(json.loads(USER_TEXT), precision=USER_PREC)
+      rep = compute_headroom(sections, check_stages=True, include_bibo_l1=True)
+      json.dumps(rep.as_dict(), indent=2)
+    `);
+    document.getElementById('output').textContent = out;
+  } catch (err) {
+    document.getElementById('output').textContent = 'Error: ' + err;
+  }
+});
+
+init();
+</script>
+</body>
+</html>

@@ -1,6 +1,0 @@
-ee77de0e3245ffdcf3ad7d34d8d6ddc108b38599
-Python 3.12.14
-Linux 6.18.57 x86_64
-model name	: AMD EPYC 9V74 80-Core Processor
-Cpus_allowed_list:	0-8
-MemTotal:       10206472 kB

@@ -1,1 +1,0 @@
-{"passed": true, "counts": {"polynomials": 246, "comparisons": 6395, "admitted": 1552, "declined": 4843, "generous_admitted": 246, "fixtures": 37, "sturm_fixtures": 3}, "failures": []}

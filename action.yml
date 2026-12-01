@@ -1,0 +1,51 @@
+name: 'Dexted DSP Filter Gate'
+description: 'Verify IIR/SOS filter gain bounds and headroom in CI with zero-dependency exact arithmetic'
+inputs:
+  filter-file:
+    description: 'Path to filter file (Dexted JSON, SciPy SOS JSON, AutoEq .txt, or CamillaDSP .yml)'
+    required: true
+  mode:
+    description: 'Action mode: check (strict pass/fail gate) or headroom (report safe preamp dB)'
+    required: false
+    default: 'check'
+  format:
+    description: 'Input format (auto, json, autoeq, camilladsp)'
+    required: false
+    default: 'auto'
+  sample-rate:
+    description: 'Sample rate in Hz for parametric EQ inputs'
+    required: false
+    default: '48000'
+  precision:
+    description: 'Coefficient precision (float64 or float32)'
+    required: false
+    default: 'float64'
+  max-gain:
+    description: 'Linear max gain cap for check mode (default 1.0)'
+    required: false
+    default: '1.0'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Install Dexted DSP
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}/src/python"
+    - name: Run Dexted DSP verification
+      shell: bash
+      run: |
+        if [ "${{ inputs.mode }}" = "headroom" ]; then
+          dexted-dsp headroom "${{ inputs.filter-file }}" \
+            --format "${{ inputs.format }}" \
+            --sample-rate "${{ inputs.sample-rate }}" \
+            --precision "${{ inputs.precision }}" \
+            --check-stages --bibo-l1
+        else
+          dexted-dsp check "${{ inputs.filter-file }}" \
+            --format "${{ inputs.format }}" \
+            --sample-rate "${{ inputs.sample-rate }}" \
+            --precision "${{ inputs.precision }}" \
+            --max-gain "${{ inputs.max-gain }}"
+        fi

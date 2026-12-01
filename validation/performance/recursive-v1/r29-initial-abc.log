@@ -1,1 +1,0 @@
-{'scenario': 'isolated Real.__subclasshook__ rejects native float', 'literal': ('value', None), 'candidate': ('value', None), 'equal': True}

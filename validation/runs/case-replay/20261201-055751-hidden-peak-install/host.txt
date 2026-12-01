@@ -1,2 +1,0 @@
-Python 3.12.14
-model name	: AMD EPYC 9V74 80-Core Processor

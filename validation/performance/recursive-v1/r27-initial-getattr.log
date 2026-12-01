@@ -1,6 +1,0 @@
-{'scenario': 'native Biquad missing a slot with added __getattr__', 'literal_reads': ['a', 'a'], 'candidate_reads': ['a']}
-Traceback (most recent call last):
-  File "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r27-initial-getattr-diagnostic.py", line 21, in <module>
-    assert actual==expected,'candidate changed the original accessor-call count'
-           ^^^^^^^^^^^^^^^^
-AssertionError: candidate changed the original accessor-call count

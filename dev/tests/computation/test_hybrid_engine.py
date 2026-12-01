@@ -111,7 +111,7 @@ class PreparedEngineTests(unittest.TestCase):
                 yield section()
         with self.assertRaises(ValueError):
             prepare_cascade(stream())
-        self.assertEqual(len(visits), 33)
+        self.assertEqual(len(visits), 65)
         with self.assertRaises(ResourceLimitError):
             prepare_cascade([section([2.**-100, 0., 0., 0., 0.])], max_integer_bits=32)
         for value in [True, 0, 262145]:

@@ -1,4 +1,4 @@
-"""File-only offline checks, human-oriented inspection, and deterministic demos."""
+"""File-only offline checks, certified headroom analysis, inspection, and deterministic demos."""
 from __future__ import annotations
 import argparse
 import json
@@ -30,156 +30,238 @@ def _same_file(left: Path, right: Path) -> bool:
 
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--version',action='version',version=__version__)
-    subs=parser.add_subparsers(dest='command',required=True)
-    check=subs.add_parser('check',help='check filter JSON; exit 0 only for independently verified PASS')
-    check.add_argument('input',type=Path)
-    check.add_argument('--output',type=Path)
-    check.add_argument('--max-depth',type=int,default=48)
-    check.add_argument('--max-nodes',type=int,default=20000)
-    check.add_argument('--engine',choices=['legacy','hybrid'],default='legacy',
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--version', action='version', version=__version__)
+    subs = parser.add_subparsers(dest='command', required=True)
+
+    check = subs.add_parser('check', help='check filter file; exit 0 only for independently verified PASS')
+    check.add_argument('input', type=Path)
+    check.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto',
+                       help='input format (auto detects .yml/.yaml, .txt, and JSON/SciPy SOS)')
+    check.add_argument('--sample-rate', type=float, help='sample rate in Hz for AutoEq/CamillaDSP parametric filters')
+    check.add_argument('--precision', choices=['float32', 'float64'], default='float64')
+    check.add_argument('--max-gain', type=float, help='override linear max gain cap')
+    check.add_argument('--output', type=Path)
+    check.add_argument('--max-depth', type=int, default=48)
+    check.add_argument('--max-nodes', type=int, default=20000)
+    check.add_argument('--engine', choices=['legacy', 'hybrid'], default='legacy',
                        help='hybrid uses v2 proofs and an independent checker; legacy preserves v1 output')
-    check.add_argument('--isolated',action='store_true',help='produce and independently verify in a supervised child')
-    check.add_argument('--timeout',type=float,help='whole isolated-request deadline in seconds (default 5)')
-    check.add_argument('--address-space-mib',type=int,
+    check.add_argument('--isolated', action='store_true', help='produce and independently verify in a supervised child')
+    check.add_argument('--timeout', type=float, help='whole isolated-request deadline in seconds (default 5)')
+    check.add_argument('--address-space-mib', type=int,
                        help='Linux worker address-space cap in MiB (default 256); 0 explicitly disables it')
-    verify=subs.add_parser('verify',help='recheck a PASS certificate against original input')
-    verify.add_argument('input',type=Path)
-    verify.add_argument('certificate',type=Path)
-    inspect=subs.add_parser('inspect',help='inspect deployed filters; produce gain bounds and proof JSON')
-    inspect.add_argument('input',type=Path)
-    inspect.add_argument('--output',type=Path,help='save JSON proof envelope')
-    inspect.add_argument('--report',type=Path,help='save Markdown inspection report')
-    inspect.add_argument('--peak-bits',type=int,default=8)
-    inspect.add_argument('--region-bits',type=int,default=24,help='exact biquad peak cosine-location isolation bits')
-    inspect.add_argument('--max-depth',type=int,default=48)
-    inspect.add_argument('--max-nodes',type=int,default=20000)
-    demo=subs.add_parser('demo',help='run a deterministic proof-versus-grid demonstration')
-    demo.add_argument('name',choices=['hidden-peak'])
-    demo.add_argument('--grid',type=int,default=1024)
-    artifact_check=subs.add_parser('artifact-check',help='verify coefficient bytes against external policy and proof')
-    artifact_check.add_argument('input',type=Path)
-    artifact_check.add_argument('--proof',type=Path,required=True)
-    artifact_check.add_argument('--policy',type=Path,required=True)
-    artifact_check.add_argument('--expected-sha256',required=True,help='coefficient digest from the caller workflow')
-    artifact_check.add_argument('--output',type=Path,help='atomically publish a new verified bundle (supported POSIX only)')
-    artifact_verify=subs.add_parser('artifact-verify',help='reverify a bundle against external coefficient and policy pins')
-    artifact_verify.add_argument('input',type=Path)
-    artifact_verify.add_argument('--policy',type=Path,required=True)
-    artifact_verify.add_argument('--expected-sha256',required=True)
-    args=parser.parse_args(argv)
+
+    headroom = subs.add_parser('headroom', help='compute exact worst-case peak gain and safe preamp attenuation in dB')
+    headroom.add_argument('input', type=Path)
+    headroom.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
+    headroom.add_argument('--sample-rate', type=float, help='sample rate in Hz (default 48000 for parametric formats)')
+    headroom.add_argument('--precision', choices=['float32', 'float64'], default='float64')
+    headroom.add_argument('--target-db', type=float, default=0.0, help='target peak ceiling in dB (default 0.0)')
+    headroom.add_argument('--peak-bits', type=int, default=12, help='bisection refinement bits (default 12)')
+    headroom.add_argument('--check-stages', action='store_true', help='check cumulative peak gain after every section')
+    headroom.add_argument('--bibo-l1', action='store_true', help='include time-domain BIBO L1 impulse-response norm bound')
+    headroom.add_argument('--no-preamp', action='store_true', help='ignore preamp lines in AutoEq/CamillaDSP inputs')
+    headroom.add_argument('--output', type=Path, help='write JSON headroom report to file')
+
+    verify = subs.add_parser('verify', help='recheck a PASS certificate against original input')
+    verify.add_argument('input', type=Path)
+    verify.add_argument('certificate', type=Path)
+
+    inspect = subs.add_parser('inspect', help='inspect deployed filters; produce gain bounds and proof JSON')
+    inspect.add_argument('input', type=Path)
+    inspect.add_argument('--output', type=Path, help='save JSON proof envelope')
+    inspect.add_argument('--report', type=Path, help='save Markdown inspection report')
+    inspect.add_argument('--peak-bits', type=int, default=8)
+    inspect.add_argument('--region-bits', type=int, default=24, help='exact biquad peak cosine-location isolation bits')
+    inspect.add_argument('--max-depth', type=int, default=48)
+    inspect.add_argument('--max-nodes', type=int, default=20000)
+
+    demo = subs.add_parser('demo', help='run a deterministic proof-versus-grid demonstration')
+    demo.add_argument('name', choices=['hidden-peak'])
+    demo.add_argument('--grid', type=int, default=1024)
+
+    artifact_check = subs.add_parser('artifact-check', help='verify coefficient bytes against external policy and proof')
+    artifact_check.add_argument('input', type=Path)
+    artifact_check.add_argument('--proof', type=Path, required=True)
+    artifact_check.add_argument('--policy', type=Path, required=True)
+    artifact_check.add_argument('--expected-sha256', required=True, help='coefficient digest from the caller workflow')
+    artifact_check.add_argument('--output', type=Path, help='atomically publish a new verified bundle (supported POSIX only)')
+
+    artifact_verify = subs.add_parser('artifact-verify', help='reverify a bundle against external coefficient and policy pins')
+    artifact_verify.add_argument('input', type=Path)
+    artifact_verify.add_argument('--policy', type=Path, required=True)
+    artifact_verify.add_argument('--expected-sha256', required=True)
+
+    args = parser.parse_args(argv)
     try:
-        if args.command in ('artifact-check','artifact-verify'):
+        if args.command == 'headroom':
+            from dexted_dsp.io.formats import load_filter_file
+            from dexted_dsp.certification.headroom import compute_headroom
+            if args.output is not None and _same_file(args.output, args.input):
+                raise ValueError('output must not overwrite input')
+            parsed = load_filter_file(
+                args.input,
+                fmt=args.format,
+                sample_rate_hz=args.sample_rate,
+                precision=args.precision,
+                apply_preamp=not args.no_preamp,
+            )
+            rep = compute_headroom(
+                parsed.sections,
+                target_db=args.target_db,
+                peak_bits=args.peak_bits,
+                check_stages=args.check_stages,
+                include_bibo_l1=args.bibo_l1,
+            )
+            payload = rep.as_dict()
+            payload['format'] = parsed.format
+            payload['precision'] = parsed.precision
+            payload['sample_rate_hz'] = parsed.sample_rate_hz
+            text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+            if args.output is not None:
+                args.output.write_text(text, encoding='utf-8')
+            print(text, end='')
+            return 0 if rep.peak_bounds.status == 'bounded' else 3
+
+        if args.command in ('artifact-check', 'artifact-verify'):
             from dexted_dsp.io.artifact import (ArtifactPolicy, MAX_POLICY_BYTES, MAX_ARTIFACT_PROOF_BYTES,
                                    approve_artifact_file, read_artifact_bundle,
                                    publish_artifact_bundle)
-            policy=ArtifactPolicy.from_bytes(read_bounded_file(args.policy,max_bytes=MAX_POLICY_BYTES))
-            if args.command=='artifact-check':
-                proof=read_bounded_file(args.proof,max_bytes=MAX_ARTIFACT_PROOF_BYTES)
-                result=approve_artifact_file(args.input,proof,policy,
-                                             expected_artifact_sha256=args.expected_sha256)
+            policy = ArtifactPolicy.from_bytes(read_bounded_file(args.policy, max_bytes=MAX_POLICY_BYTES))
+            if args.command == 'artifact-check':
+                proof = read_bounded_file(args.proof, max_bytes=MAX_ARTIFACT_PROOF_BYTES)
+                result = approve_artifact_file(args.input, proof, policy,
+                                               expected_artifact_sha256=args.expected_sha256)
             else:
-                result=read_artifact_bundle(args.input,policy,
-                                             expected_artifact_sha256=args.expected_sha256)
-            summary={'status':result.status,'reason':result.reason,
-                     'artifact_release_allowed':result.artifact_release_allowed,
-                     'deployment_allowed':False}
+                result = read_artifact_bundle(args.input, policy,
+                                              expected_artifact_sha256=args.expected_sha256)
+            summary = {'status': result.status, 'reason': result.reason,
+                       'artifact_release_allowed': result.artifact_release_allowed,
+                       'deployment_allowed': False}
             if result.artifact_release_allowed:
                 summary.update(artifact_sha256=result.artifact.artifact_sha256,
                                policy_sha256=result.artifact.policy_sha256,
                                proof_sha256=result.artifact.proof_sha256)
-            if args.command=='artifact-check' and args.output is not None and result.artifact_release_allowed:
-                publication=publish_artifact_bundle(args.output,result.artifact.bundle_bytes,policy,
-                                                    expected_artifact_sha256=args.expected_sha256)
-                summary.update(publication_status=publication.status,published=publication.published)
-                print(json.dumps(summary,indent=2,allow_nan=False))
+            if args.command == 'artifact-check' and args.output is not None and result.artifact_release_allowed:
+                publication = publish_artifact_bundle(args.output, result.artifact.bundle_bytes, policy,
+                                                      expected_artifact_sha256=args.expected_sha256)
+                summary.update(publication_status=publication.status, published=publication.published)
+                print(json.dumps(summary, indent=2, allow_nan=False))
                 return 0 if publication.published else 2
-            print(json.dumps(summary,indent=2,allow_nan=False))
-            if result.artifact_release_allowed:return 0
-            return 2 if result.status in ('invalid_policy','io_error','verification_error') else 1
-        if args.command=='demo':
+            print(json.dumps(summary, indent=2, allow_nan=False))
+            if result.artifact_release_allowed:
+                return 0
+            return 2 if result.status in ('invalid_policy', 'io_error', 'verification_error') else 1
+
+        if args.command == 'demo':
             from dexted_dsp.io.demo import hidden_peak_demo
-            result=hidden_peak_demo(grid_size=args.grid)
-            print(json.dumps(result,indent=2,allow_nan=False))
+            result = hidden_peak_demo(grid_size=args.grid)
+            print(json.dumps(result, indent=2, allow_nan=False))
             return 0 if result['contradiction'] else 1
-        if args.command=='check' and args.isolated:
+
+        if args.command == 'check' and args.isolated:
             from dexted_dsp.runtime.worker import WorkerLimits, run_isolated
-            if args.output is not None and _same_file(args.output,args.input):
+            if args.output is not None and _same_file(args.output, args.input):
                 raise ValueError('output must not overwrite input')
-            address_mib=256 if args.address_space_mib is None else args.address_space_mib
-            policy=WorkerLimits(wall_seconds=5.0 if args.timeout is None else args.timeout,
-                                address_space_bytes=None if address_mib==0 else address_mib*1024*1024,
-                                max_depth=args.max_depth,max_nodes=args.max_nodes,engine=args.engine)
-            result=run_isolated(read_bounded_file(args.input),policy)
+            address_mib = 256 if args.address_space_mib is None else args.address_space_mib
+            policy = WorkerLimits(wall_seconds=5.0 if args.timeout is None else args.timeout,
+                                  address_space_bytes=None if address_mib == 0 else address_mib * 1024 * 1024,
+                                  max_depth=args.max_depth, max_nodes=args.max_nodes, engine=args.engine)
+            result = run_isolated(read_bounded_file(args.input), policy)
             if args.output is not None and result.decision is not None and result.decision.proof is not None:
-                args.output.write_text(json.dumps(result.decision.proof,indent=2,allow_nan=False)+'\n',encoding='utf-8')
-            print(json.dumps(result.as_dict(),indent=2,allow_nan=False))
+                args.output.write_text(json.dumps(result.decision.proof, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+            print(json.dumps(result.as_dict(), indent=2, allow_nan=False))
             if result.verified:
                 return 0
-            if result.execution_status in ('timeout','resource_limited') or result.math_status=='unknown':
-                return 3 if result.execution_status!='internal_error' else 2
-            if result.execution_status=='completed' and result.math_status!='certified':
+            if result.execution_status in ('timeout', 'resource_limited') or result.math_status == 'unknown':
+                return 3 if result.execution_status != 'internal_error' else 2
+            if result.execution_status == 'completed' and result.math_status != 'certified':
                 return 1
             return 2
-        if args.command=='check' and (args.timeout is not None or args.address_space_mib is not None):
+
+        if args.command == 'check' and (args.timeout is not None or args.address_space_mib is not None):
             raise ValueError('--timeout and --address-space-mib require --isolated')
-        request=parse_filter_request(read_bounded_file(args.input))
-        kind,rows,gamma=request.kind,request.sections,request.max_gain
-        precision=request.precision
-        if args.command=='verify':
-            certificate=parse_certificate_json(read_bounded_file(args.certificate, max_bytes=MAX_PROOF_BYTES))
+
+        if args.command == 'check' and (args.format != 'auto' or args.input.suffix.lower() in ('.txt', '.yml', '.yaml')):
+            from dexted_dsp.io.formats import load_filter_file
+            parsed = load_filter_file(
+                args.input,
+                fmt=args.format,
+                sample_rate_hz=args.sample_rate,
+                precision=args.precision,
+            )
+            kind = 'cascade'
+            rows = parsed.sections
+            gamma = parsed.max_gain if args.max_gain is None else args.max_gain
+            precision = parsed.precision
+        else:
+            request = parse_filter_request(read_bounded_file(args.input))
+            kind, rows, gamma = request.kind, request.sections, request.max_gain
+            precision = request.precision
+            if args.command == 'check' and args.max_gain is not None:
+                gamma = args.max_gain
+
+        if args.command == 'verify':
+            certificate = parse_certificate_json(read_bounded_file(args.certificate, max_bytes=MAX_PROOF_BYTES))
             if certificate.get('schema') == 'dexted-dsp/cascade/v2':
                 from dexted_dsp.certification.verify_hybrid import verify_hybrid_cascade
-                ok=verify_hybrid_cascade(certificate,rows,gamma,precision=precision)
-            elif certificate.get('schema') in ('dexted-dsp/inspection/v1','dexted-dsp/inspection/v2'):
+                ok = verify_hybrid_cascade(certificate, rows, gamma, precision=precision)
+            elif certificate.get('schema') in ('dexted-dsp/inspection/v1', 'dexted-dsp/inspection/v2'):
                 from dexted_dsp.certification.inspection import verify_inspection
-                ok=verify_inspection(certificate,rows[0] if kind=='biquad' else rows,
-                                     precision=precision,max_gain=gamma,
-                                     fs=request.sample_rate_hz)
+                ok = verify_inspection(certificate, rows[0] if kind == 'biquad' else rows,
+                                       precision=precision, max_gain=gamma,
+                                       fs=request.sample_rate_hz)
             else:
-                ok=(verify_biquad(certificate,rows[0],gamma) if kind=='biquad'
-                    else verify_cascade(certificate,rows,gamma))
-            print(json.dumps({'verified':ok}))
+                ok = (verify_biquad(certificate, rows[0], gamma) if kind == 'biquad'
+                      else verify_cascade(certificate, rows, gamma))
+            print(json.dumps({'verified': ok}))
             return 0 if ok else 1
-        if args.output is not None and _same_file(args.output,args.input):
+
+        if args.output is not None and _same_file(args.output, args.input):
             raise ValueError('output must not overwrite input')
-        if args.command=='inspect':
-            from dexted_dsp.certification.inspection import inspect_biquad,inspect_cascade
-            if args.report is not None and _same_file(args.report,args.input):
+
+        if args.command == 'inspect':
+            from dexted_dsp.certification.inspection import inspect_biquad, inspect_cascade
+            if args.report is not None and _same_file(args.report, args.input):
                 raise ValueError('report must not overwrite input')
-            if args.output is not None and args.report is not None and _same_file(args.output,args.report):
+            if args.output is not None and args.report is not None and _same_file(args.output, args.report):
                 raise ValueError('report and JSON output must be different paths')
-            sample_rate=request.sample_rate_hz
-            report=(inspect_biquad(rows[0],max_gain=gamma,precision=precision,peak_bits=args.peak_bits,
-                   region_bits=args.region_bits,fs=sample_rate)
-                if kind=='biquad' else inspect_cascade(rows,max_gain=gamma,precision=precision,fs=sample_rate,
-                    peak_bits=args.peak_bits,max_depth=args.max_depth,max_nodes=args.max_nodes))
-            text=json.dumps(report.as_dict(),indent=2,ensure_ascii=False,allow_nan=False)+'\n'
-            if args.output:args.output.write_text(text,encoding='utf-8')
-            if args.report:args.report.write_text(report.markdown(),encoding='utf-8')
-            print(text,end='')
-            return 0 if report.certified else 3 if report.status=='unknown' else 1
-        if args.engine=='hybrid':
+            sample_rate = request.sample_rate_hz
+            report = (inspect_biquad(rows[0], max_gain=gamma, precision=precision, peak_bits=args.peak_bits,
+                      region_bits=args.region_bits, fs=sample_rate)
+                      if kind == 'biquad' else inspect_cascade(rows, max_gain=gamma, precision=precision, fs=sample_rate,
+                      peak_bits=args.peak_bits, max_depth=args.max_depth, max_nodes=args.max_nodes))
+            text = json.dumps(report.as_dict(), indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+            if args.output:
+                args.output.write_text(text, encoding='utf-8')
+            if args.report:
+                args.report.write_text(report.markdown(), encoding='utf-8')
+            print(text, end='')
+            return 0 if report.certified else 3 if report.status == 'unknown' else 1
+
+        if args.engine == 'hybrid':
             from dexted_dsp.certification.gate import check_hybrid_sos
-            result=check_hybrid_sos(rows,gamma,precision=precision,
-                                    max_depth=args.max_depth,max_nodes=args.max_nodes)
+            result = check_hybrid_sos(rows, gamma, precision=precision,
+                                      max_depth=args.max_depth, max_nodes=args.max_nodes)
         else:
             from dexted_dsp.certification.gate import check_biquad, check_sos
-            result=(check_biquad(rows[0],gamma) if kind=='biquad' else
-                    check_sos(rows,gamma,max_depth=args.max_depth,max_nodes=args.max_nodes))
-        if result.math_status=='certified' and not result.verified:
-            report={'status':'verification_failed','math_status':result.math_status,
-                    'certified':False,'proof_status':result.proof_status,'reason':result.reason}
+            result = (check_biquad(rows[0], gamma) if kind == 'biquad' else
+                      check_sos(rows, gamma, max_depth=args.max_depth, max_nodes=args.max_nodes))
+        if result.math_status == 'certified' and not result.verified:
+            report = {'status': 'verification_failed', 'math_status': result.math_status,
+                      'certified': False, 'proof_status': result.proof_status, 'reason': result.reason}
         else:
-            report=result.proof or {'status':result.math_status,'reason':result.reason,
-                                    'certified':False,'proof_status':result.proof_status}
-        text=json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+'\n'
-        if args.output:args.output.write_text(text,encoding='utf-8')
-        print(text,end='')
-        if result.verified:return 0
-        if result.math_status=='unknown' or result.execution_status=='resource_limited':return 3
-        return 2 if result.math_status=='certified' else 1
-    except (ValueError,TypeError,KeyError,OSError,OverflowError,RecursionError,MemoryError) as exc:
-        print(json.dumps({'status':'invalid_input','error':str(exc)}),file=sys.stderr)
+            report = result.proof or {'status': result.math_status, 'reason': result.reason,
+                                      'certified': False, 'proof_status': result.proof_status}
+        text = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+        if args.output:
+            args.output.write_text(text, encoding='utf-8')
+        print(text, end='')
+        if result.verified:
+            return 0
+        if result.math_status == 'unknown' or result.execution_status == 'resource_limited':
+            return 3
+        return 2 if result.math_status == 'certified' else 1
+    except (ValueError, TypeError, KeyError, OSError, OverflowError, RecursionError, MemoryError) as exc:
+        print(json.dumps({'status': 'invalid_input', 'error': str(exc)}), file=sys.stderr)
         return 2

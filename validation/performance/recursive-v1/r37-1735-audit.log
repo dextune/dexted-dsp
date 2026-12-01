@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/home/dextune/project/dexted-dsp-r37-1735-f82a/validation/performance/recursive-v1/r37-1735-audit.py", line 23, in <module>
-    assert record['status']=='finished' and record['log_sha256']==digest(log)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

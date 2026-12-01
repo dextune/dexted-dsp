@@ -1,6 +1,0 @@
-{'scenario': 'isolated Complex true and Real false subclasshook pair', 'literal': ('error', 'ValueError', 'complex coefficients are not supported'), 'candidate': ('value', None), 'equal': False}
-Traceback (most recent call last):
-  File "/workspace/scratch/784914aa7981/dexted-dsp/validation/performance/recursive-v1/r29-initial-abc-pair-diagnostic.py", line 27, in <module>
-    assert record['equal'],'candidate bypassed the original Real.__subclasshook__ validation'
-           ~~~~~~^^^^^^^^^
-AssertionError: candidate bypassed the original Real.__subclasshook__ validation

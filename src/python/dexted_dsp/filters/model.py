@@ -85,7 +85,7 @@ def from_sos(sos: Iterable[Iterable[float]], *, precision: str = 'float64') -> t
     values different from those deployed by the caller.
     """
     result = []
-    for row in bounded_take(sos, 32, 'SOS sections'):
+    for row in bounded_take(sos, 64, 'SOS sections'):
         values = tuple(finite_float(x) for x in bounded_take(row, 6, 'SOS row'))
         if len(values) != 6 or values[3] != 1.0:
             raise ValueError("each SOS row must contain six finite values with a0=1")

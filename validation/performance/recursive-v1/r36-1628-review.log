@@ -1,1 +1,0 @@
-{"passed": false, "cap_passed": true, "caps": 480, "cap_mismatches": 0, "callbacks": {"clean": true, "bounded-forward": false, "bounded-raise": true, "norm-forward": false, "norm-raise": false}, "actual_child_exits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}

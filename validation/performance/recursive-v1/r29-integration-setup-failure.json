@@ -1,8 +1,0 @@
-{
-  "operation": "git apply /workspace/scratch/784914aa7981/r29-on-r27.patch",
-  "observed_exit_status": 1,
-  "error": "verify_hybrid.py insertion context overlaps accepted R27 helpers; patch applied no changes",
-  "head": "69eabe91d9addfdf5b24f861bea049cb95928aca",
-  "status": "",
-  "note": "The immediately launched r29-integrated-python-suite is a misnamed unchanged-R27 diagnostic. It does not validate R29. Preserve it and run corrected integration under a new name."
-}
