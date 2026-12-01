@@ -1,0 +1,76 @@
+{
+  "schema": "dexted-dsp/published-filter-comparison/v1",
+  "started_utc": "2026-12-01T11:05:50Z",
+  "environment": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "linux": "6.18.64",
+    "affinity": [
+      0
+    ],
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "flint_for_exact_reference": "0.9.0",
+    "blas_threads": 1
+  },
+  "tested_revision": "4eb5d0e3802e71015e2eac203a34ea0222330c66",
+  "tested_tree": "8f3bac65088f47d25e639be646431f1ae5279cb1",
+  "baseline_revision": "82e7bb4cf335a124552a2749bb11c0b4e4f0990e",
+  "baseline_exact_file_git_blob": "43fba8f840b54d9e55ee6a4cb29c4d96ff03a934",
+  "input_sha256": {
+    "src/python/dexted_dsp/certification/verify.py": "bd1def659f9868d45e925e993d62aed66a81bf04fce086fdf11f9650c66c1e72",
+    "src/python/dexted_dsp/certification/_dyadic_cover.py": "cf0e619d9230d186b7b162fcfd3d5558df08ac3a3484bc3086caf70bccc92033",
+    "src/python/dexted_dsp/filters/cascade.py": "d351bd2b599292a4dec22f3e1907fed7d289844c0644544b6205e488f63d7868",
+    "validation/runs/performance/20261201-090959-integrated-sos-verifier/baseline-verifier.txt": "495ddebba7ba3d37c77a21be1000962e9bd9efbd51b04912fa44444290c3a7d1",
+    "validation/beocreate_banks/results-20261129.json": "7f5f72804cb3d7cb03ef9a8b6717eef27892400b40cd0343178ee4affca5069d",
+    "validation/webrtc_highpass/case.json": "6c66a77e25e02bab0411d70aa5e8f8dc31b4082e81e56e5e3c035696094e3b1f",
+    "validation/minidsp_fl12/case.json": "da7f5327c943897679d97a04fb1534b08f0360a1a97191a18be1a8f218d599d7",
+    "benchmarks/suites/fixtures/designed_sos_pilot_v1.json": "ddf123b7bcd6176629b29fd1ce287656de9dcad9662b4ccd3527b8b9d9b7a8a3",
+    "benchmarks/competitive/runners/run.py": "eed97372ddc8f9453f696fc946119aa7ddf6c3625c95e8de689ed7dcca4b0bb3",
+    "dev/tools/validation/sympy_oracle_audit.py": "29de74c01c7226bb2db6b01c00b6f8586c56282ac0f4e44c904b08c7588f5dc5"
+  },
+  "original_before_local_path_redaction_sha256": {
+    "build.log": "793fb13f7db652d433ab268b3c77fc767f21fa216da7cc404f9549ed8b10297a",
+    "initial-build.log": "884809d2e2b614cd7e7277154efc9be0aeb58edba9274591784abc82792223ca"
+  },
+  "process_exits": {
+    "0": 0,
+    "1": 0,
+    "decision": 0,
+    "initial-decision": 124,
+    "initial-installed": 1,
+    "installed": 0
+  },
+  "artifact_sha256": {
+    "0.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "0.jsonl": "62d29afe190f42da3d22692e8af7bd0a03b33148729ff0215c438559bfb718b9",
+    "0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "1.jsonl": "337ffbbde7ae32f7ebd661c7a7ac41c5ac92f426c7a3a36cf486dddd63bce904",
+    "1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "README.md": "71847b5385cbdb66d9dabcd6bcb517ac8cbc7ab47cbd309684199a90a4fb0d65",
+    "build.log": "7a8815c7d503a79ad545c5765e6d79b868798d8c1d7db5477d2944e69e221445",
+    "camilladsp.json": "3f56ef9ee959838aff3b079aa945516e99aaf60db49fb68ba1c40b6800191d2a",
+    "compare.txt": "032f15ffac66bf816f408e6ce5d6f681cf0a6b0e4568f8f199fafc5ceec1cd90",
+    "decision.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "decision.jsonl": "75f11e6274c0cadd2677aa5a9dc85bf38f49897bddaf53c78dda67e3e2a52ab3",
+    "decision.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "initial-build.log": "a1efdf636a3765a1faf1db97b33bbeee1cc001898833e139b326c8c67e953f13",
+    "initial-decision.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "initial-decision.jsonl": "95e720a22bb5d91b4055338f58a30789abc2db6567bab13aa22ff488a29abf4b",
+    "initial-decision.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "initial-installed.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "initial-installed.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "initial-installed.txt": "562d412e8b697ba31cec63404da37fe328dbbe1098b90e4dfbf397a2893c8d4c",
+    "install.sh": "9f4bdf89829a03434662ee1bea1090666a97b2e38a4fc1e1f2811552c08152b1",
+    "installed.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "installed.jsonl": "969528605d8dcddf8a97429237f7e1aa4986a7c19e6653d377a4ce54591d82c5",
+    "installed.txt": "1d166d436cfb6180f699dccaeabb05f6bb6a2e103e1f864cb8098814f1ca3d9c",
+    "latency.svg": "6e68c9d2423abe39c084db245cdbf57585a76df04e8d0c8ecc8b0d9fa7cd632e",
+    "protocol.md": "98cb73826bcc061292b63baa961ca4b054b543ca853dfb4a71b362b0dc9257c5",
+    "render.txt": "b91d1eced5aa0af76633d541c1d63e7bfa1ac7f3f208a351ff7e7111e7502eee",
+    "started.txt": "a9a0762a76cc118a10ba7c90bcbcdd4d0420139727544641fafe092763b3fafc",
+    "summary.json": "b4d288e916f09263c95eab5671cf2352107b7575f2aa56dd1e2616b4f1d4936c"
+  }
+}

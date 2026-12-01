@@ -61,6 +61,12 @@
     "production_changes": true,
     "next": "prefer integration, wider usability and replication work over repeated speed tuning on the exposed cohort",
     "prototype_evidence": "validation/runs/performance/20261201-083844-dyadic-sos-verifier/summary.json",
-    "adopted_scope": "bounded exact dyadic optimization in Python v1 SOS proof verification; no native or v2 change"
+    "adopted_scope": "bounded exact dyadic optimization in Python v1 SOS proof verification; no native or v2 change",
+    "latest_documented_comparison": {
+      "tested_revision": "4eb5d0e3802e71015e2eac203a34ea0222330c66",
+      "evidence": "validation/runs/performance/20261201-110550-published-filter-comparison/summary.json",
+      "counts_as_research_checkpoint": false,
+      "production_changes": false
+    }
   }
 }

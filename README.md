@@ -4,36 +4,36 @@
 
 **Dexted DSP verifies gain limits across the full frequency band**, including peaks between sample points. It checks the exact represented coefficients of fixed real IIR filters and second-order sections (SOS), and produces a proof that a separate verifier can check.
 
-[Quick start](#quick-start) · [Benchmarks](benchmarks/README.md) · [Python & C++ API](docs/reference/README.md) · [Documentation](docs/README.md)
+[Quick start](#quick-start) · [Benchmarks](#benchmarks-on-current-main) · [Python & C++ API](docs/reference/README.md) · [Documentation](docs/README.md)
 
-## One filter. Two verdicts.
+## Benchmarks on current main
 
-<picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/competitive/figures/peak-gap-mobile.svg">
-  <img src="benchmarks/competitive/figures/peak-gap.svg" alt="A 1,024-point frequency grid misses a narrow resonance. It observes gain 0.03974, below the limit of 1.0, while the exact whole-band peak is 2.0.">
-</picture>
+**16.52–16.90× faster** on the 20-chain proof workflow · **34/34** decisions matched an exact reference · **2** coarse-grid false passes on published inputs
 
-With the same float32 coefficients and a strict gain limit of **1.0**, the sampled grid observed **0.03974**. The exact whole-band check proved a peak of **2.0** and rejected the filter. [Reproduce the hidden peak](dev/examples/hidden_peak/README.md).
+![Two pinned Linux runs comparing the previous and current Python v1 SOS verifier. Median full proof workflow: 856.61 → 51.84 ms and 861.99 → 51.02 ms.](validation/runs/performance/20261201-110550-published-filter-comparison/latency.svg)
 
-## Measured accuracy and cost
+Lower is better. These medians include proof generation, a JSON round-trip and rechecking positive proofs. Both lanes use the same producer and inputs; only the verifier changes. This measures offline verification, not real-time audio throughput.
 
-In a fixed **nine-filter synthetic test**, SciPy and python-control missed the **same one filter** on the 1,024-point grid. Adding Dexted reduced false passes from **1 to 0** for each baseline. Its decisions matched the independent SymPy exact-root reference on **9/9** cases.
+| Workload | Run 1 p50 | Run 2 p50 |
+| :-- | --: | --: |
+| Beocreate + WebRTC · 20 chains | 856.61 → 51.84 ms | 861.99 → 51.02 ms |
+| Beocreate · 17 speaker EQ banks | 836.70 → 48.94 ms | 836.52 → 49.99 ms |
+| WebRTC · 3 high-pass filters | 17.44 → 1.44 ms | 18.24 → 1.50 ms |
+| miniDSP + CamillaDSP · 5 preset checks | 4.79 → 0.812 ms | 5.10 → 0.820 ms |
 
-<picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/competitive/figures/decision-mobile.svg">
-  <img src="benchmarks/competitive/figures/decision.svg" alt="In nine synthetic filters, each sampling baseline falsely passes one case. With Dexted verification, neither does.">
-</picture>
+[Full protocol, p95, controls and raw samples](validation/runs/performance/20261201-110550-published-filter-comparison/README.md) · [Previous integrated run (including RSS)](validation/runs/performance/20261201-090959-integrated-sos-verifier/README.md)
 
-Verification increased median inspection time: **0.230 to 1.258 ms** with SciPy and **0.217 to 1.142 ms** with python-control. This test used **30 repetitions per case and method** on one shared Linux host.
+## What sampling missed
 
-<picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/competitive/figures/runtime-mobile.svg">
-  <img src="benchmarks/competitive/figures/runtime.svg" alt="Median latency, before and after adding verification: SciPy 0.230 to 1.258 milliseconds; python-control 0.217 to 1.142 milliseconds.">
-</picture>
+![Published miniDSP FL12 coefficient responses. Ordinary float32 rounding crosses the 1.10× cap between the first two coarse sample positions.](validation/minidsp_fl12/fl12-response.svg)
 
-These figures describe the tested inputs, not production failure rates or a speedup. [Raw data, p95 and environment](benchmarks/competitive/results/run-20261008.json) · [Protocol and reproduction](benchmarks/competitive/README.md).
+| Published coefficients | 1,024-point SciPy | Current exact check |
+| :-- | :-- | :-- |
+| [miniDSP FL12](validation/minidsp_fl12/README.md) · ordinary float32, cap 1.10× | **Pass** · estimated 1.050× | **Reject** · a finer grid estimates 1.392× |
+| [WebRTC high-pass](validation/webrtc_highpass/README.md) · 32 kHz, cap 1.0× | **Pass** · estimated 0.999949× | **Reject** · a finer grid estimates 1.000031× |
+| [CamillaDSP v4.1.0](validation/runs/performance/20261201-110550-published-filter-comparison/camilladsp.json) · Free biquad | Reject at 1.0×; pass at 1.125× | Same decisions; the 1.125× proof rechecked from the installed CLI |
 
-**Published-coefficient example:** In the [miniDSP FL12 case](validation/minidsp_fl12/README.md), ordinary binary32 rounding raised a narrow peak to about **1.398×**. The coarse grid reported **1.050×** against a test limit of **1.10×**. See the response plot, exact verdicts and replay. No hardware was tested.
+The 65,537-point grid caught both published-input misses in this test; it remains an estimate, not a certificate. The 34 comparisons cover 25 published-input policy checks and nine synthetic controls. They are not independent devices, and the limits are test policies, not vendor specifications. [Hidden-peak demo](dev/examples/hidden_peak/README.md) · [Decision data and wheel receipts](validation/runs/performance/20261201-110550-published-filter-comparison/README.md#decision-checks).
 
 ## What it verifies
 
@@ -60,14 +60,16 @@ To use the same whole-band gain check from Python:
     if not result.verified:
         raise SystemExit(result.reason)
 
-For a CLI verification gate, accept only exit code 0. For untrusted input, use the [supervised worker](docs/guides/USER_GUIDE.md) with explicit resource limits; a mathematically valid proof does not grant deployment permission. The Python core has no mandatory third-party dependencies. [See the hidden-peak demo](dev/examples/hidden_peak/README.md) · [C++ integration](docs/reference/cpp-api.md).
+For a bounded Linux CLI check, run proof generation and verification in a supervised subprocess:
+
+```bash
+dexted-dsp check dev/examples/compensating_cascade.json --isolated --timeout 5 --address-space-mib 256
+```
+
+Accept only exit code 0. The 256 MiB limit is for **virtual address space**, not RSS. The [worker](docs/reference/API.md#resource-and-safety-boundaries) is not a filesystem or network sandbox, and a verified proof does not grant deployment permission. Python has no mandatory third-party dependencies.
 
 ## Research status
 
 **Research alpha.** Verification covers the mathematical model of the specified fixed coefficients, not runtime quantization, audio-hardware behavior, or general system safety. Experimental matrix and Exact DFT work is tracked separately from the supported filter checks. [Implementation status and open gates](docs/product/implementation-status.md).
 
-### Latest VM research checkpoint
-
-2026-12-01: the bounded exact dyadic fast path is now part of the default Python v1 SOS verifier. Full proof workflow p50: **868.592 → 52.557 ms (16.53×); 894.727 → 52.691 ms (16.98×)** across two matched comparisons on the same 20-chain VM batch. v1 proof bytes are unchanged. A clean wheel install built from the source distribution exercised the Python API, CLI and isolated verification. [Integrated benchmark and install evidence](validation/runs/performance/20261201-090959-integrated-sos-verifier/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
-
-[Proof notes](docs/research/proofs/biquad.md) · [EQ integration example](docs/product/eq-workflow.md) · [Citation](docs/project/CITATION.cff) · [MIT License](LICENSE)
+[Proof notes](docs/research/proofs/biquad.md) · [EQ integration example](docs/product/eq-workflow.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints) · [Citation](docs/project/CITATION.cff) · [MIT License](LICENSE)

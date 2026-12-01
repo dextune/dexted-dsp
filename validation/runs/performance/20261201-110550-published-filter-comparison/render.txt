@@ -1,0 +1,85 @@
+"""Create deterministic evidence summary and README chart; no external services."""
+from collections import Counter
+from html import escape
+from pathlib import Path
+import json, sys
+
+d=Path(sys.argv[1])
+def records(path):
+    return [json.loads(line) for line in (d/path).read_text().splitlines()]
+def percentile(vals,p):
+    vals=sorted(vals)
+    n=(len(vals)-1)*p
+    return (vals[int(n)] + (n-int(n))*(vals[min(int(n)+1,len(vals)-1)]-vals[int(n)]))/1e6
+def stats(t):
+    return [round(percentile(t,.50),6),round(percentile(t,.95),6)]
+def summaries(path):
+    rows=records(path)
+    lanes={}
+    for lane,n in [('batch',20),('beocreate',15),('webrtc',30),('presets',30),('prior-control',6)]:
+        group=[x for x in rows if x.get('lane')==lane]
+        assert len(group)==n
+        a,b=map(stats, ([x[k] for x in group] for k in ('a_ns','b_ns')))
+        lanes[lane]=dict(pairs=n,prior_ms=a,latest_ms=b,p50_ratio=round(a[0]/b[0],4))
+    return lanes
+runs=[summaries(f'{p}.jsonl') for p in range(2)]
+rows=[r for r in records('decision.jsonl') if 'family' in r]
+families={}
+for family,n in [('Beocreate',17),('WebRTC',3),('miniDSP',3),('CamillaDSP',2),('Synthetic',9)]:
+    xx=[x for x in rows if x['family']==family]
+    assert len(xx)==n
+    families[family]=dict(cases=n,certified=sum(x['verified'] for x in xx),
+                          rejected=sum(x['status'] not in ('certified','unknown') for x in xx),
+                          unknown=sum(x['status']=='unknown' for x in xx),
+                          reference_matches=sum(x['verified']==(x['oracle']=='certified') and x['status']!='unknown' for x in xx),
+                          grids={pts:{'false_passes':sum(x['grids'][pts]['pass'] and x['oracle']!='certified' for x in xx),
+                                      'false_rejects':sum(not x['grids'][pts]['pass'] and x['oracle']=='certified' for x in xx)}
+                                 for pts in ('1024','65537')})
+installed=records('installed.jsonl')
+assert len(installed)==10 and installed[-1]['stdout']['verified'] and 'deployment_allowed' in installed[-1]['stdout']
+assert sum(x['reference_matches'] for x in families.values())==34
+summary=dict(speed=runs,decisions=families,installed_cli_commands=len(installed))
+(d/'summary.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
+
+# Vector graphic: zero-based linear time. Exact labels remain readable without color.
+a,b=map(lambda r:r['batch'], runs)
+mx=max(x['prior_ms'][0] for x in (a,b))
+axis=(int(mx/100)+1)*100
+scale=lambda v:510*v/axis
+elems=[]
+def rect(x,y,w,h,fill,rx=0):
+    elems.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" rx="{rx}"/>')
+def line(x1,y1,x2,y2,color):
+    elems.append(f'<path d="M{x1},{y1} L{x2},{y2}" stroke="{color}" fill="none"/>')
+def label(x,y,s,size=20,color='#152740',bold=False,anchor='start'):
+    weight=700 if bold else 400
+    elems.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{color}" text-anchor="{anchor}">{escape(s)}</text>')
+rect(0,0,760,452,'#eef3fa',27)
+rect(12,12,736,428,'#ffffff',22)
+label(38,53,'DEXTED DSP  /  VERIFIED BENCHMARK',16,'#075e5a',True)
+label(38,93,'Same proofs. Less waiting.',31,bold=True)
+label(38,125,'20 source-derived SOS chains · Full proof workflow · p50',18,'#415775')
+x0=138
+for i in range(6):
+    tick=axis*i/5; x=x0+scale(tick)
+    line(x,156,x,371,'#d7e0eb')
+    label(x,398,f'{tick:g}',16,'#415775',anchor='middle')
+label(691,398,'ms',16,'#415775')
+for idx,r in enumerate((a,b)):
+    y=176+idx*100
+    label(38,y+19,f'RUN 0{idx+1}',16,'#415775',True)
+    for j,(key,color,label_color) in enumerate((('prior_ms','#7490b1','#152740'),('latest_ms','#087a73','#075e5a'))):
+        v=r[key][0]; x_end=x0+scale(v); yy=y+39*j
+        rect(x0,yy,round(scale(v),2),29,color,5)
+        if x_end>=565:
+            label(x_end-10,yy+21,f'{v:.1f}',18,'#071932',True,anchor='end')
+        else:
+            label(x_end+9,yy+21,f'{v:.1f}',18,label_color,True)
+rect(139,416,14,14,'#7490b1',3)
+label(162,429,'Previous verifier',16,'#415775')
+rect(367,416,14,14,'#087a73',3)
+label(390,429,'Current verifier',16,'#415775')
+doc=('<svg xmlns="http://www.w3.org/2000/svg" width="760" height="452" viewBox="0 0 760 452" role="img" aria-labelledby="title desc" font-family="sans-serif">'
+     '<title id="title">Full proof workflow latency</title><desc id="desc">Two runs compare previous and current Python exact verifiers on the same 20-chain batch. Values are median milliseconds from zero.</desc>'
+     +'\n'+'\n'.join(elems)+'\n</svg>\n')
+(d/'latency.svg').write_text(doc)

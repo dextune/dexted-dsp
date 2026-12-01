@@ -30,6 +30,7 @@ Key original run: [benchmark_run.log](runs/v0.1.0/benchmark_run.log) · [origina
 | 2026-12-01 17:15 | [RP-A02 matrix-valued affine-Hermitian controls](runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/README.md) | 12 strict positives; 12 missed by both established general lanes; [tenth-checkpoint review](runs/crouzeix/20261201-081500-matrix-valued-affine-holdout/tenth-checkpoint-review.md) |
 | 2026-12-01, continuous VM run | [Exact SOS verifier prototype](runs/performance/20261201-083844-dyadic-sos-verifier/README.md) | Full workflow p50 867.342 → 49.648 ms (17.47×); 865.465 → 50.508 ms (17.14×); research only |
 | 2026-12-01, continuous VM run | [Integrated Python v1 SOS verifier](runs/performance/20261201-090959-integrated-sos-verifier/README.md) | Full workflow p50 868.592 → 52.557 ms (16.53×); 894.727 → 52.691 ms (16.98×); source and installed package verified |
+| 2026-12-01, continuous VM run | [Published-filter comparisons](runs/performance/20261201-110550-published-filter-comparison/README.md) | Same 20-chain workload: 16.52–16.90× p50; 34 exact decisions matched and 10 installed CLI checks |
 
 ## Documentation replays
 

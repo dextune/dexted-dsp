@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/HEnquist/camilladsp/blob/v4.1.0/exampleconfigs/all_biquads.yml",
+  "constructor": "https://github.com/HEnquist/camilladsp/blob/v4.1.0/src/filters/biquad.rs#L83",
+  "sample_rate_hz": 44100,
+  "coefficient_order": ["b0", "b1", "b2", "a1", "a2"],
+  "coefficients": [1.0051540967655406, -1.9114181152906082, 0.9103652925755905, -1.9114181152906082, 0.9155193893411311],
+  "exact_peak_gain": "213445411614377/190233423341657",
+  "policies": [{"id": "cap-1", "cap": 1.0}, {"id": "cap-1.125", "cap": 1.125}]
+}
