@@ -11,7 +11,7 @@
 
 | Proof workflow speedup | Exact-reference agreement | Coarse-grid false passes found |
 | :-- | :-- | :-- |
-| **16.52–16.90×** on 20 chains | **34/34** decisions | **2** on published inputs |
+| **16.52–16.90×** vs. prior Dexted | **66/66** matched · **0** unresolved | **2** on published inputs |
 
 ## Quick start
 
@@ -43,6 +43,26 @@ dexted-dsp check dev/examples/compensating_cascade.json --isolated --timeout 5 -
 ```
 
 ## Benchmarks on current main
+
+### Compared with other libraries
+
+**Where it wins:** longer filter chains and proof reuse. **Where FLINT wins:** the overall median when only an exact decision is needed.
+
+Use **SciPy** to explore and plot a response. Use an exact decision when a strict limit must hold across the whole band. Use **Dexted DSP** when that decision also needs a portable positive proof that a separate verifier can check.
+
+| Workflow | False pass / false reject | Unresolved | p50 per check (ms) | Portable proof |
+| :-- | --: | --: | --: | :-- |
+| SciPy · 1,024 points | 7 / 0 | 0 | 0.268–0.281 | No |
+| SciPy · 65,537 points | 4 / 0 | 0 | 4.45–4.63 | No |
+| SciPy · grid + local peak search | 0 / 0 | 0 | 2.18–2.28 | No |
+| python-flint · exact Sturm decision | 0 / 0 | 0 | 0.134–0.158 | No |
+| Dexted DSP · export + recheck | 0 / 0 | 0 | 0.257–0.283 | Yes, for passes |
+
+Two pinned Linux runs, **66 checks**: 25 published-input checks, nine historical controls and 32 fresh synthetic cases. p50 is the median of per-case medians; the range spans the two runs. Dexted’s full workflow was **5.19–5.41× faster** than the exact FLINT decision on the 17 longer Beocreate chains. On the verified-positive Beocreate subset, rechecking a saved Dexted proof was **7.72–8.09× faster** than recomputing the exact FLINT decision. Compare output contracts: FLINT returns a decision, while Dexted exports and rechecks a proof. Across all 66 cases, the FLINT decision-only workflow had the lower median. Peak search missed no violations here, but it still returns an estimate rather than a certificate.
+
+[External comparison, full breakdown and reproduction](validation/runs/performance/20261201-112302-external-verifier-comparison/README.md) · [Method and fixtures](validation/runs/performance/20261201-112302-external-verifier-comparison/strong-protocol.md) · [SymPy short-case timing](validation/runs/performance/20261201-112302-external-verifier-comparison/README.md#additional-sympy-timing)
+
+### Previous vs. current Dexted verifier
 
 ![Median full proof workflow on two pinned Linux runs: 856.61 to 51.84 ms, and 861.99 to 51.02 ms.](validation/runs/performance/20261201-110550-published-filter-comparison/latency.svg)
 

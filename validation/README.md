@@ -31,6 +31,7 @@ Key original run: [benchmark_run.log](runs/v0.1.0/benchmark_run.log) · [origina
 | 2026-12-01, continuous VM run | [Exact SOS verifier prototype](runs/performance/20261201-083844-dyadic-sos-verifier/README.md) | Full workflow p50 867.342 → 49.648 ms (17.47×); 865.465 → 50.508 ms (17.14×); research only |
 | 2026-12-01, continuous VM run | [Integrated Python v1 SOS verifier](runs/performance/20261201-090959-integrated-sos-verifier/README.md) | Full workflow p50 868.592 → 52.557 ms (16.53×); 894.727 → 52.691 ms (16.98×); source and installed package verified |
 | 2026-12-01, continuous VM run | [Published-filter comparisons](runs/performance/20261201-110550-published-filter-comparison/README.md) | Same 20-chain workload: 16.52–16.90× p50; 34 exact decisions matched and 10 installed CLI checks |
+| 2026-12-01, continuous VM run | [External SOS verification](runs/performance/20261201-112302-external-verifier-comparison/README.md) | 66/66 matched, 0 unresolved; SciPy and exact FLINT baselines; two pinned runs |
 
 ## Documentation replays
 

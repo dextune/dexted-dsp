@@ -1,0 +1,44 @@
+from pathlib import Path
+from collections import Counter
+import json, statistics as st,sys
+d=Path(sys.argv[1])
+def read(name):return [json.loads(x) for x in (d/name).read_text().splitlines() if '"case"' in x]
+def percent(v,p):
+    v=sorted(v);z=(len(v)-1)*p;i=int(z)
+    return v[i]+(z-i)*(v[min(i+1,len(v)-1)]-v[i])
+groups={'published-input':25,'exposed-synthetic':9,'fresh-eq':24,'fresh-stress':8}
+methods=['scipy1024','scipy65537','scipy_adaptive','flint_primitive','dexted_workflow','dexted_recheck']
+rr=[read(f'strong-{j}.jsonl') for j in (0,1)]
+assert [len(r) for r in rr]==[66,66]
+assert [(r['case'],r['truth'],r['verdict']) for r in rr[0]]==[(r['case'],r['truth'],r['verdict']) for r in rr[1]]
+def summary(rows):
+    results={}
+    for meth in methods:
+        medians=[]; tails=[]; allstats=Counter()
+        for row in rows:
+            if meth not in row['verdict']:continue
+            vv=row['timing_ns'][meth];assert len(vv)==9 and all(isinstance(t,int) and t>0 for t in vv)
+            medians.append(st.median(vv)/1e6)
+            tails.append(percent(vv,.95)/1e6)
+            res=row['verdict'][meth]
+            allstats['n']+=1
+            if res not in ('pass','reject'): allstats[res]+=1
+            elif res!=row['truth']: allstats[{'pass':'false_pass','reject':'false_reject'}[res]]+=1
+            else: allstats['matches']+=1
+        if medians:results[meth]=dict(allstats,p50_ms=round(st.median(medians),6), p95_ms=round(st.median(tails),6))
+    return results
+out={}
+for j,r in enumerate(rr):
+    out[f'run{j+1}']={}
+    for group,n in groups.items():
+        xs=[x for x in r if x['cohort']==group];assert len(xs)==n
+        out[f'run{j+1}'][group]=summary(xs)
+    out[f'run{j+1}']['all']=summary(r)
+    out[f'run{j+1}']['positive-published']=summary([x for x in r if x['cohort']=='published-input' and x['truth']=='pass' and x['verdict']['dexted_workflow']=='pass'])
+    out[f'run{j+1}']['long-published']=summary([x for x in r if x['cohort']=='published-input' and x['sections']>=6])
+    out[f'run{j+1}']['long-verified-published']=summary([x for x in r if x['cohort']=='published-input' and x['sections']>=6 and x['truth']=='pass' and x['verdict']['dexted_workflow']=='pass'])
+out['disagreements']=[dict(case=x['case'],cohort=x['cohort'],truth=x['truth'],estimates=x['estimates'],
+                           methods={m:r for m,r in x['verdict'].items() if r!=x['truth']}) for x in rr[0]
+                     if any(r!=x['truth'] for r in x['verdict'].values())]
+out['initial_phase']={'process_exit':int((d/'run-0.exit').read_text()),'completed_cases':len(read('run-0.jsonl'))}
+(d/'summary.json').write_text(json.dumps(out,sort_keys=True,indent=2)+'\n')

@@ -1,0 +1,98 @@
+from hashlib import sha256
+from pathlib import Path
+import os,random,runpy,sys,time,json
+import flint
+from sympy.external.gmpy import GROUND_TYPES
+exp=runpy.run_path(str(Path(__file__).with_name('compare.txt')))
+here=Path(__file__).resolve().parent
+assert GROUND_TYPES=='flint' and os.sched_getaffinity(0)=={0}
+flint.ctx.threads=1
+
+def flint_primitive(sos,cap):
+    F,Q=flint.fmpq,flint.fmpq_poly
+    q=lambda x:F(*float(x).as_integer_ratio())
+    def power(r):
+        u,v,w=r
+        return Q([(u-w)**2+v*v,2*v*(u+w),4*u*w])
+    def prim(x):
+        if not x: return x
+        n=x.numer()
+        return Q(n//n.content())
+    n,d=Q([1]),Q([1])
+    for r in sos:
+        r=list(map(q,r))
+        if not (abs(r[5])<1 and 1+r[4]+r[5]>0 and 1-r[4]+r[5]>0):
+            return 'reject'
+        n,d=n*power(r[:3]),d*power(r[3:])
+    a=prim(q(cap)**2*d-n)
+    if a(-1)<=0 or a(1)<=0:
+        return 'reject'
+    def sign(x):return int(x>0)-int(x<0)
+    b=prim(a.derivative())
+    last=[sign(a(-1)),sign(a(1))]
+    changes=[0,0]
+    while b:
+        for i,x in enumerate((-1,1)):
+            s=sign(b(x))
+            if s:
+                changes[i]+=int(s!=last[i])
+                last[i]=s
+        a,b=b,prim(-divmod(a,b)[1])
+    assert changes[0]>=changes[1]
+    return 'pass' if changes[0]==changes[1] else 'reject'
+
+def main():
+    eq,parse,wire=exp['certify_cascade'],json.loads,exp['canonical_json_bytes']
+    get,verify=exp['from_sos'],exp['verify_cascade']
+    grid=exp['numgrid']
+    fx=(here/'fixtures.json').read_bytes()
+    h=sha256(fx).hexdigest()
+    assert h==(here/'fixture.sha256').read_text().strip()
+    ref=here.parents[0]/'20261201-110550-published-filter-comparison'/'decision.jsonl'
+    known={f'{x["family"]}/{x["case"]}':('pass' if x['oracle']=='certified' else 'reject') for x in
+           map(json.loads,ref.read_text().splitlines()) if 'family' in x}
+    phase=here/'run-0.jsonl'
+    historical={x['case']:x['truth'] for x in map(json.loads,phase.read_text().splitlines()) if 'case' in x}
+    rep=int(sys.argv[1])
+    exp['emit'](event='env',cpu=list(os.sched_getaffinity(0)),flint=flint.__version__,fixture_sha256=h,
+                python=sys.version,numpy=exp['np'].__version__,sympy=exp['sympy'].__version__,scipy=exp['scipy'].__version__)
+    for c in json.loads(fx):
+        sos,gamma,precision=c['sos'],c['cap'],c['precision']
+        rows=get(sos,precision=precision)
+        assert [list(x.hex_coefficients()) for x in rows]==[[float(v).hex() for v in r[:3]+r[4:]] for r in sos]
+        p=eq(rows,gamma)
+        raw=wire(p)
+        gold=known.get(c['case'])
+        if gold is None:gold='pass' if exp['oracle_verdict'](sos,gamma)=='certified' else 'reject'
+        assert historical.get(c['case'],gold)==gold
+        assert flint_primitive(sos,gamma)==gold
+        def dexted():
+            x=parse(wire(eq(rows,gamma)))
+            if x['status']=='certified':
+                return 'pass' if verify(x,rows,gamma) else 'unverified'
+            return 'unknown' if x['status']=='unknown' else 'reject'
+        methods={'dexted_workflow':dexted,'flint_primitive':lambda:flint_primitive(sos,gamma),
+                 'scipy1024':lambda:grid(sos,gamma,1024)[0],
+                 'scipy65537':lambda:grid(sos,gamma,65537)[0],
+                 'scipy_adaptive':lambda:grid(sos,gamma,16385,True)[0]}
+        if gold=='pass' and p['certified']:
+            methods['dexted_recheck']=lambda:'pass' if verify(parse(raw),rows,gamma) else 'unverified'
+        times={m:[] for m in methods}; verdict={}
+        rng=random.Random(90211+rep+sum(map(ord,c['case'])))
+        for i in range(-2,9):
+            order=list(methods)
+            rng.shuffle(order)
+            for m in order:
+                t=time.perf_counter_ns()
+                v=methods[m]()
+                ns=time.perf_counter_ns()-t
+                if i>=0:
+                    assert verdict.get(m,v)==v
+                    verdict[m]=v; times[m].append(ns)
+        est={} if rep else {m:grid(sos,gamma,n,p)[1] for m,n,p in
+             [('scipy1024',1024,False),('scipy65537',65537,False),('scipy_adaptive',16385,True)]}
+        exp['emit'](case=c['case'],cohort=c['cohort'],truth=gold,cap=gamma,sections=len(sos),
+                    proof_bytes=len(raw) if p['certified'] else None,estimates=est,timing_ns=times,verdict=verdict)
+        assert verdict['dexted_workflow'] in (gold,'unknown'),c['case']
+        assert verdict['flint_primitive']==gold
+if __name__=='__main__':main()
