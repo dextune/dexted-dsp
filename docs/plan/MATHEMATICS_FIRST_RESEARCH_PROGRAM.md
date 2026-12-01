@@ -43,3 +43,8 @@ Every effective checkpoint records hypothesis, source identity, artifacts, actua
 ## Dot VM checkpoint 05 (RP-A02)
 
 [Complex and degenerate enclosure controls](../../validation/runs/crouzeix/20261201-042134-degenerate-enclosure-controls/README.md): both bound geometries pass the same 2/7 strict targets; direct FLINT passes 4/7. Point and segment controls point to a narrower checked normal-matrix path. Factor 2 remains conditional and added no passes. No production change.
+
+
+## Dot VM checkpoint 06 (RP-A02)
+
+[Checked affine-Hermitian controls](../../validation/runs/crouzeix/20261201-051255-affine-hermitian-controls/README.md) recover four strict passes in six designed target checks, including the two exposed point and segment cases. Direct FLINT passes the same four. The rotated interior peak is not missed, and the nonnormal claim is refused. No production change. Interleave RP-B01 normalization while preparing a larger matrix-valued holdout and independent consumer.

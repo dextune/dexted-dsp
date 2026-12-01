@@ -1,6 +1,6 @@
 {
   "schema": "mathematics-first-research-program/v1",
-  "effective_checkpoints": 6,
+  "effective_checkpoints": 7,
   "baseline": "2dcbc5441996886afb35cba443ef2f26cb8da82e",
   "tracks": {
     "Crouzeix": "active; constant two disabled",
@@ -14,10 +14,10 @@
       "next": "preregister separate paired timing and new holdout"
     },
     "RP-A02": {
-      "status": "complex and degenerate controls complete; direct FLINT leads by two strict passes; conditional factor adds none",
-      "next": "preregister exact scalar and affine-Hermitian factor-1 screening with nonnormal and forged-decomposition reversals; keep arbitrary-matrix proof constant unchanged",
-      "evidence": "validation/runs/crouzeix/20261201-042134-degenerate-enclosure-controls/controls.jsonl",
-      "previous_evidence": "validation/runs/crouzeix/20261201-011329-matrix-bridge-controls/controls.jsonl"
+      "status": "checked factor-1 harness recovers four strict passes, no false passes on six designed tuples; no production candidate",
+      "next": "preregister matrix-valued affine-Hermitian cases including borderline and forged witnesses; then design a separate wire consumer",
+      "evidence": "validation/runs/crouzeix/20261201-051255-affine-hermitian-controls/controls.jsonl",
+      "previous_evidence": "validation/runs/crouzeix/20261201-042134-degenerate-enclosure-controls/controls.jsonl"
     },
     "RP-B01": {
       "status": "source-derived corpus magnitude and shape profiled; single-prime negative on current representation",
@@ -28,7 +28,7 @@
   },
   "production_changes": false,
   "measurement_trials": 0,
-  "dot_vm_checkpoints": 5,
+  "dot_vm_checkpoints": 6,
   "maintenance_replays": [
     {
       "tested_revision": "00f2ffc3fc49c103fc0b75459712aab22d474c36",

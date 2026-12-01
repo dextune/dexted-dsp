@@ -1,0 +1,8 @@
+ca44a8ee28bc23b4d4da869c154930f91f833878
+e0c7f5cbb32a8dcbf0a2bd60ea06b434da2d935c
+Linux 6.18.64 x86_64
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+MemTotal:       10206444 kB
+pid 18's current affinity list: 0
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+FLINT 0.9.0
