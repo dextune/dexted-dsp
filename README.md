@@ -1,17 +1,15 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="docs/project/assets/dexted-dsp-hero-mobile.svg">
-  <img src="docs/project/assets/dexted-dsp-hero.svg" alt="Dexted DSP. A published miniDSP filter crosses its gain limit between two frequency samples.">
+  <source media="(max-width: 600px)" srcset="docs/project/assets/dexted-dsp-comparison-mobile.svg">
+  <img src="docs/project/assets/dexted-dsp-comparison.svg" alt="Verify EQ before release. On 48 published AutoEq presets, median time was 3.6 ms to generate and recheck a Dexted proof, 7.85 ms for SciPy peak search, and 26.8 ms for the FLINT exact decision baseline. Check the full band; save a proof if it passes.">
 </picture>
 
 # Dexted DSP
 
-**Prove the limit, not the plot.** Dexted DSP verifies denominator stability and strict gain limits for fixed IIR filters and second-order section (SOS) cascades. It works on the exact represented coefficients across the entire frequency band and produces a proof that can be checked independently.
+**Check EQ presets before they ship.** Dexted checks the exact coefficients of fixed IIR filters across the full frequency band. Every pass can produce a portable proof tied to those coefficients and the gain limit.
 
-[Quick start](#quick-start) · [Scale validation](#scale-validation) · [Benchmarks](#benchmarks-on-current-main) · [Python & C++ API](docs/reference/README.md) · [Documentation](docs/README.md)
+[Try the CLI](#quick-start) · [See the benchmark](#scale-validation) · [Python & C++ API](docs/reference/README.md)
 
-| Proof workflow speedup | Exact-reference agreement | Coarse-grid false passes found |
-| :-- | :-- | :-- |
-| **16.52–16.90×** vs. prior Dexted | **9,680/9,680** matched · **0** unresolved | **7** in 768 published-preset checks |
+The chart summarizes two offline Linux runs on 48 published AutoEq presets. FLINT's exact decision was faster on short synthetic filters. In a separate 768-check preset suite, SciPy's peak search missed one violation and Dexted missed none. [Full timing table and raw data](validation/runs/performance/20261201-113309-scale-and-preset-validation/README.md#fixed-panel-latency).
 
 ## Quick start
 

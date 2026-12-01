@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="494" viewBox="0 0 1200 494" role="img" aria-labelledby="title desc">
+<title id="title">Dexted DSP: Verify EQ before release</title>
+<desc id="desc">On 48 published AutoEq presets, Dexted exported and rechecked proofs about 7.5 times faster than the exact decision-only FLINT baseline. The offline workflow checks the full band, and saves a proof on pass.</desc>
+<defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf3fb"/></linearGradient></defs>
+<rect x="1" y="1" width="1198" height="492" rx="26" fill="url(#paper)" stroke="#d9e4f2"/>
+<rect x="49" y="29" width="37" height="37" rx="10" fill="#132542" stroke="none"/>
+<path d="M56,54h4q3 0 5 -5l3 -9q1 -3 2 0l3 9q2 5 5 5" fill="none" stroke="#b4e7ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98" y="56" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#132542" font-weight="700" text-anchor="start" letter-spacing="-0.4">Dexted DSP</text>
+<text x="1151" y="53" font-family="monospace" font-size="16" fill="#164acf" font-weight="700" text-anchor="end" letter-spacing="0.8">RESEARCH ALPHA</text>
+<text x="49" y="121" font-family="Arial, Helvetica, sans-serif" font-size="54" fill="#132542" font-weight="700" text-anchor="start" letter-spacing="-1.5">Verify EQ before release.</text>
+<text x="49" y="159" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#48607c" font-weight="400" text-anchor="start" letter-spacing="0">Check the whole band. Keep a proof you can recheck.</text>
+<rect x="455" y="183" width="696" height="218" rx="17" fill="#ffffff" stroke="#d9e4f2"/>
+<text x="48" y="269" font-family="Arial, Helvetica, sans-serif" font-size="106" fill="#164acf" font-weight="700" text-anchor="start" letter-spacing="-5">7.5×</text>
+<text x="55" y="308" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#132542" font-weight="700" text-anchor="start" letter-spacing="0.6">FASTER THAN FLINT</text>
+<text x="55" y="337" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#48607c" font-weight="400" text-anchor="start" letter-spacing="0">Exact decision baseline</text>
+<text x="55" y="371" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#48607c" font-weight="600" text-anchor="start" letter-spacing="0">48 published AutoEq presets</text>
+<text x="479" y="213" font-family="monospace" font-size="16" fill="#48607c" font-weight="700" text-anchor="start" letter-spacing="0.7">MEDIAN LATENCY  /  LOWER IS BETTER</text>
+<text x="479" y="245" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#132542" font-weight="700" text-anchor="start" letter-spacing="0">Dexted DSP · proof + recheck</text>
+<text x="1127" y="245" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#164acf" font-weight="700" text-anchor="end" letter-spacing="0">3.6 ms</text>
+<rect x="479" y="255" width="557" height="11" rx="5" fill="#e8eff9" stroke="none"/>
+<rect x="479" y="255" width="66.54446508333334" height="11" rx="5" fill="#164acf" stroke="none"/>
+<text x="479" y="299" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#132542" font-weight="500" text-anchor="start" letter-spacing="0">SciPy · local peak search</text>
+<text x="1127" y="299" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#132542" font-weight="700" text-anchor="end" letter-spacing="0">7.85 ms</text>
+<rect x="479" y="309" width="557" height="11" rx="5" fill="#e8eff9" stroke="none"/>
+<rect x="479" y="309" width="145.670998525" height="11" rx="5" fill="#6597c4" stroke="none"/>
+<text x="479" y="353" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#132542" font-weight="500" text-anchor="start" letter-spacing="0">FLINT · exact decision only</text>
+<text x="1127" y="353" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#132542" font-weight="700" text-anchor="end" letter-spacing="0">26.8 ms</text>
+<rect x="479" y="363" width="557" height="11" rx="5" fill="#e8eff9" stroke="none"/>
+<rect x="479" y="363" width="497.0097678416667" height="11" rx="5" fill="#8398b3" stroke="none"/>
+<rect x="49" y="417" width="1102" height="52" rx="13" fill="#e8effb" stroke="none"/>
+<text x="65" y="450" font-family="monospace" font-size="15" fill="#164acf" font-weight="700" text-anchor="start" letter-spacing="0.55">BEFORE DEPLOYMENT</text>
+<text x="305" y="451" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#132542" font-weight="700" text-anchor="start" letter-spacing="0">EQ preset</text>
+<text x="487" y="451" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#132542" font-weight="700" text-anchor="start" letter-spacing="0">Full-band check</text>
+<text x="732" y="451" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#132542" font-weight="700" text-anchor="start" letter-spacing="0">Save proof if it passes</text>
+<text x="430" y="451" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#164acf" font-weight="700" text-anchor="start" letter-spacing="0">→</text>
+<text x="674" y="451" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#164acf" font-weight="700" text-anchor="start" letter-spacing="0">→</text>
+</svg>
