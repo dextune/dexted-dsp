@@ -14,15 +14,15 @@ The default README is English; the Korean, Simplified Chinese and Japanese varia
 From the extracted source root, in a suitable environment:
 
 ```bash
-python -m pip install '.[dev,bench]'
+python -m pip install './src/python[dev,bench]'
 python -m unittest discover -s dev/tests -v
-python dev/tools/documentation_smoke.py
-python dev/tools/check_documentation.py
-python dev/tools/check_links.py
+python dev/tools/documentation/documentation_smoke.py
+python dev/tools/documentation/check_documentation.py
+python dev/tools/documentation/check_links.py
 python -m pip install -r benchmarks/requirements-bench-tested.txt
-python dev/tools/restore_fixtures.py
-python dev/tools/audit_benchmark.py --recheck-fixtures
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+python dev/tools/benchmark/restore_fixtures.py
+python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
+cmake -S src/cpp -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
@@ -51,25 +51,25 @@ Run the release checks above before committing. Push a topic branch, review the 
 ## 4. Build and check the real distribution
 
 ```bash
-python -m build
+python -m build --outdir dist src/python
 python -m twine check dist/*
 python -m venv .wheel-test
 # POSIX; Windows: .wheel-test\Scripts\python.exe
 .wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.1.0-py3-none-any.whl
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
-.wheel-test/bin/python dev/tools/documentation_smoke.py
+.wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 ```
 
 
-Do not set `PYTHONPATH=src` during the wheel test. The wheel is pure Python and excludes the native shared library. Native consumers use CMake. The source distribution includes source, examples, docs and benchmark evidence.
+Do not set `PYTHONPATH=src/python` during the wheel test. The wheel is pure Python and excludes the native shared library. Native consumers use CMake. The self-contained Python sdist includes package source, build metadata/backend, typing information, license and notice. Examples, native sources, developer tools, and benchmark evidence belong to the Git source archive and are not bundled into the sdist.
 
 The usual build/test commands can download optional tooling. This refresh could not fetch `build`/`twine` from the network; local packaging used the already installed setuptools backend instead. Consult the validation summary for which checks actually ran; a documented command is not an execution claim.
 
-For an existing published release, bump the version before publishing changed artifacts. This bundle only revises the README/docs of an **unpublished** 0.1.0 package. Before a real release, set real public project URLs, review relative image links in PyPI metadata, and synchronize all language versions. PyPI may need absolute image URLs or a package-specific short README.
+For an existing published release, bump the version before publishing changed artifacts. The package remains **unpublished**. Before a release, verify the public project URLs and the package-specific English README. Keep the canonical English documentation and the distributed license and notice aligned with the repository.
 
 ## 5. Publish only after review
 
-After local/hosted checks and permissions review, create the intended version tag and attach the source ZIP, wheel, sdist and checksum to GitHub Releases. PyPI publication is optional: verify the name, test with TestPyPI, and configure an approved publishing method. No tokens, passwords or automatic upload code are bundled.
+After the documented local checks and permissions review, create the intended version tag and attach the source ZIP, wheel, sdist and checksum to GitHub Releases. PyPI publication is optional: verify the name, test with TestPyPI, and configure an approved publishing method. No tokens, passwords or automatic upload code are bundled.
 
 Do not advertise `pip install dexted-dsp` from an index as this project's installation until the name and published files are actually yours. Building and uploading are different steps. See [PyPA's official packaging tutorial](https://packaging.python.org/en/latest/tutorials/packaging-projects/).
 

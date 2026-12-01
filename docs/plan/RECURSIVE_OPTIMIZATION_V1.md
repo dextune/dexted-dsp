@@ -31,7 +31,7 @@ are exhausted follows from a finite search or a timing plateau.
 
 ## Frozen measurements
 
-Driver: `dev/tools/benchmark_recursive_optimization.py`.
+Driver: `dev/tools/benchmark/benchmark_recursive_optimization.py`.
 Use separate persistent baseline/candidate processes, with only one processing
 a request at a time. Pin both to the same available logical CPU when supported;
 record the affinity, OS, interpreter, processor, source hashes before/after,

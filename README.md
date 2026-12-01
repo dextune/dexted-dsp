@@ -57,10 +57,10 @@ Use **Python 3.13** for this pinned third-party benchmark (the Dexted core suppo
 ```bash
 git clone https://github.com/dextune/dexted-dsp.git
 cd dexted-dsp
-python -m pip install . 'numpy==2.3.5' 'scipy==1.17.0' 'control==0.10.2' 'sympy==1.14.0'
+python -m pip install ./src/python 'numpy==2.3.5' 'scipy==1.17.0' 'control==0.10.2' 'sympy==1.14.0'
 dexted-dsp demo hidden-peak
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/competitive/run.py --out validation/my-competitive-run.json --trials 30 --memory-trials 30
-python dev/tools/audit_competitive.py validation/my-competitive-run.json
+python dev/tools/benchmark/audit_competitive.py validation/my-competitive-run.json
 ```
 
 The output directory must be unused.
@@ -97,7 +97,7 @@ Only exit code **0** passes. Nonconforming inputs fail closed; resource-limited 
 
 ## 6. Project maturity and validation
 
-**Research alpha, not a certified safety product or approved public package.** Native Linux/macOS/Windows CI and the synthetic SymPy crosscheck pass, but real customer data, an external mathematics audit and independent cross-hardware replication are still required. [Implementation status and remaining gates](docs/product/implementation-status.md).
+**Research alpha, not a certified safety product or approved public package.** Historical multi-platform CI and a synthetic SymPy crosscheck are recorded. Current checks run on the Dot VM, not hosted CI. Real customer data, an external mathematics audit and independent cross-hardware replication are still required. [Implementation status and remaining gates](docs/product/implementation-status.md).
 
 The [2026-11-29 mathematics-first execution ledger](docs/plan/MATHEMATICS_FIRST_EXECUTION.md)
 records the integrated engine, 1,200-case actual-code oracle audit, native proof
@@ -109,4 +109,4 @@ baseline. The 9.5 qualification gates remain open.
 
 Earlier synthetic high-Q stress (separate archived experiment): **356 / 485** grid1024 and **213 / 485** grid16384 false accepts, versus **0 / 485** exact predicates. Not field prevalence. [Archived methodology](docs/benchmarks/BENCHMARKS.md).
 
-[Documentation](docs/README.md) · [Repository rules](AGENTS.md) · [Python/C++ API](docs/reference/README.md) · [Math proof](docs/research/proofs/biquad.md) · [EQ export integration](docs/product/eq-workflow.md) · [Independent review request](docs/research/review/INDEPENDENT_REVIEW_PACKET.md)
+[Documentation](docs/README.md) · [Repository rules](AGENTS.md) · [Citation](docs/project/CITATION.cff) · [Python/C++ API](docs/reference/README.md) · [Math proof](docs/research/proofs/biquad.md) · [EQ export integration](docs/product/eq-workflow.md) · [Independent review request](docs/research/review/INDEPENDENT_REVIEW_PACKET.md)

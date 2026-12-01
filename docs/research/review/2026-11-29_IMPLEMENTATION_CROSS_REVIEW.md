@@ -234,7 +234,7 @@ rational symbolic polynomial, scale preservation, signed zero, incremental
 updates, repeated roots, endpoints, one-ULP threshold neighbors, exact
 nondyadic tangency, malformed covers and resource exhaustion.
 
-The separate [constructed-factor generator](../../../dev/tools/audit_hybrid_constructed.py)
+The separate [constructed-factor generator](https://github.com/dextune/dexted-dsp/blob/43f2bf1938d4126df1abbc87d2019722ef8dd6c8/dev/tools/audit_hybrid_constructed.py)
 uses known real roots and strictly positive quadratic factors to establish
 expected answers without a root solver. The preserved
 [result](../../../validation/reviews/2026-11-29-hybrid-crossreview.json) covers

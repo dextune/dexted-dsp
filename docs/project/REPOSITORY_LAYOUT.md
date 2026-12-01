@@ -20,9 +20,9 @@ No historic benchmark run, measured figure, source hash, raw observation or proo
 
 | Category | Purpose |
 | --- | --- |
-| `src/`, `cpp/` | Python and native C++ implementations. Native tests and CMake helpers stay with their component. |
+| `src/` | `python/` owns its distribution metadata, backend and runtime; `cpp/` owns the native CMake project, headers, implementation and tests. |
 | `docs/` | Canonical English documentation. GitHub discovers `CONTRIBUTING.md` and `SECURITY.md` here. `ISSUE_TEMPLATE/` supports the direct prefilled issue link in the contributing guide. |
-| `dev/` | Python tests, examples, maintainer tools and inactive workflow examples. |
+| `dev/` | `tests/` groups computation, proof, runtime and integration tests; `tools/` groups build, validation, documentation and benchmark utilities. Integrations and inactive GitHub references remain in `examples/` and `github/`. |
 | `benchmarks/` | Benchmark protocols, drivers, fixtures, measured reference data and narrowly scoped frozen source snapshots. |
 | `validation/` | Validation manifests, proof artifacts and immutable measurements. |
 
@@ -34,4 +34,11 @@ The multilingual duplicate guides were retired, and the unique maintained planni
 
 The benchmark audit tools can check the [exact pre-layout source pins](../../benchmarks/archive/layout-20261201/README.md) by recorded hash. These are frozen references, not current tools. Historical raw data, measurement and proof manifests, and benchmark result files were not rewritten. A few archived report navigation links now point to the original source at a Git revision, verified against the historical manifest hashes where recorded.
 
-Historical command paths in byte-pinned protocols remain intact; use their recorded Git revision to replay those exact launchers. For a separate new matrix-transient attempt in this layout, the producer is `PYTHONPATH=src python dev/tools/matrix_transient_audit.py --output /new/path/results.json`. Do not replace the historical result or contract.
+## Component builds and compatibility
+
+- From the repository root, install Python using `python -m pip install ./src/python` or build the standalone Python distribution with `python -m build --outdir dist src/python`. For the repository test suite without installing, use `PYTHONPATH=src/python python -m unittest discover -s dev/tests`.
+- Configure the native component with `cmake -S src/cpp -B build`. The install still exports `DextedDSP::dexted_dsp` through `find_package(DextedDSP CONFIG)`; the C ABI is unchanged.
+- Python implementations live in `filters/`, `certification/`, `io/`, `runtime/` and `experimental/matrix/`. Public package imports, established submodule imports, and the CLI are retained. Compatibility exposes the same underlying modules, not duplicate algorithms. Documented legacy public modules also provide static re-export stubs. Use canonical locations for new internal code.
+- [Citation metadata](CITATION.cff) moved to project documentation. [GitHub's citation sidebar](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files) discovers root-level citation files; it is not expected to appear for the nested file. The README links the same citation directly, and the root license remains discoverable.
+
+Historical commands and recorded source paths remain intact in byte-pinned artifacts. Reproduce those exact launchers at their recorded Git revisions. To replay the matrix-transient audit with its original code, run `python dev/tools/benchmark/matrix_transient_audit.py --source-root /path/to/original-worktree --output /new/path/results.json`. The old worktree must contain the original pre-migration source tree. Do not replace the historical result or contract.

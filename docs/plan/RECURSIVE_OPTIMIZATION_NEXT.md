@@ -152,18 +152,18 @@ not the repository's optimization space.
 ### P1: carry the quotient's integer representation into norms
 
 **Boundary to inspect.** In
-[matrix_quotient.py](../../src/dexted_dsp/experimental/matrix_quotient.py),
+[matrix_quotient.py](../../src/python/dexted_dsp/experimental/matrix/matrix_quotient.py),
 `_quotient_coefficients_ratios` performs exact integer contraction, constructs
 `Q(F(real, denominator), F(imag, denominator))` matrices, and `_certify` then
 passes each matrix to the current
-[`_norm_upper`](../../src/dexted_dsp/experimental/matrix_tail.py). The rejected
+[`_norm_upper`](../../src/python/dexted_dsp/experimental/matrix/matrix_tail.py). The rejected
 [R31 candidate](../../validation/performance/recursive-v1/r31-initial-capability-final.patch)
 also retained this boundary and extracted Fraction numerator/denominator
 pairs to build squared magnitudes; that candidate is not the production source.
 The consumer similarly materializes reduced matrices in
-[matrix_quotient_verify.py](../../src/dexted_dsp/experimental/matrix_quotient_verify.py)
+[matrix_quotient_verify.py](../../src/python/dexted_dsp/experimental/matrix/matrix_quotient_verify.py)
 before `_check_norms` calls its independent
-[`_norm_valid`](../../src/dexted_dsp/experimental/matrix_tail_verify.py).
+[`_norm_valid`](../../src/python/dexted_dsp/experimental/matrix/matrix_tail_verify.py).
 
 **Different strategy.** Keep owned scaled integers across the producer's
 reduction-to-norm boundary and construct only the exact rational values
@@ -193,7 +193,7 @@ tight caps. Do not put a new per-cell admission into shared `Q.norm_squared`.
 ### P2: retain integer state across the complete Bernstein cover traversal
 
 **Boundary to inspect.** The consumer's
-[`_verify_cover`, `_split`, `_split_integer`](../../src/dexted_dsp/verify_hybrid.py)
+[`_verify_cover`, `_split`, `_split_integer`](../../src/python/dexted_dsp/certification/verify_hybrid.py)
 currently pass Fraction edge lists between nodes. The accepted R14-derived
 splitter recompiles a common denominator and reconstructs exact Fraction
 edges at each split. R32 changes the root basis transform but returns
@@ -227,7 +227,7 @@ oracle or permission to share its proof logic.
 ### P3: replace the whole rational Sturm chain, not its isolated helpers
 
 **Boundary to inspect.** The consumer's
-[`_normalized`, `_remainder`, `_sturm`](../../src/dexted_dsp/verify_hybrid.py)
+[`_normalized`, `_remainder`, `_sturm`](../../src/python/dexted_dsp/certification/verify_hybrid.py)
 repeatedly normalizes rational polynomials, performs rational Euclidean
 elimination, and evaluates both endpoints. Its returned claim contains
 variation counts, root count and sign at zero, not the chain coefficients.
@@ -270,10 +270,10 @@ nor improvement/exhaustion of an audio engine outside the current scope.
 
 | Existing path and source | Priority profile question and possible structural route | Existing validation anchors |
 |---|---|---|
-| `dexted_dsp_biquad_f32/f64`, `dexted_dsp_batch_f32/f64` in [c_api.cpp](../../cpp/src/c_api.cpp), with `decode_biquad`, `evaluate_biquad`, `biquad_integer_decision` in [biquad.hpp](../../cpp/include/dexted_dsp/biquad.hpp) | The current batch loops through the scalar ABI entry. How much cost is repeated gamma decoding/width preparation, fixed-width dispatch, arbitrary-precision allocation and exception boundaries? Record actual 64/128-bit path and fallback frequencies before considering one preparation per batch or a different bounded storage layout. | [test_biquad.cpp](../../cpp/tests/test_biquad.cpp), [test_native_precision.cpp](../../cpp/tests/test_native_precision.cpp), [native_precision_audit.py](../../dev/tools/native_precision_audit.py). Preserve exact FP32/FP64 semantics, strict signs, overflow fallback, null pointers, output order and per-row error codes. |
-| `prepare_cascade`, `multiply`, `bernstein_scaled`, `split_scaled`, `positive_cover` in [cascade.hpp](../../cpp/include/dexted_dsp/cascade.hpp) | Are vector/cpp_int allocations, polynomial convolution, content/gcd reduction or subdivision dominant? Quantify vector capacity churn and integer-size distributions before investigating reusable bounded workspaces or a different multiplication layout. The native producer already retains integer Bernstein coefficients. | [test_cascade.cpp](../../cpp/tests/test_cascade.cpp), [test_native_proof.cpp](../../cpp/tests/test_native_proof.cpp), [native_cascade_differential.py](../../dev/tools/native_cascade_differential.py). Preserve full-request validation precedence, cover order, depth/node/bit limits and UNKNOWN behavior. |
-| `verify_cover`, `positive_on_leaf` in [verify.hpp](../../cpp/include/dexted_dsp/verify.hpp) | The independent consumer performs rational translation for every leaf. How much work repeats in leaf powers, basis coefficients, rational normalization and temporary vectors? Any amortization must remain consumer-owned and preserve the existing operation budget. | [test_native_verifier.cpp](../../cpp/tests/test_native_verifier.cpp), [test_native_proof.cpp](../../cpp/tests/test_native_proof.cpp), [test_native_verifier.py](../../dev/tests/test_native_verifier.py). Keep unordered complete-cover support, gaps/duplicates/overlaps, depth128, exact signs and resource-limit status. |
-| `NativeBiquad.certify`, `NativeCascade.check/certify/certify_bytes` in [native.py](../../src/dexted_dsp/native.py), proof export in [c_api.cpp](../../cpp/src/c_api.cpp) | Separate Python validation and ctypes packing from kernel time and JSON/independent consumption. How often does the inline proof buffer require a second complete native computation? Measure immutable input-copy and capacity costs before considering a compatible preparation path. | [test_native_precision.py](../../dev/tests/test_native_precision.py), [test_native_proof.py](../../dev/tests/test_native_proof.py), [test_native_proof.cpp](../../cpp/tests/test_native_proof.cpp). The [ABI](../../cpp/include/dexted_dsp/c_api.h) promises recomputation, no retained proof cache, untouched insufficient buffers and complete-proof flags; an opaque retained-proof handle would be a separately specified API, not a silent optimization. |
+| `dexted_dsp_biquad_f32/f64`, `dexted_dsp_batch_f32/f64` in [c_api.cpp](../../src/cpp/src/c_api.cpp), with `decode_biquad`, `evaluate_biquad`, `biquad_integer_decision` in [biquad.hpp](../../src/cpp/include/dexted_dsp/biquad.hpp) | The current batch loops through the scalar ABI entry. How much cost is repeated gamma decoding/width preparation, fixed-width dispatch, arbitrary-precision allocation and exception boundaries? Record actual 64/128-bit path and fallback frequencies before considering one preparation per batch or a different bounded storage layout. | [test_biquad.cpp](../../src/cpp/tests/test_biquad.cpp), [test_native_precision.cpp](../../src/cpp/tests/test_native_precision.cpp), [native_precision_audit.py](../../dev/tools/validation/native_precision_audit.py). Preserve exact FP32/FP64 semantics, strict signs, overflow fallback, null pointers, output order and per-row error codes. |
+| `prepare_cascade`, `multiply`, `bernstein_scaled`, `split_scaled`, `positive_cover` in [cascade.hpp](../../src/cpp/include/dexted_dsp/cascade.hpp) | Are vector/cpp_int allocations, polynomial convolution, content/gcd reduction or subdivision dominant? Quantify vector capacity churn and integer-size distributions before investigating reusable bounded workspaces or a different multiplication layout. The native producer already retains integer Bernstein coefficients. | [test_cascade.cpp](../../src/cpp/tests/test_cascade.cpp), [test_native_proof.cpp](../../src/cpp/tests/test_native_proof.cpp), [native_cascade_differential.py](../../dev/tools/validation/native_cascade_differential.py). Preserve full-request validation precedence, cover order, depth/node/bit limits and UNKNOWN behavior. |
+| `verify_cover`, `positive_on_leaf` in [verify.hpp](../../src/cpp/include/dexted_dsp/verify.hpp) | The independent consumer performs rational translation for every leaf. How much work repeats in leaf powers, basis coefficients, rational normalization and temporary vectors? Any amortization must remain consumer-owned and preserve the existing operation budget. | [test_native_verifier.cpp](../../src/cpp/tests/test_native_verifier.cpp), [test_native_proof.cpp](../../src/cpp/tests/test_native_proof.cpp), [test_native_verifier.py](../../dev/tests/integration/test_native_verifier.py). Keep unordered complete-cover support, gaps/duplicates/overlaps, depth128, exact signs and resource-limit status. |
+| `NativeBiquad.certify`, `NativeCascade.check/certify/certify_bytes` in [native.py](../../src/python/dexted_dsp/runtime/native.py), proof export in [c_api.cpp](../../src/cpp/src/c_api.cpp) | Separate Python validation and ctypes packing from kernel time and JSON/independent consumption. How often does the inline proof buffer require a second complete native computation? Measure immutable input-copy and capacity costs before considering a compatible preparation path. | [test_native_precision.py](../../dev/tests/integration/test_native_precision.py), [test_native_proof.py](../../dev/tests/integration/test_native_proof.py), [test_native_proof.cpp](../../src/cpp/tests/test_native_proof.cpp). The [ABI](../../src/cpp/include/dexted_dsp/c_api.h) promises recomputation, no retained proof cache, untouched insufficient buffers and complete-proof flags; an opaque retained-proof handle would be a separately specified API, not a silent optimization. |
 
 The historical [native batch harness](../../benchmarks/kernels.cpp) and
 [benchmark runner](../../benchmarks/run.py) provide existing entrypoints and

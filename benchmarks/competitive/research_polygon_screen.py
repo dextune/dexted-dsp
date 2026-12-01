@@ -6,12 +6,12 @@ from hashlib import sha256
 import json, os, platform, resource, subprocess, sys
 import matrix_external_compare as m
 import matched_target as mt
-from dexted_dsp.experimental._matrix_exact import Q, ZERO, ONE, pack, unpack, unpack_q, matrix_input, coefficient_input
+from dexted_dsp.experimental.matrix._matrix_exact import Q, ZERO, ONE, pack, unpack, unpack_q, matrix_input, coefficient_input
 from dexted_dsp.experimental import matrix_quotient as p, matrix_quotient_verify as v
 from dexted_dsp.experimental.matrix import certify_numerical_range
-from dexted_dsp.experimental.matrix_verify import verify_numerical_range
-from dexted_dsp.experimental.matrix_tail import _norm_upper
-from dexted_dsp.experimental.matrix_tail_verify import _norm_valid
+from dexted_dsp.experimental.matrix.matrix_verify import verify_numerical_range
+from dexted_dsp.experimental.matrix.matrix_tail import _norm_upper
+from dexted_dsp.experimental.matrix.matrix_tail_verify import _norm_valid
 
 def powers(x,d):
     a=[ONE]

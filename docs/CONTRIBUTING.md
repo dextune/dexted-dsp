@@ -1,7 +1,7 @@
 # Contributing
 
-Follow the [repository instructions](../AGENTS.md). Install with `python -m pip install '.[dev,bench]'`. Run Python tests, CMake/CTest
-and `python dev/tools/check_links.py` before proposing a change.
+Follow the [repository instructions](../AGENTS.md). Install with `python -m pip install './src/python[dev,bench]'`. Run Python tests, CMake/CTest
+and `python dev/tools/documentation/check_links.py` before proposing a change.
 
 [Open a prefilled GitHub bug report](https://github.com/dextune/dexted-dsp/issues/new?template=bug_report.md).
 

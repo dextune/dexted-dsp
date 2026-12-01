@@ -9,7 +9,7 @@ The plan starts from the then-private repository `dextune/dexted-dsp` and `main`
 | Item checked | Baseline file or evidence | Interpretation at baseline |
 |---|---|---|
 | Maturity and unmet gates | [implementation-status](../product/implementation-status.md) | Research alpha; real data and external review are incomplete |
-| Mathematical contract | [cascade.py](../../src/dexted_dsp/cascade.py) | Up to 32 SOS; exact Bernstein sufficient condition; UNKNOWN is possible |
+| Mathematical contract | [cascade.py](../../src/python/dexted_dsp/filters/cascade.py) | Up to 32 SOS; exact Bernstein sufficient condition; UNKNOWN is possible |
 | Competitor pilot | [run.py](../../benchmarks/competitive/run.py) | Calls SciPy and control; needs to preserve UNKNOWN rather than collapsing it to a boolean |
 | Measured evidence | [Frozen JSON](../../benchmarks/competitive/results/run-20261008.json) | 9 selected synthetic cases, 30 repetitions, not field prevalence |
 | API scope | [inspection](../product/inspection.md) | Certifies the represented coefficients; runtime roundoff is separate |

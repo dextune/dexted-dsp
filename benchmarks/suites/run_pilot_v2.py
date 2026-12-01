@@ -28,9 +28,9 @@ from dexted_dsp import certify_cascade, from_sos, inspect_sos, verify_cascade
 
 ROOT=Path(__file__).resolve().parents[2]
 FIXTURE=Path(__file__).resolve().parent/'fixtures/designed_sos_pilot_v1.json'
-SOURCES=['src/dexted_dsp/biquad.py','src/dexted_dsp/cascade.py',
-         'src/dexted_dsp/peak.py','src/dexted_dsp/peak_region.py',
-         'src/dexted_dsp/inspection.py','benchmarks/suites/run_pilot_v2.py']
+SOURCES=['src/python/dexted_dsp/filters/biquad.py','src/python/dexted_dsp/filters/cascade.py',
+         'src/python/dexted_dsp/filters/peak.py','src/python/dexted_dsp/filters/peak_region.py',
+         'src/python/dexted_dsp/certification/inspection.py','benchmarks/suites/run_pilot_v2.py']
 
 
 def digest(p:Path)->str:

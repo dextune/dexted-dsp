@@ -34,10 +34,10 @@ both the original hashes and that current sources differ only by those substitut
 Do not edit the old hash registry to pretend renamed code was the original timed source.
 
 ```bash
-python -m pip install '.[bench]'
+python -m pip install './src/python[bench]'
 python -m pip install -r benchmarks/requirements-bench-tested.txt
-python dev/tools/restore_fixtures.py
-python dev/tools/audit_benchmark.py --recheck-fixtures
+python dev/tools/benchmark/restore_fixtures.py
+python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
 ```
 
 New measurements go in a separate output directory:
@@ -55,7 +55,7 @@ PyPI publication is a separate operation.
 
 ## Source-only Git checkout
 
-The generated fixture NPZ is omitted from Git. `dev/tools/restore_fixtures.py`
+The generated fixture NPZ is omitted from Git. `dev/tools/benchmark/restore_fixtures.py`
 reconstructs it with the pinned NumPy/SciPy versions and refuses to write unless
 its bytes match the original SHA-256. Distribution ZIPs may already include it.
 The benchmark audit invokes this restoration when the archived input is absent.

@@ -7,8 +7,8 @@
 Offline verification for fixed digital filters · Python & C++20
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](../../pyproject.toml)
-[![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)](../../CMakeLists.txt)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](../../src/python/pyproject.toml)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)](../../src/cpp/CMakeLists.txt)
 [![Research alpha](https://img.shields.io/badge/status-research%20alpha-orange.svg)](CHANGELOG.md)
 
 
@@ -41,9 +41,9 @@ python -m venv .venv
 # Linux / macOS:
 source .venv/bin/activate
 # Windows PowerShell instead: .venv\Scripts\Activate.ps1
-python -m pip install .
+python -m pip install ./src/python
 python dev/examples/basic.py
-python dev/tools/documentation_smoke.py
+python dev/tools/documentation/documentation_smoke.py
 ```
 
 Python 3.10 or newer; no third-party **core runtime** dependency. The source build backend may be downloaded during installation. For offline use, first build a wheel using [the release guide](RELEASING.md); generated `dist/` files are not tracked in Git.
@@ -140,13 +140,13 @@ The hidden-peak example has an exact magnitude of 2 at `omega=pi/2`. The curve i
 
 ### Evidence and reproduction
 
-[Raw JSON and repeated timings](../../benchmarks/results/benchmark.json) · [CSV summary](../../benchmarks/results/summary.csv) · [Coefficient arrays](../../dev/tools/restore_fixtures.py) · [Protocol and source hashes](../../benchmarks/results/protocol.json) · [Environment](../../benchmarks/results/environment.json) · [Recorded run log](../../validation/runs/v0.1.0/benchmark_run.log)
+[Raw JSON and repeated timings](../../benchmarks/results/benchmark.json) · [CSV summary](../../benchmarks/results/summary.csv) · [Coefficient arrays](../../dev/tools/benchmark/restore_fixtures.py) · [Protocol and source hashes](../../benchmarks/results/protocol.json) · [Environment](../../benchmarks/results/environment.json) · [Recorded run log](../../validation/runs/v0.1.0/benchmark_run.log)
 
 ```bash
-python -m pip install '.[bench]'
+python -m pip install './src/python[bench]'
 python -m pip install -r benchmarks/requirements-bench-tested.txt
-python dev/tools/restore_fixtures.py
-python dev/tools/audit_benchmark.py --recheck-fixtures
+python dev/tools/benchmark/restore_fixtures.py
+python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
 # Quick command-path check; not the published dataset:
 python benchmarks/run.py --n 32 --trials 3 --out validation/my-smoke
 # Full new measurement, leaving the published artifacts intact:
@@ -160,10 +160,10 @@ Native benchmark reproduction currently targets Linux/macOS with GNU/Clang tooli
 
 ```bash
 python -m unittest discover -s dev/tests -v
-python dev/tools/documentation_smoke.py
+python dev/tools/documentation/documentation_smoke.py
 python dev/examples/cascade.py
 # Optional C++ build: C++20, CMake >=3.20 and Boost >=1.74 headers
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake -S src/cpp -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
@@ -194,7 +194,7 @@ A certificate describes the ideal fixed linear system with the supplied deployed
 
 **Measurement provenance.** These numbers were recorded under the former research name **CertifiedDSP**. The Dexted DSP rename changes names, namespaces, CLI and certificate schemas—not the algebraic predicates. The original measurements and benchmarked source snapshots are retained. [Migration and reproducibility](REBRANDING.md) · [Source mapping](../../benchmarks/results/rebrand-map.json).
 
-**Source checkout data:** the NPZ is generated on demand, not stored in Git. Install the pinned benchmark requirements and run `python dev/tools/restore_fixtures.py`. Reconstruction must match the original SHA-256; no measurement is replaced.
+**Source checkout data:** the NPZ is generated on demand, not stored in Git. Install the pinned benchmark requirements and run `python dev/tools/benchmark/restore_fixtures.py`. Reconstruction must match the original SHA-256; no measurement is replaced.
 
 <!-- benchmark-sha256: 0332cbc6a22ebf2da482a043b3f206ae175bcab5d71f640417c96c46c7ac99a0 -->
 

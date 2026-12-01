@@ -29,10 +29,10 @@ without access to proprietary coefficients or modifying the repository.
 ## Proposed reviewer exercise
 
 ```bash
-python -m pip install . 'sympy==1.14.0'
+python -m pip install ./src/python 'sympy==1.14.0'
 python -m unittest discover -s dev/tests -v
 python benchmarks/suites/eq_catalog.py --check-sha256 873ce092e2fe7fa7e8d16c8fd50b251f377c05c4a02ed267e6917d7599a69120
-python dev/tools/sympy_oracle_audit.py --count 64 --split holdout --check-reference validation/oracle/reference_holdout_64.json
+python dev/tools/validation/sympy_oracle_audit.py --count 64 --split holdout --check-reference validation/oracle/reference_holdout_64.json
 python dev/examples/eq_release_pipeline.py --max-gain 2.0
 ```
 

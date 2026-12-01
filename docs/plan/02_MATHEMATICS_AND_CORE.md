@@ -10,7 +10,7 @@ The supremum is frequency-response gain. Under appropriate stability and zero-in
 
 ## 2. Current implementation and proof obligations
 
-Use the [biquad proof](../research/proofs/biquad.md), [cascade proof](../research/proofs/cascade.md), [coefficient model](../../src/dexted_dsp/model.py), and [cascade code](../../src/dexted_dsp/cascade.py) as regression references.
+Use the [biquad proof](../research/proofs/biquad.md), [cascade proof](../research/proofs/cascade.md), [coefficient model](../../src/python/dexted_dsp/filters/model.py), and [cascade code](../../src/python/dexted_dsp/filters/cascade.py) as regression references.
 
 | ID | Obligation | Check | Evidence |
 |---|---|---|---|

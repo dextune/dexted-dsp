@@ -115,9 +115,9 @@ This verifier is another implementation within the project, not an external revi
 
 ## 7. Traceability
 
-- Algorithm: `src/dexted_dsp/biquad.py`, `cpp/include/dexted_dsp/biquad.hpp`.
-- Independent arithmetic: `src/dexted_dsp/reference.py`.
-- Input semantics: `src/dexted_dsp/model.py`.
-- Proof recheck: `src/dexted_dsp/verify.py`.
-- Regression: `dev/tests/test_dexted_dsp.py`, C++ tests, benchmark IEEE fixtures.
+- Algorithm: `src/python/dexted_dsp/filters/biquad.py`, `src/cpp/include/dexted_dsp/biquad.hpp`.
+- Independent arithmetic: `src/python/dexted_dsp/certification/reference.py`.
+- Input semantics: `src/python/dexted_dsp/filters/model.py`.
+- Proof recheck: `src/python/dexted_dsp/certification/verify.py`.
+- Regression: `dev/tests/computation/test_dexted_dsp.py`, C++ tests, benchmark IEEE fixtures.
 - Context and related full-order numerical methods: [references](../openai-math/REFERENCES.md).

@@ -1,6 +1,6 @@
 # Exact gain enclosure — proof sketch and implementation contract
 
-`src/dexted_dsp/peak.py` provides **mathematically valid rational enclosures**, not a floating estimate mislabeled as a certificate.
+`src/python/dexted_dsp/filters/peak.py` provides **mathematically valid rational enclosures**, not a floating estimate mislabeled as a certificate.
 
 ## Single real biquad
 

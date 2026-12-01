@@ -17,20 +17,35 @@ from time import perf_counter_ns
 import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT/'src'))
+sys.path.insert(0, str(ROOT/'src/python'))
 from dexted_dsp import Biquad, certify_hybrid_cascade, verify_serialized_certificate
-from dexted_dsp.verify_hybrid import verify_hybrid_rejection
-from dexted_dsp.compact import encode_compact_certificate, decode_compact_certificate
+from dexted_dsp.certification.verify_hybrid import verify_hybrid_rejection
+from dexted_dsp.io.compact import encode_compact_certificate, decode_compact_certificate
 from run_hybrid_v1 import cases, _quantile
 
 METHODS = ('json', 'compact-zlib-6')
 STATUSES = ('certified', 'condition_failed', 'denominator_not_schur', 'unknown', 'error')
-CRITICAL_SOURCES = {'src/dexted_dsp/'+p for p in (
+RUN_SOURCES = {'benchmarks/suites/run_proof_transport_v1.py',
+               'benchmarks/suites/run_hybrid_v1.py',
+               'benchmarks/mathematics/PROOF_TRANSPORT_PROTOCOL.md'}
+LEGACY_CRITICAL_SOURCES = RUN_SOURCES | {'src/dexted_dsp/'+p for p in (
     '__init__.py', 'model.py', 'biquad.py', 'cascade.py', 'hybrid.py', 'verify_hybrid.py', 'prepared.py',
     '_exact_poly.py', 'envelope.py', 'verify.py', 'reference.py', 'compact.py', 'request.py')}
-CRITICAL_SOURCES |= {'benchmarks/suites/run_proof_transport_v1.py',
-                     'benchmarks/suites/run_hybrid_v1.py',
-                     'benchmarks/mathematics/PROOF_TRANSPORT_PROTOCOL.md'}
+CRITICAL_SOURCES = RUN_SOURCES | {
+    'src/python/dexted_dsp/__init__.py',
+    'src/python/dexted_dsp/filters/model.py',
+    'src/python/dexted_dsp/filters/biquad.py',
+    'src/python/dexted_dsp/filters/cascade.py',
+    'src/python/dexted_dsp/certification/hybrid.py',
+    'src/python/dexted_dsp/certification/verify_hybrid.py',
+    'src/python/dexted_dsp/certification/prepared.py',
+    'src/python/dexted_dsp/certification/_exact_poly.py',
+    'src/python/dexted_dsp/io/envelope.py',
+    'src/python/dexted_dsp/certification/verify.py',
+    'src/python/dexted_dsp/certification/reference.py',
+    'src/python/dexted_dsp/io/compact.py',
+    'src/python/dexted_dsp/io/request.py',
+}
 
 
 def canonical(value):
@@ -79,7 +94,7 @@ def run(trials):
     if type(trials) is not int or not 1 <= trials <= 10000:
         raise ValueError('trials must be 1..10000')
     frozen, fixture_digest = cases()
-    paths = sorted(str(p.relative_to(ROOT)) for p in (ROOT/'src/dexted_dsp').rglob('*.py'))
+    paths = sorted(str(p.relative_to(ROOT)) for p in (ROOT/'src/python/dexted_dsp').rglob('*.py'))
     paths += ['benchmarks/suites/run_proof_transport_v1.py', 'benchmarks/suites/run_hybrid_v1.py',
               'benchmarks/mathematics/PROOF_TRANSPORT_PROTOCOL.md']
     hashes = {p: sha256((ROOT/p).read_bytes()).hexdigest() for p in paths}
@@ -190,7 +205,8 @@ def audit(path, *, allow_source_drift=False):
         raise ValueError('incomplete or failed proof-transport archive')
     if (report['working_tree_dirty'] is not False
             or not re.fullmatch('[0-9a-f]{40}', report['source_sha'])
-            or not CRITICAL_SOURCES.issubset(report['source_sha256'])
+            or not any(required.issubset(report['source_sha256'])
+                       for required in (CRITICAL_SOURCES, LEGACY_CRITICAL_SOURCES))
             or any(not re.fullmatch('[0-9a-f]{64}', h) for h in report['source_sha256'].values())
             or report['byte_coverage_complete'] is not True):
         raise ValueError('missing clean-source provenance or incomplete byte coverage')

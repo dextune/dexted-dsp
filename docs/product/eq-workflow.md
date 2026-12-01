@@ -10,7 +10,7 @@ Reference: https://www.w3.org/TR/2021/NOTE-audio-eq-cookbook-20210608/
 ## One command
 
 ```bash
-python -m pip install .
+python -m pip install ./src/python
 python dev/examples/eq_release_pipeline.py --max-gain 2.0 \
   --proof /tmp/dexted-eq-proof.json --report /tmp/dexted-eq-report.md
 ```

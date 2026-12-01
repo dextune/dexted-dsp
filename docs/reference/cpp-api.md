@@ -6,7 +6,7 @@ coefficients and a positive finite binary64 threshold. They decide ideal fixed
 real LTI biquad/SOS properties; they do not model runtime rounding.
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake -S src/cpp -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel 2
 ctest --test-dir build --output-on-failure
 ```
@@ -179,13 +179,13 @@ unverified. Process supervision is still required for a wall-clock/RSS boundary.
 
 ## Validation and installed consumers
 
-`dev/tools/native_precision_audit.py LIBRARY` compares both precisions with an
+`dev/tools/validation/native_precision_audit.py LIBRARY` compares both precisions with an
 independently expressed SymPy rational root-count decision and scalar Fraction
 reference. It reports UNKNOWN separately. This is a finite generated/analytic
 corpus, not field data or an external mathematical audit. With a built library,
 set `DEXTED_DSP_NATIVE_LIBRARY` when running Python unit tests to enable ABI
-regressions in `dev/tests/test_native_precision.py` and `dev/tests/test_native_verifier.py`.
-`dev/tools/native_certificate_audit.py LIBRARY` rechecks generated Python proofs
+regressions in `dev/tests/integration/test_native_precision.py` and `dev/tests/integration/test_native_verifier.py`.
+`dev/tools/validation/native_certificate_audit.py LIBRARY` rechecks generated Python proofs
 with both independent consumers and tests missing intervals, duplicates,
 wrong degree, threshold and scope mutations. Select `--producer native` to
 exercise native export, canonical serialization, parsing and both independent
@@ -194,7 +194,7 @@ overwritten. Source/binary changes during an audit abort the run.
 
 The exported `DextedDSPConfig.cmake` resolves `Boost::headers` via
 `find_dependency(Boost 1.74)`. Run
-`python dev/tools/native_consumer_smoke.py --build-dir build` to install to a
+`python dev/tools/build/native_consumer_smoke.py --build-dir build` to install to a
 temporary prefix and build/run an external standalone C++ client.
 [Consumer source](../../dev/examples/native_consumer/CMakeLists.txt).
 

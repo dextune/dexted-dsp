@@ -6,7 +6,7 @@
 - [Rebranding and historical benchmark data](REBRANDING.md)
 - [Publication guide](RELEASING.md)
 - [Contributing](../CONTRIBUTING.md) · [Security reports](../SECURITY.md)
-- [License](../../LICENSE) · [Notices](../legal/NOTICE.md) · [Citation](../../CITATION.cff)
+- [License](../../LICENSE) · [Notices](../legal/NOTICE.md) · [Citation](CITATION.cff)
 
 Project status: **research alpha**. Historical logs and benchmark source hashes remain unchanged by documentation restructuring.
 

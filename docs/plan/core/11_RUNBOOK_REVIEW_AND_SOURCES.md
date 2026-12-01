@@ -19,7 +19,7 @@ The specification audit checks the CR/INV/CT/CW links, dependency DAG, parent wo
 These require the existing library and NumPy/SciPy. This specification revision does not claim they were run.
 
 ```bash
-python -m pip install .
+python -m pip install ./src/python
 python -m pip install -r docs/plan/tooling/requirements-tested.txt
 python docs/plan/tooling/longrun.py run --profile smoke --with-dexted --out validation/industrial/core-smoke-new
 python docs/plan/tooling/longrun.py run --profile pilot --with-dexted --out validation/industrial/core-pilot-new

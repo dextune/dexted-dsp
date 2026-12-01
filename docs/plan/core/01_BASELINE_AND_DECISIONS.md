@@ -21,7 +21,7 @@ The baseline commit is `9f6df34d45f418995dedf18e3b328524dd18ec6b`. We compared t
 | `peak.py: bound_sos_peak_gain` | Witness lower bound, proved upper bound, and budget_limited | Preserve valid brackets on early exit; define the meaning of the relative-width field / CR-08 |
 | `peak_region.py: localize_peak` | Exact c interval for a single biquad only; Hz is approximate | Stationary-point isolation for a whole SOS is a future API / CR-16 |
 | `native.py: NativeCascade.check` | f32 only; returns status strings; materializes a tuple first | Bound rows; document ABI error codes and supported and unsupported combinations / CR-09 |
-| `cpp/.../cascade.hpp: positive_over_interval` | Returns unknown immediately at the depth limit | Document how search policy differs from Python; verify traces / CR-09 |
+| `src/cpp/.../cascade.hpp: positive_over_interval` | Returns unknown immediately at the depth limit | Document how search policy differs from Python; verify traces / CR-09 |
 | `benchmarks/competitive/run.py: run` | Uses a bool per pilot case; asserts and stops on mismatch | Preserve UNKNOWN and errors; record terminal results for every planned case / CR-10 |
 | `docs/plan/tooling/longrun.py: run_record` | Can certify a fixed reference SOS once with `--with-dexted`; 3 SciPy lanes | Diverse filter fixtures, expected rejection and unknown cases, engine adapters, and durable evidence / CR-11–13 |
 

@@ -7,27 +7,27 @@
 
 | Layer | Command / data | Meaning |
 |---|---|---|
-| Core regression | 35 unittest methods | API, exact predicate, limits, certificates and CLI |
+| Core regression at the archival documentation refresh | 35 unittest methods | API, exact predicate, limits, certificates and CLI |
 | Documentation scenarios | 12 checks in `documentation_smoke.py` | The examples and exit-code contract in these guides |
-| Native test executable | 1 CTest entry with multiple assertions | C++ header/C ABI agreement on fixed edge cases |
+| Native test at the archival refresh | 1 CTest entry with multiple assertions | C++ header/C ABI agreement on fixed edge cases |
 | Native wrapper smoke | 256 seeded filters | Python ctypes integration and rejection of implicit float32 changes |
 | Saved full benchmark | 4,096 filters plus 2,048 bit-pattern rows | Recorded algorithm comparisons and native decoding checks |
 | Documentation refresh benchmark | 4 × 32 filters, 3 trials | Command-path smoke test only; not the published timing table |
 
-A method can contain many random cases. These are not 35 independent experiments, an external audit, or a Lean verification run. Original logs remain in `validation/`; this refresh writes separate logs under `validation/docs_refresh/`.
+The figures above describe the archived documentation refresh, not the current suite. A test method can contain many seeded cases; do not count them as independent experiments or use them to claim an external audit or Lean verification. Original logs remain in `validation/`; this refresh writes separate logs under `validation/docs_refresh/`.
 
 ## 2. Minimal local test, no benchmark dependencies
 
-Install the package as described in the [user guide](USER_GUIDE.md), then run from the source root:
+Install the package as described in the [user guide](USER_GUIDE.md), then run from the repository root. For source-only local tests, set `PYTHONPATH=src/python`; do not set it when testing an installed distribution.
 
 ```bash
 python -m unittest discover -s dev/tests -v
-python dev/tools/documentation_smoke.py
+python dev/tools/documentation/documentation_smoke.py
 python dev/examples/basic.py
 python dev/examples/cascade.py
 ```
 
-Expected core summary: `Ran 35 tests ... OK`. The documentation script returns JSON with `"status": "passed"` and `"checks": 12`. `dev/examples/basic.py` prints `certified` and a successful rational recheck. The cascade example reports individual failures but joint `certified`.
+Expect the current discovery count and `OK`; report scope and skip reasons from the actual run. The documentation script returns JSON with `"status": "passed"` and the current check count. `dev/examples/basic.py` prints `certified` and a successful rational recheck. The cascade example reports individual failures but joint `certified`.
 
 Test coverage includes strict equality, a hidden resonance, denominator boundary roots, unstable pole-zero cancellation, explicit float32 conversion, extreme finite values, malformed/complex inputs, randomized integer/Fraction agreement, forged certificate flags, invalid covers, resource exhaustion and CLI input preservation.
 
@@ -54,30 +54,30 @@ Each focused selection should run one test and succeed. A negative test succeeds
 | Malformed JSON or unsupported type | `invalid_input` | 2 |
 | Verify certificate against different coefficients | `verified: false` | 1 |
 
-`python dev/tools/documentation_smoke.py` automates these cases and asserts return codes. For manual inspection on POSIX use `echo $?` immediately after a command; in PowerShell use `$LASTEXITCODE`. Do not place expected-failure commands in an unhandled `set -e` block.
+`python dev/tools/documentation/documentation_smoke.py` automates these cases and asserts return codes. For manual inspection on POSIX use `echo $?` immediately after a command; in PowerShell use `$LASTEXITCODE`. Do not place expected-failure commands in an unhandled `set -e` block.
 
 A status of `unknown` must remain rejected in deployment even if the same system passes after a larger budget. A failed gain test is not a general feedback-instability certificate.
 
 ## 4. C++ build, C ABI and integration test
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake -S src/cpp -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 # Linux shared-library example:
-python dev/tools/native_smoke.py "$PWD/build/libdexted_dsp.so"
+python dev/tools/build/native_smoke.py "$PWD/build/libdexted_dsp.so"
 ```
 
-Expected native output includes `native tests: PASS`; CTest reports one passing test. The wrapper prints 256 cases, zero mismatches and `implicit_rounding_rejected: true`. On other platforms locate the built library and pass its actual absolute path. The native benchmark is a separate build path, not a replacement for these interface tests.
+Expected native output includes `native tests: PASS`; CTest reports the currently configured native suite and lists any failures. The wrapper prints 256 cases, zero mismatches and `implicit_rounding_rejected: true`. On other platforms locate the built library and pass its actual absolute path. The native benchmark is a separate build path, not a replacement for these interface tests.
 
 Compiler warnings must be preserved. The original GCC/Boost inlining warning and original sanitizer evidence are described in [benchmark details](../benchmarks/BENCHMARKS.md). Re-running a passing CTest is not a proof that every compiler warning is harmless.
 
 ## 5. Audit saved benchmark evidence without timing anything
 
 ```bash
-python dev/tools/audit_benchmark.py
+python dev/tools/benchmark/audit_benchmark.py
 # Needs installed project + NumPy:
-python dev/tools/audit_benchmark.py --recheck-fixtures
+python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
 ```
 
 The first command checks the saved NPZ hash, 12 measured source hashes, raw-trial count, medians, paired ratios and count consistency. The second reloads the saved arrays with `allow_pickle=False`, recomputes **all 4,096** exact decisions with the integer and Fraction expressions, and checks family pass counts.
@@ -89,7 +89,7 @@ A changed measured source hash is a useful failure. Restore the original source 
 ## 6. Re-run benchmarks and regenerate charts
 
 ```bash
-python -m pip install '.[bench]'
+python -m pip install './src/python[bench]'
 python benchmarks/run.py --n 32 --trials 3 --out validation/my-smoke
 python benchmarks/run.py --n 1024 --trials 9 --seed 20261007 --out validation/my-run
 python benchmarks/plot.py --results validation/my-run/benchmark.json --out validation/my-run/figures
@@ -111,23 +111,23 @@ From the source root, create a separate environment and install a wheel built fr
 
 ```bash
 python -m pip install build
-python -m build
+python -m build --outdir dist src/python
 python -m venv .wheel-test
 # POSIX:
 .wheel-test/bin/python -m pip install --no-deps dist/dexted_dsp-0.1.0-py3-none-any.whl
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
-.wheel-test/bin/python dev/tools/documentation_smoke.py
+.wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 # Windows: replace .wheel-test/bin/python with .wheel-test\Scripts\python.exe
 ```
 
-Do not set `PYTHONPATH=src` for this test; that would hide an incomplete wheel. To rebuild from source, install the optional development build tools and use `python -m build`, then `python -m twine check dist/*`. Building/checking is not publishing. Rebuild wheels after changing their README metadata.
+Do not set `PYTHONPATH=src/python` for this test; that would hide an incomplete wheel. To rebuild from source, install the optional development build tools and use `python -m build --outdir dist src/python`, then `python -m twine check dist/*`. Building/checking is not publishing. Rebuild wheels after changing their README metadata.
 
 ## 8. Documentation and release checks
 
 ```bash
-python dev/tools/check_links.py
-python dev/tools/check_documentation.py
-python dev/tools/audit_benchmark.py
+python dev/tools/documentation/check_links.py
+python dev/tools/documentation/check_documentation.py
+python dev/tools/benchmark/audit_benchmark.py
 ```
 
 These checks validate local links, the required English documents, shared benchmark identity, required result tables, and archived source consistency. They do not evaluate editorial quality or prove the mathematics. No hosted GitHub Actions or independent external audit is implied.

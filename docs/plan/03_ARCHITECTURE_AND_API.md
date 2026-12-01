@@ -24,7 +24,7 @@ General signal processing remains in the customer's SciPy, native, or embedded e
 | Exact predicate | `biquad.py`, `cascade.py` | State and budget telemetry, cancellation wrapper | Using numerical grids for favorable decisions |
 | Proof consumer | `verify.py`, inspection verifier | External input bounds, change detection, independent review | Trusting only the producer's internal success flag |
 | Inspection and report | `inspection.py`, CLI | Separate core verdicts from optional gain-bound work | Changing verdicts based on display values |
-| Native facade | `cpp/include`, C ABI | ABI, errors, allocation and threading contracts, artifact checks | Propagating C++ exceptions through the C boundary |
+| Native facade | `src/cpp/include`, C ABI | ABI, errors, allocation and threading contracts, artifact checks | Propagating C++ exceptions through the C boundary |
 | Integration adapter | New work package | Transform product exports and bind final bytes | Silently modifying a user's filter |
 | Evidence store | New work package | Immutable content-addressed storage and retention policy | Uploading sensitive customer data without permission |
 

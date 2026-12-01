@@ -1,6 +1,6 @@
 # Python interface
 
-Install with `python -m pip install .` at repository root. The public import is `dexted_dsp`.
+Install with `python -m pip install ./src/python` at repository root. The public import is `dexted_dsp`.
 
 ```python
 from dexted_dsp import Biquad, certify, verify_biquad, from_sos, certify_cascade, verify_cascade

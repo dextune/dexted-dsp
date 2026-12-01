@@ -44,7 +44,7 @@ By default, the runner generates, processes, and hashes every frame without reta
 In a full repository checkout, run:
 
 ```bash
-python -m pip install .
+python -m pip install ./src/python
 python docs/plan/tooling/longrun.py run --profile pilot --with-dexted --out validation/industrial/pilot-with-core-001
 ```
 

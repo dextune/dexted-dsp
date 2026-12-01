@@ -254,15 +254,15 @@ the new source files named below, without modifying the historical proof.
 Commands:
 
 ```sh
-PYTHONPATH=src python -m unittest discover -s dev/tests -p test_hybrid_engine.py -v
-PYTHONPATH=src python -m unittest discover -s dev/tests -v
+PYTHONPATH=src/python python -m unittest discover -s dev/tests -p test_hybrid_engine.py -v
+PYTHONPATH=src/python python -m unittest discover -s dev/tests -v
 python benchmarks/suites/generate_hybrid_fixtures.py --check
-PYTHONPATH=src python benchmarks/suites/run_hybrid_v1.py --trials 30 --output validation/hybrid/new-run.json
+PYTHONPATH=src/python python benchmarks/suites/run_hybrid_v1.py --trials 30 --output validation/hybrid/new-run.json
 ```
 
-Sources: `src/dexted_dsp/_exact_poly.py`, `prepared.py`, `hybrid.py`,
-`verify_hybrid.py`; tests: `dev/tests/test_hybrid_engine.py` and
-`dev/tests/test_hybrid_quadratic.py`.
+Sources: `src/python/dexted_dsp/certification/_exact_poly.py`, `prepared.py`, `hybrid.py`,
+`verify_hybrid.py`; tests: `dev/tests/computation/test_hybrid_engine.py` and
+`dev/tests/computation/test_hybrid_quadratic.py`.
 
 ## Safe consumer contract and remaining work
 

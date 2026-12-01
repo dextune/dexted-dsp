@@ -5,7 +5,7 @@
 **[9-case synthetic competitive protocol](competitive/README.md)** ·
 [untrimmed time/memory results](competitive/results/run-20261008.json) ·
 [replication script](competitive/run.py) ·
-[archive integrity auditor](../dev/tools/audit_competitive.py).
+[archive integrity auditor](../dev/tools/benchmark/audit_competitive.py).
 
 The two actual competitors incorrectly passed the **same** constructed high-Q
 case on the 1,024-point grid; adding verified Dexted proof yielded **zero**
@@ -17,14 +17,14 @@ statistics, excluded costs, input precision, confusion counts, host caveats and 
 reproduction commands. Numbers refer to the unchanged original v0.1.0 run.
 
 [Raw result JSON](results/benchmark.json) · [CSV summary](results/summary.csv) ·
-[Exact binary32 fixtures](../dev/tools/restore_fixtures.py) · [Recorded protocol](results/protocol.json) ·
+[Exact binary32 fixtures](../dev/tools/benchmark/restore_fixtures.py) · [Recorded protocol](results/protocol.json) ·
 [Environment](results/environment.json) · [Original run log](../validation/runs/v0.1.0/benchmark_run.log)
 
 ```bash
-python -m pip install '.[bench]'
+python -m pip install './src/python[bench]'
 python -m pip install -r benchmarks/requirements-bench-tested.txt
-python dev/tools/restore_fixtures.py
-python dev/tools/audit_benchmark.py --recheck-fixtures
+python dev/tools/benchmark/restore_fixtures.py
+python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/run.py --out validation/runs/biquad/20261201-001500-biquad-example
 python benchmarks/plot.py --results validation/runs/biquad/20261201-001500-biquad-example/benchmark.json --out validation/runs/biquad/20261201-001500-biquad-example/figures
 ```
@@ -41,3 +41,7 @@ calls/loops remain inside. Whiskers are observed min/max, not confidence interva
 ## New mathematically independent decision comparison (no timing speedup claim)
 
 [W3C EQ catalog and SymPy root-count protocol](suites/EQ_CATALOG_PROTOCOL.md) · [frozen holdout verdicts](../validation/oracle/reference_holdout_64.json) · [independent review request](../docs/research/review/INDEPENDENT_REVIEW_PACKET.md). All 1,200 cases are application-shaped synthetic designs, NOT real product exports. This experimental evidence is separate from the historical v0.1.0 and 25-case pilot timing data.
+
+## Executing current tools versus replaying old artifacts
+
+Protocol documents retain original commands and paths from the revisions that produced the evidence. For exact historical reproduction, use that source revision in a full Git checkout. For new runs from the current checkout, use the [component paths](../docs/project/REPOSITORY_LAYOUT.md): `python -m pip install './src/python[bench]'`, `PYTHONPATH=src/python` where needed, and the [grouped benchmark tools](../dev/tools/benchmark). The independent root-count [oracle](../dev/tools/validation/sympy_oracle_audit.py) is in validation tooling. Use a new evidence location; do not overwrite protocol-pinned results.

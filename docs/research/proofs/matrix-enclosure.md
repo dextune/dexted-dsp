@@ -116,8 +116,8 @@ Internal code review is not the master plan's external-review gate.
 ## Reproduction
 
 ```sh
-PYTHONPATH=src python -m unittest discover -s dev/tests -p test_experimental_matrix.py -v
-PYTHONPATH=src python dev/examples/experimental_matrix.py
+PYTHONPATH=src/python python -m unittest discover -s dev/tests -p test_experimental_matrix.py -v
+PYTHONPATH=src/python python dev/examples/experimental_matrix.py
 ```
 
 Tests include zero/point/line ranges, complex entries, exact Rayleigh-quotient

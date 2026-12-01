@@ -62,4 +62,4 @@ The exact guarantee is in `c=cos(omega)`; the displayed 12,000 Hz value is not a
 
 ### Installed native CMake consumer
 
-Use `python dev/tools/native_consumer_smoke.py --build-dir build` after a Release CMake build. It installs the library to a temporary prefix, configures a *separate* project with `find_package(DextedDSP CONFIG REQUIRED)`, links the shared C ABI and runs biquad and compensated SOS checks. CI tests this consumer on Linux, macOS and Windows (subject to actual hosted build results).
+Use `python dev/tools/build/native_consumer_smoke.py --build-dir build` after a Release CMake build. It installs the library to a temporary prefix, configures a *separate* project with `find_package(DextedDSP CONFIG REQUIRED)`, links the shared C ABI and runs biquad and compensated SOS checks. CI tests this consumer on Linux, macOS and Windows (subject to actual hosted build results).

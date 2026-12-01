@@ -10,7 +10,7 @@ from fractions import Fraction
 from pathlib import Path
 from pinned_sources import matches_source
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/"dev/tools"))
+sys.path.insert(0,str(ROOT/"dev/tools/benchmark"))
 from archive_recursive_evidence import archive_bytes,publish_new_or_identical
 
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -39,12 +39,16 @@ def main(d):
         result["archives"][p.name]=archive(p)
     legacy=read(d/"legacy.raw.json")
     assert legacy["cases"]==9 and legacy["timed_observations"]==810
-    assert (matches_source("dev/tools/benchmark_matrix_quotient.py", legacy["driver_sha256"])
-            or matches_source("tools/benchmark_matrix_quotient.py", legacy["driver_sha256"], archived=True))
+    assert any(matches_source(path, legacy["driver_sha256"], archived=True, revision=legacy.get("source_sha"))
+               for path in ("dev/tools/benchmark/benchmark_matrix_quotient.py",
+                            "dev/tools/benchmark_matrix_quotient.py", "tools/benchmark_matrix_quotient.py"))
     assert sha((ROOT/"benchmarks/mathematics/matrix_polynomial_centered_cases_v1.json").read_bytes())==legacy["fixture_sha256"]
     assert result["launchers"]["legacy.launcher.json"]["exit_status"]==0
     for name,h in legacy["source_hashes"].items():
-        assert sha((ROOT/"src/dexted_dsp/experimental"/name).read_bytes())==h,name
+        # The legacy schema records basenames only, so check both declared layouts.
+        assert any(matches_source(prefix+name, h, archived=True, revision=legacy.get("source_sha"))
+                   for prefix in ("src/python/dexted_dsp/experimental/matrix/",
+                                  "src/dexted_dsp/experimental/")), name
     lrows=[]
     for case in legacy["results"]:
         outputs=case["outputs"];samples=case["samples_ns"]
@@ -67,7 +71,7 @@ def main(d):
         records=[json.loads(line) for line in p.read_bytes().splitlines()]
         header=records[0];assert header["event"]=="header"
         footer=records[-1] if records[-1]["event"]=="footer" else None
-        source_ok=bool(footer and footer["source_unchanged"] and footer["source"]==header["source"] and all(matches_source(k, v, archived=True) for k,v in header["source"].items()))
+        source_ok=bool(footer and footer["source_unchanged"] and footer["source"]==header["source"] and all(matches_source(k, v, archived=True, revision=header.get("commit")) for k,v in header["source"].items()))
         groups=collections.defaultdict(list);exits=collections.Counter();failures=[];observed=0;raw_trials=0
         for c in records[1:]:
             if c["event"]!="child":continue

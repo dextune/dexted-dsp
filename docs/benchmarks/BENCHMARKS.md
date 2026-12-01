@@ -138,7 +138,7 @@ For `alpha=2^-14`, `H(z)=alpha(1-z^-2)/(1+(1-alpha)z^-2)` has magnitude 2 at `om
 | `paired_grid1024_over_integer` | Median of per-trial ratios, not ratio of medians |
 | `python_high_q` | Separate API experiment; number of rows and all raw repetitions |
 | `native_bit_patterns` | Separate native decoding/invalid-input agreement check |
-| [fixtures.npz](../../dev/tools/restore_fixtures.py) | Exact saved binary32 arrays; load with `allow_pickle=False` |
+| [fixtures.npz](../../dev/tools/benchmark/restore_fixtures.py) | Exact saved binary32 arrays; load with `allow_pickle=False` |
 | [protocol.json](../../benchmarks/results/protocol.json) | Seeds, counts, compiler command, 12 code-file SHA-256 values |
 | [environment.json](../../benchmarks/results/environment.json) | Host and installed versions at the recorded run |
 | [summary.csv](../../benchmarks/results/summary.csv) | Derived export of medians, ranges and counts; no new measurement |
@@ -149,8 +149,8 @@ For `alpha=2^-14`, `H(z)=alpha(1-z^-2)/(1+(1-alpha)z^-2)` has magnitude 2 at `om
 Install `.[bench]` in the project environment. `benchmarks/requirements-bench-tested.txt` records the historical versions; on a different Python version use compatible optional dependencies and record that difference.
 
 ```bash
-python dev/tools/audit_benchmark.py
-python dev/tools/audit_benchmark.py --recheck-fixtures
+python dev/tools/benchmark/audit_benchmark.py
+python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
 python benchmarks/run.py --n 32 --trials 3 --out validation/my-smoke
 ```
 
@@ -161,7 +161,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python benchmarks/run.py \
   --n 1024 --trials 9 --seed 20261007 --out validation/my-run
 python benchmarks/plot.py --results validation/my-run/benchmark.json \
   --out validation/my-run/figures
-python dev/tools/audit_benchmark.py --results validation/my-run/benchmark.json --recheck-fixtures
+python dev/tools/benchmark/audit_benchmark.py --results validation/my-run/benchmark.json --recheck-fixtures
 ```
 
 On Windows run the native benchmark in WSL. The default `run.py` output overwrites `benchmarks/results`, so use `--out` during review. The source audit intentionally fails when measured source files change; rerun the benchmark for changed algorithms, and do not simply edit the recorded hashes.
@@ -185,4 +185,4 @@ A GCC 14.2/Boost inlining warning is preserved in `validation/runs/v0.1.0/benchm
 **Measurement provenance.** These numbers were recorded under the former research name **CertifiedDSP**. The Dexted DSP rename changes names, namespaces, CLI and certificate schemas—not the algebraic predicates. The original measurements and benchmarked source snapshots are retained. [Migration and reproducibility](../project/REBRANDING.md) · [Source mapping](../../benchmarks/results/rebrand-map.json).
 
 
-**Source checkout data:** the NPZ is generated on demand, not stored in Git. Install the pinned benchmark requirements and run `python dev/tools/restore_fixtures.py`. Reconstruction must match the original SHA-256; no measurement is replaced.
+**Source checkout data:** the NPZ is generated on demand, not stored in Git. Install the pinned benchmark requirements and run `python dev/tools/benchmark/restore_fixtures.py`. Reconstruction must match the original SHA-256; no measurement is replaced.

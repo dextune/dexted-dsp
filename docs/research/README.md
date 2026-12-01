@@ -26,4 +26,4 @@ The research notes do not constitute a proof-assistant or independent safety aud
 
 ## Independent-algorithm review path
 
-The [SymPy rational real-root auditor](../../dev/tools/sympy_oracle_audit.py) is a separate algorithm from the shipped Bernstein certifier. [Review packet](review/INDEPENDENT_REVIEW_PACKET.md). It is **not** independent external human mathematical validation or formal verification.
+The [SymPy rational real-root auditor](../../dev/tools/validation/sympy_oracle_audit.py) is a separate algorithm from the shipped Bernstein certifier. [Review packet](review/INDEPENDENT_REVIEW_PACKET.md). It is **not** independent external human mathematical validation or formal verification.

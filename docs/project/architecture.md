@@ -2,8 +2,8 @@
 
 | Folder | Responsibility |
 |---|---|
-| [`src/dexted_dsp/`](../../src/dexted_dsp/) | Python exact biquad decision, cascade cover, certificate verification and CLI |
-| [`cpp/`](../../cpp/) | C++20 exact biquad predicate, C ABI, CMake exports |
+| [`src/dexted_dsp/`](../../src/python/dexted_dsp) | Python exact biquad decision, cascade cover, certificate verification and CLI |
+| [`src/cpp/`](../../src/cpp) | C++20 exact biquad predicate, C ABI, CMake exports |
 | [`dev/tests/`](../../dev/tests) | Unit and boundary regression tests |
 | [`dev/examples/`](../../dev/examples) | Installable API demonstrations and JSON fixtures |
 | [`docs/`](../README.md) | Translated usage, mathematical research, development and API documentation |

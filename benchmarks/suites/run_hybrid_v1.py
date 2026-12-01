@@ -21,12 +21,12 @@ import sys
 from time import perf_counter_ns
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT/'src'))
+sys.path.insert(0, str(ROOT/'src/python'))
 
 from dexted_dsp import Biquad, certify, certify_cascade, verify_biquad, verify_cascade
-from dexted_dsp.hybrid import certify_hybrid_cascade
-from dexted_dsp.prepared import prepare_cascade
-from dexted_dsp.verify_hybrid import verify_hybrid_cascade, verify_hybrid_rejection
+from dexted_dsp.certification.hybrid import certify_hybrid_cascade
+from dexted_dsp.certification.prepared import prepare_cascade
+from dexted_dsp.certification.verify_hybrid import verify_hybrid_cascade, verify_hybrid_rejection
 
 
 def cases():
@@ -95,14 +95,17 @@ def _quantile(values, q):
 def run(trials, *, single_biquad_baseline=False, native_library=None):
     if type(trials) is not int or not 1 <= trials <= 10_000:
         raise ValueError('trials must be in [1,10000]')
-    source_files = ['src/dexted_dsp/'+name for name in
-                    ('model.py', 'biquad.py', 'cascade.py', 'reference.py', 'verify.py',
-                     'prepared.py', '_exact_poly.py', 'hybrid.py', 'verify_hybrid.py')]
+    source_files = [
+        'src/python/dexted_dsp/filters/'+name for name in ('model.py', 'biquad.py', 'cascade.py')
+    ] + [
+        'src/python/dexted_dsp/certification/'+name for name in
+        ('reference.py', 'verify.py', 'prepared.py', '_exact_poly.py', 'hybrid.py', 'verify_hybrid.py')
+    ]
     source_files.extend(['benchmarks/suites/run_hybrid_v1.py', 'benchmarks/suites/generate_hybrid_fixtures.py'])
     native, native_metadata, strict_parser = None, None, None
     if native_library is not None:
-        from dexted_dsp.native import NativeCascade, NativeCascadeVerifier
-        from dexted_dsp.envelope import parse_certificate_json, KNOWN_SCHEMAS
+        from dexted_dsp.runtime.native import NativeCascade, NativeCascadeVerifier
+        from dexted_dsp.io.envelope import parse_certificate_json, KNOWN_SCHEMAS
         if 'dexted-dsp/cascade/v2' not in KNOWN_SCHEMAS:
             raise ValueError('native comparison requires integrated v2 bounded certificate parser')
         native_library = native_library.resolve(strict=True)
@@ -110,8 +113,9 @@ def run(trials, *, single_biquad_baseline=False, native_library=None):
                               NativeCascadeVerifier(native_library, precision=precision))
                   for precision in ('float32', 'float64')}
         strict_parser = parse_certificate_json
-        source_files.extend(['src/dexted_dsp/native.py', 'src/dexted_dsp/envelope.py', 'cpp/src/c_api.cpp'])
-        source_files.extend(str(path.relative_to(ROOT)) for path in sorted((ROOT/'cpp/include/dexted_dsp').glob('*')) if path.is_file())
+        source_files.extend(['src/python/dexted_dsp/runtime/native.py', 'src/python/dexted_dsp/io/envelope.py',
+                             'src/cpp/src/c_api.cpp'])
+        source_files.extend(str(path.relative_to(ROOT)) for path in sorted((ROOT/'src/cpp/include/dexted_dsp').glob('*')) if path.is_file())
         native_metadata = {'library_filename': native_library.name,
                            'library_sha256': sha256(native_library.read_bytes()).hexdigest(),
                            'producer_api': 'NativeCascade.certify_bytes',

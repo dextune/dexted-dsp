@@ -1,0 +1,4 @@
+# This is a standalone Python sdist; do not embed repository evidence or toolchains.
+include README.md
+include packaging/LICENSE packaging/NOTICE packaging/_dexted_build_backend.py
+recursive-include dexted_dsp *.py *.pyi py.typed

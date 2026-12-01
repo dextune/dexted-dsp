@@ -23,7 +23,7 @@ import numpy as np
 import scipy
 from scipy import signal
 from dexted_dsp import Biquad, certify, certify_cascade, verify_cascade
-from dexted_dsp.reference import reference_decision
+from dexted_dsp.certification.reference import reference_decision
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -83,13 +83,13 @@ def main():
     library=build/('libbench.dylib' if sys.platform=='darwin' else 'libbench.so')
     source=ROOT/'benchmarks/kernels.cpp'
     command=[args.cxx,'-O3','-std=c++20','-shared','-fPIC','-ffp-contract=off',
-             '-I',str(ROOT/'cpp/include'),str(source),'-o',str(library)]
+             '-I',str(ROOT/'src/cpp/include'),str(source),'-o',str(library)]
     protocol={
         'seed':args.seed,'n_per_family':args.n,'trials':args.trials,'batch_repeats':4,
         'max_gain':1.-1e-4,'grids':[1024,16384],
         'source_hashes':{str(p.relative_to(ROOT)):digest(p) for p in
-                         [source, Path(__file__), ROOT/'cpp/include/dexted_dsp/biquad.hpp',
-                          *sorted((ROOT/'src/dexted_dsp').glob('*.py'))]},
+                         [source, Path(__file__), ROOT/'src/cpp/include/dexted_dsp/biquad.hpp',
+                          *sorted((ROOT/'src/python/dexted_dsp').rglob('*.py'))]},
         'method_order_seed':932851,'compile_command':command,
         'notes':['No fast-math; FMA contraction off; all native kernels compiled together.',
                  'Grid cache warmed before each timed trial; preparation not timed.',

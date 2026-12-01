@@ -20,7 +20,7 @@ All detailed documentation lives under `docs/`. The [GitHub README](../README.md
 
 The runnable exact biquad/cascade predicates use classical mathematical methods. The external [OpenAI math research](research/openai-math/REFERENCES.md) provides an **assumed** Crouzeix theorem for a separate research note; it is not integrated into the published runtime or its benchmarks. Do not represent tests or mathematical notes as third-party certification.
 
-Reference command: run `python dev/tools/check_links.py`, `python dev/tools/check_documentation.py`, and `python -m unittest discover -s dev/tests -v` from the repository root. Benchmark archive hashes are preserved; see the [repository layout migration](project/REPOSITORY_LAYOUT.md) for exact source pins.
+Reference command: run `python dev/tools/documentation/check_links.py`, `python dev/tools/documentation/check_documentation.py`, and `python -m unittest discover -s dev/tests -v` from the repository root. Benchmark archive hashes are preserved; see the [repository layout migration](project/REPOSITORY_LAYOUT.md) for exact source pins.
 
 ## New hands-on entry points
 

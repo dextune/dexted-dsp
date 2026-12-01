@@ -1,6 +1,6 @@
 # Exact biquad peak localization (cosine coordinate)
 
-**Implementation:** [`src/dexted_dsp/peak_region.py`](../../../src/dexted_dsp/peak_region.py) · **State:** in-repository mathematical derivation with executable tests, **not external peer review**.
+**Implementation:** [`src/python/dexted_dsp/filters/peak_region.py`](../../../src/python/dexted_dsp/filters/peak_region.py) · **State:** in-repository mathematical derivation with executable tests, **not external peer review**.
 
 ## Model and guarantee
 

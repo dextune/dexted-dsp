@@ -18,9 +18,9 @@ def main(d):
     foot = records[-1]
     source_ok = (foot["event"] == "footer" and foot["source_unchanged"]
                  and foot["source"] == h["source"]
-                 and all(matches_source(k, v, archived=True) for k,v in h["source"].items())
+                 and all(matches_source(k, v, archived=True, revision=h.get("commit")) for k,v in h["source"].items())
                  and sha((ROOT/"benchmarks/suites/fixtures/designed_sos_pilot_v1.json").read_bytes()) == h["fixture_sha256"]
-                 and matches_source("benchmarks/competitive/ground_compare.py", h["driver_sha256"], archived=True))
+                 and matches_source("benchmarks/competitive/ground_compare.py", h["driver_sha256"], archived=True, revision=h.get("commit")))
     receipts = {}
     # The current audit launcher receipt is necessarily in progress. Audit only
     # completed measurement/regression receipts; preserve audit receipts separately.

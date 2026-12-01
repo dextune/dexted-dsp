@@ -18,7 +18,7 @@ Run every command from the extracted `dexted-dsp/` root, not from `docs/`.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install .
+python -m pip install ./src/python
 python -m dexted_dsp --version
 ```
 
@@ -27,23 +27,23 @@ python -m dexted_dsp --version
 ```powershell
 py -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install .
+python -m pip install ./src/python
 python -m dexted_dsp --version
 ```
 
-Expected version: `0.1.0`. Activation is optional: invoke `.venv/bin/python` on POSIX or `.venv\Scripts\python.exe` on Windows directly. This avoids modifying PowerShell execution policy. Core support is declared for Python >=3.10; hosted OS/version CI must still be run after publication.
+Expected version: `0.1.0`. Activation is optional: invoke `.venv/bin/python` on POSIX or `.venv\Scripts\python.exe` on Windows directly. This avoids modifying PowerShell execution policy. Core support is declared for Python >=3.10; some OS/version combinations remain unverified. Do not infer success from inactive hosted workflows.
 
 ### Offline wheel / editable development
 
 ```bash
 python -m pip install build
-python -m build
+python -m build --outdir dist src/python
 python -m pip install --no-deps dist/dexted_dsp-0.1.0-py3-none-any.whl
 # Alternative for source edits; build backend may need downloading:
-python -m pip install -e .
+python -m pip install -e ./src/python
 ```
 
-Choose **one** installation mode in an environment. Do not assume `pip install dexted-dsp` from an index refers to this unpublished project. The wheel contains the Python runtime, not a compiled native library. Repository documentation, tests, figures and sources are in this ZIP/sdist; keep the source tree for the following examples. Packaging behavior follows the PyPA model [PYPA].
+Choose **one** installation mode in an environment. Do not assume `pip install dexted-dsp` from an index refers to this unpublished project. The wheel contains the Python runtime, not a compiled native library. The self-contained Python source distribution includes the package, typing marker, build backend, metadata, license and notice. Use the full repository checkout or a Git source archive for the following examples, native build, tests and benchmark evidence. Packaging behavior follows the PyPA model [PYPA].
 
 ## 3. Input meaning: the most important contract
 
@@ -162,7 +162,7 @@ The last pair demonstrates why `unknown` is not a failure proof. Check status an
 Dependencies: C++20 compiler, CMake >=3.20, Boost >=1.74 headers. Debian/Ubuntu example: `sudo apt-get install g++ cmake libboost-dev`. On macOS, install a compiler/CMake/Boost using your normal package manager; on Windows use a compatible CMake toolchain and Boost installation. The Python core does not need these dependencies.
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake -S src/cpp -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 cmake --install build --prefix ./local-install
@@ -184,7 +184,7 @@ A CMake consumer uses `find_package(DextedDSP CONFIG REQUIRED)` and links `Dexte
 Optional Python native smoke check, Linux example:
 
 ```bash
-python dev/tools/native_smoke.py "$PWD/build/libdexted_dsp.so"
+python dev/tools/build/native_smoke.py "$PWD/build/libdexted_dsp.so"
 ```
 
 The wrapper requires an explicit trusted absolute library path and refuses silent coefficient rounding. Library names/directories differ on macOS and Windows. See the [API contract](../reference/API.md).

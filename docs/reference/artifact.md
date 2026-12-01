@@ -204,7 +204,7 @@ producer UNKNOWN, independent verifier crashes, competing publishers, symlink
 targets, disk-write failures, cancellation and post-commit fsync failure.
 
 ```sh
-PYTHONPATH=src python -m unittest discover -s dev/tests -p test_artifact.py -v
+PYTHONPATH=src/python python -m unittest discover -s dev/tests -p test_artifact.py -v
 ```
 
 These tests establish finite internal evidence. Device-specific layouts,

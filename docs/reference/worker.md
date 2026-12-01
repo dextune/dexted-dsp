@@ -97,7 +97,7 @@ means unresolved mathematics, timeout, or a resource cap. Accept only exit 0.
 
 ## Executed regression scope
 
-`dev/tests/test_worker.py` exercises valid biquad/SOS requests, strict equality,
+`dev/tests/runtime/test_worker.py` exercises valid biquad/SOS requests, strict equality,
 UNKNOWN, invalid input, byte caps, exact caller policy, failed independent
 verification, child crashes, missing/oversized/malformed responses, premature
 results followed by a hang, timeout cleanup and subsequent recovery. Linux-only
@@ -125,7 +125,7 @@ against a malicious same-UID process, code tampering or an OS hard-RSS
 quota. The independent verifier still shares the package's mathematical
 checker implementation; this is a separate execution, not external audit.
 
-`dev/tests/test_worker_second_verifier.py` injects swapped requests, forged
+`dev/tests/runtime/test_worker_second_verifier.py` injects swapped requests, forged
 witnesses and digests, wrong schema/precision, proof-cap bypass attempts,
 missing/malformed second receipts, crashes, timeout cleanup and quota
 installation failure. Valid legacy/hybrid requests are rechecked and
