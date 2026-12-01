@@ -1,46 +1,46 @@
-# 03. Python 코어의 파일·함수 단위 개발 명세
+# 03. Python core implementation by file and function
 
-[코어 명세 홈](README.md) · [알고리즘](02_ALGORITHMS_AND_INVARIANTS.md) · [budget 계약](contracts/budgets.json)
+[Core specification home](README.md) · [Algorithms](02_ALGORITHMS_AND_INVARIANTS.md) · [Budget contract](contracts/budgets.json)
 
-## 1. 계층 구조와 의존 방향
+## 1. Layers and dependency direction
 
-현행 `model → biquad/cascade → inspection`을 유지하고 외부 입력 경계용 신규 `request.py`, `budget.py`, `worker.py`, `envelope.py`, `gate.py`를 제안합니다. 코어는 SciPy/SymPy/NumPy에 의존하지 않습니다. oracle와 신호 처리 adapter는 tools/tests에만 위치합니다. report는 producer를 호출할 수 있으나 independent proof checker가 producer verdict를 재사용해서는 안 됩니다.
+Retain the current `model → biquad/cascade → inspection` sequence. Proposed external-input boundaries use new `request.py`, `budget.py`, `worker.py`, `envelope.py`, and `gate.py` modules. The core does not depend on SciPy, SymPy, or NumPy. Put oracle and signal-processing adapters only in `dev/tools/` and `dev/tests/`. Report generation may call the producer, but the independent proof checker must not reuse its verdict.
 
-**아래 이름과 signature는 구현할 계약 초안입니다. 현재 import 가능한 public API가 아닙니다.** 릴리스 전 name/API review와 golden compatibility가 필요합니다. 새로운 함수명을 문서 smoke에서 실행 가능한 예제로 소개하지 않습니다.
+**The names and signatures below are draft implementation contracts, not public APIs that can be imported today.** Review the names and API and verify golden compatibility before release. Do not present new function names as runnable examples in documentation smoke tests.
 
-## 2. 데이터 구조
+## 2. Data structures
 
-`CoefficientArtifact`는 `precision`, ordered six-column rows의 raw hex, raw payload digest, a0 policy, normalized real values를 immutable tuple로 보관합니다. 사용자가 준 ndarray/view가 이후 바뀌어도 인증 대상이 바뀌지 않도록 owning copy를 만듭니다. float64 wrapper 안에 저장된 f32라도 precision과 source bit width를 유지합니다.
+`CoefficientArtifact` stores `precision`, raw hex for ordered six-column rows, the raw payload digest, the a0 policy, and normalized real values in an immutable tuple. Make an owning copy so that the certified input cannot change if a caller later modifies an ndarray or view. Preserve precision and source bit width even when f32 values are stored in a float64 wrapper.
 
-`CheckRequest`는 artifact, positive finite binary64 γ, strict=true, sample_rate metadata(optional), budget_profile, requested output 종류(decision/proof/bounds), caller policy ID를 포함합니다. policy와 artifact identity는 caller가 제공하며 report에서 가져오지 않습니다.
+`CheckRequest` contains the artifact, a finite positive binary64 γ, strict=true, optional sample_rate metadata, budget_profile, the requested output (decision/proof/bounds), and the caller's policy ID. The caller supplies policy and artifact identity; never take them from the report.
 
-`CheckResult`는 `math_status`, `execution_status`, `reason`, `proof_status`, `identity_status`, `core_build`, `telemetry`, optional proof/bounds로 구성합니다. math_status는 certified/rejected/unknown 또는 null입니다. invalid_input은 math null, cancelled/timeout은 unknown입니다. `__bool__`은 TypeError로 막고 `.deployment_allowed`도 verifier·policy·bytes가 확인되기 전엔 false입니다.
+`CheckResult` contains `math_status`, `execution_status`, `reason`, `proof_status`, `identity_status`, `core_build`, `telemetry`, and optional proof and bounds. math_status is certified, rejected, unknown, or null. invalid_input gives a null mathematical status; cancelled and timeout give unknown. Make `__bool__` raise TypeError. `.deployment_allowed` remains false until verifier, policy, and bytes are checked.
 
-## 3. 입력·준비 함수의 명세
+## 3. Input and preparation functions
 
-| 파일·함수 | 입력 → 출력 | 알고리즘·예외 | 완료 테스트 |
+| File or function | Input → output | Algorithm and exceptions | Acceptance tests |
 |---|---|---|---|
-| 신규 `request.py: bounded_take(values, limit, field)` | iterable, int → tuple | limit+1개의 next만 호출; 초과 INVALID_INPUT, next 예외 별도 원인; infinite next는 worker timeout | CT-01,02 |
-| 기존 `model.py: Biquad.from_coefficients` | 5 values → Biquad | 신규 adapter가 숫자 검증 후 호출; f32 once; max+1 wrapping은 별도 helper로 회귀 관리 | CT-03,04 |
-| 기존 `model.py: from_sos` + 신규 `parse_sos_payload` | bytes/rows → artifact | byte length 128KiB 확인 후 bounded row/section; a0 !=1, NaN, complex, bool/string reject | CT-01~04 |
-| 신규 `request.py: freeze_request` | artifact, policy → CheckRequest | copy before hash; γ/from bits, dtype explicit; no silent normalize/sort | CT-04,21 |
-| 신규 `cascade.py: prepare_cascade` | validated rows, budget → immutable N,D,stable witness | actual prepared object는 private; degree/bit checks; checksum guard | CT-08,09,23 |
+| New `request.py: bounded_take(values, limit, field)` | iterable, int → tuple | Call next at most limit+1 times; excess is INVALID_INPUT, next exceptions have a distinct reason, and a hanging next is stopped by the worker timeout | CT-01,02 |
+| Existing `model.py: Biquad.from_coefficients` | 5 values → Biquad | The new adapter validates numbers before the call; round to f32 once; manage regressions for max+1 wrapping in a separate helper | CT-03,04 |
+| Existing `model.py: from_sos` plus new `parse_sos_payload` | bytes/rows → artifact | Check the 128KiB byte limit before bounded row and section parsing; reject a0 !=1, NaN, complex, bool, and string | CT-01–04 |
+| New `request.py: freeze_request` | artifact, policy → CheckRequest | Copy before hashing; read γ from bits, require explicit dtype, and do not silently normalize or sort | CT-04,21 |
+| New `cascade.py: prepare_cascade` | validated rows, budget → immutable N,D,stable witness | The actual prepared object stays private; enforce degree and bit limits and a checksum guard | CT-08,09,23 |
 
-운영망에 노출되는 경계는 JSON/raw bytes만 받습니다. Python 임의 객체의 float conversion이 사용자 코드를 실행할 수 있으므로 타입 검사와 격리를 구분합니다. conversion이 필터 값을 round하는 행위인지 identity validation인지 보고합니다. float32 overflow나 rounding 후 a0 변경이 발생하면 invalid이지 gain fail이 아닙니다.
+Production network boundaries accept only JSON or raw bytes. Float conversion on arbitrary Python objects can run user code; distinguish type checking from isolation. Report whether conversion rounded filter values or validated identity. Float32 overflow or an a0 change after rounding is invalid input, not a gain failure.
 
-## 4. 판정·bounds 함수의 명세
+## 4. Decision and bounds functions
 
-| 파일·함수 | 개발 내용 | 성공/중단 후 불변조건 | 테스트 |
+| File or function | Development work | Invariant after success or interruption | Tests |
 |---|---|---|---|
-| 기존 `biquad.certify` | 수학 경로는 그대로; 새로운 facade에서 telemetry·witness 연결 | exact legacy 결정·schema 유지 | CT-05~07 |
-| 기존 `cascade.gap_polynomial` | prepared N,D 및 positive common scale 재사용 | CR-03: 원래 P와 부호 동일, zero vector 보존 | CT-08,09 |
-| 기존 `cascade.prove_positive` / 신규 `_prove_with_budget` | budget/context 인자를 내부 경로로 분리; legacy wrapper default 유지 | 완전 cover만 pass, budget reason과 frontier counts 남김 | CT-10~13 |
-| 신규 `check_sos` | frozen request → CheckResult | producer+consumer를 실행하고 strict typed fields로 결과 생성 | CT-15,20,22 |
-| 기존 `peak.bound_sos_peak_gain` / 신규 `_refine_with_budget` | shared total refinement budget; achieved width·termination 표시 | valid bracket만 유지, UNKNOWN으로 경계 갱신 금지 | CT-14 |
-| 기존 `inspection.inspect_*` | 기존 full inspection 유지; 새 lightweight facade를 별도 노출 | bounds 실패가 이미 verified한 decision을 뒤집지 않음 | CT-20 |
-| 기존 `inspection.verify_inspection` | legacy readers 유지; hardened envelope reader는 별도 | 기존 report comparison 동작과 새 wire canonicality를 혼합하지 않음 | CT-18,19 |
+| Existing `biquad.certify` | Retain the mathematical path; connect telemetry and witness in the new facade | Preserve the exact legacy decision and schema | CT-05–07 |
+| Existing `cascade.gap_polynomial` | Reuse prepared N,D and a common positive scale | CR-03: same sign as the original P; preserve the zero vector | CT-08,09 |
+| Existing `cascade.prove_positive` and new `_prove_with_budget` | Pass budget and context through the internal path and retain legacy wrapper defaults | Pass only with a complete cover; retain budget reason and frontier counts | CT-10–13 |
+| New `check_sos` | frozen request → CheckResult | Run producer and consumer, returning strictly typed result fields | CT-15,20,22 |
+| Existing `peak.bound_sos_peak_gain` and new `_refine_with_budget` | Share one total refinement budget; report achieved width and termination | Keep only a valid bracket; never update it based on UNKNOWN | CT-14 |
+| Existing `inspection.inspect_*` | Retain full inspection and expose a separate lightweight facade | A failure to compute bounds must not reverse an already verified decision | CT-20 |
+| Existing `inspection.verify_inspection` | Retain legacy readers and provide a separate hardened envelope reader | Do not conflate existing report comparison with new wire canonicality | CT-18,19 |
 
-**decision-only 경로 의사코드** (현재 API 아님):
+**Decision-only pseudocode** (not a current API):
 
 ```text
 supervisor starts isolated worker with total deadline and RSS enforcement
@@ -57,20 +57,20 @@ if verification is not VALID:
 return VERIFIED_DECISION (optional refinement is a separate requested task)
 ```
 
-positive producer 결과만으로 `.deployment_allowed=True`를 설정하지 않습니다. verifier timeout이 나면 기존 producer 판정은 telemetry에 보존할 수 있지만 workflow 결과는 NOT_VERIFIED/blocked입니다.
+A positive producer result alone must not set `.deployment_allowed=True`. If the verifier times out, telemetry may preserve the producer's decision, but the workflow result is NOT_VERIFIED/blocked.
 
-## 5. budget·작업자·캐시 함수
+## 5. Budgets, workers, and caches
 
-`Budget.checkpoint(stage, estimated_new_bits=0)`는 monotonic deadline, 누적 nodes, max degree, max integer bits, proof bytes를 검사합니다. stage마다 budget reset 금지입니다. raising `ResourceLimit(reason,stage)`를 호출 경계에서 UNKNOWN으로 변환합니다. ValueError/MemoryError/KeyboardInterrupt를 하나의 gain fail로 뭉개지 않습니다.
+`Budget.checkpoint(stage, estimated_new_bits=0)` checks the monotonic deadline, cumulative node count, maximum degree, maximum integer bit length, and proof bytes. Do not reset budgets per stage. Convert a raised `ResourceLimit(reason,stage)` to UNKNOWN at the call boundary. Do not collapse ValueError, MemoryError, and KeyboardInterrupt into a single gain failure.
 
-`worker.run_isolated(request_bytes, limits)`는 child spawn → quota 적용 확인 → READY → WORK → TERMINAL → reap 구조를 갖습니다. quota 설정이 안 되면 hardened deployment 모드는 실행하지 않습니다. deadline에 soft cancel, 짧은 종료 유예, hard kill/reap을 시행하고 stdout의 임시 PASS는 인정하지 않습니다. 부모는 생존하며 partial evidence와 exit code를 남깁니다. socket/pipe 응답 크기도 제한합니다.
+`worker.run_isolated(request_bytes, limits)` follows child spawn → verify quota enforcement → READY → WORK → TERMINAL → reap. Do not run hardened deployment mode unless quotas are enforced. At the deadline, request soft cancellation, allow a short grace period, then hard-kill and reap. Do not accept a provisional PASS from stdout. The parent survives and retains partial evidence and the exit code. Limit socket and pipe response sizes too.
 
-`gate.commit_artifacts(result, expected_bytes)`는 같은 file system 내 임시 디렉터리에 proof·request·status를 저장하고 fsync/rename합니다. 마지막 successful marker 직전에 caller payload를 재검사합니다. Windows 파일 잠김/rename semantics는 따로 테스트합니다. 디스크 부족, 충돌, 취소는 success marker가 없는 상태로 종결합니다.
+`gate.commit_artifacts(result, expected_bytes)` writes proof, request, and status to a temporary directory on the same file system, then fsyncs and renames. Recheck the caller payload immediately before writing the final success marker. Test Windows file locking and rename behavior separately. Disk exhaustion, a conflict, or cancellation must terminate without a success marker.
 
-`prepare_cache`는 full input identity, precision, threshold 또는 threshold-independent prepared payload 구분, algorithm revision, policy hash를 key에 포함합니다. verdict cache와 prepared polynomial cache를 분리합니다. 캐시가 hit해도 consumer의 외부 입력 binding을 생략하지 않습니다. 실패/partial result는 positive cache에 쓰지 않습니다. request가 끝나면 references를 해제하고 bounded LRU를 사용합니다.
+`prepare_cache` keys on full input identity, precision, the threshold or designation as a threshold-independent prepared payload, algorithm revision, and policy hash. Separate the verdict cache from the prepared polynomial cache. A cache hit does not eliminate the consumer's external input binding. Do not put failed or partial results in the positive cache. Release references when a request ends, and use a bounded LRU.
 
-## 6. 구현 순서와 review 포인트
+## 6. Implementation sequence and review
 
-먼저 golden tests와 현재 schema round-trip을 고정합니다. 다음으로 bounded adapters, typed result, request budget, hardened proof parser, isolated supervisor, lightweight facade 순서입니다. 마지막에만 positive-scale/caching 최적화를 켭니다. 한 PR에서 schema·predicate·oracle를 모두 바꾸지 않습니다.
+Freeze golden tests and current schema round-trips first. Then implement bounded adapters, a typed result, the request budget, a hardened proof parser, the isolated supervisor, and the lightweight facade, in that order. Enable positive-scale and caching optimizations only at the end. Do not change the schema, predicate, and oracle in one PR.
 
-각 함수 PR에는 실패 reproducer, worst-input count, expected status, 기존 default behavior 비교, heap/RSS 결과를 포함합니다. 신뢰된 in-process API에서 어떤 오류가 exception인지와 hardened worker에서 어떤 machine status로 매핑되는지 표를 유지합니다.
+Each function PR includes a failure reproducer, worst-input count, expected status, a comparison against the existing default behavior, and heap and RSS results. Maintain a table of which trusted in-process errors raise exceptions and how those errors map to machine-readable statuses in the hardened worker.

@@ -4,7 +4,7 @@ single Linux CPython 3.12 x86_64 host. No native, cross-host, SBOM completeness
 or public distribution claim.
 
 Before executing: lock pip, setuptools, wheel, build, packaging and
-pyproject-hooks by exact wheel hashes (tools/requirements-release-build.lock).
+pyproject-hooks by exact wheel hashes (dev/tools/requirements-release-build.lock).
 Acquire wheelhouse separately; then each build creates a fresh venv from
 the same interpreter and uses only `pip --no-index --require-hashes` for
 build tools. Run `pip check`. Build from two independently extracted git

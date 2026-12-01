@@ -1,0 +1,30 @@
+{
+  "tested_revision": "ee77de0e3245ffdcf3ad7d34d8d6ddc108b38599",
+  "scheduled_utc": "2026-12-01T00:15:00Z",
+  "execution": "Dot cloud VM only",
+  "screen_exit": 0,
+  "tests_exit": 0,
+  "comparison_archive": "validation/competitive-exact/research-program-a01-20261201/screen.raw.jsonl",
+  "artifacts": {
+    "README.md": "59fb43b71c2b252956061666b3f331e8ef15328991a248375c97e55fe16cae3a",
+    "documentation-check.log": "d9ae7d81b64e270b4fce9203f81a3d38296de79fbb4be5d65348a5fb06c2e727",
+    "environment.txt": "c8c35aaebdc3811ada095be181e225e1c185f645a6d8cfbc4149918d2fd12fdf",
+    "input-sha256.txt": "e8bb3f184e09fe383f4bb39c89b98a5397043def9f9286858c00e5d713a99104",
+    "preregistration.md": "e7278d903392b180ea357a9a872d1d8c11c4fe22085a32fe83ced9e170acb675",
+    "screen.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "screen.jsonl": "843a3afe26ba76b810b29dc4d637f29df2487a908d887e037f6ba4daf3fc48c3",
+    "screen.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "summary.json": "cea08f5e73ae08a92eb96435596d28c58f870a03b4532e4c7ff5808a33fafc01",
+    "tests.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "tests.log": "a0cb5527ac31ef429a2723c5d21b64c1c9579918150af7a8a2692174447f3345",
+    "worktree-layout-preflight.log": "0c8d5261b22238401f48bebfc7df25d30d5de83ba85a7cda9f8a524cc118ad71"
+  },
+  "validation_command": "python3 tools/check_links.py && python3 tools/check_repository_layout.py && git diff --check",
+  "doc_validation_exit": {
+    "links": 0,
+    "layout_in_normal_checkout": 0,
+    "whitespace": 0,
+    "checkpoint_anchor_and_result": 0
+  },
+  "structure_preflight_note": "Linked worktree exposes a .git file; existing checker rejected it. The unchanged checker passed in a normal clone containing the exact same checkpoint files."
+}

@@ -1,35 +1,32 @@
-# Benchmark reports / 벤치마크 / 基准测试 / ベンチマーク
+# Benchmark reports
 
 ## Current SciPy + python-control Before/After evidence (2026-10-08)
 
 **[9-case synthetic competitive protocol](competitive/README.md)** ·
 [untrimmed time/memory results](competitive/results/run-20261008.json) ·
 [replication script](competitive/run.py) ·
-[archive integrity auditor](../tools/audit_competitive.py).
+[archive integrity auditor](../dev/tools/audit_competitive.py).
 
 The two actual competitors incorrectly passed the **same** constructed high-Q
 case on the 1,024-point grid; adding verified Dexted proof yielded **zero**
 false PASS on these nine fixtures, at **higher latency**. The new evidence is
 separate from the historical v0.1.0 study and is not evidence of field prevalence.
 
-
-[English](../docs/en/benchmarks/BENCHMARKS.md) · [한국어](../docs/ko/benchmarks/BENCHMARKS.md) · [简体中文](../docs/zh-CN/benchmarks/BENCHMARKS.md) · [日本語](../docs/ja/benchmarks/BENCHMARKS.md)
-
-The four reports include distributions, exact comparator implementations, all repeat
+The [canonical benchmark guide](../docs/benchmarks/BENCHMARKS.md) covers distributions, exact comparator implementations, all repeat
 statistics, excluded costs, input precision, confusion counts, host caveats and full
 reproduction commands. Numbers refer to the unchanged original v0.1.0 run.
 
 [Raw result JSON](results/benchmark.json) · [CSV summary](results/summary.csv) ·
-[Exact binary32 fixtures](../tools/restore_fixtures.py) · [Recorded protocol](results/protocol.json) ·
+[Exact binary32 fixtures](../dev/tools/restore_fixtures.py) · [Recorded protocol](results/protocol.json) ·
 [Environment](results/environment.json) · [Original run log](../validation/runs/v0.1.0/benchmark_run.log)
 
 ```bash
 python -m pip install '.[bench]'
 python -m pip install -r benchmarks/requirements-bench-tested.txt
-python tools/restore_fixtures.py
-python tools/audit_benchmark.py --recheck-fixtures
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/run.py --out validation/my-run
-python benchmarks/plot.py --results validation/my-run/benchmark.json --out validation/my-run/figures
+python dev/tools/restore_fixtures.py
+python dev/tools/audit_benchmark.py --recheck-fixtures
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/run.py --out validation/runs/biquad/20261201-001500-biquad-example
+python benchmarks/plot.py --results validation/runs/biquad/20261201-001500-biquad-example/benchmark.json --out validation/runs/biquad/20261201-001500-biquad-example/figures
 ```
 
 Use a separate output directory. Do not overwrite old timing evidence or select only

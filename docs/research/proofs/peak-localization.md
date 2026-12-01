@@ -59,8 +59,8 @@ The new inspection wrapper is versioned `dexted-dsp/inspection/v2`. The verifier
 ## Reproduce
 
 ```bash
-python -m unittest discover -s tests -v
-python -m dexted_dsp inspect examples/hidden_peak.json --region-bits 32
+python -m unittest discover -s dev/tests -v
+python -m dexted_dsp inspect dev/examples/hidden_peak.json --region-bits 32
 ```
 
 The supplied hidden-peak example has global peak `c=0` exactly (`omega=pi/2`); normalized sample rate 48,000 Hz displays 12,000 Hz. The exact cosine certificate is `[0,0]`. Examples with equal peaks at `omega=0` and `omega=pi` correctly return two disjoint point intervals; constant-ratio filters return the entire frequency band.

@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT/'tools'))
+sys.path.insert(0, str(ROOT/'dev/tools'))
 from sympy_oracle_audit import oracle_verdict
 
 
@@ -42,7 +42,7 @@ def generate():
     return {'schema': 'dexted-dsp/hybrid-fixtures/v1',
             'description': 'All 25 existing designed SOS cases plus 12 predeclared mechanism controls; no field data',
             'original_fixture_sha256': sha256(original_path.read_bytes()).hexdigest(),
-            'oracle_source_sha256': sha256((ROOT/'tools/sympy_oracle_audit.py').read_bytes()).hexdigest(),
+            'oracle_source_sha256': sha256((ROOT/'dev/tools/sympy_oracle_audit.py').read_bytes()).hexdigest(),
             'oracle': 'SymPy exact rational polynomial real-root count; all cases independently evaluated before timing',
             'producer_used_for_expected_verdict': False,
             'cases': cases}

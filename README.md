@@ -16,7 +16,7 @@ The **same float32 filter coefficients**, tested against the same **strict gain 
 - **Before — sampled grid:** largest observed gain **0.03974** → *PASS* (incorrect).
 - **After — exact whole-band check:** proven maximum **2.0** → **FAIL** (correct).
 
-This is one intentionally constructed high-Q filter. A numerical frequency response is an estimate, **not a promised mathematical certificate**. [Reproduce the hidden peak](examples/hidden_peak/README.md).
+This is one intentionally constructed high-Q filter. A numerical frequency response is an estimate, **not a promised mathematical certificate**. [Reproduce the hidden peak](dev/examples/hidden_peak/README.md).
 
 ## 2. Measured with two real DSP tools
 
@@ -60,7 +60,7 @@ cd dexted-dsp
 python -m pip install . 'numpy==2.3.5' 'scipy==1.17.0' 'control==0.10.2' 'sympy==1.14.0'
 dexted-dsp demo hidden-peak
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/competitive/run.py --out validation/my-competitive-run.json --trials 30 --memory-trials 30
-python tools/audit_competitive.py validation/my-competitive-run.json
+python dev/tools/audit_competitive.py validation/my-competitive-run.json
 ```
 
 The output directory must be unused.
@@ -81,8 +81,8 @@ assert verify_inspection(proof.as_dict(), sos, precision="float32", fs=48_000, m
 Or enforce an offline deployment gate:
 
 ```bash
-dexted-dsp inspect examples/safe.json --output proof.json --report report.md
-dexted-dsp verify examples/safe.json proof.json
+dexted-dsp inspect dev/examples/safe.json --output proof.json --report report.md
+dexted-dsp verify dev/examples/safe.json proof.json
 ```
 
 Only exit code **0** passes. Nonconforming inputs fail closed; resource-limited checks return `unknown` (exit **3**). Python has no required third-party runtime dependencies.
@@ -90,6 +90,10 @@ Only exit code **0** passes. Nonconforming inputs fail closed; resource-limited 
 **Available in source:** exact real-coefficient biquad checks; prepared hybrid SOS proofs with exact boundary rejection; native FP32/FP64 predicates and portable proofs; independent Python/native consumers; bounded CLI/worker requests; coefficient artifact/policy binding; JSON/Markdown reports and optional compact proof transport. [Current API contracts](docs/reference/API.md).
 
 **Not proved:** audio throughput, real-device quantization/runtime error, arbitrary MIMO/DNN graphs, certified SOS peak-frequency locations or general hardware safety.
+
+### Latest VM research checkpoint
+
+2026-12-01 09:15 KST (tested `ee77de0`): 106 regression tests passed and 14 exposed bounds replayed exactly; the conditional constant added no strict target passes. No performance comparison or production change. [Run report](validation/runs/crouzeix/20261201-001500-vm-baseline/README.md) · [Research roadmap](docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md) · [Evidence index](validation/README.md#dot-vm-research-checkpoints).
 
 ## 6. Project maturity and validation
 
@@ -103,9 +107,6 @@ Compact transport saves bytes with added processing cost. The experimental
 matrix bounds verified but showed no advantage over the tested direct-power
 baseline. The 9.5 qualification gates remain open.
 
-Earlier synthetic high-Q stress (separate archived experiment): **356 / 485** grid1024 and **213 / 485** grid16384 false accepts, versus **0 / 485** exact predicates. Not field prevalence. [Archived methodology](docs/en/benchmarks/BENCHMARKS.md).
+Earlier synthetic high-Q stress (separate archived experiment): **356 / 485** grid1024 and **213 / 485** grid16384 false accepts, versus **0 / 485** exact predicates. Not field prevalence. [Archived methodology](docs/benchmarks/BENCHMARKS.md).
 
-[Documentation](docs/README.md) · [Python/C++ API](docs/reference/README.md) · [Math proof](docs/research/proofs/biquad.md) · [EQ export integration](docs/product/eq-workflow.md) · [Independent review request](docs/research/review/INDEPENDENT_REVIEW_PACKET.md) · [한국어](docs/ko/README.md) · [日本語](docs/ja/README.md) · [简体中文](docs/zh-CN/README.md)
-
-[![CI](https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml/badge.svg)](https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml)
-
+[Documentation](docs/README.md) · [Repository rules](AGENTS.md) · [Python/C++ API](docs/reference/README.md) · [Math proof](docs/research/proofs/biquad.md) · [EQ export integration](docs/product/eq-workflow.md) · [Independent review request](docs/research/review/INDEPENDENT_REVIEW_PACKET.md)

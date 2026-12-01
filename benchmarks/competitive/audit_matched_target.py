@@ -1,5 +1,6 @@
 """Audit the separate fixed-target cohort and archive original bytes."""
 from pathlib import Path
+from pinned_sources import matches_source
 from collections import defaultdict,Counter
 from fractions import Fraction
 import json,sys,statistics
@@ -11,7 +12,7 @@ def main(d):
     head=records[0];foot=records[-1]
     assert head["schema"]=="dexted-dsp/matched-target/v1" and len(head["cases"])==28
     assert foot["event"]=="footer" and foot["source_unchanged"] and head["source"]==foot["source"]
-    assert all(sha((ROOT/k).read_bytes())==v for k,v in head["source"].items())
+    assert all(matches_source(k, v, archived=True) for k,v in head["source"].items())
     receipts={}
     for p in sorted(d.glob("*.launcher.json")):
         r=json.loads(p.read_text());assert r["status"]=="finished" and sha(p.with_name(p.name.replace(".launcher.json",".log")).read_bytes())==r["log_sha256"]

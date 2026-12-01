@@ -119,5 +119,5 @@ This verifier is another implementation within the project, not an external revi
 - Independent arithmetic: `src/dexted_dsp/reference.py`.
 - Input semantics: `src/dexted_dsp/model.py`.
 - Proof recheck: `src/dexted_dsp/verify.py`.
-- Regression: `tests/test_dexted_dsp.py`, C++ tests, benchmark IEEE fixtures.
+- Regression: `dev/tests/test_dexted_dsp.py`, C++ tests, benchmark IEEE fixtures.
 - Context and related full-order numerical methods: [references](../openai-math/REFERENCES.md).

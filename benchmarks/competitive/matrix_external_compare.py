@@ -272,7 +272,7 @@ def worker(method,idx):
 
 def source_identity():
     names=subprocess.check_output(["git","ls-files","-z","src","cpp",
-                                  "tools/benchmark_matrix_quotient.py","benchmarks/competitive/exact_compare.py",
+                                  "dev/tools/benchmark_matrix_quotient.py","benchmarks/competitive/exact_compare.py",
                                   "benchmarks/competitive/matrix_external_compare.py",
                                   "benchmarks/competitive/matrix-external-protocol-v1.md"],cwd=ROOT).decode().split("\0")
     return {f:h.file_sha(ROOT/f) for f in names if f}

@@ -3,7 +3,7 @@
 Predeclared 2026-11-30, accepted main 1b2ce29fe3938622e30a699a0bc48feb007839ed.
 The prior 9-case F03e FLINT comparison (20261129-9e70efb) is historical, not the current baseline. Production unchanged; R41 cold scheduling evidence is separate. No audio throughput claim.
 
-Priority A: rerun the existing tools/benchmark_matrix_quotient.py on its original 9 cases, 30 trials, 5 warmups, first observation, same producer/JSON/consumer and Gram audit, one CPU0, CPython 3.12.3, pinned python-flint 0.9.0. Preserve original driver, inputs, timings and raw output. The old scope excludes fixture expansion and per-method RSS; don't mix its results with the new scope.
+Priority A: rerun the existing dev/tools/benchmark_matrix_quotient.py on its original 9 cases, 30 trials, 5 warmups, first observation, same producer/JSON/consumer and Gram audit, one CPU0, CPython 3.12.3, pinned python-flint 0.9.0. Preserve original driver, inputs, timings and raw output. The old scope excludes fixture expansion and per-method RSS; don't mix its results with the new scope.
 
 Priority B: additional exact checked workflow on all original 9 cases, plus three deterministic distinct dense dyadic polynomials (base 2/3/4, coefficient 2/3/4, degree 4/8/16) and signed-zero, nonnormal cancellation controls. Seed 20261130; no cases selected from measured results. Source fixture SHA256 08ac86f84bb2e42cc69182c39c4d28b7ff03eb0234e31fa5fe042c21c72c346a. Add two separate invalid inputs (5x5 base, degree 17) outside timed comparisons; FLINT adapter bounded admission matches 1..4 base/coefficient and <=16 degree. Internal bit-budget policy is not equivalent; report N/A rather than equate. No real customer matrices; application-shaped synthetic controls only.
 

@@ -12,8 +12,7 @@ The executable **exact-frequency** filter predicate and cascade verification are
 
 - [Literature references](openai-math/REFERENCES.md)
 - [Machine-readable upstream source revision and attribution](provenance/sources.json)
-- [English research provenance and engineering process](../en/development/PROVENANCE.md)
-- [한국어 연구 출처](../ko/development/PROVENANCE.md)
+- [Research provenance and engineering process](PROVENANCE.md)
 
 The research notes do not constitute a proof-assistant or independent safety audit. The runtime benchmark uses neither a faster FFT from OpenAI nor the general Crouzeix result.
 
@@ -27,4 +26,4 @@ The research notes do not constitute a proof-assistant or independent safety aud
 
 ## Independent-algorithm review path
 
-The [SymPy rational real-root auditor](../../tools/sympy_oracle_audit.py) is a separate algorithm from the shipped Bernstein certifier. [Review packet](review/INDEPENDENT_REVIEW_PACKET.md). It is **not** independent external human mathematical validation or formal verification.
+The [SymPy rational real-root auditor](../../dev/tools/sympy_oracle_audit.py) is a separate algorithm from the shipped Bernstein certifier. [Review packet](review/INDEPENDENT_REVIEW_PACKET.md). It is **not** independent external human mathematical validation or formal verification.

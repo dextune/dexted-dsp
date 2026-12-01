@@ -11,7 +11,7 @@ Reference: https://www.w3.org/TR/2021/NOTE-audio-eq-cookbook-20210608/
 
 ```bash
 python -m pip install .
-python examples/eq_release_pipeline.py --max-gain 2.0 \
+python dev/examples/eq_release_pipeline.py --max-gain 2.0 \
   --proof /tmp/dexted-eq-proof.json --report /tmp/dexted-eq-report.md
 ```
 

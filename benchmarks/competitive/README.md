@@ -21,7 +21,7 @@ Use Python 3.13 on Linux with actual installed competitors. On a fresh checkout:
 ```bash
 python -m pip install . 'numpy==2.3.5' 'scipy==1.17.0' 'control==0.10.2' 'sympy==1.14.0'
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/competitive/run.py --out validation/competitive-local.json --trials 30 --memory-trials 30
-python tools/audit_competitive.py validation/competitive-local.json
+python dev/tools/audit_competitive.py validation/competitive-local.json
 ```
 
 The script refuses to overwrite earlier evidence. CI runs this protocol with

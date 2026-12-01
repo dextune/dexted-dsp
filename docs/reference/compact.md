@@ -128,7 +128,7 @@ truncation, appended and concatenated streams, unsupported wrappers, a
 decompression bomb, parser violations, maximum raw length and resource errors.
 
 ```sh
-PYTHONPATH=src python -m unittest discover -s tests -p test_compact.py -v
+PYTHONPATH=src python -m unittest discover -s dev/tests -p test_compact.py -v
 ```
 
 No size or speed reduction percentage follows from this implementation alone.

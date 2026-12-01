@@ -41,7 +41,7 @@ earlier runs, so this is regression coverage, not a newly blinded holdout.
 Build the native library from the recorded clean source revision, then run:
 
 ```bash
-PYTHONPATH=src python tools/integrated_catalog_audit.py \
+PYTHONPATH=src python dev/tools/integrated_catalog_audit.py \
   --count 1200 --split all --seed 20261008 \
   --native-library /absolute/path/to/libdexted_dsp.so \
   --output /new/path/integrated-catalog.json.gz

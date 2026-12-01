@@ -12,7 +12,7 @@ before optimization measurements. Original historical evidence is preserved.
 
 Executed on the baseline:
 
-- `PYTHONPATH=src python -m unittest discover -s tests -v`: 104 tests passed.
+- `PYTHONPATH=src python -m unittest discover -s dev/tests -v`: 104 tests passed.
 - The unchanged 64-case exact SymPy holdout: 25 verified passes, 39 exact gain
   failures, zero UNKNOWN and zero mismatches. This is synthetic data.
 

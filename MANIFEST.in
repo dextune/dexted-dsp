@@ -1,22 +1,22 @@
-include README.md LICENSE CITATION.cff .gitattributes .gitignore
+include README.md AGENTS.md LICENSE CITATION.cff .gitattributes .gitignore
 recursive-include docs *.md *.json
 recursive-include cpp *.hpp *.h *.cpp *.cmake.in
 include CMakeLists.txt
-recursive-include tests *.py
-recursive-include examples *.json *.py
+recursive-include dev/tests *.py
+recursive-include dev/examples *.json *.py
 recursive-include benchmarks *.py *.cpp *.hpp *.json *.md *.csv
 recursive-include benchmarks/figures *.svg
 include benchmarks/requirements-bench-tested.txt
-include .github/CONTRIBUTING.md .github/SECURITY.md
-recursive-include tools *.py
-recursive-include validation *.log *.json *.md *.npz
-recursive-include .github *.yml *.md
+recursive-include dev/tools *.py
+recursive-include validation *.log *.json *.md *.npz *.jsonl *.txt *.exit *.stderr
+recursive-include dev/github *.yml *.md
+recursive-include benchmarks/archive *.frozen
 
-recursive-include examples *.md
+recursive-include dev/examples *.md
 
 
-recursive-include examples *.cpp CMakeLists.txt
+recursive-include dev/examples *.cpp CMakeLists.txt
 
-include _dexted_build_backend.py tools/requirements-release-build.lock
+include _dexted_build_backend.py dev/tools/requirements-release-build.lock
 
 include benchmarks/requirements-validation.txt benchmarks/numerical/numerical-compare-requirements.txt

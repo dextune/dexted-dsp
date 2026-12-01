@@ -37,7 +37,7 @@ Measured archive: `proof-transport-ac11e6-v1.json.gz`. Its compressed SHA-256 is
 
 Machine-readable checks, all 37 per-case comparisons and mutation rejection reasons are in [the review result](2026-11-29-proof-transport-crossreview.json). [The v2 manifest](2026-11-29-proof-transport-crossreview.manifest.json) records an observed audit execution with 35 input hashes before and after, exit status zero and the review result digest. It passed the installed computation-audit manifest validator. Manifest paths are relative to the original containing workspace; the repository worktree is identified inside the manifest.
 
-The [reusable review script](../../tools/review_proof_transport_archive.py) is pinned to the measured source. Run it with the measured source files unchanged and a new output path:
+The [reusable review script](https://github.com/dextune/dexted-dsp/blob/ee77de0e3245ffdcf3ad7d34d8d6ddc108b38599/tools/review_proof_transport_archive.py) is pinned to the measured source. Run it with the measured source files unchanged and a new output path:
 
 ```sh
 PYTHONPATH=src python tools/review_proof_transport_archive.py validation/proof_transport_v1/20261129-ac11e6.json.gz --summary validation/proof_transport_v1/20261129-ac11e6.summary.json --output /tmp/new-proof-transport-review.json

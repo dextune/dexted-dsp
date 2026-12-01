@@ -1,80 +1,80 @@
-# 02. 수학적 정확성, 코어 고도화, 독립 검증
+# 02. Mathematical correctness, core engineering, and independent verification
 
-[문서 홈](README.md) · [테스트 프로토콜](05_TEST_PROTOCOL_AND_ORACLES.md)
+[Plan home](README.md) · [Test protocol](05_TEST_PROTOCOL_AND_ORACLES.md)
 
-## 1. 인증 명제의 정확한 문장
+## 1. Exact certification proposition
 
-고정된 실수 계수의 SISO 전달함수에 대해 모든 SOS 분모가 엄격히 Schur stable이고 `sup_{ω∈[0,π]} |H(e^{jω})| < γ`인지 검사합니다. `γ>0`이며 입력 binary32/binary64 값을 실수로 정확하게 해석합니다. 이는 float32 연산기로 계산한 모든 출력의 안전성을 인증하는 문장이 아닙니다.
+For a fixed real-coefficient SISO transfer function, verify strict Schur stability of every SOS denominator and `sup_{ω∈[0,π]} |H(e^{jω})| < γ`. Require `γ>0` and interpret the supplied binary32 or binary64 coefficients as exact real values. This does not certify the safety of every output computed with float32 arithmetic.
 
-`sup|H|`는 주파수 응답 이득이며, 적절한 안정성·초기 정지 조건에서의 에너지 이득과 관련됩니다. 이를 임의 입력의 sample-peak 클리핑 상한과 동일시하지 않습니다. “주파수 이득 1 미만이면 모든 샘플이 원래 peak보다 작다”는 추론은 본 제품에서 허용하지 않습니다. 비영 초기 상태의 과도 응답, internal state overflow, section 중간 이득은 별도 대상입니다.
+The supremum is frequency-response gain. Under appropriate stability and zero-initial-state conditions it is related to energy gain, not a sample-peak clipping limit for arbitrary input. A gain below 1 does not imply that every output sample is smaller than the original peak. Nonzero-state transients, internal-state overflow, and inter-section gain need separate analysis.
 
-## 2. 보존해야 하는 현재 구현과 증명 의무
+## 2. Current implementation and proof obligations
 
-[현재 biquad 증명](../research/proofs/biquad.md), [cascade 증명](../research/proofs/cascade.md), [계수 모델](../../src/dexted_dsp/model.py), [cascade 코드](../../src/dexted_dsp/cascade.py)를 기준으로 회귀를 막습니다.
+Use the [biquad proof](../research/proofs/biquad.md), [cascade proof](../research/proofs/cascade.md), [coefficient model](../../src/dexted_dsp/model.py), and [cascade code](../../src/dexted_dsp/cascade.py) as regression references.
 
-| 의무 ID | 의무 | 확인 방법 | 산출물 |
+| ID | Obligation | Check | Evidence |
 |---|---|---|---|
-| M-01 | 정밀도 변환 후 실제 비트값을 인증 | hex·binary dump·정밀도별 round-trip | 계수 바인딩 테스트 |
-| M-02 | 분모 안정성 조건의 엄격 부등식 보존 | exact Jury 조건, 경계·극점 독립 점검 | 부호·등호 테스트 표 |
-| M-03 | 제곱 응답 다항식 전개가 정확 | 별도 전개로 계수 전체 비교 | property regression |
-| M-04 | biquad 양의 다항식 판정의 완전성 | 끝점·내부 vertex·중복근·상수식 | rational reference 대조 |
-| M-05 | SOS Bernstein leaf의 충분조건 | dyadic 구간 변환 및 양의 계수 검사 | 재검증 가능한 cover |
-| M-06 | leaf 집합이 전체 구간을 덮음 | 빈틈·중복·깊이·끝점 악성 mutation | 독립 verifier 거절 테스트 |
-| M-07 | UNKNOWN이 CERTIFIED로 승격되지 않음 | budget 0/최소값/중단/재시도 | 상태 전이 테스트 |
-| M-08 | 거절 이유가 실제 반례와 일치 | 위반점 exact rational gap ≤0 또는 불안정 증거 | rejection witness 계획 |
-| M-09 | 표시용 근사값이 판정에 사용되지 않음 | Hz/float 표시 변조와 exact proof 분리 | schema 테스트 |
-| M-10 | 핵심 refactor가 과거 인증서를 깨지 않음 | 기존 v1/v2 fixture를 양방향 검증 | 호환성 매트릭스 |
+| M-01 | Certify actual bits after precision conversion | Hex and binary dumps; round-trip at each precision | Coefficient-binding tests |
+| M-02 | Preserve strict denominator-stability inequalities | Exact Jury criteria; independent boundary and pole checks | Sign and equality test matrix |
+| M-03 | Expand the squared-response polynomial exactly | Compare every coefficient to an alternate expansion | Property regression |
+| M-04 | Decide biquad polynomial positivity completely | Endpoints, interior vertex, multiple roots, constants | Rational reference comparison |
+| M-05 | Use a sufficient condition for every SOS Bernstein leaf | Check the dyadic interval transform and coefficient positivity | Verifiable cover |
+| M-06 | Cover the whole interval with the leaves | Tamper with gaps, overlaps, depths, and endpoints | Independent verifier rejection tests |
+| M-07 | Never promote UNKNOWN to CERTIFIED | Zero and minimal budgets, interruption, retry | State-transition tests |
+| M-08 | Bind rejection to a counterexample | Exact rational gap ≤0 at a witness, or instability evidence | Rejection-witness plan |
+| M-09 | Keep approximate displays out of decisions | Perturb Hz or float display while separating exact proof data | Schema tests |
+| M-10 | Do not break older certificates during core refactors | Bidirectional checks against existing v1/v2 fixtures | Compatibility matrix |
 
-## 3. 입력 의미와 경계값 정책
+## 3. Input semantics and boundaries
 
-NaN, infinity, bool/string disguised numeric, complex, 비정규화 a0, 빈 배열, section 초과, 잘못된 gamma는 명확한 invalid 입력입니다. generator/iterator에 대한 최대 길이 검사도 필요합니다. 현행 `tuple(sections)`처럼 먼저 전체를 소비하는 경로가 외부 무한 generator나 초대형 입력을 받을 수 있는지 조사하고, 공개 경계에서는 상한+1개까지만 읽도록 설계합니다.
+NaN, infinity, booleans or strings disguised as numbers, complex input, unnormalized a0, empty arrays, too many sections, and invalid gamma are invalid inputs. Check maximum length for generators and iterators too. Investigate whether eager paths such as `tuple(sections)` accept external infinite generators or very large inputs; public entry points should consume no more than the limit plus one item.
 
-`+0/-0`의 수학적 동등성과 byte-level binding을 구분합니다. 기본 v1.0 계약은 사용자가 배포한 비트를 바인딩하고, 정규화 정책을 schema/version으로 고정합니다. 임의 epsilon으로 STRICT `<`를 `≤`로 바꾸지 않습니다. 동일성 경계에서 미세한 rounding margin을 끼워 넣어 통과시키지 않습니다.
+Distinguish mathematical equality of `+0/-0` from byte-level binding. The default v1.0 contract binds deployed bits and freezes normalization behavior by schema and version. Never use epsilon to turn strict `<` into `≤`, or give an equality case a passing margin by rounding.
 
-float32 rounding은 명시적 옵션이며 기본값·배포 정밀도·검사 precision 불일치를 진단합니다. a0 정규화, SOS 순서 변경, 계수 scaling은 기존 배포 값을 바꾸므로 별도 transformation record를 생성하고 재인증합니다. 상쇄된 불안정 pole이 전체 전달함수에서 보이지 않아도 각 section 안정성 정책은 유지합니다.
+Make float32 rounding explicit and diagnose differences between defaults, deployment precision, and verification precision. Normalizing a0, reordering sections, or scaling coefficients changes the deployed representation; record the transform and recertify. Require every section to be stable even if cancellation hides an unstable pole in the complete transfer function.
 
-## 4. 세 종류의 독립 검증
+## 4. Three forms of independent verification
 
-### 4.1 독립 알고리즘 오라클
+### 4.1 Independent algorithmic oracle
 
-SymPy의 유리 다항식 root counting/격리 기능을 활용한 별도 구현을 유지합니다([S04](11_SOURCES_AND_BASELINE.md#s04)). SOS의 `γ²D(c)-N(c)`를 독립적으로 전개하고 닫힌 `[-1,1]` 구간의 근과 부호로 판정합니다. shipping Bernstein helper를 오라클에서 import하지 않습니다. 경계의 중근과 끝점 근을 반드시 포함합니다.
+Keep a separate implementation using SymPy rational polynomial root counting and isolation ([S04](11_SOURCES_AND_BASELINE.md#s04)). Expand `γ²D(c)-N(c)` independently, then determine roots and sign on the closed interval `[-1,1]`. Do not import the shipping Bernstein helpers into the oracle. Include repeated roots at the boundary and roots at interval endpoints.
 
-오라클도 무한 자원을 갖지 않습니다. 오라클 timeout은 `ORACLE_UNRESOLVED`로 기록하며, 해당 행을 정답이 있는 성공률 분모에 넣지 않습니다. 그러나 원본 데이터셋과 unresolved 통계에서는 삭제하지 않습니다. 리소스를 늘린 별도 exact solver·수작업 증명으로 해결하기 전까지 release-required 사례는 미통과입니다.
+The oracle also has finite resources. Log a timeout as `ORACLE_UNRESOLVED`; exclude it from the success-rate denominator of cases with known truth, but retain it in the original dataset and unresolved totals. A release-required case is not passed until an expanded-budget exact solver or a manual proof resolves it.
 
-### 4.2 인증서 소비자 검증
+### 4.2 Certificate-consumer verification
 
-독립적으로 표현한 rational verifier가 입력 계수·임계값·proof cover를 다시 검사합니다. producer와 같은 함수 재호출만으로 “독립”이라고 광고하지 않습니다. producer verdict, verifier verdict, oracle truth를 결과 schema의 서로 다른 필드에 보존합니다. 세 결과가 모두 같다는 것은 도구 간 교차검증이지 사람의 외부 감사가 아닙니다.
+An independently expressed rational verifier rechecks the coefficients, threshold, and proof cover. Calling the producer again is not independent verification. Store producer verdict, verifier verdict, and oracle truth separately. Agreement across all three is tool cross-validation, not an external human audit.
 
-### 4.3 외부 수학·구현 리뷰
+### 4.3 External mathematics and implementation review
 
-외부 reviewer에게 증명 명제, 정의역, source snapshot, 미해결 경계, 자원 제한, 공격 fixture, 오라클 설계, 알려진 결함을 제공합니다. 최소 1명의 DSP/수치·형식 검증 전문가가 핵심 증명 의무를 검토하고, 작성자가 아닌 코드 reviewer가 구현과 verifier의 가정을 대조합니다. 이해상충·보수·검토 범위를 기록합니다. 검토자가 “시험 통과 확인”만 했으면 “수학적 증명 감사”라고 부르지 않습니다.
+Provide the external reviewer with the proposition, domain, source snapshot, unresolved boundaries, resource limits, adversarial fixtures, oracle design, and known defects. At least one DSP, numerical, or formal-verification specialist reviews the key obligations; a code reviewer other than the author checks the implementation and verifier assumptions. Record conflicts of interest, compensation, and scope. Confirmation that tests ran is not a mathematical proof audit.
 
-## 5. 코어 개선의 우선순위
+## 5. Core priorities
 
-**P0:** 상태·입력 바인딩·certificate consumer 상한·재현 가능한 verifier를 먼저 고정합니다. 성능 refactor 전에 현재 proof object의 golden fixture와 oracle crosscheck를 동결합니다.
+**P0:** Freeze state handling, input binding, consumer limits, and reproducible verification first. Before performance refactors, freeze golden proof objects and the oracle cross-check.
 
-**P1:** 다항식 최대공약인수 약분/공통 scale 제거, 중복 계산 cache, section별 조기 안정성 검사, 빠른 충분조건을 평가합니다. 모든 fast path의 `certified`는 같은 proof consumer를 통과해야 합니다. float64 추정은 분할 순서의 힌트로만 사용하고 최종 긍정 판정에는 사용하지 않습니다.
+**P1:** Evaluate polynomial GCD reduction, scale cancellation, caching repeated work, per-section early stability checks, and fast sufficient conditions. Every fast-path `certified` result must pass the same consumer. Use float64 estimates only to guide the split order, never for a final positive verdict.
 
-**P2:** 증명 실패의 정확한 witness·진단, full-inspection과 decision-only의 비용 분리, 배치의 프로세스 격리, 재현 가능한 native 연산 경계입니다. 불필요한 peak-bound refinement를 의사결정 경로에서 분리하지만 API와 산출물 이름을 바꿔 비용 비교가 정직하도록 합니다.
+**P2:** Add exact failure witnesses and diagnostics, separate inspection and decision-only costs, isolate batch jobs by process, and define reproducible native arithmetic boundaries. Move unnecessary peak-bound refinement out of the decision path and use distinct API and artifact names so cost comparisons are honest.
 
-## 6. 자원 예산과 수학적 상태
+## 6. Resource budgets and mathematical status
 
-| 계층 | G0 기본 요구안 | 소진 시 상태 | 금지 사항 |
+| Layer | G0 proposed default | On exhaustion | Prohibited response |
 |---|---|---|---|
-| 입력 parser | 입력 128KiB, 최대 32 SOS, nesting/숫자 길이 제한 | INVALID_INPUT / UNSUPPORTED_POLICY | 잘라 읽고 나머지 무시 |
-| proof parser | proof 4MiB, 개별 정수 문자열 길이·cover 수 제한 | INVALID_CERTIFICATE | 전역 파서 제한 해제 |
-| core worker | 기본 5s/256MiB, 노드 50,000, 깊이 64 정책 | UNKNOWN_RESOURCE_LIMIT | 실패를 수학적 반례라고 표시 |
-| 확장 offline queue | 명시 승인된 30s/1GiB 프로필 | UNKNOWN 또는 결과 | 일반 처리 예산을 묵시적으로 확대 |
-| exact oracle | 별도 worker와 상한, slow queue | ORACLE_UNRESOLVED | UNKNOWN을 정답 PASS로 가정 |
+| Input parser | 128 KiB, at most 32 SOS, depth and number-length limits | INVALID_INPUT / UNSUPPORTED_POLICY | Truncate and ignore the remainder |
+| Proof parser | 4 MiB, individual integer-string and cover-size limits | INVALID_CERTIFICATE | Disable global parser limits |
+| Core worker | 5 s / 256 MiB; 50,000 nodes, depth 64 | UNKNOWN_RESOURCE_LIMIT | Present an exhausted budget as a mathematical counterexample |
+| Extended offline queue | Explicitly authorized 30 s / 1 GiB profile | UNKNOWN or a conclusive result | Silently increase the default budget |
+| Exact oracle | Separate bounded worker and slow queue | ORACLE_UNRESOLVED | Treat UNKNOWN as a ground-truth PASS |
 
-정수 크기·상한은 실제 worst case fixture를 통해 G0/G1에서 조정합니다. 상한이 표현 가능한 정상 proof를 거절할 때는 명확한 정책 오류로 보고하고 우회 코드를 추가하지 않습니다. 외부 hard timeout이 worker를 종료해도 상위 프로세스는 살아 있어야 하며 성공 파일이 남으면 안 됩니다.
+Calibrate integer-size and resource limits with actual worst-case fixtures at G0/G1. If policy rejects an otherwise valid representable proof, report an explicit policy error rather than adding a bypass. An external hard timeout must be able to kill the worker while leaving the parent alive and without leaving a success file.
 
-## 7. 범위를 넓히기 전에 필요한 별도 증명
+## 7. Separate proofs before expanding scope
 
-전체 SOS peak location은 gain positivity와 다른 문제입니다. 상태가 있는 filter switching은 각 구간의 안정성 인증을 이어 붙인 것으로 전체 안정성이 증명되지 않습니다. 내부 overflow와 최종 출력 이득도 다릅니다. 실제 유한 정밀도 보증을 추가할 때는 arithmetic model, rounding mode, FMA/FTZ/DAZ, 초기 상태, 입력 상한, 중간 state 상한, 오차 누적 모델을 별도 명세해야 합니다.
+Whole-SOS peak location differs from gain positivity. Individually stable intervals do not prove the stability of stateful filter switching. Internal overflow also differs from output gain. Any finite-precision guarantee needs a separate specification for the arithmetic model, rounding, FMA/FTZ/DAZ, initial state, input bounds, intermediate-state bounds, and error accumulation.
 
-OpenAI/math 연계는 연구 트랙으로 유지합니다. 본 산업용 GOAL 달성에 필요하지 않은 신규 정리 통합으로 핵심 정확성·고객 검증 일정을 지연시키지 않습니다.
+Keep the OpenAI/math connection as a research track. Integrating an unneeded theorem must not delay core correctness or customer validation.
 
-## 8. 완료 정의
+## 8. Definition of done
 
-모든 M-ID에 테스트·증명 위치·담당 reviewer가 연결되어야 합니다. oracle disagreement는 0이어야 하며, resolve하지 못한 release-required 사례가 있으면 G2를 닫지 않습니다. 경계·자원 초과의 UNKNOWN은 정직한 결과지만 해당 고객 배포를 자동 승인하는 결과는 아닙니다.
+Link each M-ID to tests, proof location, and a reviewer. Oracle disagreements must be zero. Do not close G2 while any release-required case remains unresolved. For boundary and resource-limited cases, UNKNOWN is an honest result, not automatic approval for deployment.

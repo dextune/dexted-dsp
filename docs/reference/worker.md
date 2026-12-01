@@ -77,11 +77,11 @@ The caller must still bind an approved policy and the actual deployment bytes.
 ## CLI
 
 ```bash
-dexted-dsp check examples/safe.json --isolated --timeout 5 --output proof.json
-dexted-dsp verify examples/safe.json proof.json
-dexted-dsp check examples/safe.json --engine hybrid --isolated --output hybrid-proof.json
+dexted-dsp check dev/examples/safe.json --isolated --timeout 5 --output proof.json
+dexted-dsp verify dev/examples/safe.json proof.json
+dexted-dsp check dev/examples/safe.json --engine hybrid --isolated --output hybrid-proof.json
 # Explicit wall-only supervision where RLIMIT_AS is unsupported:
-dexted-dsp check examples/safe.json --isolated --address-space-mib 0
+dexted-dsp check dev/examples/safe.json --isolated --address-space-mib 0
 ```
 
 With `--isolated`, stdout contains the supervised result including diagnostics.
@@ -97,7 +97,7 @@ means unresolved mathematics, timeout, or a resource cap. Accept only exit 0.
 
 ## Executed regression scope
 
-`tests/test_worker.py` exercises valid biquad/SOS requests, strict equality,
+`dev/tests/test_worker.py` exercises valid biquad/SOS requests, strict equality,
 UNKNOWN, invalid input, byte caps, exact caller policy, failed independent
 verification, child crashes, missing/oversized/malformed responses, premature
 results followed by a hang, timeout cleanup and subsequent recovery. Linux-only
@@ -125,7 +125,7 @@ against a malicious same-UID process, code tampering or an OS hard-RSS
 quota. The independent verifier still shares the package's mathematical
 checker implementation; this is a separate execution, not external audit.
 
-`tests/test_worker_second_verifier.py` injects swapped requests, forged
+`dev/tests/test_worker_second_verifier.py` injects swapped requests, forged
 witnesses and digests, wrong schema/precision, proof-cap bypass attempts,
 missing/malformed second receipts, crashes, timeout cleanup and quota
 installation failure. Valid legacy/hybrid requests are rechecked and

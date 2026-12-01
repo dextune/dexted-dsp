@@ -38,9 +38,9 @@ and conversion behavior in its
   subnormal thresholds, max finite, complete request validation, checked-path
   selection, deliberate checked-overflow fallback, 1,000 fixed/exact
   differentials, relative-scale preservation and C ABI buffer canaries.
-- `tests/test_native_precision.py`: both wrapper precisions, refusal of implicit
+- `dev/tests/test_native_precision.py`: both wrapper precisions, refusal of implicit
   f32 rounding, signed-zero representation, invalid trailing rows and budgets.
-- `tools/native_precision_audit.py`: a separately expanded rational SymPy gap
+- `dev/tools/native_precision_audit.py`: a separately expanded rational SymPy gap
   with exact root counts, and Fraction comparison for biquads. Its seeded
   cases and results are emitted for audit. Sampling is not a universal proof.
 
@@ -79,9 +79,9 @@ review, not external independent review.
 
 `cpp/tests/test_native_verifier.cpp` exercises a complete depth-128 cover,
 malformed topology, metadata-independent degree checks, strict equality and
-budget exhaustion. `tests/test_native_verifier.py` checks metadata binding,
+budget exhaustion. `dev/tests/test_native_verifier.py` checks metadata binding,
 unknown codes and independence from Python producer/oracle helpers.
-`tools/native_certificate_audit.py` compares native and Python rational
+`dev/tools/native_certificate_audit.py` compares native and Python rational
 consumers against a third exact root-count decision on a finite corpus.
 
 ## Portable proof production
@@ -110,7 +110,7 @@ Native/Python consumers then verify the produced cover against caller data.
 `cpp/tests/test_native_proof.cpp` checks query and insufficient capacity,
 canary preservation, failure/UNKNOWN clearing, ABI versioning, IEEE extremes
 and a degree-two positive polynomial requiring more than 64 index bits.
-`tests/test_native_proof.py` checks canonical bytes, Python Fraction/native
+`dev/tests/test_native_proof.py` checks canonical bytes, Python Fraction/native
 cross-verification, immutable capacity retries and malformed resource options.
 Native v1 failure reports do not yet carry independently checked rejection
 witnesses; the exact root-count/hybrid contract remains separate.

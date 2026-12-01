@@ -15,8 +15,8 @@ Choose a **new output directory outside the Git checkout** for each run:
 
 ```bash
 python -m pip install -r benchmarks/requirements-validation.txt
-python tools/validate_dsp.py baseline --out /tmp/dexted-baseline
-python tools/validate_dsp.py full --out /tmp/dexted-full
+python dev/tools/validate_dsp.py baseline --out /tmp/dexted-baseline
+python dev/tools/validate_dsp.py full --out /tmp/dexted-full
 ```
 
 - **Baseline:** reproduce the frozen 64-case holdout against SymPy and the

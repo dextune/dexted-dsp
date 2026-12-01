@@ -21,7 +21,7 @@ Research began with `openai/math`. The referenced complete Crouzeix result, fami
 325 at commit `adc7f1241b42e322a6451854ab7e4b4c146bf78a`, is used only as an
 explicit assumption in extension notes. It is not a dependency of the executable
 biquad/cascade certifiers or of any measured speedup. The DFT paper informed scope,
-not implementation. See [the four-language provenance guides](../README.md) and
+not implementation. See [the research provenance guide](../research/PROVENANCE.md) and
 [the source registry](../research/provenance/sources.json) for exact file locations, blob
 hashes, attribution and verification limits. No upstream proof source is bundled.
 

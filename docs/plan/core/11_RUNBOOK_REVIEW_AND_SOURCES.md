@@ -1,10 +1,10 @@
-# 11. 실행 런북, 적대적 문서 검토, 출처
+# 11. Execution runbook, adversarial document review, and sources
 
-[코어 명세 홈](README.md) · [상위 실행 런북](../10_EXECUTION_RUNBOOK.md)
+[Core specification home](README.md) · [Program execution runbook](../10_EXECUTION_RUNBOOK.md)
 
-## 1. 이번 변경으로 실제 실행할 수 있는 명령
+## 1. Commands available in this specification revision
 
-다음은 Python 3.10+ 표준 라이브러리만 사용하는 **문서·계약 감사**입니다. 저장소 루트에서 실행합니다.
+These **documentation and contract audits** use only the Python 3.10+ standard library. Run them from the repository root.
 
 ```bash
 python docs/plan/core/tooling/audit_core_spec.py
@@ -12,11 +12,11 @@ python -m unittest discover -s docs/plan/core/tooling -p 'test_*.py' -v
 python docs/plan/tooling/audit_plan.py
 ```
 
-추가된 명세 감사는 CR/INV/CT/CW 연결, DAG, 상위 WBS 매핑, budget 기본값과 기존 산업용 목표 일치, 24×8 longrun accounting, analytic fixture의 finite/raw-hex identity, 상대 링크를 검사합니다. 실행 결과는 `core/evidence/`에 보존합니다. 이 검사는 runtime core를 호출하지 않으며 현재 컴퓨터에서 76시간/608 filter-hours를 실행하지 않습니다.
+The specification audit checks the CR/INV/CT/CW links, dependency DAG, parent work-package mapping, budget alignment with existing industrial targets, 24×8 long-run accounting, finite values and raw-hex identity of analytic fixtures, and relative links. Store audit outputs in `core/evidence/`. These checks do not call the runtime core or execute the 76 hours of input or 608 filter-hours on the current machine.
 
-## 2. 현재의 Dexted 연결 bootstrap 명령
+## 2. Current Dexted-linked bootstrap commands
 
-기존 라이브러리 및 NumPy/SciPy를 설치한 환경에서만 다음 명령이 실행됩니다. 이번 보강에서 이 명령의 실행을 주장하지 않습니다.
+These require the existing library and NumPy/SciPy. This specification revision does not claim they were run.
 
 ```bash
 python -m pip install .
@@ -25,66 +25,66 @@ python docs/plan/tooling/longrun.py run --profile smoke --with-dexted --out vali
 python docs/plan/tooling/longrun.py run --profile pilot --with-dexted --out validation/industrial/core-pilot-new
 ```
 
-smoke는 6건×2초입니다. pilot는 6건×30분이지만 **같은 고정 2-section reference SOS**만 사용합니다. 이 결과로 8-filter matrix, independent runtime engine, 실제 고객 데이터, 24h/72h wall-clock soak를 완료했다고 쓰지 않습니다.
+Smoke covers 6 records×2 seconds. The pilot covers 6 records×30 minutes but uses **only the same fixed 2-section reference SOS**. These results do not complete the 8-filter matrix, independent runtime engine, real customer data, or 24h/72h wall-clock soaks.
 
-## 3. 아직 실행 불가능한 신규 명령의 표시
+## 3. Identify proposed commands that cannot run yet
 
-`check_sos`, `parse_sos_payload`, `run_isolated`, `localize_sos_peak`, 새 `benchmarks/industrial/` runner는 구현 제안입니다. install 후 바로 실행된다고 쓰지 않습니다. 신규 CLI 이름과 flags는 CW-05/CW-12 review 후 고정합니다. 현재 docs 예제와 미래 pseudo command를 섞지 않습니다.
+`check_sos`, `parse_sos_payload`, `run_isolated`, `localize_sos_peak`, and the new runner under `benchmarks/industrial/` are implementation proposals. Do not describe them as runnable after installation. Freeze the new CLI name and flags after CW-05 and CW-12 review. Keep current documentation examples separate from future pseudocommands.
 
-구현자가 qualification 실행 전에 준비할 조건은 approved frozen 8 filters+4 controls, 24 records, 실제 core artifact, independent consumer/oracle, 4 runtime lanes, per-filter tolerances, complete ledger schema, resource enforcement입니다. 하나라도 없으면 NOT_READY이며 shortened smoke로 qualification을 대신하지 않습니다.
+Prerequisites for the qualification run: an approved frozen set of 8 filters and 4 controls, all 24 records, the actual core artifact, an independent consumer and oracle, 4 runtime lanes, per-filter tolerances, a complete ledger schema, and resource enforcement. If anything is missing, record NOT_READY. A shorter smoke run is not qualification.
 
-## 4. 적대적 검토와 이번 명세의 해결 방식
+## 4. Adversarial review and how this specification responds
 
-| 비판 질문 | 이번 문서의 답변·변경 |
+| Review question | Response or change in this specification |
 |---|---|
-| 이미 구현한 API처럼 새 함수를 쓰는가? | 신규 함수·모듈은 PROPOSED,실행 런북에서 분리 |
-| '정확성 향상'이 epsilon으로 strict equality를 통과시키는가? | INV-02/04, equality ULP golden, 최적화는 양의 동치변형만 |
-| parser가 끝없는 iterator를 메모리에 올리는가? | limit+1와 next hang supervisor를 별도 계약 |
-| 루프 node limit이 전체 시간·RSS를 제한하는가? | polynomial/consumer/serialization도 total budget, OS enforcement 지원표 |
-| native UNKNOWN이 Python REJECTED와 다르면 무조건 버그인가? | early exit 차이와 completed contradiction을 분리 |
-| P가 접점에서만 0이면 dyadic witness가 항상 존재하는가? | (3c-1)^2 counterexample과 unknown/algebraic extension 분리 |
-| 긴 신호 한 번으로 모든 frequency/runtime safety를 증명하는가? | A/B/C 분리,H∞/sample-peak/state/roundoff 분리 |
-| 24×8×4를 2,432시간의 새로운 녹음으로 포장하는가? | input76h/filter608h/lane2,432h/wall-time 별도 회계 |
-| 이전 bootstrap를 core 실행 증거로 덮어쓰는가? | 기존 evidence immutable,dexted_core_executed=false 유지 |
-| 24개 CW가 45개 WBS에 추가되어 일정이 허위가 되는가? | 상세 분해 매핑, PD 중복 금지,CW-21 재견적 승인 |
-| 후속 기능이 마스터 v1.0 범위를 바꾸는가? | CR-16~18은 release blocker 아님,별도 모델 승인 |
-| 문서 감사 green을 산업용 승인으로 부르는가? | evidence.scope=documentation_contracts,industrial_qualified=false |
+| Does it present new functions as already implemented? | New functions and modules are PROPOSED and separate from the execution runbook. |
+| Does an epsilon let strict equality pass in the name of better accuracy? | INV-02/04 and equality ULP golden cases; use only positive equivalence-preserving transformations for optimization. |
+| Can the parser load an infinite iterator into memory? | Separate the limit+1 contract from supervision of a blocked next call. |
+| Does a loop node limit bound total time and RSS? | Polynomial work, the consumer, and serialization share the total budget; document OS enforcement support. |
+| Is native UNKNOWN versus Python REJECTED always a bug? | Distinguish different early exits from contradictory completed decisions. |
+| Does a dyadic witness always exist if P only touches zero? | Show the (3c-1)^2 counterexample and separate unknown from an algebraic extension. |
+| Does one long signal establish all frequency and runtime safety? | Separate A/B/C and H∞, sample peaks, state, and roundoff. |
+| Is 24×8×4 misleadingly reported as 2,432 hours of new recordings? | Account for input 76h, filter 608h, lane 2,432h, and wall time separately. |
+| Does it overwrite the old bootstrap to claim a core run? | Keep existing evidence immutable and retain dexted_core_executed=false. |
+| Do 24 CWs get stacked on top of 45 WBS packages to produce a false schedule? | Map the decomposition, with no double-counting of PD; apply CW-21 re-estimation and approval. |
+| Do follow-up features change the master v1.0 scope? | CR-16–18 do not block release; require separate approval of their models. |
+| Is a green document audit called industrial approval? | Keep evidence.scope=documentation_contracts and industrial_qualified=false. |
 
-이 표는 내부 적대적 검토입니다. 외부 수학 reviewer 서명·실제 core test execution을 의미하지 않습니다. 요구의 모호성을 줄인 것이며 산업용 제품 완성을 선언하지 않습니다.
+This is an internal adversarial review, not an external mathematics reviewer's sign-off or a record of running the core tests. It clarifies requirements; it does not declare the industrial product complete.
 
-## 5. 확인한 저장소 근거
+## 5. Repository evidence examined
 
-모든 기준은 `9f6df34d45f418995dedf18e3b328524dd18ec6b`입니다. Git blob SHA는 알고리즘 검증 수단이 아니라 특정 읽은 내용을 추적하는 식별자입니다.
+All observations are pinned to `9f6df34d45f418995dedf18e3b328524dd18ec6b`. A Git blob SHA identifies the exact material inspected; it does not validate an algorithm.
 
-| 파일 | 확인한 Git blob SHA | 관찰 근거 |
+| File | Observed Git blob SHA | Observation |
 |---|---|---|
-| src/dexted_dsp/verify.py | f7f35a77470dc0b83666f8c69f6e2c84edb74619 | independent rational cover, hostile sandbox 아님 |
-| src/dexted_dsp/peak.py | d0b5a2723d04a0db8bb89af3001808fb9f3fed79 | lower witness, proven upper, unknown/partial |
-| src/dexted_dsp/peak_region.py | 0106945025637b1f8de2e29812a5d60785b423bb | 단일 biquad stationary,Hz noncertified |
-| src/dexted_dsp/inspection.py | 8080de4ba446fc49de860c067dca11f6ad617d1b | decision+optional computation,legacy/v2 reader |
-| src/dexted_dsp/native.py | e26489ebe0192691f48071f9b2d55960be313a83 | f32 ctypes boundary,unknown state |
-| cpp/include/dexted_dsp/cascade.hpp | 7cd56c6bc47ea34c8ea3762bdd905df320381696 | early unknown,exceptions/C ABI scope |
+| src/dexted_dsp/verify.py | f7f35a77470dc0b83666f8c69f6e2c84edb74619 | Independent rational cover; not a sandbox for hostile inputs |
+| src/dexted_dsp/peak.py | d0b5a2723d04a0db8bb89af3001808fb9f3fed79 | Lower witness, proved upper bound, unknown and partial states |
+| src/dexted_dsp/peak_region.py | 0106945025637b1f8de2e29812a5d60785b423bb | Stationary points for a single biquad; uncertified display Hz |
+| src/dexted_dsp/inspection.py | 8080de4ba446fc49de860c067dca11f6ad617d1b | Decision plus optional computation; legacy and v2 reader |
+| src/dexted_dsp/native.py | e26489ebe0192691f48071f9b2d55960be313a83 | f32 ctypes boundary; unknown state |
+| cpp/include/dexted_dsp/cascade.hpp | 7cd56c6bc47ea34c8ea3762bdd905df320381696 | Early unknown; scope of C ABI and exceptions |
 
-## 6. 외부 일차 자료 — 2026-10-08 확인
+## 6. External primary sources checked on 2026-10-08
 
 ### S1
 
-[SymPy Polynomials reference](https://docs.sympy.org/latest/modules/polys/reference.html): QQ polynomial, count_roots, exact root isolation 및 square-free tools의 공식 인터페이스 참고입니다. 문서의 API 존재는 우리의 구현 정확성 보증이 아닙니다.
+[SymPy Polynomials reference](https://docs.sympy.org/latest/modules/polys/reference.html): Official interfaces for QQ polynomials, count_roots, exact root isolation, and square-free tools. An API documented here is not a guarantee that our implementation is correct.
 
 ### S2
 
-[SciPy sosfilt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfilt.html): SOS 처리·state·DF-II transposed realization의 공식 참고입니다. 현재 참조 페이지 버전과 과거 고정 benchmark 환경은 다를 수 있으며 이 문서 추가로 dependency를 올리지 않습니다.
+[SciPy sosfilt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfilt.html): Official reference for SOS processing, state, and the transposed DF-II realization. The current reference may differ from the version in a frozen benchmark environment. Adding this documentation does not upgrade the dependency.
 
 ### S3
 
-[SciPy freqz_sos](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.freqz_sos.html): 지정된 frequency points의 수치 응답 평가입니다. 수치 주파수 배열 검사를 수학적 full-band certificate라고 주장하지 않습니다.
+[SciPy freqz_sos](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.freqz_sos.html): Numerical response at specified frequency points. Do not call a numerical check on a frequency array a mathematical full-band certificate.
 
 ### S4
 
-[python-control frequency_response](https://python-control.readthedocs.io/en/latest/generated/control.frequency_response.html): 이산시간 시스템·시간축·frequency-response 계약 참고입니다. TF 변환 비용·conditioning·동일 SOS 계수 의미를 비교에서 공개합니다.
+[python-control frequency_response](https://python-control.readthedocs.io/en/latest/generated/control.frequency_response.html): Reference for discrete-time systems, time base, and frequency-response semantics. Comparisons disclose transfer-function conversion cost, conditioning, and whether compared SOS coefficients retain the same meaning.
 
 ### S5
 
-[GNU MPFR manual](https://www.mpfr.org/mpfr-current/mpfr.html): correctly rounded multiple-precision 연산과 directed rounding의 공식 설명입니다. Hz/roundoff 확장 설계의 후보이며 현재 core가 MPFR를 사용한다는 뜻이 아닙니다.
+[GNU MPFR manual](https://www.mpfr.org/mpfr-current/mpfr.html): Official description of correctly rounded multiple-precision operations and directed rounding. This is a candidate for Hz and roundoff extensions, not a claim that the current core uses MPFR.
 
-정수 Q 전개·Jury·Bernstein·stationary 식의 실제 논증은 [02](02_ALGORITHMS_AND_INVARIANTS.md)와 [10](10_EXTENSIONS_AND_ROUNDOFF.md), 기존 저장소 proof를 함께 검토합니다. 외부 문서와 테스트 성공은 제3자 수학적 감사를 대체하지 않습니다.
+Review the arguments for exact integer Q expansion, Jury conditions, Bernstein identities, and stationarity in [02](02_ALGORITHMS_AND_INVARIANTS.md), [10](10_EXTENSIONS_AND_ROUNDOFF.md), and the existing repository proofs together. External reference documents and passing tests are not substitutes for an independent mathematical audit.

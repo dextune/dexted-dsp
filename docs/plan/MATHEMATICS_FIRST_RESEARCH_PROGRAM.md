@@ -19,3 +19,7 @@ Git remote HEAD observed 3344da59991ed94f9ba711217b29c1d760badfa6. GitHub path-s
 ## Cadence and resumption
 Every effective checkpoint records hypothesis, source identity, artifacts, actual exit and next command in companion JSON. Count only substantive progress, not blocked runs. Every 10 effective checkpoints adversarial review; every 30 revisit both research axes; initial horizon 100. Keep no-regression/host lock/owner and publication contracts. Any performance experiment uses the unchanged relevant gate, or separately preregistered new capability contract. No changes to production or qualification in this initial screen. Corpus/holdout policy: candidate frozen before new validation generation; exposed sets become regression; external truly blinded/field data are separate. Before P2 set numerical targets and uncertainty for each scope, before P3 identify representative use cases and licenses, before P4 obtain actual external review/replication.
 
+
+## Dot VM checkpoint 01 (RP-A02)
+
+[VM baseline and controlled ablation](../../validation/runs/crouzeix/20261201-001500-vm-baseline/README.md): preserved exact outputs on 14 exposed cases and did not add strict passes. Published upstream dual-kernel evidence is available for the exact release; application proof and independent validation remain open. Keep both research tracks and predeclare a fresh holdout next. VM results are not pooled with N100.

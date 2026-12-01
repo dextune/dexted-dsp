@@ -1,98 +1,98 @@
-# 05. 다층 테스트 프로토콜과 독립 오라클
+# 05. Layered test protocol and independent oracles
 
-[문서 홈](README.md) · [데이터 전략](04_DATASET_AND_LONGRUN.md)
+[Plan home](README.md) · [Dataset strategy](04_DATASET_AND_LONGRUN.md)
 
-## 1. 실행 순서
+## 1. Execution order
 
-`manifest/license 검증 → 입력 freeze → 오라클 정답 계산 → core/consumer 교차검증 → 실제 DSP adapter 장시간 처리 → 배포 게이트 fault injection → 운영 soak → 통계 산출 → 외부 재현` 순서로 수행합니다. 단계별 결과는 독립된 artifact입니다. 오라클의 실패 때문에 원본 사례가 결과 파일에서 사라지면 안 됩니다.
+`Verify manifest and license → freeze inputs → compute oracle truth → cross-check core and consumer → run the real DSP adapter on long inputs → inject deployment-gate faults → run operational soaks → calculate statistics → seek independent reproduction`.
 
-각 실행은 plan_version, fixture_hash, source SHA, dependency lock, binary build, host, arithmetic settings, command line, seed, start/end UTC, raw observations, 종료 코드, incomplete 여부를 기록합니다. 일부 자료만 실행했을 때 실제 실행 ID 목록과 선택 규칙을 명시합니다.
+Keep each stage's evidence separate. An oracle failure must not remove a case from the result data. Record plan version, fixture hash, source SHA, dependency lock, binary build, host, arithmetic settings, command, seed, UTC start/end times, raw observations, exit status, and incomplete status. For a subset, record selected IDs and the selection rule.
 
-## 2. 계수·수학 테스트 A
+## 2. Coefficients and mathematical tests (A)
 
-| Test ID | 대상 / 자극 | 기대 행동 | 실패 증거 |
+| ID | Case or stimulus | Expected behavior | Failure evidence |
 |---|---|---|---|
-| A-001 | 안전한 dyadic biquad, gamma에 충분한 여유 | core CERTIFIED, consumer true, exact oracle PASS | 세 상태·입력·proof |
-| A-002 | 기존 hidden peak와 여러 peak 위치 변형 | 고정 grid가 놓쳐도 exact FAIL 또는 정당한 UNKNOWN | peak witness와 grid settings |
-| A-003 | exact unity/equality, gamma 1 ULP 전후 | strict 조건의 등호 거절 | rational threshold·최솟값 |
-| A-004 | 안정성 경계 `a2=±1`, Jury endpoint=0 | 안정성 거절, gain 통과와 혼동 금지 | 실패 section·exact inequalities |
-| A-005 | 전체 gain 보상되는 cascade | section별 gain만 보고 과잉 거절하지 않음 | 전체 gap polynomial·oracle |
-| A-006 | 전체 TF에서 취소되는 불안정 section | per-section 정책에 따라 거절 | cancellation 전후 명시 |
-| A-007 | f64 설계값과 f32 export가 다른 사례 | 실제 export값만 인증 | raw hex·rounding recipe |
-| A-008 | 비경계 1~16 SOS, 다수 family | 정답 일치, ordinary UNKNOWN 목표 확인 | family별 분모/미결 수 |
-| A-009 | 17~32 SOS, 높은 차수·큰 rational | 시간/메모리 상한 준수 | UNKNOWN reason·nodes·RSS |
-| A-010 | proof cover에 gap/duplicate/깊이 변조 | consumer false | 원본·변조 proof hash |
-| A-011 | gamma/fs/precision/input hash 바꿈 | 외부 기대 입력과 mismatch로 거절 | 변경 필드·상태 |
-| A-012 | NaN/Inf/complex/nonunit a0/초대형 자료 | 명확한 invalid, worker 보호 | resource·parser log |
-| A-013 | 보간·정규화·section 재순서 | artifact 변경 감지, 필요 시 재인증 | transformation chain |
-| A-014 | 동일 입력 legacy v1/v2 proof | 문서화된 호환성 또는 명확한 unsupported | matrix result |
-| A-015 | native f32와 Python exact f32 | 정책·판정 일치, error code 보존 | ABI/build/coeff hashes |
+| A-001 | Safe dyadic biquad, ample gain margin | Core CERTIFIED, consumer true, exact oracle PASS | All three outcomes, input, and proof |
+| A-002 | Existing hidden peak and shifted peak variants | Exact FAIL or justified UNKNOWN even if a fixed grid misses it | Peak witness and grid settings |
+| A-003 | Exact unity/equality and gamma ±1 ULP | Reject equality under a strict limit | Rational threshold and minimum |
+| A-004 | Stability boundary `a2=±1`, Jury endpoint=0 | Reject instability, regardless of gain | Failing section and exact inequalities |
+| A-005 | Cascade with compensating gains | Do not over-reject based on individual section gain | Overall gap polynomial and oracle |
+| A-006 | Unstable section canceled in the total transfer function | Reject under per-section stability policy | Before/after cancellation |
+| A-007 | f64 design differs from f32 export | Certify the actual export only | Raw hex and rounding recipe |
+| A-008 | Nonboundary 1–16 SOS across many families | Agree with truth and assess ordinary UNKNOWN target | Denominators and unresolved counts per family |
+| A-009 | 17–32 SOS, high order, or large rationals | Respect time and memory caps | UNKNOWN reason, nodes, and RSS |
+| A-010 | Tampered proof cover: gaps, duplicates, depths | Consumer false | Original and mutated proof hashes |
+| A-011 | Modified gamma, fs, precision, or input hash | Reject a mismatch with external expectations | Changed field and status |
+| A-012 | NaN, Inf, complex, nonunit a0, or oversized input | Clear invalid status; protect worker | Resource and parser logs |
+| A-013 | Interpolation, normalization, or section reordering | Detect changed artifact and recertify as needed | Transformation chain |
+| A-014 | Legacy v1/v2 proofs with the same inputs | Documented compatibility or a clear unsupported status | Compatibility matrix |
+| A-015 | Native f32 versus Python exact f32 | Same policy and decisions; preserve error codes | ABI, build, and coefficient hashes |
 
-### Oracle PASS/FAIL/UNRESOLVED와 관측 결과
+### Oracle truth and observed results
 
-정답을 아는 유효 사례에서 `truth=FAIL & verdict=CERTIFIED`는 unsafe false acceptance입니다. `truth=PASS & verdict=REJECTED`는 잘못된 수학적 거절입니다. `truth=PASS & verdict=UNKNOWN`은 incomplete decision이며, 안전을 위해 배포는 차단하지만 수학적 false rejection으로 합치지 않습니다. 정책-level blocked-safe rate는 별도 지표로 셉니다.
+For valid cases with known truth, `truth=FAIL & verdict=CERTIFIED` is an unsafe false accept; `truth=PASS & verdict=REJECTED` is an incorrect mathematical rejection. `truth=PASS & verdict=UNKNOWN` is an incomplete decision. Block deployment for safety, but do not count this as a false rejection. Count the policy-level safe-block rate separately.
 
-invalid 자료는 유효 필터 정확도 분모와 분리합니다. oracle unresolved를 라이브러리 실패나 성공으로 임의 분류하지 않습니다. 실행이 중단되어 아직 평가되지 않은 사례는 NOT_RUN으로 남깁니다. 계산한 일부 성공만 요약하여 전체 100,000건 통과라고 보고하지 않습니다.
+Exclude invalid inputs from the valid-filter accuracy denominator. Do not assign unresolved oracle cases to success or failure. Keep unexecuted cases as NOT_RUN. Successful subsets do not establish that all 100,000 cases passed.
 
-## 3. 독립성·회귀·fuzz
+## 3. Independence, regression, and fuzzing
 
-producer의 polynomial helper를 오라클이 재사용하지 않도록 import dependency를 검사합니다. SymPy exact QQ root counting을 주 오라클로 유지하고 분석적으로 정답을 아는 family를 보조 오라클로 제공합니다. floating dense grid와 `mpmath` 고정 정밀도 계산은 진단/근사 교차검사이며 interval/정확한 부호 인증 없이는 정답의 최종 근거가 아닙니다.
+Audit imports so the oracle does not reuse producer polynomial helpers. Keep SymPy exact QQ root counting as the primary oracle and analytically known families as secondary oracles. Floating-point grids and fixed-precision `mpmath` are diagnostic cross-checks, not final truth without interval or exact-sign evidence.
 
-모든 발견된 반례를 minimal regression fixture로 줄이고 축약 전 원본 해시를 보존합니다. 삭제가 아니라 별도 quarantine 상태로 관리합니다. 입력형 fuzz와 수학 계수 fuzz를 분리하여 50,000 cases/night를 초기 운영 목표로 둡니다. 시간이 오래 걸리는 고차수는 정해진 nightly budget 밖의 slow lane에서 계속 추적합니다. 성능이 불리하다고 구성 비율을 낮추지 않습니다.
+Reduce each counterexample to a minimal regression fixture and keep the original hash. Quarantine failures rather than deleting them. Separate malformed-input fuzzing from mathematical coefficient fuzzing; the initial operations target is 50,000 cases per night. Track costly high-order cases in a slow lane outside the fixed nightly budget. Do not reduce representation merely because performance looks worse.
 
-## 4. 장시간 신호 테스트 B
+## 4. Long-duration signal tests (B)
 
-### 4.1 시험 행렬
+### 4.1 Test matrix
 
-최소한 24건 합성 전량과 승인된 20건 실자료를 실제 frame 단위로 처리합니다. 모두 같은 필터 하나로만 처리하지 않고 각 기록에 ordinary, high-Q, cascade compensation, large-internal-state를 최소 한 번씩 배치합니다. 전체 전수 cross product를 항상 실행할 필요는 없지만 pairwise coverage와 위험 조합의 필수 full run을 사전에 고정합니다.
+Process every frame of at least 24 synthetic and 20 authorized field records. Use at least one ordinary, high-Q, cascade compensation, and large-internal-state filter per record. The full Cartesian product is not always required; freeze pairwise coverage and the mandatory full runs of risky combinations in advance.
 
-precision은 f32/f64, rate는 자료의 원본값 및 승인된 resampling variant, block은 1/127/128/129/255/256/257/1024/4093/65536을 포함합니다. tiny block 전체 24h가 과도할 경우 짧은 경계 case와 장시간 가변 block schedule을 별도 실험으로 정의합니다. 짧은 경계 결과를 24h tiny-block 처리로 표시하지 않습니다.
+Cover f32/f64, original sample rates and approved resampled variants, and blocks of 1/127/128/129/255/256/257/1024/4093/65536 frames. If tiny blocks for 24 hours are too costly, define separate short boundary and long variable-block experiments. Never label short boundary evidence as 24-hour tiny-block processing.
 
-### 4.2 실행 중 보존할 것
+### 4.2 What to preserve
 
-블록 사이 필터 state, 채널 상태의 격리, 절대 sample index, clock/gap metadata, 변환된 계수 artifact hash를 보존합니다. 정확한 초기 rest와 임의 비영 초기 상태 시험을 분리합니다. warmup과 tail을 잘라냈다면 그 길이와 목적을 기록합니다. “전체 파일”이라는 지표에서는 처리한 warmup/tail도 frame count에 반영합니다.
+Preserve filter state across blocks, isolate channel state, and retain the absolute sample index, clock/gap metadata, and transformed coefficient artifact hash. Separate exact initial rest from arbitrary nonzero-state tests. Log removed warmup and tail lengths and their purpose. A reported full-file count includes any warmup or tail actually processed.
 
-### 4.3 계측 항목
+### 4.3 Metrics
 
-입력·출력·내부 state의 peak/RMS, NaN/Inf/overflow count, subnormal 관측, f32 대 f64 error, high precision window error, chunk-invariance, dropped/duplicated frame, 마지막 frame index, raw input/output SHA를 기록합니다. 고정 window의 max error만으로 전체 max error를 추정하지 않습니다.
+Record input, output, and internal state peak/RMS; NaN, Inf and overflow counts; subnormal observations; f32 versus f64 error; high-precision window error; chunk invariance; missing/duplicate frames; last frame index; and raw input/output hashes. A maximum measured over a fixed window does not estimate the whole-run maximum.
 
-정밀도 오차 허용값은 모든 필터에 임의로 같은 `1e-6`을 적용하지 않습니다. ordinary/reference filter의 사전 허용오차와 high-Q/conditioned filter의 상대·절대·에너지 오차를 구분합니다. 작은 참조 출력에서 relative error가 폭증하는 경우 absolute floor를 사전에 정합니다. 허용오차를 시험 결과에 맞춰 사후 완화하지 않습니다.
+Do not apply a uniform `1e-6` tolerance arbitrarily. Predeclare appropriate ordinary/reference tolerances and distinguish relative, absolute, and energy errors for high-Q or ill-conditioned cases. Define an absolute floor before testing if near-zero reference outputs inflate relative error. Do not relax tolerances after seeing results.
 
-이번 bootstrap의 `3e-6`은 제공한 두 dyadic section 참조 필터에만 적용되는 regression 상한이며, 산업용 일반 필터의 공인 정확도 규격이 아닙니다.
+The bootstrap's `3e-6` regression cap applies only to its two dyadic reference sections; it is not a general industrial accuracy standard.
 
-### 4.4 필수 negative control
+### 4.4 Required negative controls
 
-상태를 블록마다 0으로 만드는 adapter, 채널 state를 공유하는 adapter, 한 frame을 건너뛰거나 두 번 처리하는 adapter, 잘못된 precision label, stale coefficient hash를 주입합니다. 이들 의도적 결함을 검사기가 놓치면 정상 자료의 PASS도 신뢰하지 않습니다.
+Inject defects: reset state to zero per block; share channel state; skip or duplicate one frame; mislabel precision; and use a stale coefficient hash. Passing clean inputs is not credible if the checker misses these known defects.
 
-지나치게 좁은 공진을 검출하기 위해 peak dwell과 off-peak control을 짝지어 실행합니다. 짧은 sweep에서 출력이 작다고 실제 전 대역 최대값이 작다고 판단하지 않습니다. 실제 renderer에 clipping/nonlinearity가 있으면 ideal LTI reference와 비교할 수 있는 범위를 명시합니다.
+Pair peak dwell with an off-peak control to exercise a narrow resonance. Low output in a short sweep does not imply a small full-band maximum. If a renderer clips or is nonlinear, document what can actually be compared to the ideal LTI reference.
 
-## 5. 운영 내구 테스트 C
+## 5. Operational durability tests (C)
 
-**가상 입력 길이와 벽시계 시간은 다릅니다.** 24h 신호를 10분에 처리했으면 24h material coverage, 10분 execution입니다. worker soak는 실제 monotonic wall time을 측정합니다.
+Input duration differs from elapsed wall time. Processing 24 hours of signal in 10 minutes is 24 hours of material coverage and 10 minutes of execution. Measure worker soak with a monotonic wall clock.
 
-| Test ID | 시나리오 | 요구 결과 |
+| ID | Scenario | Required result |
 |---|---|---|
-| C-001 | 24h 연속 작업 큐 ×3회, 여러 입력 family | hang·메모리 누수·누락 job 없음 |
-| C-002 | 72h 최종 release candidate soak | baseline 이후 지속 증가 원인 없음, 종료·회수 정상 |
-| C-003 | 작업 중 worker kill/restart | 불완전 proof가 successful release가 되지 않음 |
-| C-004 | hard timeout·메모리 상한·취소 | UNKNOWN/실행 오류를 보존하고 다음 job 정상 |
-| C-005 | disk full·권한 오류·깨진 report | atomic 저장 실패; 이전 성공 산출물 오염 없음 |
-| C-006 | 병렬 요청·동일 이름·중복 job | idempotency/충돌 정책 준수, artifact 교차 오염 없음 |
-| C-007 | 인증 후 계수 교체 / 캐시 stale | 배포 직전 hash mismatch로 차단 |
-| C-008 | rollback·버전 교체·구 schema | 호환성 표대로 동작, 조용한 재해석 없음 |
+| C-001 | Three 24-hour continuous job queues spanning several families | No hangs, leaks, or missing jobs |
+| C-002 | 72-hour final release-candidate soak | No unexplained sustained growth after baseline; clean shutdown and resource recovery |
+| C-003 | Kill/restart worker mid-job | Incomplete proof cannot mark a successful release |
+| C-004 | Hard timeout, memory cap, or cancellation | Preserve UNKNOWN or execution error; next job runs normally |
+| C-005 | Disk full, permission failure, or corrupt report | Fail atomically; do not contaminate earlier successes |
+| C-006 | Parallel requests, matching names, or duplicate jobs | Enforce idempotency and collision policy; do not mix artifacts |
+| C-007 | Coefficient replacement after certification or stale cache | Block on a predeployment hash mismatch |
+| C-008 | Rollback, version change, or older schema | Follow the compatibility table; no silent reinterpretation |
 
-RSS 기준은 warmup 30분 이후의 retained memory를 주기적으로 측정합니다. 단순 process high-water가 한 번 증가했다고 누수로 단정하지 않습니다. slope, 작업 종료 후 안정 수준, allocator reuse, retained object count를 함께 봅니다. 초기 요구안은 idle-after-job RSS 증가가 `max(32MiB, baseline의 5%)`를 넘거나 지속 상승 추세면 조사·게이트 정지입니다. 정당화된 cache는 상한과 회수 정책을 기록합니다.
+Measure retained RSS periodically after a 30-minute warmup. A single high-water increase does not prove a leak. Examine slope, post-job steady state, allocator reuse and retained objects. The proposed gate pauses for investigation if idle-after-job growth exceeds `max(32 MiB, 5% of baseline)` or increases persistently. Document the cap and reclamation policy for justified caches.
 
-## 6. 정확성 검증과 성능 측정의 분리
+## 6. Separate correctness from timing
 
-timing loop에 SymPy truth 계산·파형 생성·tracemalloc을 섞지 않습니다. cold-start/파일 읽기/객체 변환 비용이 필요한 end-to-end 측정은 별도 이름을 사용합니다. 장시간 데이터 도구의 elapsed time에는 synthesis·hash·세 numerical lane이 모두 포함되므로 이것을 Dexted 처리 latency라고 표기하지 않습니다.
+Keep SymPy truth calculation, waveform generation, and tracemalloc outside timing loops. Name end-to-end timing separately when it includes startup, file reads, or conversion. The long-run tool's elapsed time includes synthesis, hashing, and three numerical lanes; it is not Dexted latency.
 
-30회 반복은 최소 microbenchmark 측정 단위이지 독립 사례 수가 아닙니다. 9개 계수 ×30번은 정답 평가 270개가 아니라 9개 사례에 대한 시간 관측 270개입니다. 정답 지표는 고유 계수/정책 쌍 기준으로 산출합니다.
+Thirty repetitions are a minimum microbenchmark unit, not independent cases. Nine inputs repeated 30 times yield 270 timing observations over nine unique inputs, not 270 truth decisions. Compute accuracy per unique coefficient/policy pair.
 
-## 7. 종료·재실행 규칙
+## 7. Stop and rerun rules
 
-한 사례가 실패해도 가능한 다른 사례의 결과를 계속 기록하되, process-level unsafe 상황은 격리합니다. 결과 파일은 JSONL append 또는 atomic case file로 남기고 최종 summary에는 expected/completed/failed/unknown/not-run를 모두 싣습니다. 재시도 결과가 성공해도 첫 실패를 덮어쓰지 않습니다. 원인분석 없이 “flaky”로 취급하지 않습니다.
+Keep recording independent cases after an individual failure when safe, but isolate process-level unsafe conditions. Write append-only JSONL or atomic case files and summarize expected, completed, failed, unknown, and not-run counts. Preserve the first failure even when a retry succeeds. Do not label a case flaky without investigation.
 
-## 8. 완료 정의
+## 8. Definition of done
 
-A/B/C의 필수 case가 모두 계획 ID와 증거로 연결되고, 의도적 결함이 탐지되며, 같은 commit에서 재현되어야 합니다. 별도 외부 review/현장 데이터 게이트가 남아 있으면 전체 산업용 승인은 아직 아닙니다.
+Link every required A/B/C case to its plan ID and evidence. Detect the injected faults and reproduce the results from the same commit. Pending external review or field-data gates preclude full industrial approval.

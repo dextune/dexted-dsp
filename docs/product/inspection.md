@@ -33,8 +33,8 @@ Existing `dexted-dsp/biquad/v1` and `dexted-dsp/cascade/v1` proofs remain suppor
 
 ```bash
 dexted-dsp demo hidden-peak
-dexted-dsp inspect examples/safe.json --output proof.json --report inspection.md
-dexted-dsp verify examples/safe.json proof.json
+dexted-dsp inspect dev/examples/safe.json --output proof.json --report inspection.md
+dexted-dsp verify dev/examples/safe.json proof.json
 ```
 
 CLI `inspect` reads the existing JSON schema (`type=biquad` or `type=cascade` containing five-element sections). `--peak-bits` controls gain-enclosure effort; `--region-bits` (biquad only) controls exact stationary-point isolation. JSON may supply `sample_rate_hz`, bound to the proof; `--max-depth` and `--max-nodes` control the SOS proof budget. Only `0` is a deployment PASS; reject `1`, invalid `2` and resource-limited `3` fail closed. `--report` writes human-readable Markdown in addition to full JSON. No network action is performed.
@@ -62,4 +62,4 @@ The exact guarantee is in `c=cos(omega)`; the displayed 12,000 Hz value is not a
 
 ### Installed native CMake consumer
 
-Use `python tools/native_consumer_smoke.py --build-dir build` after a Release CMake build. It installs the library to a temporary prefix, configures a *separate* project with `find_package(DextedDSP CONFIG REQUIRED)`, links the shared C ABI and runs biquad and compensated SOS checks. CI tests this consumer on Linux, macOS and Windows (subject to actual hosted build results).
+Use `python dev/tools/native_consumer_smoke.py --build-dir build` after a Release CMake build. It installs the library to a temporary prefix, configures a *separate* project with `find_package(DextedDSP CONFIG REQUIRED)`, links the shared C ABI and runs biquad and compensated SOS checks. CI tests this consumer on Linux, macOS and Windows (subject to actual hosted build results).

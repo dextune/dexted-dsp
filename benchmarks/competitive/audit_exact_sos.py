@@ -4,6 +4,7 @@ import json
 import statistics
 import sys
 from pathlib import Path
+from pinned_sources import matches_source
 from audit_matrix_external import archive, canonical, sha, stats
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,9 +18,9 @@ def main(d):
     foot = records[-1]
     source_ok = (foot["event"] == "footer" and foot["source_unchanged"]
                  and foot["source"] == h["source"]
-                 and all(sha((ROOT/k).read_bytes()) == v for k,v in h["source"].items())
+                 and all(matches_source(k, v, archived=True) for k,v in h["source"].items())
                  and sha((ROOT/"benchmarks/suites/fixtures/designed_sos_pilot_v1.json").read_bytes()) == h["fixture_sha256"]
-                 and sha((ROOT/"benchmarks/competitive/exact_compare.py").read_bytes()) == h["driver_sha256"])
+                 and matches_source("benchmarks/competitive/exact_compare.py", h["driver_sha256"], archived=True))
     receipts = {}
     # The current audit launcher receipt is necessarily in progress. Audit only
     # completed measurement/regression receipts; preserve audit receipts separately.

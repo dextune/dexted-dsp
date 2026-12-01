@@ -89,7 +89,7 @@ def run(*, trials=30, memory_trials=30, seed=20261008, case_ids=CASE_IDS):
     import control as ct
     import sympy
     from dexted_dsp import from_sos, certify_cascade, verify_cascade
-    sys.path.insert(0, str(ROOT / "tools"))
+    sys.path.insert(0, str(ROOT / "dev/tools"))
     from sympy_oracle_audit import oracle_verdict
 
     if trials < 30 or memory_trials < 30:
@@ -223,7 +223,7 @@ def run(*, trials=30, memory_trials=30, seed=20261008, case_ids=CASE_IDS):
         "inputs": {
             "fixture": str(FIXTURE.relative_to(ROOT)), "fixture_sha256": sha(FIXTURE),
             "run_source_sha256": sha(__file__),
-            "oracle_source_sha256": sha(ROOT / "tools/sympy_oracle_audit.py"),
+            "oracle_source_sha256": sha(ROOT / "dev/tools/sympy_oracle_audit.py"),
             "case_ids_in_order": list(case_ids), "precision": "IEEE754 binary32 stored exactly in float64",
             "frequency_grid_rad_per_sample": "numpy.linspace(0, pi, 1024) inclusive",
             "gain_test": "strict < threshold", "stability_precheck": "numeric Jury, both samplers",

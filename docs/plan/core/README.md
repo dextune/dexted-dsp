@@ -1,40 +1,40 @@
-# Core Engineering Specification — 산업용 코어 구현 명세
+# Core engineering specification
 
-**버전:** 1.0 · **작성일:** 2026-10-08 · **분석 기준:** `9f6df34d45f418995dedf18e3b328524dd18ec6b`  
-**상태:** SPECIFIED / IMPLEMENTATION_NOT_STARTED. 이번 변경은 설계·검증 명세 보강입니다. 아래 신규 API·성능 목표·76시간 코어 통합 시험을 이미 구현하거나 달성했다는 뜻이 아닙니다.
+**Version:** 1.0 · **Dated:** 2026-10-08 · **Source baseline:** `9f6df34d45f418995dedf18e3b328524dd18ec6b`
+**Status at specification:** SPECIFIED / IMPLEMENTATION_NOT_STARTED. This is a design and verification specification, not evidence of the new APIs, performance targets or 76-hour core integration test.
 
-[상위 마스터 플랜](../README.md) · [기존 수학 계획](../02_MATHEMATICS_AND_CORE.md)
+[Industrial master plan](../README.md) · [Prior mathematical plan](../02_MATHEMATICS_AND_CORE.md)
 
-## 이 명세의 목표
+## Purpose
 
-개발자가 **어느 파일·함수를 어떻게 바꾸고, 어떤 불변조건을 지키며, 어떤 반례를 통과해야 작업이 끝나는지** 알 수 있게 합니다. 정답은 기존의 고정 실수계수 LTI 명제에 국한합니다. 데이터 파일이 길다고 수학적 인증의 정의역이 넓어지지 않습니다.
+Identify the exact files and functions, invariants and counterexamples for each change. The correctness contract remains limited to fixed real-coefficient LTI models; longer input records do not broaden the theorem's domain.
 
-산업용 v1.0 필수 경로는 입력 상한 → 정확한 판정 → 독립 proof consumer → 자원 격리 → 계수 바인딩 → 실제 처리기 통합 검증입니다. 전체 SOS 피크 위치·native proof 직렬화는 후속 기능이며, 장치 연산 오차 증명은 별도 연구입니다. 이전 대화의 모든 항목을 P0로 묶은 분류는 사용하지 않습니다.
+The required industrial v1.0 path is bounded input → exact decision → independent proof consumer → resource isolation → coefficient binding → integration with the actual processor. Full SOS peak localization and native proof serialization are follow-up features; device arithmetic error remains separate research. Earlier suggestions are not all P0.
 
-## 문서 구조
+## Design chapters
 
-| 문서 | 구현 시 결정하는 것 |
+| Document | Implementation decisions |
 |---|---|
-| [01 소스 진단·우선순위](01_BASELINE_AND_DECISIONS.md) | 현행 함수, 실제 간극, 필수/후속 구분, 변경 금지 계약 |
-| [02 수학 알고리즘](02_ALGORITHMS_AND_INVARIANTS.md) | Jury·정수 gap·Bernstein·strict equality·gain bounds·증명 의무 |
-| [03 Python 함수 명세](03_PYTHON_IMPLEMENTATION.md) | 함수별 I/O, bounded iterator, cancellation, immutable inputs, pseudocode |
-| [04 인증서·독립 검증](04_CERTIFICATES_AND_VERIFIER.md) | byte format, parser limits, witness, legacy adapter, 상태 진리표 |
-| [05 C++·FFI 명세](05_NATIVE_AND_FFI.md) | ABI, 소유권, 길이·예외·thread·precision, Python과 UNKNOWN 차이 |
-| [06 자원·성능](06_RESOURCES_AND_PERFORMANCE.md) | section/정밀도별 SLO, 전체 작업 예산, RSS, 손실 없는 비교 |
-| [07 장시간 코어 통합](07_LONGRUN_CORE_INTEGRATION.md) | 24건·76h, 최소 8개 필터, 192 record-filter runs, negative control |
-| [08 테스트·공격 행렬](08_TEST_MATRIX_AND_ORACLES.md) | test ID, 정확한 예상 상태, 부호·중근·위조·실패 주입 |
-| [09 구현 순서·작업 추적](09_WORK_PACKAGES_AND_GATES.md) | 24개 세부 작업, 선행조건, 상위 45 WBS와 중복 계산 방지 |
-| [10 후속 알고리즘 설계](10_EXTENSIONS_AND_ROUNDOFF.md) | SOS stationary roots, ties, directed Hz, rounding/state model |
-| [11 실행·검토·근거](11_RUNBOOK_REVIEW_AND_SOURCES.md) | 지금 실행되는 명령/제안 명령, 외부 근거, 반대 검토 기록 |
+| [01 Baseline and decisions](01_BASELINE_AND_DECISIONS.md) | Existing functions, gaps, required versus follow-up work and fixed contracts |
+| [02 Algorithms and invariants](02_ALGORITHMS_AND_INVARIANTS.md) | Jury, integer gap, Bernstein, strict equality, gain bounds and proof obligations |
+| [03 Python implementation](03_PYTHON_IMPLEMENTATION.md) | Function I/O, bounded iteration, cancellation, immutable inputs and pseudocode |
+| [04 Certificates and verifier](04_CERTIFICATES_AND_VERIFIER.md) | Wire format, parser limits, witnesses, legacy adapters and decision table |
+| [05 Native and FFI](05_NATIVE_AND_FFI.md) | ABI, ownership, lengths, exceptions, threads, precision and UNKNOWN handling |
+| [06 Resources and performance](06_RESOURCES_AND_PERFORMANCE.md) | SLO by section count and precision, end-to-end budgets, RSS and equivalent-contract comparison |
+| [07 Long-run core integration](07_LONGRUN_CORE_INTEGRATION.md) | 24 records, 76 hours, at least 8 filters, 192 record/filter runs and negative controls |
+| [08 Test matrix and oracles](08_TEST_MATRIX_AND_ORACLES.md) | Case IDs, exact expected statuses, sign, repeated roots, tampering and fault injection |
+| [09 Work packages and gates](09_WORK_PACKAGES_AND_GATES.md) | 24 subtasks, prerequisites and avoidance of double counting against the 45 parent work packages |
+| [10 Extensions and roundoff](10_EXTENSIONS_AND_ROUNDOFF.md) | SOS stationary roots, ties, directed Hz intervals and rounding/state model |
+| [11 Runbook, review and sources](11_RUNBOOK_REVIEW_AND_SOURCES.md) | Runnable versus proposed commands, external evidence and adversarial review |
 
-## 기계 판독 계약
+## Machine-readable contracts
 
-[requirements.json](contracts/requirements.json)은 요구사항·테스트·작업의 연결을 정의합니다. [budgets.json](contracts/budgets.json)은 목표 예산이며 [longrun-matrix.json](contracts/longrun-matrix.json)은 기존 24건과 필터 매트릭스를 결합합니다. [analytic-cases.json](contracts/analytic-cases.json)은 정확한 계수의 작은 명세 예제이며 산업용 데이터셋을 대체하지 않습니다.
+[Requirements](contracts/requirements.json) links requirements, tests and work. [Budgets](contracts/budgets.json) records planned budgets. [Long-run matrix](contracts/longrun-matrix.json) combines the 24 records with the filter matrix. [Analytic cases](contracts/analytic-cases.json) are small exact-coefficient examples, not industrial data.
 
-문서 감사는 ID 누락, 순환 의존성, 상위 목표와의 불일치, 실행되지 않은 결과의 완료 표기, 매니페스트 누락을 실패로 처리합니다. 이 감사가 통과해도 코어가 산업용으로 검증된 것은 아닙니다.
+The audit fails on missing IDs, dependency cycles, conflicting parent targets, unsupported completion claims and missing manifests. An audit pass is not industrial qualification.
 
-## 시작 조건과 완료 조건
+## Start and finish criteria
 
-착수 전에는 소스 기준 커밋, 정책 예산, 기존 인증서 golden, 독립 oracle 결과와 변경 전 성능을 동결합니다. 각 구현 PR은 요구사항 ID와 실패 테스트를 먼저 포함합니다. 동일 ID를 새 의미에 재사용하지 않습니다.
+Freeze the baseline commit, policy budgets, golden certificates, independent oracle and before-change performance. Every implementation PR starts with requirement IDs and failing tests. Never reuse an existing ID with a new meaning.
 
-완료는 `SPECIFIED → IMPLEMENTED → TESTED → EXTERNALLY_REVIEWED → APPROVED`로 기록합니다. `UNKNOWN`을 없애기 위해 정확성을 완화하거나, 필터를 묵시적으로 재설계하거나, SciPy 출력이 그럴듯하다는 이유로 CERTIFIED를 만들면 모든 출시 게이트가 열립니다.
+Record `SPECIFIED → IMPLEMENTED → TESTED → EXTERNALLY_REVIEWED → APPROVED`. Relaxing correctness to avoid UNKNOWN, silently redesigning a filter, or treating plausible SciPy output as CERTIFIED invalidates the release gates.

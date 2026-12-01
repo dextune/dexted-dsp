@@ -30,7 +30,7 @@ MEMORY = 1 << 30
 CPU_SECONDS = 20
 WALL_SECONDS = 25
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "dev/tools"))
 
 def canonical(x):
     return json.dumps(x, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
@@ -265,7 +265,7 @@ def observe_child(method, idx, block):
                 overlap_before=before,overlap_after=after)
 
 def source_identity():
-    tracked=subprocess.check_output(["git","ls-files","-z","src","cpp","tools/sympy_oracle_audit.py",
+    tracked=subprocess.check_output(["git","ls-files","-z","src","cpp","dev/tools/sympy_oracle_audit.py",
                                     "benchmarks/competitive/exact_compare.py",
                                     "benchmarks/competitive/exact-protocol-v1.md"],cwd=ROOT).decode().split("\0")
     return {f:file_sha(ROOT/f) for f in tracked if f}

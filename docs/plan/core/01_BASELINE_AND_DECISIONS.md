@@ -1,52 +1,52 @@
-# 01. 현행 소스 진단과 확정할 설계 결정
+# 01. Current source assessment and design decisions
 
-[코어 명세 홈](README.md) · [요구사항 계약](contracts/requirements.json)
+[Core specification home](README.md) · [Requirements contract](contracts/requirements.json)
 
-## 1. 기준과 조사 방법
+## 1. Baseline and review method
 
-기준 커밋은 `9f6df34d45f418995dedf18e3b328524dd18ec6b`입니다. 기존 마스터 플랜·streaming runner와 GitHub의 현재 `verify.py`, `peak.py`, `peak_region.py`, `inspection.py`, `native.py`, C++ cascade를 대조했습니다. 아래 항목은 코드에 보이는 구조와 개발 과제입니다. 악용 가능성·정확성 결함을 재현했다고 주장하는 vulnerability 보고서는 아닙니다.
+The baseline commit is `9f6df34d45f418995dedf18e3b328524dd18ec6b`. We compared the existing master plan and streaming runner against GitHub's current `verify.py`, `peak.py`, `peak_region.py`, `inspection.py`, `native.py`, and the C++ cascade. The entries below describe the observed code structure and engineering work. This is not a vulnerability report claiming to reproduce an exploit or a correctness defect.
 
-## 2. 현행 함수와 구체적 개발 간극
+## 2. Existing functions and specific development gaps
 
-| 파일·함수(현존) | 확인한 동작 | 개발할 것 / 연결 ID |
+| Existing file or function | Observed behavior | Development work and requirement ID |
 |---|---|---|
-| `model.py: Biquad.from_coefficients, from_sos` | 명시적 f32 변환, a0=1 요구, iterable 소비 | row 7개/section 33개까지만 읽는 상한, 실행 가능한 사용자 iterator 격리 / CR-01 |
-| `cascade.py: validate_sections` | `tuple(sections)` 후 최대 32 검사 | 길이 제한 전에 전체 materialization 방지 / CR-01 |
-| `biquad.py: certify` | exact Jury+quadratic strict 판정 | golden 불변, 경계 및 positive-scale 최적화 증명 / CR-02 |
-| `cascade.py: gap_polynomial, prove_positive` | integer gap, dyadic cover, unknown | 입력→gap→subdivision 전체 예산; 실패 witness와 reason 유지 / CR-03, CR-04 |
-| `verify.py: verify_cascade` | caller 입력 바인딩, Fraction cover 검사; 전용 sandbox 아님 | parser byte/number 상한, bounded expected iterable, verifier 독립 예산 / CR-05 |
-| `verify.py: verify_biquad` | witness 전체 대신 원래 rational decision을 재계산 | v1 동작 보존, 새로운 hardened envelope만 witness 엄격 계약 / CR-06 |
-| `inspection.py: inspect_sos, inspect_cascade` | decision 후 bounds 별도 재계산 | 신규 decision-only facade; optional refinement가 판정을 덮지 않음 / CR-07 |
-| `inspection.py: verify_inspection` | legacy/v2 proof 및 bounds·region 재생성 검사 | 외부 정책보다 proof의 budgets를 신뢰하지 않는 reader / CR-05, CR-06 |
-| `peak.py: bound_sos_peak_gain` | witness lower와 증명된 upper, budget_limited | 조기 중단 시 유효 bracket 보존, 상대 폭 필드의 의미 명확화 / CR-08 |
-| `peak_region.py: localize_peak` | 단일 biquad만 exact c 구간, Hz는 근사 | SOS 전체 stationary isolation은 신규 후속 API / CR-16 |
-| `native.py: NativeCascade.check` | f32 전용·반환 상태 문자열, 먼저 tuple 생성 | bounded rows, ABI 오류 테이블, 지원/unsupported 조합 / CR-09 |
-| `cpp/.../cascade.hpp: positive_over_interval` | depth-limit에서 즉시 unknown 반환 | Python과 탐색 정책 차이 문서화·trace 검증 / CR-09 |
-| `benchmarks/competitive/run.py: run` | 작은 사례마다 bool, mismatch 시 assert 중단 | UNKNOWN/error 보존, 모든 예정 case 종결 로그 / CR-10 |
-| `docs/plan/tooling/longrun.py: run_record` | `--with-dexted`로 고정 참조 SOS 1회 인증 가능, 3개 SciPy lane | 다양한 filter fixture, expected reject/unknown, engine adapter, 증거 영속화 / CR-11~13 |
+| `model.py: Biquad.from_coefficients, from_sos` | Explicit f32 conversion, requires a0=1, consumes iterables | Read at most 7 values per row and 33 sections; isolate executable user iterators / CR-01 |
+| `cascade.py: validate_sections` | Checks the limit of 32 after `tuple(sections)` | Prevent full materialization before the length check / CR-01 |
+| `biquad.py: certify` | Exact Jury and strict quadratic decision | Preserve golden tests; prove boundary and positive-scale optimizations / CR-02 |
+| `cascade.py: gap_polynomial, prove_positive` | Integer gap, dyadic cover, unknown | End-to-end input → gap → subdivision budget; preserve failure witnesses and reasons / CR-03, CR-04 |
+| `verify.py: verify_cascade` | Binds caller input and checks a Fraction cover; not a dedicated sandbox | Cap parser bytes and numbers; bound the expected iterable; give the verifier an independent budget / CR-05 |
+| `verify.py: verify_biquad` | Recomputes the original rational decision rather than checking all witness data | Preserve v1 behavior; require a strict witness contract only for the new hardened envelope / CR-06 |
+| `inspection.py: inspect_sos, inspect_cascade` | Recomputes bounds separately after deciding | New decision-only facade; optional refinement must not overwrite the decision / CR-07 |
+| `inspection.py: verify_inspection` | Checks regenerated legacy/v2 proofs, bounds, and regions | Reader must not let proof-supplied budgets override external policy / CR-05, CR-06 |
+| `peak.py: bound_sos_peak_gain` | Witness lower bound, proved upper bound, and budget_limited | Preserve valid brackets on early exit; define the meaning of the relative-width field / CR-08 |
+| `peak_region.py: localize_peak` | Exact c interval for a single biquad only; Hz is approximate | Stationary-point isolation for a whole SOS is a future API / CR-16 |
+| `native.py: NativeCascade.check` | f32 only; returns status strings; materializes a tuple first | Bound rows; document ABI error codes and supported and unsupported combinations / CR-09 |
+| `cpp/.../cascade.hpp: positive_over_interval` | Returns unknown immediately at the depth limit | Document how search policy differs from Python; verify traces / CR-09 |
+| `benchmarks/competitive/run.py: run` | Uses a bool per pilot case; asserts and stops on mismatch | Preserve UNKNOWN and errors; record terminal results for every planned case / CR-10 |
+| `docs/plan/tooling/longrun.py: run_record` | Can certify a fixed reference SOS once with `--with-dexted`; 3 SciPy lanes | Diverse filter fixtures, expected rejection and unknown cases, engine adapters, and durable evidence / CR-11–13 |
 
-현재 producer는 32개 section을 받을 수 있지만 산업용 ordinary 성능 계약은 1~16입니다. Python f64 지원을 C++ f64 지원으로 오인하지 않습니다. 신규 모듈은 이 문서에 설계했을 뿐 아직 라이브러리에 존재하지 않습니다.
+The current producer accepts 32 sections, but the industrial ordinary-case performance contract covers 1–16. Python f64 support does not imply C++ f64 support. The new modules are specified here, not present in the library yet.
 
-## 3. 설계 결정 기록
+## 3. Design decision record
 
-**CD-01 / P0:** 기존 public entry point와 v1/v2 증명 스키마의 의미를 바꾸지 않습니다. 강화된 네트워크/파일 경계는 새로운 facade와 versioned envelope를 사용합니다. 새 consumer의 엄격한 wire validation을 기존 dict API의 소급 검증 기준으로 강제하지 않습니다.
+**CD-01 / P0:** Do not change the meaning of existing public entry points or v1/v2 proof schemas. Hardened network and file boundaries use a new facade and a versioned envelope. Do not retroactively apply the new consumer's strict wire validation to the existing dictionary API.
 
-**CD-02 / P0:** positive 판정은 정수/유리 증거에만 근거합니다. float grid, fast analytic estimate, 외부 scalar norm은 split 순서·대조 결과에만 사용합니다. 최적화가 proof trace를 바꾸면 새 producer build로 남기되 truth는 동일해야 합니다.
+**CD-02 / P0:** Positive decisions rely solely on integer or rational evidence. Use float grids, fast analytic estimates, and external scalar norms only for choosing split order or comparing results. If an optimization changes the proof trace, record a new producer build; mathematical truth must remain the same.
 
-**CD-03 / P0:** 적대적 Python 객체는 데이터가 아니라 실행 가능한 코드입니다. max+1 iterator 검사는 횟수만 제한하며 `next()`가 멈추는 경우의 시간 한도를 보장하지 못합니다. 신뢰되지 않은 요청은 bounded byte format을 통해 worker로 전달합니다.
+**CD-03 / P0:** Adversarial Python objects are executable code, not data. A max+1 iterator check bounds the number of calls; it does not enforce a time limit if `next()` hangs. Send untrusted requests to the worker in a bounded byte format.
 
-**CD-04 / P0:** 수학 결과와 실행 결과는 서로 다른 필드입니다. timeout, OOM, cancelled는 gain failure가 아닙니다. 모든 실패는 배포를 차단하되 일반 필터를 전부 UNKNOWN으로 만드는 구현도 coverage gate에 실패합니다.
+**CD-04 / P0:** Mathematical and execution results go in separate fields. Timeout, OOM, and cancellation are not gain failures. Every failure blocks deployment, but an implementation that returns UNKNOWN for all ordinary filters also fails the coverage gate.
 
-**CD-05 / P0:** proof 생성·검증·입력 재확인까지가 verified decision입니다. 보고서 생성과 peak refinement는 별도 계약·측정입니다. 기존 함수의 비용을 조용히 줄인 뒤 과거 benchmark와 같은 명칭으로 speedup을 주장하지 않습니다.
+**CD-05 / P0:** A verified decision includes proof generation, proof verification, and rechecking the input. Report generation and peak refinement have separate contracts and measurements. Do not quietly remove work from existing functions and then claim a speedup under the same benchmark name.
 
-**CD-06 / 후속:** SOS peak location·native proof export는 v1.0의 gate를 막지 않습니다. 정확한 거절 witness와 C ABI 오류 안정화는 핵심입니다. '모든 확장 P0' 분류는 마스터 플랜의 scope와 충돌하므로 폐기합니다.
+**CD-06 / Future:** SOS peak location and native proof export do not block the v1.0 gate. Exact rejection witnesses and stable C ABI error handling are core requirements. Treating every extension as P0 conflicts with the master plan's scope and is retired.
 
-## 4. 호환성 동결 목록
+## 4. Compatibility freeze
 
-`certify`, `certify_cascade`, `verify_biquad`, `verify_cascade`, `inspect_*`, `verify_inspection`, `GainBounds`, `PeakRegion`의 기존 테스트를 그대로 실행합니다. CLI exit 0/1/2/3, `a0=1`, γ의 엄격 양수, represented coefficient semantics는 유지합니다. `+0/-0`는 실수로 같아도 배포 바이트 바인딩에서 구분합니다.
+Run the existing tests for `certify`, `certify_cascade`, `verify_biquad`, `verify_cascade`, `inspect_*`, `verify_inspection`, `GainBounds`, and `PeakRegion` unchanged. Preserve CLI exit codes 0/1/2/3, `a0=1`, strictly positive γ, and represented-coefficient semantics. Although `+0/-0` denote the same real number, distinguish them when binding deployment bytes.
 
-새 상태 객체의 `bool(result)`는 예외를 던지도록 제안합니다. 기존 반환 dict나 bool의 의미를 뒤집지 않습니다. 기본 public API에서 자동 다운로드/컴파일, 전역 float rounding mode 변경, 전역 Python 정수 변환 제한 해제를 하지 않습니다.
+For the new status object, propose that `bool(result)` raise an exception. Do not reverse the meaning of existing dictionary or bool results. Default public APIs must not automatically download or compile code, change the global floating-point rounding mode, or lift Python's global integer conversion limit.
 
-## 5. baseline 재검증 산출물
+## 5. Baseline revalidation artifacts
 
-구현 시작 시 소스 blob 목록, Python wheel/native hash, 기존 인증서 파일 hash, corpus membership, 환경, 원시 반복 시간을 신규 run 디렉터리에 저장합니다. 이전 `bootstrap-pilot.json`의 `dexted_core_executed=false`와 기존 timing archive를 수정하지 않습니다. 코어 파일 변경 시 오래된 benchmark source hash 감사가 깨지는 것은 정상 신호이므로 새로운 versioned evidence를 생성합니다.
+At the start of implementation, write the source blob inventory, Python wheel and native hashes, existing certificate file hashes, corpus membership, environment, and raw timing repetitions in a new run directory. Do not change `dexted_core_executed=false` in the previous `bootstrap-pilot.json` or alter the existing timing archive. If a core-file change breaks an old benchmark's source-hash audit, that is an expected signal to generate new versioned evidence.

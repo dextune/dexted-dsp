@@ -179,13 +179,13 @@ unverified. Process supervision is still required for a wall-clock/RSS boundary.
 
 ## Validation and installed consumers
 
-`tools/native_precision_audit.py LIBRARY` compares both precisions with an
+`dev/tools/native_precision_audit.py LIBRARY` compares both precisions with an
 independently expressed SymPy rational root-count decision and scalar Fraction
 reference. It reports UNKNOWN separately. This is a finite generated/analytic
 corpus, not field data or an external mathematical audit. With a built library,
 set `DEXTED_DSP_NATIVE_LIBRARY` when running Python unit tests to enable ABI
-regressions in `tests/test_native_precision.py` and `tests/test_native_verifier.py`.
-`tools/native_certificate_audit.py LIBRARY` rechecks generated Python proofs
+regressions in `dev/tests/test_native_precision.py` and `dev/tests/test_native_verifier.py`.
+`dev/tools/native_certificate_audit.py LIBRARY` rechecks generated Python proofs
 with both independent consumers and tests missing intervals, duplicates,
 wrong degree, threshold and scope mutations. Select `--producer native` to
 exercise native export, canonical serialization, parsing and both independent
@@ -194,9 +194,9 @@ overwritten. Source/binary changes during an audit abort the run.
 
 The exported `DextedDSPConfig.cmake` resolves `Boost::headers` via
 `find_dependency(Boost 1.74)`. Run
-`python tools/native_consumer_smoke.py --build-dir build` to install to a
+`python dev/tools/native_consumer_smoke.py --build-dir build` to install to a
 temporary prefix and build/run an external standalone C++ client.
-[Consumer source](../../examples/native_consumer/CMakeLists.txt).
+[Consumer source](../../dev/examples/native_consumer/CMakeLists.txt).
 
 [Full API and CMake consumer instructions](API.md) ·
-[Usage guide](../en/getting-started/USER_GUIDE.md)
+[Usage guide](../guides/USER_GUIDE.md)

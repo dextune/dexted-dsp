@@ -103,8 +103,8 @@ composite addressing their failure mechanism, with new evidence and identity.
 
 ## Measurements declared before candidate timing
 
-Use the unchanged `tools/benchmark_recursive_optimization.py` and, for changes
-to matrix arithmetic, `tools/benchmark_recursive_supplement.py`. Preserve all
+Use the unchanged `dev/tools/benchmark_recursive_optimization.py` and, for changes
+to matrix arithmetic, `dev/tools/benchmark_recursive_supplement.py`. Preserve all
 18 original matrix, 36 supplementary matrix and 37 hybrid cases applicable to
 each changed path; do not change fixtures, bounds, repeats or timers.
 
@@ -135,10 +135,10 @@ identical reruns are allowed.
 Use the existing durable launcher to retain actual child exit status:
 
 ```bash
-python3 tools/launch_recursive_benchmark.py \
+python3 dev/tools/launch_recursive_benchmark.py \
   --receipt validation/performance/recursive-v1/NAME.launcher.json \
   --log validation/performance/recursive-v1/NAME.log -- \
-  python3 tools/benchmark_recursive_optimization.py \
+  python3 dev/tools/benchmark_recursive_optimization.py \
   --baseline /absolute/baseline --candidate /absolute/candidate \
   --family matrix --output validation/performance/recursive-v1/NAME.json
 ```

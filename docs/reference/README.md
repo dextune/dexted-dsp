@@ -9,7 +9,7 @@ The complete source-of-truth interface and input semantics are in [API.md](API.m
 | Command-line tool, exit codes | [CLI](cli.md) |
 | Certificate fields and trust boundary | [Certificate format](certificate-format.md) |
 
-Examples can be run from the repository root. API parameters and status strings are identical in all four language guides.
+Examples can be run from the repository root. API parameters and status strings are identical throughout the guides.
 
 ## Inspection and bound APIs
 

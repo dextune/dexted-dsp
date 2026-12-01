@@ -97,7 +97,7 @@ The archived run can be reproduced from the reviewed revision with:
 cmake -S . -B build-review -DCMAKE_BUILD_TYPE=Release -DBoost_NO_BOOST_CMAKE=ON -DBOOST_ROOT=/path/to/boost
 cmake --build build-review --parallel 2
 ctest --test-dir build-review --output-on-failure
-PYTHONPATH=src python tools/native_precision_audit.py build-review/libdexted_dsp.so --count 64 --seed 31415926 --output native-review.json
+PYTHONPATH=src python dev/tools/native_precision_audit.py build-review/libdexted_dsp.so --count 64 --seed 31415926 --output native-review.json
 ```
 
 Compiler portability beyond the executed host, hard process-resource
@@ -234,7 +234,7 @@ rational symbolic polynomial, scale preservation, signed zero, incremental
 updates, repeated roots, endpoints, one-ULP threshold neighbors, exact
 nondyadic tangency, malformed covers and resource exhaustion.
 
-The separate [constructed-factor generator](../../../tools/audit_hybrid_constructed.py)
+The separate [constructed-factor generator](../../../dev/tools/audit_hybrid_constructed.py)
 uses known real roots and strictly positive quadratic factors to establish
 expected answers without a root solver. The preserved
 [result](../../../validation/reviews/2026-11-29-hybrid-crossreview.json) covers
@@ -246,7 +246,7 @@ repeated rational roots, irrational repeated roots, endpoints and roots
 outside the interval occur in this finite family.
 
 ```sh
-PYTHONPATH=/path/to/frozen-revision/src python tools/audit_hybrid_constructed.py --output hybrid-review.json
+PYTHONPATH=/path/to/frozen-revision/src python dev/tools/audit_hybrid_constructed.py --output hybrid-review.json
 ```
 
 Scalar work and bit budgets are not wall-clock or RSS guarantees. Conservative

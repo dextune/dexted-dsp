@@ -4,7 +4,7 @@
 
 ## Source, population and preserved evidence
 
-The run used public source `249d7d8ca2b99245e58adc2689228e2745230f9d` in a separate worktree. The three experimental matrix implementation files were additionally checked against public source `8b2a8961e7df27fdd19abc3400dd621aa34ed028` and were unchanged. The [protocol](../../benchmarks/mathematics/MATRIX_TRANSIENT_PROTOCOL.md), [fixture](../../benchmarks/mathematics/matrix_transient_cases.json), [runner contract](../../benchmarks/mathematics/matrix_transient_contract.json) and [audit tool](../../tools/matrix_transient_audit.py) were frozen before measurement.
+The run used public source `249d7d8ca2b99245e58adc2689228e2745230f9d` in a separate worktree. The three experimental matrix implementation files were additionally checked against public source `8b2a8961e7df27fdd19abc3400dd621aa34ed028` and were unchanged. The [protocol](../../benchmarks/mathematics/MATRIX_TRANSIENT_PROTOCOL.md), [fixture](../../benchmarks/mathematics/matrix_transient_cases.json), [runner contract](../../benchmarks/mathematics/matrix_transient_contract.json) and [audit tool](https://github.com/dextune/dexted-dsp/blob/ee77de0e3245ffdcf3ad7d34d8d6ddc108b38599/tools/matrix_transient_audit.py) were frozen before measurement.
 
 The population is four real 2-by-2 represented-binary64 matrices, each at horizons 4, 16 and 64. The 348 matrix/horizon/power points include repeated powers across horizons; there are 260 distinct matrix/power indices. The cases are synthetic controls and counterexamples, not sampled field DSP data.
 

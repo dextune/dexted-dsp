@@ -39,12 +39,12 @@
 On a revision containing this record, run:
 
 ```sh
-python -m unittest discover -s tests -v
-python -m unittest discover -s tests -p 'test_core_hardening.py' -v
+python -m unittest discover -s dev/tests -v
+python -m unittest discover -s dev/tests -p 'test_core_hardening.py' -v
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel 2
 ctest --test-dir build --output-on-failure
-python tools/native_cascade_differential.py "$(pwd)/build/libdexted_dsp.so"
+python dev/tools/native_cascade_differential.py "$(pwd)/build/libdexted_dsp.so"
 ```
 
 Also require GitHub CI on the exact SHA before promoting a staging revision to `main`.

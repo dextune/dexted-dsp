@@ -1,49 +1,49 @@
-# 10. 후속 SOS 피크 위치와 장치 연산 오차의 상세 설계
+# 10. Detailed follow-up design: SOS peak location and device roundoff
 
-[코어 명세 홈](README.md) · [수학 불변조건](02_ALGORITHMS_AND_INVARIANTS.md)
+[Core specification home](README.md) · [Mathematical invariants](02_ALGORITHMS_AND_INVARIANTS.md)
 
-**범위:** CW-22/23은 후속 확장, CW-24는 연구입니다. 설계가 있다는 사실과 해당 알고리즘이 구현·증명·산업용 승인됐다는 사실을 구별합니다.
+**Scope:** CW-22 and CW-23 are follow-up extensions; CW-24 is research. A design is not evidence that the algorithm has been implemented, proved, or approved for industrial use.
 
-## 1. 전체 SOS의 stationary polynomial
+## 1. Stationary polynomial for the full SOS cascade
 
-original sections의 Schur 안정성 검사 뒤 exact N(c),D(c)를 준비합니다. D>0에서 `R=N/D`, `T=N'D-ND'`입니다. N,D의 degree가 각각 ≤2m이면 T의 최대 degree는 ≤4m-2 (m=32에서 ≤126)입니다. 같은 최고차항의 leading derivative term cancellation을 exact arithmetic으로 처리하고 trailing zeros를 제거합니다. 한 다항식 degree가 낮을 때에도 실제 degree를 다시 계산합니다.
+After checking Schur stability of the original sections, prepare exact N(c) and D(c). With D>0, `R=N/D` and `T=N'D-ND'`. If N and D have degree at most 2m each, T has degree at most 4m-2 (≤126 for m=32). Handle cancellation of the leading derivative terms exactly and remove trailing zeros. Recompute actual degrees when either polynomial has lower degree.
 
-T=0 identically면 rational ratio가 band에서 constant입니다. numerator가 zero인 flat response를 포함해 전체 [-1,1]을 maximizer region으로 반환합니다. 그 외에는 양 끝점 ±1과 T의 모든 distinct real root가 후보입니다. T의 repeated root를 sign-change grid로 찾지 않습니다.
+If T is identically zero, the rational ratio is constant on the band. Return all of [-1,1] as the maximizer region, including a flat response from a zero numerator. Otherwise the candidates are both endpoints ±1 and every distinct real root of T in the band. Do not use a sign-change grid to find repeated roots.
 
-## 2. exact root isolation 절차
+## 2. Exact root isolation
 
-QQ→primitive ZZ 변환, square-free factorization, exact root counting으로 닫힌 band 내 root 개수를 확정합니다. rational endpoints와 isolated intervals의 topology를 검증합니다. root가 정확한 rational이면 singleton으로 보존하고 endpoints와 중복 제거합니다. 각 interval에는 exactly one distinct root가 있음을 보이고, 외부 나머지 구간의 root count가 0임을 certificate로 제공합니다.
+Determine the number of roots on the closed band by converting QQ to primitive ZZ polynomials, using square-free factorization, and exactly counting roots. Check the topology of rational endpoints and isolated intervals. Preserve a rational root as a singleton and deduplicate it against the endpoints. Show that each interval contains exactly one distinct root and provide a certificate that the complement contains none.
 
-bounded pure exact implementation 또는 승인된 외부 exact arithmetic backend를 선택합니다. SymPy를 shipping mandatory dependency로 넣을지 여부는 별도 ADR이며, 최초 구현에서는 optional offline plugin과 independent consumer 설계를 우선합니다. 이름은 **제안** `localize_sos_peak(sections, isolation_bits, limits)`입니다.
+Choose a bounded pure exact implementation or an approved external exact arithmetic backend. Whether SymPy ships as a mandatory dependency is a separate ADR. Prefer an optional offline plugin and an independent consumer in the first implementation. The **proposed** interface is `localize_sos_peak(sections, isolation_bits, limits)`.
 
-## 3. candidate pruning과 ties
+## 3. Candidate pruning and ties
 
-각 candidate interval I에서 N,D의 conservative rational ranges를 구합니다. Bernstein enclosure의 D lower가 0 이하일 수 있습니다. 실제 D가 양수라는 사실과 느슨한 interval lower를 혼동하지 않고 I를 더 분할합니다. budget가 끝나면 미해결 구간을 그대로 남기며 invalid filter로 단정하지 않습니다. squared numerator는 이론상 N≥0이므로 별도 증명에 근거해 lower를 max(0,nlo)로 조정할 수 있습니다.
+On each candidate interval I, obtain conservative rational ranges for N and D. A Bernstein enclosure may have a nonpositive lower bound on D even though D is positive. Subdivide I rather than confusing a loose enclosure with the actual sign. When the budget is exhausted, keep the interval unresolved; do not declare the filter invalid. A separate proof that the squared numerator satisfies N≥0 allows replacing the lower bound with max(0,nlo).
 
-D lower>0이면 `R(I)⊆[max(0,nlo)/dhi, nhi/dlo]`입니다. 어떤 candidate의 upper가 다른 곳의 valid lower보다 **엄격히 작을 때만** 제거합니다. 같거나 overlap이면 유지합니다. 따라서 returned union은 모든 global maximizers를 포함하지만 spurious candidates를 포함할 수 있습니다. isolation bits 달성이 global uniqueness 또는 peak-value equality 판정 완료를 뜻하지 않습니다.
+When the lower bound on D is positive, `R(I)⊆[max(0,nlo)/dhi, nhi/dlo]`. Remove a candidate only if its upper bound is **strictly below** a valid lower bound elsewhere. Keep equal or overlapping bounds. The returned union therefore contains all global maximizers and may contain spurious candidates. Meeting isolation_bits does not settle global uniqueness or equality of peak values.
 
-result는 cosine_intervals, root counts, candidate_count, survivor_count, resolved/partial/flat, resource reason, optional squared gain brackets를 갖습니다. timeout이면 전체 [-1,1] fallback을 유효하지만 미정밀한 enclosure로 표시할 수 있고, 이를 '피크 위치를 정확히 특정'했다고 광고하지 않습니다.
+Return cosine_intervals, root counts, candidate_count, survivor_count, resolved/partial/flat status, a resource reason, and optional squared-gain brackets. On timeout, a fallback to all of [-1,1] can be a valid but coarse enclosure. Do not present it as an exact peak location.
 
-## 4. Hz의 엄밀한 변환
+## 4. Rigorous conversion to Hz
 
-`f=fs*acos(c)/(2π)`는 c에 대해 단조 감소하므로 [cl,ch]를 [f(ch),f(cl)]로 바꿉니다. rational endpoints를 double로 round해서 acos를 한 번 호출하는 현행 display는 certified Hz 구간이 아닙니다.
+`f=fs*acos(c)/(2π)` decreases monotonically with c, so convert [cl,ch] to [f(ch),f(cl)]. The current display rounds rational endpoints to double and calls acos once; that does not give a certified Hz interval.
 
-엄밀한 확장은 MPFR 같은 correctly rounded primitives의 아래/위 방향 계산을 합성해 fs·acos·π·곱셈·나눗셈의 모든 오차를 포함합니다([S5](11_RUNBOOK_REVIEW_AND_SOURCES.md#s5)). fs itself는 정확한 represented value라는 전제가 필요하며 clock tolerance는 별도 interval입니다. c≈±1에서 conditioning이 나빠지면 precision을 늘리거나 partial을 반환합니다. directed arithmetic 함수 하나를 호출했다고 전체 복합식 enclosure가 자동 보장되지는 않습니다.
+For a rigorous extension, use correctly rounded primitives such as MPFR and compose downward and upward rounding to account for every error in fs, acos, π, multiplication, and division ([S5](11_RUNBOOK_REVIEW_AND_SOURCES.md#s5)). Assume fs is the exact represented value; model clock tolerance as a separate interval. Increase precision or return a partial result if conditioning deteriorates near c≈±1. Calling one directed arithmetic function does not by itself enclose the full expression.
 
-## 5. 실제 연산 모델의 출발점
+## 5. Starting point for the arithmetic model
 
-DF-II transposed 한 section을 예로 들면 `y=b0*x+s1`, `s1'=b1*x-a1*y+s2`, `s2'=b2*x-a2*y`입니다. rounding 위치는 multiply/add마다인지 FMA인지, storage cast가 언제인지 정확히 고정합니다. SciPy sosfilt의 realization은 [S2](11_RUNBOOK_REVIEW_AND_SOURCES.md#s2)를 참고하되 고객 DSP kernel의 실제 명령 순서가 같다고 가정하지 않습니다.
+For one transposed DF-II section, the recurrence is `y=b0*x+s1`, `s1'=b1*x-a1*y+s2`, `s2'=b2*x-a2*y`. Specify exactly where rounding occurs: after separate multiplication and addition or at an FMA, and at which points storage casts occur. Use [S2](11_RUNBOOK_REVIEW_AND_SOURCES.md#s2) for SciPy sosfilt's realization; do not assume the customer's DSP kernel issues instructions in the same order.
 
-spec input: represented coefficients, implementation hash, input amplitude/energy bounds, initial state set, arithmetic precision·rounding·FMA/FTZ/DAZ/saturation policy, finite horizon 또는 invariant-set claim입니다. nonfinite 입력·overflow·unsupported flags는 증명 정의역 밖입니다.
+Inputs to the specification: represented coefficients, implementation hash, bounds on input amplitude and energy, initial-state set, arithmetic precision and rounding, policy for FMA/FTZ/DAZ/saturation, and a finite horizon or an invariant-set claim. Nonfinite inputs, overflow, and unsupported flags are outside the proof domain.
 
-## 6. 두 단계의 연구 계획
+## 6. Two research stages
 
-**finite-horizon:** rational/interval recurrence로 연산별 local error와 state/output enclosure를 N step 전파합니다. state 재시작·연산순서·채널 공유를 검증하고, interval 폭이 커지면 undecided로 남깁니다. random simulation이 enclosure 안에 있는 것은 보조 테스트이지 proof가 아닙니다.
+**Finite horizon:** Propagate per-operation local errors and state and output enclosures for N steps with rational or interval recurrences. Check state initialization, operation order, and channel sharing. Return undecided if the enclosure grows too wide. Random simulation staying inside the enclosure is a supporting test, not a proof.
 
-**infinite-horizon:** `e[k+1]=A e[k]+δ[k]` 형태에서 local error bounds와 state reachability를 동시에 확보합니다. 어떤 norm에서 `||A^k||≤Cρ^k`, ρ<1을 증명하고 geometric accumulation을 사용하거나 invariant polytope/ellipsoid를 증명합니다. pole radius<1 하나만으로 C와 transient를 생략하지 않습니다. nonlinear saturation·time-varying coefficients는 별도 모델입니다.
+**Infinite horizon:** In `e[k+1]=A e[k]+δ[k]`, bound local errors and state reachability together. Prove `||A^k||≤Cρ^k` in a suitable norm with ρ<1 and use geometric accumulation, or prove an invariant polytope or ellipsoid. A pole radius <1 alone does not justify dropping C or the transient. Nonlinear saturation and time-varying coefficients require separate models.
 
-**중단 기준:** overflow 가능성을 배제하지 못하거나 interval dependency로 폭이 폭발하면 `NOT_PROVED/UNSUPPORTED`입니다. empirical longrun이 좋아 보여도 '장치 안전성 증명'으로 승격하지 않습니다. 반례는 minimal arithmetic trace와 exact inputs로 저장합니다.
+**Stop criteria:** Use `NOT_PROVED/UNSUPPORTED` if overflow cannot be ruled out or interval dependency makes the enclosure grow excessively. Do not promote a favorable empirical long run to a device safety proof. Save counterexamples with minimal arithmetic traces and exact inputs.
 
-## 7. 기능 승격 조건
+## 7. Conditions for promotion
 
-CW-22는 CT-37/38/42, CR-16·INV-09/11의 독립 검증을 통과한 뒤 versioned optional API로 배포합니다. CW-24는 CT-41, model premises 목록, 별도 수학 reviewer와 고객 use case 승인 후에만 새로운 claim scope를 추가합니다. 기존 strict-frequency-gain certificate의 의미를 장치 출력 안전성으로 확장하지 않습니다.
+Ship CW-22 as a versioned optional API only after passing CT-37/38/42 and independent verification of CR-16 and INV-09/11. Extend the claim scope for CW-24 only after CT-41, a list of model assumptions, review by a separate mathematics reviewer, and approval of the customer use case. Do not extend an existing strict frequency-gain certificate to device-output safety.

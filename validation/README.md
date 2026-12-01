@@ -13,4 +13,10 @@ These records document earlier **local** checks and must not be confused with Gi
 
 Key original run: [benchmark_run.log](runs/v0.1.0/benchmark_run.log) · [original summary](runs/v0.1.0/summary.json) · [documentation summary](docs_refresh/summary.json) · [rebrand tests](rebrand/core-tests-final.log).
 
-**Do not overwrite the original benchmark artifacts.** New measurements should be written into a new, clearly dated directory and identified as a separate experiment. The authoritative frozen timing table is [benchmarks/results/benchmark.json](../benchmarks/results/benchmark.json).
+**Do not overwrite the original benchmark artifacts.** New scheduled attempts belong in unique, UTC-dated suite directories following the [run contract](../AGENTS.md#scheduled-run-contract). The authoritative frozen timing table is [benchmarks/results/benchmark.json](../benchmarks/results/benchmark.json).
+
+## Dot VM research checkpoints
+
+| Date (KST) | Evidence | Result |
+|---|---|---|
+| 2026-12-01 09:15 | [RP-A02 VM baseline](runs/crouzeix/20261201-001500-vm-baseline/README.md) | 106 tests passed; 14 exposed cases replayed; zero new strict target passes |

@@ -15,7 +15,7 @@ assert r.certified and verify_biquad(r.as_dict(), b, max_gain=1.0)
 - `verify_biquad` and `verify_cascade` independently validate a claimed successful certificate against the given input.
 - The API does **not** return an exact peak-gain value or audio signal; the `max_gain` argument is a user-supplied threshold.
 
-[Full API semantics](API.md) · [Usage guide](../en/getting-started/USER_GUIDE.md) · [Tests](../en/guides/TESTING.md)
+[Full API semantics](API.md) · [Usage guide](../guides/USER_GUIDE.md) · [Tests](../guides/TESTING.md)
 
 ## New offline user-facing inspection
 

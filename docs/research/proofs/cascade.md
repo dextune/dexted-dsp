@@ -65,7 +65,7 @@ Certification time can grow rapidly with degree, coefficient size and proximity 
 The lack of a proof is NOT evidence of an unstable network. Runtime arithmetic,
 nonlinearities, changing coefficients and cancellations of unstable internal sections are excluded.
 
-`examples/compensating_cascade.json` has total transfer function exactly 0.75 and provides
+`dev/examples/compensating_cascade.json` has total transfer function exactly 0.75 and provides
 an easily audited demonstration, not a perceptual-quality benchmark.
 
 Implementation: `cascade.py`; checker: `verify.py`; rational algebra: `reference.py`.

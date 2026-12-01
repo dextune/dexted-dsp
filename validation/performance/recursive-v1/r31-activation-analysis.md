@@ -7,14 +7,14 @@ the required repeatable 5% target median gain.
 
 ## The original workload names refer to the base matrix
 
-The frozen [original driver](../../../tools/benchmark_recursive_optimization.py)
+The frozen [original driver](https://github.com/dextune/dexted-dsp/blob/ee77de0e3245ffdcf3ad7d34d8d6ddc108b38599/tools/benchmark_recursive_optimization.py)
 defines its cases as `(name, base_dimension, coefficient_dimension, degree)`.
 `dense3`, `dense4` and `zero` have base dimensions 3, 4 and 3, but all have
 coefficient dimension **2**. R31 changes the producer's coefficient-matrix
 norms only for dimensions 3 and 4. These original cases therefore retain the
 2x2 Gram route by design; they are not failed bulk admissions. All original
 coefficient dimensions are 1 or 2. The
-[supplement](../../../tools/benchmark_recursive_supplement.py) supplies the
+[supplement](https://github.com/dextune/dexted-dsp/blob/ee77de0e3245ffdcf3ad7d34d8d6ddc108b38599/tools/benchmark_recursive_supplement.py) supplies the
 actual m3/m4 target matrices.
 
 Retained candidate profiles for `prepared/128` confirm the relevant original

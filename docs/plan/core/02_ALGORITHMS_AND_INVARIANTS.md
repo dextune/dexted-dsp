@@ -1,66 +1,66 @@
-# 02. 수학 알고리즘과 보존 불변조건
+# 02. Mathematical algorithms and invariants
 
-[코어 명세 홈](README.md) · [기존 biquad 증명](../../research/proofs/biquad.md) · [기존 cascade 증명](../../research/proofs/cascade.md)
+[Core specification home](README.md) · [Existing biquad proof](../../research/proofs/biquad.md) · [Existing cascade proof](../../research/proofs/cascade.md)
 
-## 1. 정의역과 판정 명제
+## 1. Domain and decision predicate
 
-각 section은 `Hj(z)=(b0+b1 z^-1+b2 z^-2)/(1+a1 z^-1+a2 z^-2)`입니다. 모든 입력은 finite represented f32/f64 값에서 정확한 dyadic으로 해석합니다. `H=∏Hj`, `1≤m≤32`, `γ>0`이며 각 section 안정성과 `sup |H(e^iω)|<γ`가 동시에 참이어야 CERTIFIED입니다. 안정성은 약분 전 분모에 적용합니다.
+Each section is `Hj(z)=(b0+b1 z^-1+b2 z^-2)/(1+a1 z^-1+a2 z^-2)`. Interpret every finite represented f32/f64 input as an exact dyadic. Let `H=∏Hj`, `1≤m≤32`, and `γ>0`. CERTIFIED requires each section to be stable and `sup |H(e^iω)|<γ`. Apply the stability test to the denominators before cancellation.
 
-초기 정지 상태·stable LTI의 에너지 이득 명제와 sample-peak clipping을 구분합니다. 주파수 상한만으로 `max|y[n]| ≤ γ max|x[n]|`를 선언하지 않습니다. 출력 sample peak, 내부 state, 유한 정밀도 연산은 별도 모델입니다.
+Distinguish the energy gain of a stable LTI system initially at rest from sample-peak clipping. A frequency-domain gain bound alone does not imply `max|y[n]| ≤ γ max|x[n]|`. Output sample peaks, internal states, and finite-precision arithmetic require separate models.
 
-## 2. 정확한 다항식 변환
+## 2. Exact polynomial transformation
 
-`c=cos(ω)`이고 `Q(x,y,z;c)=(x-z)^2+y^2+2y(x+z)c+4xz c²`입니다. 각 section에서 모든 계수와 a0=1을 같은 양의 이진 분모 `sj`로 정수화합니다. `Nj=Q(B0,B1,B2)`, `Dj=Q(sj,A1,A2)`이면 scale이 ratio에서 취소되어 `|H|²=N/D`, `N=∏Nj`, `D=∏Dj`입니다.
+Let `c=cos(ω)` and `Q(x,y,z;c)=(x-z)^2+y^2+2y(x+z)c+4xz c²`. In each section, clear denominators for all coefficients, including a0=1, using the same positive binary denominator `sj`. Let `Nj=Q(B0,B1,B2)` and `Dj=Q(sj,A1,A2)`. The scale cancels in the ratio, giving `|H|²=N/D`, where `N=∏Nj` and `D=∏Dj`.
 
-`γ=u/v` (u,v 양의 정수)일 때 `P(c)=u²D(c)-v²N(c)`를 구성합니다. `D>0`임을 section 안정성으로 확보한 뒤에만 positivity와 이득 조건을 동치로 사용합니다. section별 scale을 numerator/denominator에 다르게 적용하지 않습니다. 뒤의 zero coefficients는 degree를 줄일 수 있지만 다항식 `[0]`은 그대로 남깁니다.
+For `γ=u/v` with positive integers u and v, construct `P(c)=u²D(c)-v²N(c)`. Establish `D>0` from section stability before using positivity as an equivalent gain condition. Do not use different scales for the numerator and denominator of any section. Trailing zero coefficients may reduce the degree; preserve the zero polynomial as `[0]`.
 
-## 3. 불변조건 등록부
+## 3. Invariant register
 
-| ID | 명제 | 구현 시 강제할 조건 |
+| ID | Proposition | Implementation requirement |
 |---|---|---|
-| INV-01 | represented 입력이 변경되지 않음 | f32 rounding은 딱 한 번, raw bits와 float.hex round-trip |
-| INV-02 | Schur strictness | `sj-abs(A2)>0`, `sj+A1+A2>0`, `sj-A1+A2>0`; 등호 거절 |
-| INV-03 | P 부호는 실제 gain gap 부호 | 정확한 정수 전개, scale 기록, division은 exact |
-| INV-04 | biquad 판단은 완전 | endpoints+필요한 내부 vertex의 양수성 검사 |
-| INV-05 | CERTIFIED cover는 전역 proof | 모든 leaf coefficients >0; t=[0,1] 정확히 덮음 |
-| INV-06 | REJECTED_GAIN에는 비양수 근거 | exact point 또는 검증 가능한 algebraic zero; 자원 소진과 구별 |
-| INV-07 | UNKNOWN은 truth가 아님 | lower/upper/proof로 승격 금지, 기존 유효 증거만 유지 |
-| INV-08 | bound bracket가 참 peak 포함 | `0≤L≤peak≤U`; refinement마다 폭 비증가 |
-| INV-09 | 모든 maximizer 포함 | stationary/root count 완전성, tie를 제거하지 않음 |
-| INV-10 | consumer는 caller에 결속 | threshold·precision·section 순서·배포 bytes 독립 입력 |
-| INV-11 | 수치 display가 proof에 영향 없음 | Hz·decimal 그래프를 truth의 입력으로 사용 금지 |
-| INV-12 | 최적화는 양의 동치변형 | gcd content >0만 제거, 부호 반전·임의 ε 불가 |
+| INV-01 | Represented input is unchanged | Round to f32 exactly once; round-trip raw bits and float.hex |
+| INV-02 | Schur inequalities are strict | `sj-abs(A2)>0`, `sj+A1+A2>0`, `sj-A1+A2>0`; reject equality |
+| INV-03 | P has the sign of the actual gain gap | Exact integer expansion, recorded scale, and exact division |
+| INV-04 | The biquad decision is complete | Test positivity at the endpoints and, when required, at the interior vertex |
+| INV-05 | A CERTIFIED cover proves the result globally | Every leaf coefficient is >0; leaves cover exactly t=[0,1] |
+| INV-06 | REJECTED_GAIN has nonpositive evidence | An exact point or verifiable algebraic zero; distinguish from resource exhaustion |
+| INV-07 | UNKNOWN is not a decision about truth | Do not promote it to a bound or a proof; retain only previously valid evidence |
+| INV-08 | The bound bracket contains the true peak | `0≤L≤peak≤U`; width never increases under refinement |
+| INV-09 | Include every maximizer | Completeness of stationary-point/root counts; retain ties |
+| INV-10 | The consumer is bound to caller input | Independent inputs for threshold, precision, section order, and deployment bytes |
+| INV-11 | Numeric display cannot affect the proof | Hz and decimal plots cannot be inputs to the mathematical decision |
+| INV-12 | Optimizations use positive equivalence transformations | Remove only positive gcd content; no sign reversal or arbitrary ε |
 
-## 4. Biquad 결정 절차 — CR-02
+## 4. Biquad decision procedure (CR-02)
 
-`P(c)=a c²+b c+d`로 적습니다. `P(-1)=a-b+d`, `P(1)=a+b+d` 둘 다 양수여야 합니다. `a>0`이고 `-2a<b<2a`면 내부 최소점이 존재하므로 `4ad-b²>0`도 필요합니다. 그 외에는 endpoints로 충분합니다. 상수/일차/영 다항식, vertex가 끝점인 경우를 별도 golden으로 둡니다.
+Write `P(c)=a c²+b c+d`. Both `P(-1)=a-b+d` and `P(1)=a+b+d` must be positive. If `a>0` and `-2a<b<2a`, an interior minimum exists, so also require `4ad-b²>0`. Otherwise the endpoints suffice. Keep separate golden cases for constant, linear, and zero polynomials and for a vertex at an endpoint.
 
-REJECTED witness는 끝점 `c=±1` 또는 내부 vertex `c=-b/(2a)`의 rational 값입니다. 안정성 실패가 우선되면 section index와 실패한 Jury 식을 기록합니다. γ=peak의 등호를 임의 tolerance로 통과시키지 않습니다.
+A REJECTED witness is the rational value at an endpoint `c=±1` or at the interior vertex `c=-b/(2a)`. If a stability failure takes precedence, record the section index and failed Jury expression. Do not accept the equality γ=peak by introducing an arbitrary tolerance.
 
-## 5. SOS Bernstein 판정 — CR-03
+## 5. SOS Bernstein decision (CR-03)
 
-`t=(c+1)/2`, `0≤t≤1`로 바꾼 degree n 다항식을 Bernstein basis에 정확히 변환합니다. binomial denominator의 양의 LCM으로 공통 scale을 곱해 integer coefficients를 유지합니다. de Casteljau 분할은 child마다 `2^n`의 **양수**를 곱한 동일 함수의 표현입니다.
+Set `t=(c+1)/2` with `0≤t≤1` and convert the degree n polynomial exactly to the Bernstein basis. Multiply by the positive LCM of the binomial denominators as a common scale to keep the coefficients integral. A de Casteljau split represents the same function on each child interval, scaled by the **positive** factor `2^n`.
 
-worker는 `(coeffs,index,depth)` DFS frontier를 보존합니다. 기본 순서는 left-first로 고정합니다. leaf의 모든 계수가 양수이면 그 닫힌 구간을 승인합니다. endpoint coefficient가 0 이하이면 그 dyadic t와 `c=2t-1`를 반례로 반환합니다. 전부 소비한 후에만 certified입니다. frontier가 남거나 한 leaf라도 depth/node/time/bit 상한으로 미해결이면 unknown입니다.
+The worker maintains a DFS frontier of `(coeffs,index,depth)`. Default traversal is fixed left-first. If every leaf coefficient is positive, approve that closed interval. If an endpoint coefficient is nonpositive, return the dyadic t and `c=2t-1` as a counterexample. Return certified only after the entire frontier is consumed. Return unknown if a frontier remains or even one leaf is unresolved at the depth, node, time, or bit limit.
 
-각 child에 budget를 새로 부여하지 않습니다. 생성 전 예상 bit growth를 계산하고 child 생성 후 실측 bit length를 다시 검사합니다. 초기 polynomial 전개·basis conversion·proof 조립도 동일 요청 예산에 포함합니다. 단일 C bigint 연산을 Python signal로 항상 중단할 수 있다고 가정하지 않고 외부 hard kill을 둡니다.
+Do not grant a fresh budget to each child. Estimate bit growth before generating a child and check the actual bit length afterward. The same request budget also covers the initial polynomial expansion, basis conversion, and proof assembly. Do not assume a Python signal can interrupt a single C bigint operation; provide an external hard kill.
 
-**완결성 한계:** `P(c)=(3c-1)^2`는 c=1/3의 접점 때문에 strict positivity에 실패하지만 dyadic 샘플에서 0이 되지 않습니다. 유한 Bernstein 예산에서는 UNKNOWN일 수 있습니다. 이를 '위반 없음'으로 처리하지 않습니다. 독립 root oracle는 정확히 실패를 알 수 있습니다. 출시 범위에서 algebraic rejection extension을 사용하지 않으면 이 사례의 UNKNOWN을 그대로 허용·표시합니다.
+**Completeness limit:** `P(c)=(3c-1)^2` fails strict positivity at the tangency point c=1/3, but it is never zero at a dyadic sample. It may return UNKNOWN under a finite Bernstein budget. Do not treat this as "no violation." An independent root oracle can determine the exact failure. If the release does not include the algebraic rejection extension, allow and explicitly report this UNKNOWN.
 
-## 6. oracle 규칙
+## 6. Oracle rules
 
-독립 구현은 각 SOS를 rational로 별도 전개해 Q를 만들며 producer의 `gap_polynomial`을 import하지 않습니다. QQ Poly의 P가 zero면 strict 실패, 닫힌 [-1,1]에 root가 하나라도 있으면 strict 실패, root가 없고 P(0)>0이면 통과입니다. 상수식과 endpoints를 explicit 처리합니다. SymPy root-count API는 [S1](11_RUNBOOK_REVIEW_AND_SOURCES.md#s1)를 참고하며 timeout은 `ORACLE_UNRESOLVED`입니다.
+The independent implementation expands each SOS separately using rational arithmetic to form Q; it does not import the producer's `gap_polynomial`. For P as a QQ Poly, the zero polynomial fails strict positivity; any root in the closed interval [-1,1] also fails it. If there are no roots and P(0)>0, it passes. Handle constants and endpoints explicitly. See [S1](11_RUNBOOK_REVIEW_AND_SOURCES.md#s1) for SymPy's root-count API; timeouts are `ORACLE_UNRESOLVED`.
 
-producer의 unknown과 oracle의 fail은 모순이 아닙니다. producer certified/oracle fail 또는 producer gain fail/oracle pass만 수학적 불일치입니다. oracle unresolved를 PASS로 간주하지 않습니다.
+A producer unknown and an oracle fail do not conflict. Mathematical disagreements are producer certified versus oracle fail, or producer gain fail versus oracle pass. Never equate an unresolved oracle with PASS.
 
-## 7. gain enclosure와 성능 최적화
+## 7. Gain enclosure and performance optimization
 
-lower는 exact rational witness ratio의 아래 방향 sqrt로 얻습니다. upper는 `Pγ>0`의 실제 proof로만 설정합니다. γ 중점에서 unknown이면 L을 올리지도 U를 내리지도 않습니다. 이미 valid bracket가 있으면 `budget_limited`로 반환하고, upper를 못 만들면 unavailable입니다.
+Obtain the lower bound by rounding the square root of an exact rational witness ratio downward. Set the upper bound only on the strength of an actual `Pγ>0` proof. If the decision at a midpoint γ is unknown, neither increase L nor decrease U. Return an existing valid bracket with `budget_limited`; report unavailable if no upper bound can be established.
 
-`relative_width_target_bits`는 현행 bisection 횟수와 동일한 의미라고 추정하지 않습니다. 새 report에는 requested width, achieved rational width, refinements, termination reason을 구분합니다. target을 못 채워도 bracket 자체는 유효할 수 있습니다.
+Do not assume that `relative_width_target_bits` means the current number of bisection steps. New reports distinguish requested width, achieved rational width, refinements, and termination reason. The bracket can remain valid even when it misses the target.
 
-최적화 후보는 common positive gcd content 제거, coefficients의 immutable prepared cache, binomial table cache와 numerator/denominator product 재사용입니다. N과 D 각각을 따로 primitive로 만들어 ratio를 바꾸지 않습니다. 공통 인수 약분은 original per-section stability를 먼저 검사하며 consumer가 original coefficients로 proof를 재검사할 수 있어야 합니다. float 기반 순서는 advisory이며 proof acceptance에는 미사용입니다.
+Optimization candidates include removing common positive gcd content, caching immutable prepared coefficients, caching binomial tables, and reusing numerator and denominator products. Do not make N and D primitive separately, which would change the ratio. Before cancelling common factors, check the original per-section stability. The consumer must still be able to recheck the proof with the original coefficients. Float-derived ordering is advisory and never a criterion for accepting a proof.
 
-## 8. 문서/구현 승인 산출물
+## 8. Documentation and implementation approval artifacts
 
-각 INV는 CR 요구·CT 테스트·CW 작업에 연결합니다. rational derivative identity, scaled Bernstein identity, 증명된 모든 rejection witness, metamorphic invariance를 source diff와 함께 review합니다. proof 공식이 맞아도 finite parser/overflow/allocator가 안전하다는 뜻은 아니므로 03~06 계약을 별도로 통과해야 합니다.
+Link each INV to its CR requirements, CT tests, and CW work items. Review the rational derivative identity, the scaled Bernstein identity, all proved rejection witnesses, and metamorphic invariance alongside the source diff. A correct proof formula does not make a finite parser, overflow handling, or an allocator safe; the contracts in chapters 03–06 must pass separately.

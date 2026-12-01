@@ -181,7 +181,8 @@ def main():
     if versions != PINS:
         parser.error(f"dependency pins differ: expected {PINS}; installed {versions}")
     repo = args.repo.resolve()
-    sys.path[:0] = [str(repo / "src"), str(repo / "tools")]
+    oracle_dir = "dev/tools" if (repo / "dev/tools/sympy_oracle_audit.py").is_file() else "tools"
+    sys.path[:0] = [str(repo / "src"), str(repo / oracle_dir)]
     from dexted_dsp import from_sos, certify_cascade, verify_cascade
     from sympy_oracle_audit import oracle_verdict
     fixture = repo / "benchmarks/suites/fixtures/designed_sos_pilot_v1.json"
@@ -305,7 +306,7 @@ def main():
                 counts["raw_false_accept"] += int(raw == "pass" and oracle != "certified")
                 counts["raw_false_reject"] += int(raw == "reject" and oracle == "certified")
         summary[m] = dict(counts)
-    src = ["tools/sympy_oracle_audit.py"] + [str(p.relative_to(repo)) for p in sorted((repo / "src/dexted_dsp").glob("*.py"))]
+    src = [f"{oracle_dir}/sympy_oracle_audit.py"] + [str(p.relative_to(repo)) for p in sorted((repo / "src/dexted_dsp").glob("*.py"))]
     report = {
         "schema": "dexted-dsp/numerical-method-pilot/v1",
         "scope": "fixed nine synthetic fixtures; one VM; no measurement of production prevalence",

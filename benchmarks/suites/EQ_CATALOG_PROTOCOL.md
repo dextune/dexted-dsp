@@ -35,7 +35,7 @@ records remain separate, unchanged datasets with different boundaries.
 
 ## Independent mathematical method
 
-`tools/sympy_oracle_audit.py` reconstructs numerator and denominator squared
+`dev/tools/sympy_oracle_audit.py` reconstructs numerator and denominator squared
 magnitudes as exact rational polynomials in `c=cos(ω)` using an independent
 expression of the Fourier magnitude. It applies strict per-section Schur
 conditions; for stable sections it forms
@@ -62,9 +62,9 @@ The reference file is not regenerated silently during CI.
 ```bash
 python -m pip install . 'sympy==1.14.0'
 python benchmarks/suites/eq_catalog.py --count 1200 --check-sha256 873ce092e2fe7fa7e8d16c8fd50b251f377c05c4a02ed267e6917d7599a69120
-python tools/sympy_oracle_audit.py --count 64 --split holdout --check-reference validation/oracle/reference_holdout_64.json
-python tools/sympy_oracle_audit.py --count 1200 --split all --oracle-only
-python examples/eq_release_pipeline.py --max-gain 2.0
+python dev/tools/sympy_oracle_audit.py --count 64 --split holdout --check-reference validation/oracle/reference_holdout_64.json
+python dev/tools/sympy_oracle_audit.py --count 1200 --split all --oracle-only
+python dev/examples/eq_release_pipeline.py --max-gain 2.0
 ```
 
 The separate GitHub CI `independent-math-oracle` job additionally tests the

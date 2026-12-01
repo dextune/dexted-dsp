@@ -1,80 +1,80 @@
-# 06. 실측 벤치마크, 메모리·통계, 결과 공개
+# 06. Measured benchmarks, memory, statistics, and publication
 
-[문서 홈](README.md) · [기존 경쟁 비교](../../benchmarks/competitive/README.md)
+[Plan home](README.md) · [Existing competitive comparison](../../benchmarks/competitive/README.md)
 
-## 1. 현행 pilot에서 반드시 개선할 사항
+## 1. What the current pilot must improve
 
-기준 commit의 `benchmarks/competitive/run.py`는 실제 SciPy/python-control을 호출하고 원시 timing을 남깁니다. 그러나 `proof_gate()`가 UNKNOWN을 `False`로 축약하고, oracle PASS와 그 결과가 다르면 assertion으로 전체 실행을 중단합니다. 현재의 작은 성공적 pilot과 별개로, 이 방식은 산업용 대규모 corpus의 미결 상태·실패 행을 온전히 보고하기에 부족합니다.
+At the baseline commit, `benchmarks/competitive/run.py` calls the actual SciPy and python-control implementations and retains raw timings. However, `proof_gate()` collapses UNKNOWN to `False` and aborts the entire run with an assertion on disagreement with the oracle's PASS decision. The small pilot succeeded within its own scope, but this behavior cannot faithfully report unresolved and failed rows in a large industrial corpus.
 
-새 runner는 `mathematical_status`, `execution_status`, `deployment_decision`, `oracle_status`, `verification_status`를 분리해야 합니다. 모든 case 결과에 이유·proof 또는 failure witness·원시 입력·예산·오류를 남깁니다. 이 문서는 그 수정 계획이며 현재 source의 버그를 이미 고쳤다는 뜻이 아닙니다.
+The new runner must distinguish `mathematical_status`, `execution_status`, `deployment_decision`, `oracle_status`, and `verification_status`. For each case, retain the reason, proof or failure witness, original input, budget, and errors. This chapter specifies the intended change; it does not claim the baseline issue is already fixed.
 
-기존 합성 9건 수치와 그래프는 동결합니다. 새 결과로 과거 파일을 덮어쓰지 않고 `protocol-v2/run-id/` 같은 별도 버전 경로를 사용합니다.
+Freeze the nine existing synthetic cases, their results, and charts. Use a separately versioned path such as `protocol-v2/run-id/` rather than overwriting historical files.
 
-## 2. 비교할 작업 계약
+## 2. Measurement contracts
 
-| 측정 이름 | 포함 작업 | 제외 또는 별도 측정 |
+| Measurement name | Included work | Excluded or measured separately |
 |---|---|---|
-| numerical_response_scipy | `signal.freqz_sos` + 명시한 grid 판정 | 인증 아님, 준비 비용 별도 |
-| numerical_response_control | `frequency_response` + 같은 주파수·정책 | 모델 변환 비용 별도 |
-| exact_decision | 준비된 계수의 stability/gain predicate | 파싱·proof 소비·bounds 별도 |
-| decision_and_verify | predicate + proof serialization + 독립 소비자 검증 | optional peak refinement 별도 |
-| full_inspection | 입력 처리부터 보고서·bounds까지 | 명시한 I/O 포함 여부 |
-| before_after_pipeline | 같은 기존 workflow vs workflow+검증 | 변경되지 않은 DSP 처리 작업은 같게 유지 |
-| long_signal_adapter | 실제 파형과 기존 처리기의 처리·관측 | Dexted의 audio 처리속도로 표현 금지 |
+| numerical_response_scipy | `signal.freqz_sos` and the stated grid decision | Not certification; measure setup separately |
+| numerical_response_control | `frequency_response` at the same frequencies under the same policy | Model conversion |
+| exact_decision | Stability and gain predicates on prepared coefficients | Parsing, proof consumption, and bounds |
+| decision_and_verify | Predicate, proof serialization, and independent consumer verification | Optional peak refinement |
+| full_inspection | Input handling through report and bounds | State whether I/O is included |
+| before_after_pipeline | Existing workflow versus the same workflow plus verification | Keep unchanged DSP processing identical |
+| long_signal_adapter | Existing processor and measurements on real waveforms | Do not present this as Dexted's audio-processing speed |
 
-SciPy의 SOS response와 python-control의 응답은 numerical evaluation입니다([S01](11_SOURCES_AND_BASELINE.md#s01), [S03](11_SOURCES_AND_BASELINE.md#s03)). 인증 기능이 추가되는 After는 동일한 작업량의 속도 경쟁이 아닙니다. 사용자 가치의 질문은 추가 비용을 감수할 만한 규격 위반을 얼마나 발견하고, 얼마나 자주 판정하지 못하는가입니다.
+SciPy's SOS response and python-control's response are numerical evaluations ([S01](11_SOURCES_AND_BASELINE.md#s01), [S03](11_SOURCES_AND_BASELINE.md#s03)). Adding certification in the After workflow is not an equal-work speed contest. The useful question is how many specification violations the additional cost detects and how often it still cannot decide.
 
-## 3. 공정성 조건
+## 3. Fairness conditions
 
-표현 계수, threshold, stability precheck, sampling grid와 endpoint 포함 여부, dtype, same host, single-thread 설정, cache/warmup, early-exit, 객체 생성 범위를 같게 맞춥니다. `control.frequency_response`의 단위는 rad/s이며 이산시간계에서 `ω·dt`로 unit circle을 평가하므로 dt=1 관례 또는 실제 dt 변환을 정확히 기록합니다. Hz/rad/sample 변환 오류를 unit test로 검출합니다.
+Match represented coefficients, thresholds, stability prechecks, sampling grids including endpoint policy, dtype, host, single-thread settings, cache and warmup state, early exits, and the scope of object creation. `control.frequency_response` uses rad/s and evaluates a discrete-time system on the unit circle at `ω·dt`. Record the dt=1 convention or the actual sample-time conversion. Add unit tests for incorrect Hz/rad/sample conversions.
 
-SOS→하나의 고차 transfer polynomial로 바꾸는 과정은 부동소수점 변환 오차가 생길 수 있는 별도 boundary입니다. 기존 pilot의 방식은 그대로 설명하되, 새 비교에는 section-wise response product 또는 section-preserving representation을 추가하여 원래 SOS 값에 대한 비교인지 확인합니다. 준비 단계의 polynomial convolution 후 값을 원래 계수와 수학적으로 완전히 같다고 단정하지 않습니다. representation conditioning 문제와 Dexted 가치의 문제를 섞지 않습니다.
+Converting SOS into one high-degree transfer polynomial introduces a separate boundary for floating-point conversion errors. Describe the existing pilot as it ran, but add a section-wise response product or a section-preserving representation to verify comparison against the original SOS values. Do not assert that floating-point polynomial convolution preserves the original coefficients exactly. Separate representation conditioning from the question of Dexted's added value.
 
-dense/adaptive numerical response도 보조 baseline으로 넣어 고정 1024 grid에만 유리한 사례를 선정하지 않습니다. 단 adaptive grid가 통과해도 mathematical certificate가 되는 것은 아닙니다. high-order norm 계산을 추가할 때는 요구 dependency·tolerance·수렴 실패를 공개합니다.
+Include dense or adaptive numerical evaluation as a supplemental baseline so the examples do not favor only a fixed 1024-point grid. Passing an adaptive grid still does not constitute a mathematical certificate. If adding high-order norm calculations, disclose dependencies, tolerances, and failures to converge.
 
-## 4. 시간 프로토콜
+## 4. Timing protocol
 
-최소 30회 untrimmed time observations를 case/method별로 측정하고, warmup 수·randomized interleaving seed를 사전 고정합니다. 3개 독립 실행 session을 다른 시점에 수행하며 host state·CPU scaling·thermal·실행 우선순위·컨테이너 제한을 저장합니다.
+Measure at least 30 untrimmed timing observations per case and method. Fix the warmup count and randomized interleaving seed in advance. Conduct 3 independent run sessions at different times and record host state, CPU scaling, thermals, scheduling priority, and container limits.
 
-p50/p95/p99의 percentile interpolation method를 고정합니다. 30회만으로 case별 p99가 안정적이라고 주장하지 않습니다. p99가 SLA에 중요하면 표적 family에서 1,000회 이상 관측하거나 표본 불확실성을 명시합니다. 측정 횟수를 늘려도 서로 비슷한 계수 9개의 산업 대표성이 높아지는 것은 아닙니다.
+Predeclare the percentile interpolation method for p50/p95/p99. Do not claim that 30 observations stabilize each case's p99. If p99 matters to an SLA, collect at least 1,000 observations in the target family or disclose sampling uncertainty. Additional repetitions do not make nine similar coefficient sets representative of industry.
 
-cold import, dependency import, warm prepared call, certificate verification, file I/O, 실패 path, UNKNOWN path의 latency를 분리합니다. 결과를 빨리 반환하는 FAIL만 모아서 API가 빠르다고 홍보하지 않습니다.
+Separate the latency of cold import, dependency import, warm prepared calls, certificate verification, file I/O, failure paths, and UNKNOWN paths. Do not market the API as fast by selecting only quickly returned FAIL results.
 
-## 5. 비용 계산
+## 5. Cost calculation
 
-paired trial이 확보되면 `delta_i = after_i - before_i`의 분포를 산출합니다. 서로 다른 pooled median의 차이는 `median(after)-median(before)`라고 적고 paired overhead라고 부르지 않습니다. 구체 사례마다 median/p95와 반복 관측 수를 보존합니다.
+When paired trials are available, calculate the distribution of `delta_i = after_i - before_i`. Label a difference of separate pooled medians `median(after)-median(before)`, not paired overhead. Preserve the median, p95, and repetition count for each case.
 
-case를 무작정 풀링하지 않고 ordinary/high-Q/boundary/real/invalid와 section count별 결과를 먼저 냅니다. 전체 수치는 어떤 가중치로 모았는지 밝힙니다. 고객 분포를 모르면 “benchmark equal-case-weighted”라고 표시합니다. 고차 FAIL/UNKNOWN을 제외한 숫자를 기본 headline으로 사용하지 않습니다.
+Report ordinary, high-Q, boundary, real, and invalid families separately and stratify by section count before pooling. Disclose the weights of any combined number. Without a customer distribution, label it “benchmark equal-case-weighted.” Do not headline metrics that exclude high-order FAIL or UNKNOWN outcomes.
 
-부트스트랩 신뢰구간은 case/session 계층을 보존하는 cluster resampling을 사용합니다. 30회 반복 호출을 독립적인 30개 제품 사례처럼 resample하지 않습니다. 0 observed failures는 “위험 0%”가 아닙니다. 독립 동일 분포 Bernoulli 표본에 한해서만 0실패의 한쪽 95% 상한 `1-0.05^(1/n)` 같은 해석이 가능하며, 구성된 adversarial corpus에는 그대로 적용하지 않습니다. 수학적 명제의 증명과 구현 표본의 통계도 별개입니다.
+Bootstrap confidence intervals must use cluster resampling that preserves case and session grouping. Do not resample 30 calls on one case as though they were 30 independent products. Zero observed failures is not “0% risk.” A one-sided 95% upper bound such as `1-0.05^(1/n)` for zero failures applies only to independent and identically distributed Bernoulli samples, not directly to a constructed adversarial corpus. Mathematical proofs and software sample statistics are separate.
 
-## 6. 메모리 프로토콜
+## 6. Memory protocol
 
-`tracemalloc`만으로 native allocation이나 전체 RSS를 평가했다고 주장하지 않습니다. 다음 네 값을 별도로 측정합니다.
+Do not claim that `tracemalloc` alone measures native allocation or whole-process RSS. Measure these four values separately.
 
-| 값 | 수집 방법 | 주의 |
+| Value | Collection method | Caveat |
 |---|---|---|
-| Python allocation peak | 별도 instrumented trials | time loop와 분리 |
-| process peak RSS | isolated worker의 OS 계측 | Python·dependencies의 baseline도 포함 |
-| incremental retained RSS | 동일 worker에서 작업 전·후·idle 측정 | allocator cache와 누수 구별 |
-| native sanitizer/allocation | 지원 build에서 ASan/UBSan/allocator 도구 | instrumentation overhead 공개 |
+| Python allocation peak | Separate instrumented trials | Keep out of the time loop |
+| process peak RSS | OS accounting for an isolated worker | Includes the baseline from Python and dependencies |
+| incremental retained RSS | Before, after, and idle measurements in the same worker | Distinguish allocator caching from leaks |
+| native sanitizer/allocation | ASan, UBSan, or allocator tools in supported builds | Disclose instrumentation overhead |
 
-방법별 worker를 분리하고 import 완료 baseline을 기록합니다. 이전 방법의 RSS high-water를 다음 방법에 귀속시키지 않습니다. Mac/Linux RSS 단위·Windows 계측 차이, 자식 프로세스 포함 여부를 명시합니다. 메모리 샘플러의 주기 때문에 짧은 spike를 놓칠 수 있으면 OS high-water와 함께 설명합니다.
+Isolate workers by method and record the post-import baseline. Do not attribute one method's RSS high-water mark to the next. Document macOS/Linux RSS units, Windows measurement differences, and whether child processes are included. When the sample rate can miss short spikes, explain that limitation alongside the OS high-water mark.
 
-장시간 자료 기본 경로는 chunk streaming입니다. peak RSS가 파일 전체 길이에 선형으로 증가하면 설계 결함입니다. input file cache/OS page cache를 core heap이라고 해석하지 않습니다. 93GB corpus의 압축률·download time은 별도 계측하며 core latency에 숨기지 않습니다.
+Use chunked streaming by default for long-running data. Treat peak RSS growing linearly with total file length as a design defect. Do not interpret filesystem or OS page caching as core heap usage. Measure 93 GB corpus compression and download time separately rather than hiding them in core latency.
 
-## 7. 정확도·가용성·배포 정책 지표
+## 7. Correctness, availability, and deployment-policy metrics
 
-`false_certified`, `wrong_mathematical_rejection`, `unknown_on_safe`, `unknown_on_unsafe`, `invalid_handling_error`, `oracle_unresolved`, `verification_failure`, `execution_error`, `not_run`를 고유 case별로 계산합니다. 별도로 `deployment_false_pass`와 `deployment_blocks_safe`를 계산합니다.
+Calculate `false_certified`, `wrong_mathematical_rejection`, `unknown_on_safe`, `unknown_on_unsafe`, `invalid_handling_error`, `oracle_unresolved`, `verification_failure`, `execution_error`, and `not_run` per distinct case. Calculate `deployment_false_pass` and `deployment_blocks_safe` separately.
 
-판정 coverage는 `(CERTIFIED + valid REJECTED)/(oracle resolved valid cases)`이며, 충분조건 알고리즘의 UNKNOWN은 coverage 부족으로 남습니다. 안전한 입력을 전부 UNKNOWN 처리해서 false PASS 0을 달성하는 제품은 실용성 목표를 통과하지 못합니다.
+Decision coverage is `(CERTIFIED + valid REJECTED)/(oracle resolved valid cases)`. UNKNOWN from a sufficient-condition algorithm remains a coverage gap. A product that achieves zero false PASS decisions by returning UNKNOWN for every safe input does not pass the practicality gate.
 
-## 8. README·차트·증거 공개 규칙
+## 8. README, charts, and publication rules
 
-첫 차트는 같은 계수에서 기존 측정값·실제 인증 범위·허용 한계를 보여줍니다. 두 번째는 두 comparator의 잘못된 배포 통과 감소를 표시합니다. 세 번째는 증가한 latency와 RSS를 보여줍니다. 실측과 analytical 값, input duration과 wall time, synthetic과 real을 시각적으로 구분합니다.
+Use the first chart to compare existing measurements, actual certification scope, and acceptance limits for identical coefficients. Use the second to show the reduction in wrongful deployment passes for the two comparators, and the third for added latency and RSS. Visually distinguish measurements from analytical values, input duration from wall time, and synthetic from real observations.
 
-막대그래프는 0-origin 같은 단위를 기본으로 사용합니다. log axis가 꼭 필요하면 이유·눈금·정확한 숫자를 함께 표기합니다. p95를 작은 글씨에 숨기지 않고 family별 UNKNOWN도 보입니다. 원시 JSON/CSV에서 결정적으로 생성하고 차트의 값·모바일 가독성을 CI/수동 검토합니다. 근거 없는 speedup/음질/안전 광고는 차단합니다.
+By default, use a zero origin and common units for bar charts. If a logarithmic axis is necessary, state why and provide ticks and exact numbers. Show p95 prominently and keep UNKNOWN visible by family. Generate charts deterministically from raw JSON/CSV, and check their numbers and mobile readability in local automated and manual checks. Do not publish unsupported speed, sound quality, or safety claims.
 
-## 9. 완료 정의
+## 9. Definition of done
 
-같은 입력·정밀도·호스트의 최소 두 실제 comparator, 전량 raw observations, 통계 방법, 모든 불리한 행, memory scope, source/environment provenance가 존재해야 합니다. 최소 3 host-family와 외부 조직 1곳의 correctness reproduction이 없다면 “독립 검증된 산업 benchmark”라고 부르지 않습니다.
+Provide at least two actual comparators with matched input, precision, and host; every raw observation and unfavorable row; the statistical method; the memory scope; and source and environment provenance. Do not call the result an “independently validated industrial benchmark” unless correctness has been reproduced on at least 3 host families and by at least 1 external organization.
