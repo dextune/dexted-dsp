@@ -1,7 +1,9 @@
-# One-command hidden-peak demo
+# Hidden-peak demo
+
+Run both commands from the repository checkout root:
 
 ```bash
-python -m pip install .
+python -m pip install ./src/python
 dexted-dsp demo hidden-peak
 ```
 

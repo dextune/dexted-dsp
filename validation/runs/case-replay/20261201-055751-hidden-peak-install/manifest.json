@@ -1,0 +1,31 @@
+{
+  "schema": "dexted-dsp/historical-case-replay/v1",
+  "suite": "case-replay",
+  "started_utc": "2026-12-01T05:57:51Z",
+  "tested_revision": "23ddfa019bb3751af1aad9b62ea337d922c3dbb5",
+  "status": "completed",
+  "process_exits": [
+    0,
+    0
+  ],
+  "input_sha256": {
+    "dev/examples/hidden_peak/README.md": "aeeaf0da54f55da6bece2e7af9ac9de09bc0b9990e2f7d21e08b771bba272c7f",
+    "src/python/pyproject.toml": "a1f2c8d9507d7108e3c04c39b4d40c493edb8fd5c2397d2dc1877f277e678cc9",
+    "src/python/dexted_dsp/io/demo.py": "9f520f4f987d9bd6b3718ca6dd9b4d88c26c802db8a433ce5eb4c5adb25ba8ea"
+  },
+  "environment": [
+    "Python 3.12.14",
+    "model name\t: AMD EPYC 9V74 80-Core Processor"
+  ],
+  "artifact_sha256": {
+    "demo.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "demo.json": "47deda903cb0ec34a44af32ee2345f20b04db26e6637a1db0dd7e35ada3d836a",
+    "install.log": "fc3779dd5c388d9795dfbb08a1f84c2eefa1ff2fa139d6977e642e62afa3e2df",
+    "README.md": "388389ddbc4106e3926b28019b67ae97be65495f4206eaed8b9880eafecf2fbd",
+    "install.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "host.txt": "48dfe4b9cc2bb107325e509cbb68fc6c2f886b4bbc1ee9084a8c81c7ea33c0e1",
+    "demo.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "measurement_trials": 0,
+  "counts_as_research_checkpoint": false
+}
