@@ -4,6 +4,7 @@
 
 - Accelerate independent v1 SOS proof verification by reconstructing bounded binary-rational inputs with scaled integers and speeding up exact midpoint subdivision. Retain the Fraction fallback for wider arithmetic and proof covers.
 - Add paired verifier and gate benchmarks, same-version controls, and differential tests for the exact arithmetic. Preserve prior certificate bytes and supported proof scope.
+- Include the MIT license and third-party notice in both Python distributions. Document installation without a clone and record a standalone release-candidate proof check.
 
 ## 0.04 · 2026-12-03
 

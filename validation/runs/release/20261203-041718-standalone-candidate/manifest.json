@@ -1,0 +1,64 @@
+{
+  "schema": "dexted-dsp/standalone-release-candidate/v1",
+  "started_utc": "2026-12-03T04:17:18+00:00",
+  "project_version": "0.05",
+  "runtime_revision": "d7cbaf8e914c1515f8ec251c5a7b1586588616f4",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "artifact_sha256": {
+    "dexted-dsp-0.05-release-candidate.zip": "30fe07defd2e2e38f1040f2a0ace225d51e42f36aae817b26d24b6d12dc31aa8",
+    "LICENSE": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+    "NOTICE": "7f652cde5d9811944b85d82b862b35f63dee0b1082be7e972de7f71ebf34e49c",
+    "QUICKSTART.md": "1670fdc5071a8d9866ad0af252aa5ee53d535cc6621645004bf602919f0f8c19",
+    "SHA256SUMS": "9e5781ed9bbc663e7509a7b10707b38d9a88700179a921a5f3ef96fd4fc1f406",
+    "SOURCE.json": "4357529389502b14e50f571d97d740daa530b628c3057409de1665c686167705",
+    "dexted_dsp-0.5-py3-none-any.whl": "c6438008b7f0096706d1199854e797ca614ba6bd6ea4c700fcca2b57e3768647",
+    "dexted_dsp-0.5.tar.gz": "f76d299300e565335d0ca9a0ef88b5ee550ea92e9d2e9edd64e5da4c4202a40c",
+    "sos.json": "b14ea6f2ee332c769659cd9c8707ea868fb7e6287bf58d692be8e159eb25b479"
+  },
+  "process_exits": {
+    "build_and_strict_twine": 0,
+    "standalone_smoke_first_banner_expectation": 1,
+    "standalone_smoke": 0,
+    "check_expected_rejection": 1,
+    "verify_changed_caller_ceiling": 1,
+    "check_strict_equality": 1,
+    "pinned_source_url_install_and_demo": 0,
+    "installed_wheel_unittest": 0,
+    "installed_wheel_documentation_smoke": 0,
+    "repository_layout": 1,
+    "documentation_checkpoint_manifest": 1,
+    "local_links": 1,
+    "tracked_diff_whitespace": 0
+  },
+  "regression": {
+    "discovered": 315,
+    "passed": 311,
+    "skipped": 4,
+    "documentation_smoke_passed": 12
+  },
+  "repository_check_comparison": {
+    "base_missing_links": 36,
+    "candidate_missing_links": 35,
+    "new_missing_links": 0,
+    "layout_and_checkpoint_manifest_same_failure_as_base": true
+  },
+  "log_sha256": {
+    "build.log": "30b114600a4362d82f7e2b61a5d1fa3ba9488b4bc56dd2ed012cd97007f5d75d",
+    "documentation-smoke.log": "e5eb0071d531bd6f8fe1db47135b46a1badf1cab9e3fa42ccd96adcc3a46e726",
+    "documentation.log": "07f23f235a28ee98bc75e1c1898dd84bb5c497c7d7e41dbb3ee3a660ce13fbd5",
+    "layout.log": "9222d86c41eac5ebfbed0f7f82e371ef8e35be8f87a9b5acaad04a792faa32ae",
+    "links.log": "13570940edfe6c4c91e675f3fc7871f35c221e47d3e2329bafd8e1f0fb69746e",
+    "smoke-first.log": "4fa104283a95395b3a02530f2306bcdde61da0d929f8b84ff67ff0eb165beaeb",
+    "smoke.log": "53a89bc191b2845d28ba99abd4dead466666ead67aa34fb9659ce55ba71114b0",
+    "source-url.log": "aa1d25c40e159d6dae95b43a4ccb38825c3271b9ffe72a04d7b6a748275a47af",
+    "unittest.log": "89da8f133aee1f7cad561fe92dcbf0bedc7143b3aba3df3a1638b910583aa360"
+  },
+  "original_log_sha256": {
+    "build.log": "03da45e47e58972bb54e9c8f418e5d38b5b4ad4f86c3c0083fce1ebc25cdf2b6"
+  },
+  "registry_publication": false,
+  "smoke_script_sha256": "7db49ed2e27105979cd3494cc09a8f82d42e568748132bbab864159f09e78e03"
+}

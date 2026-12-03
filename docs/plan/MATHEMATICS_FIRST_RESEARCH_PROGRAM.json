@@ -47,5 +47,10 @@
     "holdout": 40,
     "canonical_certificate_changes": 0,
     "public_approval_p95_ms": 4.067681
+  },
+  "release_candidate": {
+    "evidence": "../../validation/runs/release/20261203-041718-standalone-candidate/README.md",
+    "scope": "Linux x86-64, CPython 3.12, Python wheel and sdist installed without a checkout",
+    "registry_publication": false
   }
 }

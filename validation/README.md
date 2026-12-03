@@ -1,5 +1,7 @@
 # Validation evidence
 
+[0.05 standalone release candidate](runs/release/20261203-041718-standalone-candidate/README.md) records wheel and source installation without a checkout, MIT notice inclusion, and proof round trips.
+
 [0.05 v1 proof verifier benchmark](runs/performance/20261203-031959-v1-proof-verifier/README.md) records matched acceptance and certificate bytes, three implementation iterations, and installed release checks.
 
 [0.04 portable proof and adoption run](runs/adoption/20261203-024323-portable-proof/README.md) contains 136 matched judgments, approval profiling, clean installation and DSP replays.
