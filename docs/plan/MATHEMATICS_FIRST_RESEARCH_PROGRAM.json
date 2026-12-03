@@ -1,7 +1,7 @@
 {
-  "checkpoint": "0.03",
-  "baseline": "e4dbbd81ca0506d9c541e9b763de59c76776a337",
-  "evidence": "../../validation/runs/deployment/20261203-020022-eq-gate-replacement/README.md",
+  "checkpoint": "0.04",
+  "baseline": "eaa68a65f2d5362aa8da193088aa617d6a7f3e48",
+  "evidence": "../../validation/runs/adoption/20261203-024323-portable-proof/README.md",
   "production": {
     "bibo": "exact represented coefficients and zero-state linear arithmetic",
     "deployment": "independent serialized-proof checks after final coefficient quantization or reparse",
@@ -9,7 +9,7 @@
     "camilladsp": "v3.0.1 static channel-preserving pipeline subset"
   },
   "research": {
-    "crouzeix": "established Crouzeix–Palencia constant, nonnormal Jordan comparison",
+    "crouzeix": "established Crouzeix\u2013Palencia constant, nonnormal Jordan comparison",
     "exact_dft": "four Gaussian-rational samples compared with SciPy FFT and the exact whole-band predicate",
     "production_constant_changed": false
   },
@@ -19,7 +19,7 @@
     "general Crouzeix constant 2 and exact DFT power-saving implementation"
   ],
   "scheduler": "manual checkpoint",
-  "prior_evidence": "../../validation/runs/production/20261203-014618-production-readiness/README.md",
+  "prior_evidence": "../../validation/runs/deployment/20261203-020022-eq-gate-replacement/README.md",
   "deployment_benchmark": {
     "public_presets": 9,
     "public_cases": 36,
@@ -34,5 +34,12 @@
       "CamillaDSP 3.0.1 offline stereo",
       "CMSIS-DSP v1.17.0 x86-64 scalar"
     ]
+  },
+  "adoption_benchmark": {
+    "public_cases": 36,
+    "analytic_cases": 100,
+    "heldout": 40,
+    "default_engine": "legacy",
+    "scope": "Linux x86-64 local first-use and matched decision benchmarks"
   }
 }

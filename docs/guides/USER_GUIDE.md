@@ -222,3 +222,10 @@ For a bug report attach the minimal coefficient JSON, expected condition, actual
 [CP-2017]: https://arxiv.org/abs/1702.00668
 [SCIPY-FREQZ]: https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.freqz.html
 [PYPA]: https://packaging.python.org/en/latest/tutorials/packaging-projects/
+
+
+## Prepare a portable request
+
+A SciPy JSON array, AutoEq TXT file, or supported CamillaDSP YAML pipeline can be imported with the same options in prepare, check, and verify. The [portable SOS example](../../examples/20261203-portable-sos-proof/portable-sos-proof.md) shows the complete workflow. Prepare outputs the represented coefficients and explicit gain policy as a canonical request. With a deployed binary32 model, use the same explicit precision on import and recheck. Use a canonical request for isolated checks.
+
+When verifying an original external file, supply any threshold, precision, sample rate, or channel override again. The verifier takes the expected threshold from the caller or request. A standard whole-band proof applies to those coefficients and threshold. Preserve the canonical request separately when the source format or sample-rate metadata matters to the deployment record.

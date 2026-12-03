@@ -8,7 +8,6 @@ Supported formats:
 """
 from __future__ import annotations
 
-import json
 import math
 from pathlib import Path
 import re
@@ -17,7 +16,7 @@ from typing import Iterable, Sequence
 from dexted_dsp.filters.model import Biquad, finite_float, positive_gamma
 from dexted_dsp.io._eq import ParsedFilterInput, _apply_preamp_to_first, _rbj_biquad
 from dexted_dsp.io.camilladsp import parse_camilladsp_yaml, patch_camilladsp_preamp
-from dexted_dsp.io.envelope import read_bounded_file
+from dexted_dsp.io.envelope import parse_json_document, read_bounded_file
 
 
 def from_cmsis_q(
@@ -181,8 +180,13 @@ def load_filter_file(
         )
     if chosen == 'json':
         # Support standard Dexted JSON (5-col or 6-col) as well as raw SciPy SOS JSON arrays
-        obj = json.loads(raw_bytes.decode('utf-8'))
+        if raw_bytes.lstrip().startswith(b'['):
+            obj = parse_json_document(raw_bytes)
+        else:
+            obj = None
         if isinstance(obj, list):
+            if not 1 <= len(obj) <= 64:
+                raise ValueError('one to 64 sections are required')
             rows = []
             for row in obj:
                 if not isinstance(row, list) or len(row) not in (5, 6):
@@ -197,13 +201,11 @@ def load_filter_file(
                 else:
                     vals = row
                 rows.append(Biquad.from_coefficients(vals, precision=precision))
-            if not rows:
-                raise ValueError('SOS array must be nonempty')
             return ParsedFilterInput(
                 format='scipy-sos-json',
                 sections=tuple(rows),
                 precision=precision,
-                sample_rate_hz=sample_rate_hz,
+                sample_rate_hz=None if sample_rate_hz is None else positive_gamma(sample_rate_hz),
                 max_gain=1.0,
             )
         from dexted_dsp.io.request import parse_filter_request
@@ -212,7 +214,7 @@ def load_filter_file(
             format='dexted-json',
             sections=req.sections,
             precision=req.precision,
-            sample_rate_hz=req.sample_rate_hz if sample_rate_hz is None else sample_rate_hz,
-            max_gain=req.max_gain,
+            sample_rate_hz=req.sample_rate_hz if sample_rate_hz is None else positive_gamma(sample_rate_hz),
+            max_gain=req.max_gain, kind=req.kind,
         )
     raise ValueError(f'unsupported format: {fmt}')

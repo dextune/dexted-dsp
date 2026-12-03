@@ -1,0 +1,20 @@
+Processing /tmp/dexted-04-release/dexted_dsp-0.4-py3-none-any.whl (from dexted-dsp==0.4)
+Collecting scipy==1.17.0
+  Using cached scipy-1.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting PyYAML<7,>=6 (from dexted-dsp==0.4->dexted-dsp==0.4)
+  Using cached pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting sympy<2,>=1.13 (from dexted-dsp==0.4->dexted-dsp==0.4)
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting numpy<2.7,>=1.26.4 (from scipy==1.17.0)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy<2,>=1.13->dexted-dsp==0.4->dexted-dsp==0.4)
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Using cached scipy-1.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.0 MB)
+Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Using cached pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Installing collected packages: mpmath, sympy, PyYAML, numpy, dexted-dsp, scipy
+
+Successfully installed PyYAML-6.0.4 dexted-dsp-0.4 mpmath-1.3.0 numpy-2.5.5 scipy-1.17.0 sympy-1.14.0
+0.04

@@ -37,10 +37,13 @@ def verify_biquad(report: dict, expected: Biquad, max_gain=1.0) -> bool:
         return False
 
 
+_MAX_LEGACY_VERIFIED_SECTIONS = 32
+
+
 def verify_cascade(report: dict, expected_sections, max_gain=1.0) -> bool:
     try:
-        rows=bounded_take(expected_sections,32,'SOS sections')
-        if not 1<=len(rows)<=32 or any(not isinstance(s,Biquad) for s in rows):
+        rows=bounded_take(expected_sections,_MAX_LEGACY_VERIFIED_SECTIONS,'SOS sections')
+        if not 1<=len(rows)<=_MAX_LEGACY_VERIFIED_SECTIONS or any(not isinstance(s,Biquad) for s in rows):
             return False
         if not isinstance(report,dict) or len(report)>16:
             return False

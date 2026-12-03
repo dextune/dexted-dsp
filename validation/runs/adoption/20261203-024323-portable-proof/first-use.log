@@ -1,0 +1,5 @@
+{"trial": 1, "wheel_install_seconds": 4.256, "first_result_seconds": 4.378, "verified": true, "reject_exit": 1, "unknown_exit": 3, "flow_seconds": 5.207}
+{"trial": 2, "wheel_install_seconds": 3.705, "first_result_seconds": 3.821, "verified": true, "reject_exit": 1, "unknown_exit": 3, "flow_seconds": 4.551}
+{"trial": 3, "wheel_install_seconds": 3.329, "first_result_seconds": 3.436, "verified": true, "reject_exit": 1, "unknown_exit": 3, "flow_seconds": 4.131}
+{"trial": 4, "wheel_install_seconds": 3.767, "first_result_seconds": 4.017, "verified": true, "reject_exit": 1, "unknown_exit": 3, "flow_seconds": 4.852}
+{"trial": 5, "wheel_install_seconds": 3.687, "first_result_seconds": 3.938, "verified": true, "reject_exit": 1, "unknown_exit": 3, "flow_seconds": 4.693}

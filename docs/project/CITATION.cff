@@ -4,7 +4,7 @@ title: "Dexted DSP: exact continuous-frequency filter verification"
 type: software
 authors:
   - name: "DEXTUNE and Dexted DSP contributors"
-version: "0.03"
+version: "0.04"
 license: MIT
 repository-code: "https://github.com/dextune/dexted-dsp"
 url: "https://github.com/dextune/dexted-dsp"

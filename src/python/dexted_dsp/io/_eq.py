@@ -18,6 +18,7 @@ class ParsedFilterInput:
     preamp_db: float | None = None
     max_gain: float = 1.0
     channel: int | None = None
+    kind: str = 'cascade'
 
 
 def _rbj_biquad(

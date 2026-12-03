@@ -1,0 +1,98 @@
+{"case": "fir/1/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/1/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/1/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "fir/1/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "first-order/1/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/1/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/1/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "first-order/1/boundary", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/1/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/1/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/1/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/1/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "nyquist/1/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/1/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/1/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "nyquist/1/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "cancellation/1/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/1/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/1/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "cancellation/1/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "fir/5/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/5/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/5/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "fir/5/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "first-order/5/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/5/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/5/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "first-order/5/boundary", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/5/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/5/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/5/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/5/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "approve", "slycot": "unknown"}}
+{"case": "nyquist/5/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/5/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/5/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "nyquist/5/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "cancellation/5/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/5/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/5/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "cancellation/5/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "fir/10/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/10/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/10/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "fir/10/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "first-order/10/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/10/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/10/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "first-order/10/boundary", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/10/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/10/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/10/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/10/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "approve", "slycot": "unknown"}}
+{"case": "nyquist/10/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/10/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/10/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "nyquist/10/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "cancellation/10/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/10/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/10/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "cancellation/10/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "fir/20/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/20/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/20/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "fir/20/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "first-order/20/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/20/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/20/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "first-order/20/boundary", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/20/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/20/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/20/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/20/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "approve", "slycot": "unknown"}}
+{"case": "nyquist/20/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/20/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/20/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "nyquist/20/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "cancellation/20/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/20/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/20/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "cancellation/20/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "fir/64/pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/64/close-pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/64/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "unknown", "grid512": "reject", "slycot": "reject"}}
+{"case": "fir/64/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "unknown", "grid512": "reject", "slycot": "unknown"}}
+Traceback (most recent call last):
+  File "/workspace/scratch/7ad9a2766182/dexted-dsp/benchmarks/competitive/runners/adoption_gate.py", line 213, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/7ad9a2766182/dexted-dsp/benchmarks/competitive/runners/adoption_gate.py", line 185, in main
+    row, methods = trial(identity, sections, grid, rng, Path(folder), index)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/7ad9a2766182/dexted-dsp/benchmarks/competitive/runners/adoption_gate.py", line 129, in trial
+    profile = approval_profile(sections, cap, folder, number)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/7ad9a2766182/dexted-dsp/benchmarks/competitive/runners/adoption_gate.py", line 101, in approval_profile
+    assert passed
+           ^^^^^^
+AssertionError

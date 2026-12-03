@@ -90,6 +90,9 @@ def _bernstein(p, max_depth, max_nodes, budget, resources):
     return 'certified', {'kind': 'bernstein', 'cover': cover}, nodes, seen_depth
 
 
+_MAX_POLYNOMIAL_DEGREE = 64
+
+
 def prove_positive_hybrid(p, *, max_depth=12, max_nodes=255,
                           max_sturm_steps=100_000, max_integer_bits=MAX_INTEGER_BITS):
     """Prove strict positivity on [-1,1], or a point/root obstruction.
@@ -99,7 +102,7 @@ def prove_positive_hybrid(p, *, max_depth=12, max_nodes=255,
     are unaffected because callers opt into this new interface.
     """
     _validate_limits(max_depth, max_nodes, max_sturm_steps, max_integer_bits)
-    if (not isinstance(p, (tuple, list)) or not 1 <= len(p) <= 65
+    if (not isinstance(p, (tuple, list)) or not 1 <= len(p) <= _MAX_POLYNOMIAL_DEGREE + 1
             or any(type(value) is not int for value in p)):
         raise ValueError('integer polynomial of degree at most 64 required')
     resources = {'bernstein_nodes': 0, 'bernstein_max_depth': 0,
@@ -210,9 +213,15 @@ def certify_hybrid_cascade(sections, max_gain=1.0, *, precision=None,
                     else:
                         p = prepared.gap_polynomial(gamma, max_integer_bits=max_integer_bits)
                     degree = len(p)-1
-                    result = prove_positive_hybrid(p, max_depth=max_depth, max_nodes=max_nodes,
-                                                    max_sturm_steps=max_sturm_steps,
-                                                    max_integer_bits=max_integer_bits)
+                    if degree > _MAX_POLYNOMIAL_DEGREE:
+                        result = {'status': 'unknown', 'proof': None,
+                                  'resources': {'bernstein_nodes': 0, 'bernstein_max_depth': 0,
+                                                'sturm_steps': 0, 'peak_integer_bits': 0},
+                                  'reason': 'expanded cascade exceeds hybrid polynomial degree budget'}
+                    else:
+                        result = prove_positive_hybrid(p, max_depth=max_depth, max_nodes=max_nodes,
+                                                        max_sturm_steps=max_sturm_steps,
+                                                        max_integer_bits=max_integer_bits)
         except (ResourceLimitError, MemoryError):
             result = {'status': 'unknown', 'proof': None,
                       'resources': {'bernstein_nodes': 0, 'bernstein_max_depth': 0,

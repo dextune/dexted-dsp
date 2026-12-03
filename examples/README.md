@@ -4,6 +4,7 @@ Run these workflows against an installed checkout. Each guide records the librar
 
 | Goal | Workflow |
 | :-- | :-- |
+| Verify your own SciPy SOS array and give a reviewer the proof | [Portable SOS proof](20261203-portable-sos-proof/portable-sos-proof.md) |
 | Replace a sampled EQ release check with a verified decision | [Proof-gated EQ rollout](20261203-proof-gated-eq-rollout/proof-gated-eq-rollout.md) |
 | Verify EQ headroom before applying a preset | [CamillaDSP headroom](20261201-camilladsp-headroom/camilladsp-headroom.md) |
 | Catch changes introduced by a coefficient export | [miniDSP precision audit](20261201-minidsp-precision-audit/minidsp-precision-audit.md) |

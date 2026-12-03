@@ -10,6 +10,7 @@ from dexted_dsp import Biquad, certify, certify_cascade, verify_biquad, verify_c
 from dexted_dsp.io.envelope import (MAX_INPUT_BYTES, MAX_PROOF_BYTES, read_bounded_file,
                        parse_json_object, parse_certificate_json)
 from dexted_dsp.io.request import parse_filter_request
+from dexted_dsp.filters.model import positive_gamma
 
 
 def load_json(path, *, max_bytes=MAX_INPUT_BYTES):
@@ -47,6 +48,44 @@ def _write_deployment_file(path: Path, content: str) -> None:
             temporary.unlink(missing_ok=True)
 
 
+def _add_filter_options(parser):
+    parser.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto',
+                        help='input format (auto detects .yml/.yaml, .txt, and JSON/SciPy SOS)')
+    parser.add_argument('--sample-rate', type=float, help='processing sample rate in Hz')
+    parser.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
+    parser.add_argument('--precision', choices=['float32', 'float64'],
+                        help='precision for imported formats (default float64; requests carry precision)')
+    parser.add_argument('--max-gain', type=float, help='strict linear gain cap supplied by the caller')
+
+
+def _load_cli_input(args):
+    from dexted_dsp.io.formats import load_filter_file
+    parsed = load_filter_file(args.input, fmt=args.format, sample_rate_hz=args.sample_rate,
+                              precision=args.precision or 'float64', channel=args.channel)
+    if args.precision is not None and parsed.format == 'dexted-json' and args.precision != parsed.precision:
+        raise ValueError('precision conflicts with the canonical request; import the original coefficients to round again')
+    gamma = parsed.max_gain if args.max_gain is None else positive_gamma(args.max_gain)
+    return parsed, gamma
+
+
+def _prepare_request(args):
+    if args.output is not None and _same_file(args.output, args.input):
+        raise ValueError('output must not overwrite input')
+    parsed, gamma = _load_cli_input(args)
+    request = {'type': parsed.kind, 'precision': parsed.precision, 'max_gain': gamma}
+    if parsed.sample_rate_hz is not None:
+        request['sample_rate_hz'] = parsed.sample_rate_hz
+    if parsed.kind == 'biquad':
+        request['coefficients'] = parsed.sections[0].coefficients
+    else:
+        request['sections'] = [section.coefficients for section in parsed.sections]
+    text = json.dumps(request, indent=2, allow_nan=False) + '\n'
+    if args.output is not None:
+        _write_deployment_file(args.output, text)
+    print(text, end='')
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--version', action='version', version=__version__)
@@ -54,12 +93,7 @@ def main(argv=None):
 
     check = subs.add_parser('check', help='check filter file; exit 0 only for independently verified PASS')
     check.add_argument('input', type=Path)
-    check.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto',
-                       help='input format (auto detects .yml/.yaml, .txt, and JSON/SciPy SOS)')
-    check.add_argument('--sample-rate', type=float, help='sample rate in Hz for AutoEq/CamillaDSP parametric filters')
-    check.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
-    check.add_argument('--precision', choices=['float32', 'float64'], default='float64')
-    check.add_argument('--max-gain', type=float, help='override linear max gain cap')
+    _add_filter_options(check)
     check.add_argument('--output', type=Path)
     check.add_argument('--max-depth', type=int, default=48)
     check.add_argument('--max-nodes', type=int, default=20000)
@@ -111,6 +145,12 @@ def main(argv=None):
     verify = subs.add_parser('verify', help='recheck a PASS certificate against original input')
     verify.add_argument('input', type=Path)
     verify.add_argument('certificate', type=Path)
+    _add_filter_options(verify)
+
+    prepare = subs.add_parser('prepare', help='freeze normalized coefficients and policy as a portable JSON request')
+    prepare.add_argument('input', type=Path)
+    prepare.add_argument('--output', type=Path)
+    _add_filter_options(prepare)
 
     inspect = subs.add_parser('inspect', help='inspect deployed filters; produce gain bounds and proof JSON')
     inspect.add_argument('input', type=Path)
@@ -139,6 +179,9 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
     try:
+        if args.command == 'prepare':
+            return _prepare_request(args)
+
         if args.command == 'headroom':
             from dexted_dsp.io.formats import (
                 load_filter_file, parse_autoeq_txt, parse_camilladsp_yaml,
@@ -294,8 +337,10 @@ def main(argv=None):
             return 0 if result['contradiction'] else 1
 
         if args.command == 'check' and args.isolated:
-            if args.channel is not None:
-                raise ValueError('--channel is unsupported in isolated JSON mode')
+            if args.format not in ('auto', 'json') or any(
+                value is not None for value in (args.channel, args.precision, args.sample_rate, args.max_gain)
+            ):
+                raise ValueError('isolated checks use policy from a canonical JSON request; use prepare first')
             from dexted_dsp.runtime.worker import WorkerLimits, run_isolated
             if args.output is not None and _same_file(args.output, args.input):
                 raise ValueError('output must not overwrite input')
@@ -318,25 +363,15 @@ def main(argv=None):
         if args.command == 'check' and (args.timeout is not None or args.address_space_mib is not None):
             raise ValueError('--timeout and --address-space-mib require --isolated')
 
-        if args.command == 'check' and (args.format != 'auto' or args.channel is not None
-                                        or args.input.suffix.lower() in ('.txt', '.yml', '.yaml')):
-            from dexted_dsp.io.formats import load_filter_file
-            parsed = load_filter_file(
-                args.input,
-                fmt=args.format,
-                sample_rate_hz=args.sample_rate,
-                precision=args.precision, channel=args.channel,
-            )
-            kind = 'cascade'
-            rows = parsed.sections
-            gamma = parsed.max_gain if args.max_gain is None else args.max_gain
-            precision = parsed.precision
-        else:
+        if args.command == 'inspect':
             request = parse_filter_request(read_bounded_file(args.input))
             kind, rows, gamma = request.kind, request.sections, request.max_gain
-            precision = request.precision
-            if args.command == 'check' and args.max_gain is not None:
-                gamma = args.max_gain
+            precision, sample_rate = request.precision, request.sample_rate_hz
+        else:
+            parsed, gamma = _load_cli_input(args)
+            # Explicit JSON selection previously produced a cascade certificate for a biquad object.
+            kind = parsed.kind if args.format == 'auto' or args.command == 'verify' else 'cascade'
+            rows, precision, sample_rate = parsed.sections, parsed.precision, parsed.sample_rate_hz
 
         if args.command == 'verify':
             certificate = parse_certificate_json(read_bounded_file(args.certificate, max_bytes=MAX_PROOF_BYTES))
@@ -347,10 +382,12 @@ def main(argv=None):
                 from dexted_dsp.certification.inspection import verify_inspection
                 ok = verify_inspection(certificate, rows[0] if kind == 'biquad' else rows,
                                        precision=precision, max_gain=gamma,
-                                       fs=request.sample_rate_hz)
+                                       fs=sample_rate)
             else:
-                ok = (verify_biquad(certificate, rows[0], gamma) if kind == 'biquad'
-                      else verify_cascade(certificate, rows, gamma))
+                if certificate.get('schema') == 'dexted-dsp/biquad/v1':
+                    ok = kind == 'biquad' and verify_biquad(certificate, rows[0], gamma)
+                else:
+                    ok = verify_cascade(certificate, rows, gamma)
             print(json.dumps({'verified': ok}))
             return 0 if ok else 1
 
@@ -363,7 +400,6 @@ def main(argv=None):
                 raise ValueError('report must not overwrite input')
             if args.output is not None and args.report is not None and _same_file(args.output, args.report):
                 raise ValueError('report and JSON output must be different paths')
-            sample_rate = request.sample_rate_hz
             report = (inspect_biquad(rows[0], max_gain=gamma, precision=precision, peak_bits=args.peak_bits,
                       region_bits=args.region_bits, fs=sample_rate)
                       if kind == 'biquad' else inspect_cascade(rows, max_gain=gamma, precision=precision, fs=sample_rate,

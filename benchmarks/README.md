@@ -1,5 +1,7 @@
 # Benchmark reports
 
+[0.04 adoption benchmark](../validation/runs/adoption/20261203-024323-portable-proof/README.md) compares checked approvals, resource limits, and startup costs across 136 inputs.
+
 ## Public EQ deployment-gate replacement (2026-12-03)
 
 [Decision and runtime results](../validation/runs/deployment/20261203-020022-eq-gate-replacement/README.md) · [protocol](competitive/deployment-replacement-protocol.md) · [rollout example](../examples/20261203-proof-gated-eq-rollout/proof-gated-eq-rollout.md).

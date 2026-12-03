@@ -1,0 +1,438 @@
+{"case": "fir/1/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/1/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/1/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "fir/1/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "first-order/1/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/1/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/1/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "first-order/1/boundary", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/1/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/1/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/1/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/1/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "nyquist/1/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/1/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/1/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "nyquist/1/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "cancellation/1/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/1/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/1/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "cancellation/1/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "fir/5/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/5/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/5/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "fir/5/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "first-order/5/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/5/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/5/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "first-order/5/boundary", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/5/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/5/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/5/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/5/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "approve", "slycot": "unknown"}}
+{"case": "nyquist/5/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/5/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/5/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "nyquist/5/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "cancellation/5/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/5/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/5/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "cancellation/5/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "fir/10/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/10/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/10/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "fir/10/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "first-order/10/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/10/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/10/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "first-order/10/boundary", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/10/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/10/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/10/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/10/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "approve", "slycot": "unknown"}}
+{"case": "nyquist/10/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/10/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/10/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "nyquist/10/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "cancellation/10/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/10/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/10/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "cancellation/10/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "fir/20/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/20/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/20/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "fir/20/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "first-order/20/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/20/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/20/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "first-order/20/boundary", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/20/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/20/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/20/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/20/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "approve", "slycot": "unknown"}}
+{"case": "nyquist/20/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/20/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/20/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "nyquist/20/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "cancellation/20/pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/20/close-pass", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/20/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "cancellation/20/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "fir/64/pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/64/close-pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "fir/64/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "unknown", "grid512": "reject", "slycot": "reject"}}
+{"case": "fir/64/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "unknown", "grid512": "reject", "slycot": "unknown"}}
+{"case": "first-order/64/pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/64/close-pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "first-order/64/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "unknown", "grid512": "reject", "slycot": "reject"}}
+{"case": "first-order/64/boundary", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/64/pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/64/close-pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "repeated-pole/64/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "unknown", "grid512": "reject", "slycot": "reject"}}
+{"case": "repeated-pole/64/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "unknown", "grid512": "approve", "slycot": "unknown"}}
+{"case": "nyquist/64/pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/64/close-pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "nyquist/64/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "unknown", "grid512": "reject", "slycot": "reject"}}
+{"case": "nyquist/64/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "unknown", "grid512": "reject", "slycot": "unknown"}}
+{"case": "cancellation/64/pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/64/close-pass", "expected": "certified", "decisions": {"legacy": "unknown", "hybrid": "unknown", "grid512": "approve", "slycot": "approve"}}
+{"case": "cancellation/64/gain-reject", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "cancellation/64/boundary", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "unknown"}}
+{"case": "AKG K371/44100/f32", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "AKG K371/44100/q15", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "AKG K371/48000/f32", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "AKG K371/48000/q15", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "AKG K702/44100/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "AKG K702/44100/q15", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "AKG K702/48000/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "AKG K702/48000/q15", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Audio-Technica ATH-M50x/44100/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Audio-Technica ATH-M50x/44100/q15", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Audio-Technica ATH-M50x/48000/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Audio-Technica ATH-M50x/48000/q15", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Beyerdynamic DT 770 Pro/44100/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Beyerdynamic DT 770 Pro/44100/q15", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Beyerdynamic DT 770 Pro/48000/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Beyerdynamic DT 770 Pro/48000/q15", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Sennheiser HD 600/44100/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Sennheiser HD 600/44100/q15", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Sennheiser HD 600/48000/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Sennheiser HD 600/48000/q15", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Sennheiser HD 650/44100/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Sennheiser HD 650/44100/q15", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Sennheiser HD 650/48000/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Sennheiser HD 650/48000/q15", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "Etymotic ER2XR/44100/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Etymotic ER2XR/44100/q15", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Etymotic ER2XR/48000/f32", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "Etymotic ER2XR/48000/q15", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "Moondrop Aria/44100/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Moondrop Aria/44100/q15", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Moondrop Aria/48000/f32", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "Moondrop Aria/48000/q15", "expected": "denominator_not_schur", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Shure SE215/44100/f32", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Shure SE215/44100/q15", "expected": "gain_limit_not_met", "decisions": {"legacy": "reject", "hybrid": "reject", "grid512": "reject", "slycot": "reject"}}
+{"case": "Shure SE215/48000/f32", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{"case": "Shure SE215/48000/q15", "expected": "certified", "decisions": {"legacy": "approve", "hybrid": "approve", "grid512": "approve", "slycot": "approve"}}
+{
+  "public": {
+    "legacy": {
+      "false_pass": 0,
+      "false_reject": 0,
+      "unknown": 0,
+      "p50_ms": 1.057071,
+      "p95_ms": 8.295283,
+      "approval_p95_ms": 8.70643465
+    },
+    "hybrid": {
+      "false_pass": 0,
+      "false_reject": 0,
+      "unknown": 0,
+      "p50_ms": 4.3444164999999995,
+      "p95_ms": 701.3540766499999,
+      "approval_p95_ms": 734.2209434499999
+    },
+    "grid512": {
+      "false_pass": 0,
+      "false_reject": 0,
+      "unknown": 0,
+      "p50_ms": 1.905923,
+      "p95_ms": 2.744255549999999,
+      "approval_p95_ms": 3.576100499999997
+    },
+    "slycot": {
+      "false_pass": 0,
+      "false_reject": 0,
+      "unknown": 0,
+      "p50_ms": 4.7397595,
+      "p95_ms": 8.75865465,
+      "approval_p95_ms": 12.823558599999998
+    }
+  },
+  "analytic": {
+    "legacy": {
+      "false_pass": 0,
+      "false_reject": 0,
+      "unknown": 10,
+      "p50_ms": 1.1314104999999999,
+      "p95_ms": 25.124490700000003,
+      "approval_p95_ms": 23.78895844999999
+    },
+    "hybrid": {
+      "false_pass": 0,
+      "false_reject": 0,
+      "unknown": 17,
+      "p50_ms": 1.298708,
+      "p95_ms": 30.869385150000006,
+      "approval_p95_ms": 8.143777849999985
+    },
+    "grid512": {
+      "false_pass": 4,
+      "false_reject": 0,
+      "unknown": 0,
+      "p50_ms": 1.158812,
+      "p95_ms": 14.9563665,
+      "approval_p95_ms": 13.528877799999984
+    },
+    "slycot": {
+      "false_pass": 0,
+      "false_reject": 0,
+      "unknown": 20,
+      "p50_ms": 2.609379,
+      "p95_ms": 199.83535240000006,
+      "approval_p95_ms": 195.43921959999986
+    }
+  },
+  "holdout": {
+    "legacy": {
+      "false_pass": 0,
+      "false_reject": 0,
+      "unknown": 4,
+      "p50_ms": 1.3002255,
+      "p95_ms": 30.733051999999983,
+      "approval_p95_ms": 28.380731749999963
+    },
+    "hybrid": {
+      "false_pass": 0,
+      "false_reject": 0,
+      "unknown": 8,
+      "p50_ms": 1.4367515000000002,
+      "p95_ms": 48.4579462,
+      "approval_p95_ms": 5.5490912999999935
+    },
+    "grid512": {
+      "false_pass": 4,
+      "false_reject": 0,
+      "unknown": 0,
+      "p50_ms": 1.220106,
+      "p95_ms": 14.545019549999992,
+      "approval_p95_ms": 12.830341299999999
+    },
+    "slycot": {
+      "false_pass": 0,
+      "false_reject": 0,
+      "unknown": 10,
+      "p50_ms": 2.8177890000000003,
+      "p95_ms": 246.45948754999998,
+      "approval_p95_ms": 232.09842514999997
+    }
+  },
+  "tier": {
+    "1": {
+      "legacy": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 0.20565450000000002,
+        "p95_ms": 0.34362124999999993,
+        "approval_p95_ms": 0.44776064999999954
+      },
+      "hybrid": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 0.237734,
+        "p95_ms": 0.4738276499999998,
+        "approval_p95_ms": 0.5492010999999999
+      },
+      "grid512": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 0.19085649999999998,
+        "p95_ms": 0.3964397999999998,
+        "approval_p95_ms": 0.5718302499999994
+      },
+      "slycot": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 4,
+        "p50_ms": 0.269544,
+        "p95_ms": 0.5665509999999999,
+        "approval_p95_ms": 0.6228701999999998
+      }
+    },
+    "5": {
+      "legacy": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 0.672643,
+        "p95_ms": 1.2224731999999996,
+        "approval_p95_ms": 1.34564395
+      },
+      "hybrid": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 0.7980624999999999,
+        "p95_ms": 1.2143675499999997,
+        "approval_p95_ms": 1.491517299999999
+      },
+      "grid512": {
+        "false_pass": 1,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 0.6729784999999999,
+        "p95_ms": 0.9306412,
+        "approval_p95_ms": 0.9047238499999998
+      },
+      "slycot": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 4,
+        "p50_ms": 1.3412380000000002,
+        "p95_ms": 2.0482784999999994,
+        "approval_p95_ms": 2.0885334999999996
+      }
+    },
+    "10": {
+      "legacy": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 1.1652985,
+        "p95_ms": 2.5619525999999997,
+        "approval_p95_ms": 2.6597483499999997
+      },
+      "hybrid": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 1.4231155,
+        "p95_ms": 2.02775895,
+        "approval_p95_ms": 2.0783685
+      },
+      "grid512": {
+        "false_pass": 1,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 1.210759,
+        "p95_ms": 1.9179852999999982,
+        "approval_p95_ms": 2.3698968999999974
+      },
+      "slycot": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 4,
+        "p50_ms": 2.715452,
+        "p95_ms": 4.040373999999998,
+        "approval_p95_ms": 5.879540049999993
+      }
+    },
+    "20": {
+      "legacy": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 3.527413,
+        "p95_ms": 9.31736645,
+        "approval_p95_ms": 9.73564845
+      },
+      "hybrid": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 2.5354495,
+        "p95_ms": 5.340050099999997,
+        "approval_p95_ms": 3.5586513499999994
+      },
+      "grid512": {
+        "false_pass": 1,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 2.4077965,
+        "p95_ms": 4.3862815999999984,
+        "approval_p95_ms": 2.97443665
+      },
+      "slycot": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 4,
+        "p50_ms": 7.301448000000001,
+        "p95_ms": 12.260837899999995,
+        "approval_p95_ms": 9.062176649999998
+      }
+    },
+    "64": {
+      "legacy": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 10,
+        "p50_ms": 18.837142,
+        "p95_ms": 42.09925074999999,
+        "approval_p95_ms": 66.41335584999986
+      },
+      "hybrid": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 17,
+        "p50_ms": 19.298581,
+        "p95_ms": 53.16926569999993,
+        "approval_p95_ms": 27.00228335
+      },
+      "grid512": {
+        "false_pass": 1,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_ms": 11.1344365,
+        "p95_ms": 24.164450849999998,
+        "approval_p95_ms": 21.864170049999977
+      },
+      "slycot": {
+        "false_pass": 0,
+        "false_reject": 0,
+        "unknown": 4,
+        "p50_ms": 154.4699985,
+        "p95_ms": 296.3484697,
+        "approval_p95_ms": 323.0981844999996
+      }
+    }
+  },
+  "batch_ns": {
+    "legacy": 707151035,
+    "hybrid": 4934706441,
+    "grid512": 468713923,
+    "slycot": 3124277164
+  },
+  "starter_cli": {
+    "raw_ns": [
+      148897967,
+      146956017,
+      188072675,
+      146076742,
+      140033966,
+      140032196,
+      124713815,
+      119705939,
+      136052067,
+      155256724,
+      162695732,
+      159251123,
+      150739438,
+      145659402,
+      137018178
+    ],
+    "p95_ms": 170.3088149
+  }
+}

@@ -115,8 +115,8 @@ def read_bounded_file(path, *, max_bytes: int = MAX_INPUT_BYTES) -> bytes:
     return payload
 
 
-def parse_json_object(payload: bytes, *, max_bytes: int = MAX_INPUT_BYTES) -> dict:
-    """Parse a bounded UTF-8 object with one shared strict JSON policy."""
+def parse_json_document(payload: bytes, *, max_bytes: int = MAX_INPUT_BYTES):
+    """Parse bounded UTF-8 JSON with the shared strict transport policy."""
     if type(payload) is not bytes:
         raise TypeError('JSON payload must be a byte string')
     if type(max_bytes) is not int or not 1 <= max_bytes <= MAX_PROOF_BYTES:
@@ -127,8 +127,6 @@ def parse_json_object(payload: bytes, *, max_bytes: int = MAX_INPUT_BYTES) -> di
     document = json.loads(payload.decode('utf-8'), object_pairs_hook=_no_duplicate_keys,
                           parse_int=_bounded_integer, parse_float=_finite_decimal,
                           parse_constant=_forbid_constant)
-    if not isinstance(document, dict):
-        raise ValueError('JSON root must be an object')
     stack = [(document, 1)]
     visited = 0
     while stack:
@@ -143,6 +141,14 @@ def parse_json_object(payload: bytes, *, max_bytes: int = MAX_INPUT_BYTES) -> di
             stack.extend((value, depth+1) for value in item)
         elif isinstance(item, str) and len(item) > max_bytes:
             raise ValueError('oversized JSON token')
+    return document
+
+
+def parse_json_object(payload: bytes, *, max_bytes: int = MAX_INPUT_BYTES) -> dict:
+    """Require an object under the strict JSON transport policy."""
+    document = parse_json_document(payload, max_bytes=max_bytes)
+    if not isinstance(document, dict):
+        raise ValueError('JSON root must be an object')
     return document
 
 

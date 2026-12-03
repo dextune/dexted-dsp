@@ -12,7 +12,7 @@ import json
 
 from dexted_dsp.filters.model import Biquad, positive_gamma
 from dexted_dsp.filters.cascade import certify_cascade, validate_sections
-from dexted_dsp.certification.verify import verify_biquad, verify_cascade
+from dexted_dsp.certification.verify import _MAX_LEGACY_VERIFIED_SECTIONS, verify_biquad, verify_cascade
 from dexted_dsp.io.envelope import parse_certificate_json
 from dexted_dsp.io._wire import canonical_json_bytes
 
@@ -61,6 +61,9 @@ def check_sos(sections, max_gain=1.0, *, max_depth=48, max_nodes=20000,
     if status != 'certified':
         return CheckResult(status, 'completed', 'not_run', digest,
                            result, result.get('reason',status))
+    if len(rows) > _MAX_LEGACY_VERIFIED_SECTIONS:
+        return CheckResult('certified', 'resource_limited', 'not_run', digest, None,
+                           f'legacy proof checker supports at most {_MAX_LEGACY_VERIFIED_SECTIONS} sections')
     return _verify_result(result, rows, gamma, digest, max_proof_bytes, verify_cascade)
 
 

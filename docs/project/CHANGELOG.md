@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.04 · 2026-12-03
+
+- Support the same format and caller policy options for check and verify. Add prepare for portable canonical requests with represented coefficient precision and optional sample rate.
+- Accept raw SciPy SOS JSON arrays in the default CLI path. Report unsupported expanded hybrid polynomial degrees as UNKNOWN.
+- Add a runnable first-use example and an adoption benchmark with the pinned public cohort, analytic tiers, and approval-path profiling.
+
 ## 0.03 · 2026-12-03
 
 - Add a reproducible EQ rollout workflow with a matched strict-gain comparison against SciPy grids and python-control/Slycot, checked with an exact SymPy oracle.
