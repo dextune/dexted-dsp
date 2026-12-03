@@ -1,0 +1,22 @@
+{
+  "checkpoint": "0.02",
+  "baseline": "1104bff84b5eb81b3ed8501e10ad5ce6b05d0912",
+  "evidence": "../../validation/runs/production/20261203-014618-production-readiness/README.md",
+  "production": {
+    "bibo": "exact represented coefficients and zero-state linear arithmetic",
+    "deployment": "independent serialized-proof checks after final coefficient quantization or reparse",
+    "cmsis": "v1.17.0 host scalar Q15, Q31 and F32",
+    "camilladsp": "v3.0.1 static channel-preserving pipeline subset"
+  },
+  "research": {
+    "crouzeix": "established Crouzeix–Palencia constant, nonnormal Jordan comparison",
+    "exact_dft": "four Gaussian-rational samples compared with SciPy FFT and the exact whole-band predicate",
+    "production_constant_changed": false
+  },
+  "unverified": [
+    "Arm DSP and Helium/MVE target kernels",
+    "runtime accumulation overflow and finite-precision feedback guarantees",
+    "general Crouzeix constant 2 and exact DFT power-saving implementation"
+  ],
+  "scheduler": "manual checkpoint"
+}

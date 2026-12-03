@@ -1,5 +1,9 @@
 # Dexted DSP Python distribution
 
+The standard-library core verifies exact coefficient models. Install the
+`camilladsp` extra to parse CamillaDSP YAML pipelines.
+
+
 Dexted DSP checks represented IIR filter coefficients and emits independently
 verifiable certificates for the supported gain bounds. An undecided check is
 not a certificate. The Python package has no required third-party dependencies

@@ -121,7 +121,11 @@ python -m venv .wheel-test
 
 Do not set `PYTHONPATH=src/python` for this test; that would hide an incomplete wheel. To rebuild from source, install the optional development build tools and use `python -m build --outdir dist src/python`, then `python -m twine check dist/*`. Building/checking is not publishing. Rebuild wheels after changing their README metadata.
 
-## 8. Documentation and release checks
+## 8. External DSP integration and research
+
+See the [integration guide](DSP_INTEGRATION.md) and the [validation evidence index](../../validation/README.md) for the pinned upstream versions, replay commands, raw results and platform scope. Run the CMSIS-DSP host kernels, CamillaDSP binary and public AutoEq input replay with `dev/tools/validation/production_integrations.py`. The independent Fraction time-domain reference and the small Crouzeix and DFT comparisons are in `dev/tools/validation/production_math.py`.
+
+## 9. Documentation and release checks
 
 ```bash
 python dev/tools/documentation/check_links.py

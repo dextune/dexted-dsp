@@ -50,14 +50,14 @@ Run the release checks above before committing. Push a topic branch, review the 
 
 ## 4. Build and check the real distribution
 
-The current project and CLI version is `0.01`. Python packaging [normalizes numeric version segments](https://packaging.python.org/en/latest/specifications/version-specifiers/#integer-normalization), so the wheel and installed distribution metadata use `0.1`. Use the wheel shown by your build and follow the [version counter rule](../../AGENTS.md#public-examples-and-project-versions) before preparing the next meaningful change.
+The current project and CLI version is `0.02`. Python packaging [normalizes numeric version segments](https://packaging.python.org/en/latest/specifications/version-specifiers/#integer-normalization), so the wheel and installed distribution metadata use `0.2`. Use the wheel shown by your build and follow the [version counter rule](../../AGENTS.md#public-examples-and-project-versions) before preparing the next meaningful change.
 
 ```bash
 python -m build --outdir dist src/python
 python -m twine check dist/*
 python -m venv .wheel-test
 # POSIX; Windows: .wheel-test\Scripts\python.exe
-.wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.1-py3-none-any.whl
+.wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.2-py3-none-any.whl
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
 .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 ```

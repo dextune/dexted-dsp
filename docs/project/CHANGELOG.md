@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.02 · 2026-12-03
+
+- Emit CMSIS-DSP Direct Form I headers with the native coefficient layout and types. Reject unrepresentable shifts or coefficients and suppress headers that fail the serialized-proof check.
+- Enclose exact zero-state impulse L1 using a dyadic prefix and a state response bound covering repeated poles and cascades.
+- Resolve CamillaDSP channel pipelines and preserve static Gain ordering with the optional YAML extra. Reject unsupported AutoEq and CamillaDSP commands and verify patched text before publishing.
+- Align Python and CMake versions. Preserve the C ABI and record upstream integration, failing attempts, and scoped Crouzeix/DFT research in the [evidence index](../../validation/README.md).
+
 ## 0.01 · 2026-12-01
 
 - Start the project version counter at 0.01; Python distribution metadata normalizes this to 0.1.

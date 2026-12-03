@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal, ROUND_CEILING, localcontext
+from fractions import Fraction
 import itertools
 import math
 from typing import Sequence
@@ -40,8 +42,8 @@ class BiboL1Bound:
     def as_dict(self) -> dict:
         return {
             'l1_lower': self.l1_lower,
-            'l1_upper': self.l1_upper,
-            'l1_upper_db': self.l1_upper_db,
+            'l1_upper': self.l1_upper if math.isfinite(self.l1_upper) else None,
+            'l1_upper_db': self.l1_upper_db if math.isfinite(self.l1_upper_db) else None,
             'samples_evaluated': self.samples_evaluated,
             'max_pole_radius': self.max_pole_radius,
             'scope': 'time-domain worst-case BIBO peak gain (transient/step overshoot bound)',
@@ -95,59 +97,121 @@ def _linear_to_db(val: float | None, *, upper: bool) -> float | None:
     return math.nextafter(db, float('inf') if upper else float('-inf'))
 
 
-def _section_pole_radius(section: Biquad) -> float:
-    a1, a2 = section.a[1], section.a[2]
-    disc = a1 * a1 - 4.0 * a2
-    if disc < 0.0:
-        return math.sqrt(max(0.0, a2))
-    sqrt_d = math.sqrt(disc)
-    r1 = abs(-a1 + sqrt_d) * 0.5
-    r2 = abs(-a1 - sqrt_d) * 0.5
-    return max(r1, r2)
+def _pole_radius_upper(a1: Fraction, a2: Fraction) -> Fraction:
+    """Enclose both poles by applying strict Schur inequalities on a scaled disk."""
+    if a1 == a2 == 0:
+        return Fraction(0)
+    if not (abs(a2) < 1 and 1 + a2 > abs(a1)):
+        raise ValueError('filter denominator is not strictly Schur stable')
+    lower, upper = Fraction(0), Fraction(1)
+    while upper == 1 or upper - lower > Fraction(1, 1 << 48):
+        radius = (lower + upper) / 2
+        square = radius * radius
+        if square > abs(a2) and square + a2 > abs(a1) * radius:
+            upper = radius
+        else:
+            lower = radius
+    return upper
+
+
+def _outward_float(value: Fraction, *, upper: bool) -> float:
+    try:
+        rounded = float(value)
+    except OverflowError:
+        return math.inf if upper else math.nextafter(math.inf, 0.0)
+    if (upper and rounded < value) or (not upper and rounded > value):
+        return math.nextafter(rounded, math.inf if upper else 0.0)
+    return rounded
+
+
+def _bibo_db_upper(value: float) -> float:
+    if value in (0.0, math.inf):
+        return -math.inf if value == 0.0 else math.inf
+    with localcontext() as context:
+        context.prec = 32
+        context.rounding = ROUND_CEILING
+        db = Decimal(value).log10().next_plus() * 20
+    result = float(db)
+    return math.nextafter(result, math.inf) if Decimal(result) < db else result
+
+
+def _impulse_prefix(ratios, samples):
+    """Return an exact dyadic prefix sum and the transposed section states."""
+    # Input to stage i at time n has denominator 2**((n+i)*width).
+    # State entering the stage uses the output scale.
+    width = max(c.denominator.bit_length() - 1 for row in ratios for c in row)
+    scale = 1 << width
+    coefficients = [tuple(c.numerator * (scale // c.denominator) for c in row) for row in ratios]
+    state = [(0, 0)] * len(ratios)
+    prefix = 0
+    budget = min(samples, 8192, max(1, 5_000_000 // (len(ratios) * max(1, width))))
+    for n in range(budget):
+        sample = int(n == 0)
+        for i, (b0, b1, b2, a1, a2) in enumerate(coefficients):
+            z1, z2 = state[i]
+            output = b0 * sample + z1
+            state[i] = (((b1 * sample + z2) << width) - a1 * output,
+                        (b2 * sample << width) - a2 * output)
+            sample = output
+        prefix = (prefix << width) + abs(sample)
+        if not any(z1 or z2 for z1, z2 in state):
+            break
+    evaluated = n + 1
+    lower = Fraction(prefix, 1 << ((n + len(ratios)) * width))
+    states = []
+    for i, (z1, z2) in enumerate(state):
+        denominator = 1 << ((evaluated + i + 1) * width)
+        states.append((Fraction(z1, denominator), Fraction(z2, denominator)))
+    return lower, states, evaluated
+
+
+def _natural_response_weights(a1, a2, radius):
+    """L1 bounds for the mean powers and divided differences of the poles."""
+    geometric = 1 / (1 - radius)
+    divided = geometric ** 2
+    discriminant = abs(a1*a1 - 4*a2)
+    if discriminant:
+        # Power of two at or below sqrt(discriminant), using integer bit lengths.
+        exponent = (discriminant.numerator.bit_length() - discriminant.denominator.bit_length() - 1) // 2
+        gap_lower = Fraction(2) ** exponent
+        divided = min(divided, 2 * radius * geometric / gap_lower)
+    return geometric, divided
+
+
+def _natural_response_bound(state, a1, weights):
+    z1, z2 = state
+    geometric, divided = weights
+    return abs(z1) * geometric + abs(z2 - a1*z1/2) * divided
 
 
 def bibo_l1_bound(sections: Sequence[Biquad], *, max_samples: int = 8192) -> BiboL1Bound:
-    """Compute a conservative upper bound on the time-domain BIBO L1 norm sum(|h[n]|).
-
-    Evaluates the exact impulse response for `max_samples` steps and bounds the
-    remaining tail via a conservative geometric envelope from the slowest pole radius.
-    """
+    """Enclose the exact zero-state impulse-response L1 norm of a stable SOS cascade."""
     rows = validate_sections(sections)
-    radii = [_section_pole_radius(s) for s in rows]
-    max_r = max(radii)
-    if max_r >= 1.0:
-        raise ValueError('filter is unstable (pole radius >= 1); BIBO L1 norm is infinite')
+    if type(max_samples) is not int or max_samples < 1:
+        raise ValueError('max_samples must be a positive integer')
+    ratios = [tuple(Fraction(c) for c in s.coefficients) for s in rows]
+    radii = [_pole_radius_upper(a1, a2) for _, _, _, a1, a2 in ratios]
+    weights = [_natural_response_weights(row[3], row[4], radius) for row, radius in zip(ratios, radii)]
+    lower, states, evaluated = _impulse_prefix(ratios, max_samples)
 
-    # Direct Form II Transposed impulse response
-    z1 = [0.0] * len(rows)
-    z2 = [0.0] * len(rows)
-    l1_sum = 0.0
-    tail_window = 0.0
-    n_eval = max(64, int(max_samples))
-    window_start = n_eval - 32
+    # Each saved state contributes its own zero-input response. Downstream
+    # sections filter that response starting from rest, by superposition.
+    tail = Fraction(0)
+    downstream = Fraction(1)
+    for i in reversed(range(len(rows))):
+        tail += _natural_response_bound(states[i], ratios[i][3], weights[i]) * downstream
+        if i > 0:
+            prefix, initial_state, _ = _impulse_prefix([ratios[i]], min(max_samples, 2048))
+            downstream *= prefix + _natural_response_bound(initial_state[0], ratios[i][3], weights[i])
 
-    for n in range(n_eval):
-        x = 1.0 if n == 0 else 0.0
-        for idx, s in enumerate(rows):
-            y = s.b[0] * x + z1[idx]
-            z1[idx] = s.b[1] * x - s.a[1] * y + z2[idx]
-            z2[idx] = s.b[2] * x - s.a[2] * y
-            x = y
-        ax = abs(x)
-        l1_sum += ax
-        if n >= window_start:
-            tail_window = max(tail_window, ax)
-
-    # Conservative geometric tail bound using max_r
-    tail_bound = (tail_window * max_r / (1.0 - max_r)) * 1.05 if max_r > 0.0 else 0.0
-    l1_upper = l1_sum + tail_bound
-    l1_upper_db = 20.0 * math.log10(max(l1_upper, 1e-30))
+    upper = lower + tail
+    upper_float = _outward_float(upper, upper=True)
     return BiboL1Bound(
-        l1_lower=l1_sum,
-        l1_upper=l1_upper,
-        l1_upper_db=l1_upper_db,
-        samples_evaluated=n_eval,
-        max_pole_radius=max_r,
+        l1_lower=_outward_float(lower, upper=False),
+        l1_upper=upper_float,
+        l1_upper_db=_bibo_db_upper(upper_float),
+        samples_evaluated=evaluated,
+        max_pole_radius=_outward_float(max(radii), upper=True),
     )
 
 

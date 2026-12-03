@@ -6,11 +6,10 @@
 
 <p align="center">
   <strong>Exact whole-band $H_\infty$ verification, safe headroom calculation, and proof-carrying CI gates for IIR/SOS filters.</strong><br>
-  Zero runtime dependencies · Exact integer arithmetic · Python 3.10+ &amp; C++20
+  Version 0.02 · Exact integer arithmetic · Python 3.10+ &amp; C++20
 </p>
 
 <p align="center">
-  <a href="https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml"><img src="https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
   <a href="src/python/pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+"></a>
   <img src="https://img.shields.io/badge/dependencies-zero-brightgreen.svg" alt="Zero Dependencies">
@@ -18,6 +17,10 @@
 </p>
 
 ---
+
+## Latest verified checkpoint
+
+[0.02 production-readiness evidence](validation/README.md) covers scalar CMSIS-DSP Q15/Q31/F32 execution, CamillaDSP pipeline comparison, public AutoEq presets, and the exact BIBO tail bound. See [external integration](docs/guides/DSP_INTEGRATION.md) for supported configurations and hardware limits.
 
 ## The Problem: Frequency Grids Lie
 
@@ -69,15 +72,16 @@ Even on ordinary 4–6 band EQ designs (no adversarial tricks), grid checks and 
 ### Installation
 
 ```bash
-pip install ./src/python   # or: pip install dexted-dsp (once published to PyPI)
+pip install ./src/python
+pip install './src/python[camilladsp]'  # optional YAML support
 ```
 
-> **Zero dependencies:** The Python package uses only the Python standard library (`>= 3.10`). No NumPy, SciPy, or native compiler is required.
+The Python verification core uses only the standard library. CamillaDSP YAML support uses the optional PyYAML extra.
 
 ### 1. Compute Certified Preamp Headroom & Auto-Patch EQ Files
 
 ```bash
-# AutoEq / Equalizer APO preset — exact preamp dB + inter-stage overflow + BIBO L1 transient bound
+# AutoEq / Equalizer APO preset — verified attenuation, cumulative stage gain and BIBO L1 bound
 dexted-dsp headroom my_preset.txt --sample-rate 48000 --check-stages --bibo-l1
 
 # Automatically patch the certified safe Preamp into AutoEq (.txt) or CamillaDSP (.yml)
@@ -85,7 +89,7 @@ dexted-dsp headroom my_preset.txt --apply-output my_preset_safe.txt
 dexted-dsp headroom camilladsp_eq.yml --apply-output camilladsp_eq_safe.yml
 ```
 
-### 2. Eliminate Hidden Inter-Stage Overflow & Export Certified CMSIS-DSP C Headers
+### 2. Check Inter-Stage Gain and Export CMSIS-DSP Headers
 
 ```bash
 # Reorder SOS sections to minimize intermediate stage peaks (exact transfer function preserved)
@@ -153,29 +157,24 @@ assert check_sos(q31_sections, max_gain=1.0).verified
 
 ---
 
-## GitHub Action (3-Line CI Gate)
+## Use the CLI as a CI gate
 
-Block coefficient quantization regressions or unsafe EQ presets directly in pull requests:
-
-```yaml
-- name: Verify IIR filter headroom & quantization
-  uses: dextune/dexted-dsp@v0.1.0
-  with:
-    filter-file: presets/eq.yml
-    mode: check          # 'check', 'headroom', or 'optimize-stages' (writes Markdown Step Summary)
-    precision: float32   # verify quantized float32 representation
-    max-gain: "1.0"
+```bash
+dexted-dsp check request.json --output certificate.json
+dexted-dsp verify request.json certificate.json
 ```
+
+Require exit code 0 for deployment decisions. The [testing guide](docs/guides/TESTING.md) documents the failure and UNKNOWN exit paths.
 
 ---
 
-## Native Formats Supported Out of the Box
+## Supported DSP Formats
 
 | Format | CLI / API Support | Typical Ecosystem |
 | :--- | :--- | :--- |
 | **SciPy SOS** (6-column `[b0, b1, b2, a0, a1, a2]`) | `from_sos()` / JSON | SciPy, MATLAB, Python DSP pipelines |
 | **AutoEq / Equalizer APO** (`.txt`) | `parse_autoeq_txt()` / `--format autoeq` | Headphone EQ, desktop audio, Peace EQ |
-| **CamillaDSP** (`.yml` / `.yaml`) | `parse_camilladsp_yaml()` / `--format camilladsp` | Raspberry Pi DSP, Linux/macOS room EQ |
+| **CamillaDSP** (`.yml` / `.yaml`) | `parse_camilladsp_yaml()` / `--format camilladsp` (YAML extra) | Raspberry Pi DSP, Linux/macOS room EQ |
 | **CMSIS-DSP Fixed-Point & Float32** (`Q15` / `Q31` / `f32`) | `from_cmsis_q()`, `export_cmsis_c_header()`, `export-cmsis` | ARM Cortex-M microcontrollers |
 | **Dexted JSON & Proof Bundles** | `check`, `verify`, `artifact-check`, `artifact-verify` | Audited CI/CD & release gates |
 
@@ -189,8 +188,8 @@ Dexted DSP is built with mathematical rigor and explicit boundaries—no hidden 
 | :--- | :---: | :--- |
 | Ideal fixed-coefficient $H_\infty$ bound ($1$–$64$ sections) | **Exact** | Integer Bernstein / Sturm proofs; zero floating-point sign heuristics |
 | Portable proof re-verification (`verify`, `artifact-verify`) | **Exact** | Independently rechecks serialized JSON proofs bound to coefficient hex/SHA-256 |
-| Inter-stage cumulative gain (`--check-stages`) | **Exact** | Verifies every prefix cascade $1 \dots k$ to catch intermediate overflow |
-| Time-domain transient bound (`--bibo-l1`) | **Conservative** | Impulse-response $\ell_1$ sum + geometric pole-radius tail bound |
+| Inter-stage cumulative gain (`--check-stages`) | **Exact** | Bounds whole-band gain for each prefix model $1 \dots k$ |
+| Time-domain transient bound (`--bibo-l1`) | **Conservative** | Exact impulse prefix and [rigorous cascade tail](docs/research/proofs/bibo-l1.md) |
 | Runtime hardware roundoff / DAC inter-sample overs | **Out of scope** | Certifies the mathematical filter model, not target silicon execution |
 
 ---

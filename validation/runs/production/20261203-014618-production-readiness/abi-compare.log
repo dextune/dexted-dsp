@@ -1,0 +1,11 @@
+ABI exported C identifiers: 10
+dexted_dsp_batch_f32
+dexted_dsp_batch_f64
+dexted_dsp_biquad_f32
+dexted_dsp_biquad_f64
+dexted_dsp_cascade_f32
+dexted_dsp_cascade_f64
+dexted_dsp_cascade_proof_f32
+dexted_dsp_cascade_proof_f64
+dexted_dsp_verify_cascade_cover_f32
+dexted_dsp_verify_cascade_cover_f64

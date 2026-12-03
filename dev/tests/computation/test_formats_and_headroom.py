@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+from fractions import Fraction
+from importlib.util import find_spec
 from pathlib import Path
 import tempfile
 import unittest
@@ -31,6 +33,14 @@ Filter 3: OFF PK Fc 8000 Hz Gain 10.0 dB Q 4.0
 """
 
 CAMILLA_SAMPLE = """
+devices:
+  samplerate: 44100
+  chunksize: 64
+  capture: {type: Stdin, channels: 2, format: FLOAT64LE}
+  playback: {type: Stdout, channels: 2, format: FLOAT64LE}
+pipeline:
+  - type: Filter
+    names: [preamp, bass_boost, free_stage]
 filters:
   preamp:
     type: Gain
@@ -50,7 +60,6 @@ filters:
       b0: 0.5
       b1: 0.25
       b2: 0.125
-      a0: 1.0
       a1: -0.25
       a2: 0.0625
 """
@@ -85,11 +94,13 @@ class FormatAndHeadroomTests(unittest.TestCase):
         res = check_sos(attenuated, max_gain=1.0)
         self.assertTrue(res.verified)
 
+    @unittest.skipUnless(find_spec('yaml'), 'requires camilladsp extra')
     def test_camilladsp_yaml_parse(self):
         parsed = parse_camilladsp_yaml(CAMILLA_SAMPLE, sample_rate_hz=44100.0)
         self.assertEqual(parsed.format, 'camilladsp')
-        self.assertEqual(len(parsed.sections), 2)
+        self.assertEqual(len(parsed.sections), 3)
         self.assertEqual(parsed.preamp_db, -1.5)
+        self.assertEqual(parsed.sample_rate_hz, 44100)
 
     def test_cmsis_q31_and_q15_conversion(self):
         # 0.5 gain pass-through in Q31: 2^30 = 1073741824
@@ -173,24 +184,15 @@ class FormatAndHeadroomTests(unittest.TestCase):
             self.assertEqual(data['optimized_order'], [1, 0])
             self.assertGreater(data['improvement_db'], 12.0)
 
+    @unittest.skipUnless(find_spec('yaml'), 'requires camilladsp extra')
     def test_camilladsp_preamp_patch_and_cli_apply(self):
         patched = patch_camilladsp_preamp(CAMILLA_SAMPLE, -4.52)
         self.assertIn('gain: -4.52', patched)
-        self.assertNotIn('gain: -1.5', patched)
-
-        no_gain_yaml = """
-filters:
-  bass:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 100
-      gain: 5.0
-      q: 1.4
-"""
-        inserted = patch_camilladsp_preamp(no_gain_yaml, -5.05)
-        self.assertIn('dexted_preamp:', inserted)
-        self.assertIn('gain: -5.05', inserted)
+        self.assertIn('gain: -1.5', patched)
+        self.assertIn('dexted_preamp:', patched)
+        self.assertAlmostEqual(parse_camilladsp_yaml(patched).preamp_db, -6.02)
+        with self.assertRaisesRegex(ValueError, 'complete pipeline'):
+            patch_camilladsp_preamp('filters: {}', -5.05)
 
         with tempfile.TemporaryDirectory() as tmp:
             p_in = Path(tmp) / 'eq.yml'
@@ -218,7 +220,7 @@ filters:
         self.assertEqual(exp_q31.num_stages, 2)
         self.assertIn('#define MY_HEADPHONE_EQ_NUM_STAGES (2U)', exp_q31.header_text)
         self.assertIn('#define MY_HEADPHONE_EQ_VERIFIED (1)', exp_q31.header_text)
-        self.assertIn('static const int32_t my_headphone_eq_coeffs[10]', exp_q31.header_text)
+        self.assertIn('static const q31_t my_headphone_eq_coeffs[10]', exp_q31.header_text)
         self.assertEqual(len(exp_q31.coefficients_sha256), 64)
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -234,8 +236,102 @@ filters:
             ])
             self.assertEqual(rc, 0)
             hdr = p_hdr.read_text(encoding='utf-8')
-            self.assertIn('static const float eq_f32_coeffs[10]', hdr)
+            self.assertIn('static const float32_t eq_f32_coeffs[10]', hdr)
             self.assertIn('#define EQ_F32_VERIFIED (1)', hdr)
+
+    def test_exact_bibo_repeated_poles_in_cascade(self):
+        r = Fraction(63, 64)
+        section = Biquad.from_coefficients([1, 0, 0, -2*r, r*r])
+        for count in (1, 2, 4):
+            exact_l1 = 1 / (1 - r) ** (2 * count)
+            for samples in (1, 64, 256):
+                with self.subTest(count=count, samples=samples):
+                    result = bibo_l1_bound([section] * count, max_samples=samples)
+                    self.assertLessEqual(Fraction(result.l1_lower), exact_l1)
+                    self.assertGreaterEqual(Fraction(result.l1_upper), exact_l1)
+        with self.assertRaisesRegex(ValueError, 'Schur'):
+            bibo_l1_bound([Biquad.from_coefficients([1, 0, 0, -2, 1])])
+
+    def test_exact_bibo_fir_and_close_to_unit_pole(self):
+        a = Biquad.from_coefficients([0.125, -0.25, 0.5, 0, 0])
+        b = Biquad.from_coefficients([-0.5, -0.25, 0.125, 0, 0])
+        result = bibo_l1_bound([a, b], max_samples=5)
+        taps = [sum(Fraction(a.b[i]) * Fraction(b.b[k-i])
+                    for i in range(3) if 0 <= k-i < 3) for k in range(5)]
+        self.assertEqual(result.l1_upper, sum(map(abs, taps)))
+        self.assertEqual(result.l1_lower, result.l1_upper)
+        near = Biquad.from_coefficients([1, 0, 0, -1, 2.0 ** -100])
+        self.assertGreaterEqual(bibo_l1_bound([near], max_samples=2).l1_upper, 2.0 ** 100)
+
+    def test_autoeq_rejects_unknown_or_partially_parsed_lines(self):
+        for line in ('GraphicEQ: 20 3', 'Include: another.txt', 'Channel: R',
+                     'Preamp: 0 dB', 'Filter 6: ON PK Fc 100 Hz Gain 3 dB BW Oct 1',
+                     'Filter 7: ON unsupported Fc 100 Hz'):
+            with self.subTest(line=line), self.assertRaises(ValueError):
+                parse_autoeq_txt(AUTOEQ_SAMPLE + line)
+        parse_autoeq_txt(AUTOEQ_SAMPLE + 'Filter 7: OFF unsupported # disabled')
+
+    @unittest.skipUnless(find_spec('yaml'), 'requires camilladsp extra')
+    def test_camilla_channels_order_and_signed_gain(self):
+        extra = CAMILLA_SAMPLE.replace(
+            'names: [preamp, bass_boost, free_stage]',
+            'channels: [0]\n    names: [free_stage, polarity, free_stage]\n'
+            '  - {type: Filter, names: [absent], bypassed: true}\n'
+            '  - {type: Filter, channels: [1], names: [preamp]}',
+        ) + '  polarity: {type: Gain, parameters: {gain: 0.5, scale: linear, inverted: true}}\n'
+        with self.assertRaisesRegex(ValueError, 'different pipelines'):
+            parse_camilladsp_yaml(extra)
+        left = parse_camilladsp_yaml(extra, channel=0)
+        self.assertEqual(left.sections[0], left.sections[2])
+        self.assertEqual(left.sections[1].b[0], -0.5)
+        self.assertEqual(len(parse_camilladsp_yaml(extra, channel=1).sections), 1)
+        with self.assertRaisesRegex(ValueError, 'conflicts'):
+            parse_camilladsp_yaml(extra, channel=0, sample_rate_hz=48000)
+        with self.assertRaisesRegex(ValueError, 'unique strings'):
+            parse_camilladsp_yaml(CAMILLA_SAMPLE + 'filters: {}\n')
+        with self.assertRaisesRegex(ValueError, 'unsupported'):
+            parse_camilladsp_yaml(CAMILLA_SAMPLE.replace('    names: [preamp, bass_boost, free_stage]',
+                                                          '    names: [unknown]').replace('type: Filter', 'type: Mixer'))
+
+    def test_cmsis_rejects_unverified_output_and_fixed_point_clipping(self):
+        unity = Biquad.from_coefficients([1, 0, 0, 0, 0])
+        result = export_cmsis_c_header([unity], fmt='q15')
+        self.assertFalse(result.verified)
+        self.assertEqual(result.header_text, '')
+        self.assertEqual(result.raw_coefficients, ((16384, 0, 0, 0, 0, 0),))
+        with self.assertRaisesRegex(ValueError, 'cannot be represented'):
+            export_cmsis_c_header([unity], fmt='q15', post_shift=0)
+        with self.assertRaisesRegex(ValueError, 'padding'):
+            from_cmsis_q([[16384, 1, 0, 0, 0, 0]], fmt='q15')
+        with self.assertRaises(ValueError):
+            from_cmsis_q([[32768, 0, 0, 0, 0]], fmt='q15')
+        with self.assertRaisesRegex(ValueError, 'does not use'):
+            export_cmsis_c_header([unity], fmt='f32', post_shift=1)
+        with tempfile.TemporaryDirectory() as tmp:
+            input_path = Path(tmp) / 'unity.json'
+            header_path = Path(tmp) / 'unity.h'
+            input_path.write_text('[[1, 0, 0, 0, 0]]', encoding='utf-8')
+            self.assertEqual(cli_main(['export-cmsis', str(input_path), '--output', str(header_path)]), 1)
+            self.assertFalse(header_path.exists())
+            header_path.write_text('previous good header', encoding='utf-8')
+            self.assertEqual(cli_main(['export-cmsis', str(input_path), '--output', str(header_path)]), 1)
+            self.assertEqual(header_path.read_text(), 'previous good header')
+
+    def test_apply_keeps_destination_on_independent_verification_failure(self):
+        from unittest.mock import patch
+        from dexted_dsp.certification.gate import CheckResult
+
+        rejected = CheckResult('unknown', 'completed', 'not_run', '', None, 'test rejection')
+        with tempfile.TemporaryDirectory() as tmp:
+            input_path = Path(tmp) / 'preset.txt'
+            output_path = Path(tmp) / 'config.txt'
+            input_path.write_text(AUTOEQ_SAMPLE, encoding='utf-8')
+            output_path.write_text('previous verified config', encoding='utf-8')
+            with patch('dexted_dsp.certification.gate.check_sos', return_value=rejected) as verify:
+                self.assertEqual(cli_main(['headroom', str(input_path), '--apply-output', str(output_path)]), 3)
+            self.assertEqual(verify.call_count, 2)
+            self.assertEqual(output_path.read_text(), 'previous verified config')
+            self.assertEqual(input_path.read_text(), AUTOEQ_SAMPLE)
 
 
 if __name__ == '__main__':

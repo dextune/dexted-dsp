@@ -2,8 +2,10 @@
 from __future__ import annotations
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 from dexted_dsp import Biquad, certify, certify_cascade, verify_biquad, verify_cascade, __version__
 from dexted_dsp.io.envelope import (MAX_INPUT_BYTES, MAX_PROOF_BYTES, read_bounded_file,
                        parse_json_object, parse_certificate_json)
@@ -29,6 +31,22 @@ def _same_file(left: Path, right: Path) -> bool:
         return False
 
 
+def _write_deployment_file(path: Path, content: str) -> None:
+    """Publish complete verified text with a same-directory atomic replacement."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', newline='\n',
+                                         dir=path.parent, delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--version', action='version', version=__version__)
@@ -39,6 +57,7 @@ def main(argv=None):
     check.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto',
                        help='input format (auto detects .yml/.yaml, .txt, and JSON/SciPy SOS)')
     check.add_argument('--sample-rate', type=float, help='sample rate in Hz for AutoEq/CamillaDSP parametric filters')
+    check.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
     check.add_argument('--precision', choices=['float32', 'float64'], default='float64')
     check.add_argument('--max-gain', type=float, help='override linear max gain cap')
     check.add_argument('--output', type=Path)
@@ -55,6 +74,7 @@ def main(argv=None):
     headroom.add_argument('input', type=Path)
     headroom.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
     headroom.add_argument('--sample-rate', type=float, help='sample rate in Hz (default 48000 for parametric formats)')
+    headroom.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
     headroom.add_argument('--precision', choices=['float32', 'float64'], default='float64')
     headroom.add_argument('--target-db', type=float, default=0.0, help='target peak ceiling in dB (default 0.0)')
     headroom.add_argument('--peak-bits', type=int, default=12, help='bisection refinement bits (default 12)')
@@ -69,6 +89,7 @@ def main(argv=None):
     opt_stages.add_argument('input', type=Path)
     opt_stages.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
     opt_stages.add_argument('--sample-rate', type=float, help='sample rate in Hz (default 48000 for parametric formats)')
+    opt_stages.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
     opt_stages.add_argument('--precision', choices=['float32', 'float64'], default='float64')
     opt_stages.add_argument('--peak-bits', type=int, default=10, help='bisection refinement bits (default 10)')
     opt_stages.add_argument('--no-preamp', action='store_true', help='ignore preamp lines in AutoEq/CamillaDSP inputs')
@@ -78,6 +99,7 @@ def main(argv=None):
     exp_cmsis.add_argument('input', type=Path)
     exp_cmsis.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
     exp_cmsis.add_argument('--sample-rate', type=float, help='sample rate in Hz (default 48000 for parametric formats)')
+    exp_cmsis.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
     exp_cmsis.add_argument('--fmt', choices=['q15', 'q31', 'f32'], default='q31', help='target CMSIS-DSP numeric format (default q31)')
     exp_cmsis.add_argument('--symbol', default='dexted_eq', help='C identifier prefix for generated arrays and macros')
     exp_cmsis.add_argument('--post-shift', type=int, help='override automatic CMSIS-DSP postShift (for q15/q31)')
@@ -118,44 +140,61 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == 'headroom':
-            from dexted_dsp.io.formats import load_filter_file, patch_autoeq_preamp, patch_camilladsp_preamp
+            from dexted_dsp.io.formats import (
+                load_filter_file, parse_autoeq_txt, parse_camilladsp_yaml,
+                patch_autoeq_preamp, patch_camilladsp_preamp,
+            )
+            from dexted_dsp.certification.gate import check_sos
             from dexted_dsp.certification.headroom import compute_headroom
             if args.output is not None and _same_file(args.output, args.input):
                 raise ValueError('output must not overwrite input')
             do_apply = bool(args.apply or args.apply_output is not None)
+            if do_apply and (args.channel is not None or args.no_preamp):
+                raise ValueError('--apply requires the complete active pipeline and all channels')
+            apply_existing = not args.no_preamp
+            if do_apply:
+                apply_existing = not (
+                    args.format == 'autoeq' or (args.format == 'auto' and args.input.suffix.lower() == '.txt')
+                )
             parsed = load_filter_file(
-                args.input,
-                fmt=args.format,
-                sample_rate_hz=args.sample_rate,
-                precision=args.precision,
-                apply_preamp=False if do_apply else (not args.no_preamp),
+                args.input, fmt=args.format, sample_rate_hz=args.sample_rate,
+                precision=args.precision, apply_preamp=apply_existing, channel=args.channel,
             )
             rep = compute_headroom(
-                parsed.sections,
-                target_db=args.target_db,
-                peak_bits=args.peak_bits,
-                check_stages=args.check_stages,
-                include_bibo_l1=args.bibo_l1,
+                parsed.sections, target_db=args.target_db, peak_bits=args.peak_bits,
+                check_stages=args.check_stages, include_bibo_l1=args.bibo_l1,
             )
             payload = rep.as_dict()
-            payload['format'] = parsed.format
-            payload['precision'] = parsed.precision
-            payload['sample_rate_hz'] = parsed.sample_rate_hz
+            payload.update(format=parsed.format, precision=parsed.precision,
+                           sample_rate_hz=parsed.sample_rate_hz, channel=parsed.channel)
             if do_apply:
-                if parsed.format not in ('autoeq', 'camilladsp'):
+                formats = {
+                    'autoeq': (parse_autoeq_txt, patch_autoeq_preamp),
+                    'camilladsp': (parse_camilladsp_yaml, patch_camilladsp_preamp),
+                }
+                if parsed.format not in formats:
                     raise ValueError('--apply supports AutoEq .txt and CamillaDSP .yml/.yaml files only')
-                if rep.required_preamp_db is None:
+                if rep.required_preamp_db is None and rep.peak_bounds.upper_bound != 0.0:
                     raise ValueError('cannot apply preamp when peak gain bound is undecided')
-                raw_text = args.input.read_text(encoding='utf-8')
-                patched_text = (
-                    patch_autoeq_preamp(raw_text, rep.required_preamp_db)
-                    if parsed.format == 'autoeq'
-                    else patch_camilladsp_preamp(raw_text, rep.required_preamp_db)
-                )
                 dest = args.apply_output if args.apply_output is not None else args.input
-                dest.write_text(patched_text, encoding='utf-8')
-                payload['applied_preamp_db'] = rep.required_preamp_db
-                payload['applied_path'] = str(dest)
+                if args.output is not None and _same_file(dest, args.output):
+                    raise ValueError('deployment and report paths must differ')
+                raw_text = read_bounded_file(args.input).decode('utf-8')
+                reparse, patch = formats[parsed.format]
+                cap = 10.0 ** (args.target_db / 20.0)
+                attenuation = rep.required_preamp_db or 0.0
+                for candidate in (attenuation, attenuation - 0.01):
+                    patched_text = patch(raw_text, candidate)
+                    final = reparse(patched_text, sample_rate_hz=parsed.sample_rate_hz, precision=parsed.precision)
+                    verification = check_sos(final.sections, max_gain=cap)
+                    if verification.verified:
+                        break
+                else:
+                    print(json.dumps({'status': 'verification_failed', 'math_status': verification.math_status}))
+                    return 3 if verification.math_status == 'unknown' else 1
+                payload.update(applied_preamp_db=candidate, applied_path=str(dest), verified=True,
+                               model_scope='exact arithmetic on imported coefficients')
+                _write_deployment_file(dest, patched_text)
             text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
             if args.output is not None:
                 args.output.write_text(text, encoding='utf-8')
@@ -172,7 +211,7 @@ def main(argv=None):
                 fmt=args.format,
                 sample_rate_hz=args.sample_rate,
                 precision='float64',
-                apply_preamp=True,
+                apply_preamp=True, channel=args.channel,
             )
             exp = export_cmsis_c_header(
                 parsed.sections,
@@ -186,11 +225,12 @@ def main(argv=None):
             payload = exp.as_dict()
             payload['input_format'] = parsed.format
             payload['sample_rate_hz'] = parsed.sample_rate_hz
-            if args.output is not None:
-                args.output.write_text(exp.header_text, encoding='utf-8')
-                payload['header_path'] = str(args.output)
-            else:
-                payload['header_text'] = exp.header_text
+            if exp.verified:
+                if args.output is not None:
+                    _write_deployment_file(args.output, exp.header_text)
+                    payload['header_path'] = str(args.output)
+                else:
+                    payload['header_text'] = exp.header_text
             print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
             return 0 if exp.verified else 1
 
@@ -204,7 +244,7 @@ def main(argv=None):
                 fmt=args.format,
                 sample_rate_hz=args.sample_rate,
                 precision=args.precision,
-                apply_preamp=not args.no_preamp,
+                apply_preamp=not args.no_preamp, channel=args.channel,
             )
             opt = optimize_stage_order(parsed.sections, peak_bits=args.peak_bits)
             payload = opt.as_dict()
@@ -254,6 +294,8 @@ def main(argv=None):
             return 0 if result['contradiction'] else 1
 
         if args.command == 'check' and args.isolated:
+            if args.channel is not None:
+                raise ValueError('--channel is unsupported in isolated JSON mode')
             from dexted_dsp.runtime.worker import WorkerLimits, run_isolated
             if args.output is not None and _same_file(args.output, args.input):
                 raise ValueError('output must not overwrite input')
@@ -276,13 +318,14 @@ def main(argv=None):
         if args.command == 'check' and (args.timeout is not None or args.address_space_mib is not None):
             raise ValueError('--timeout and --address-space-mib require --isolated')
 
-        if args.command == 'check' and (args.format != 'auto' or args.input.suffix.lower() in ('.txt', '.yml', '.yaml')):
+        if args.command == 'check' and (args.format != 'auto' or args.channel is not None
+                                        or args.input.suffix.lower() in ('.txt', '.yml', '.yaml')):
             from dexted_dsp.io.formats import load_filter_file
             parsed = load_filter_file(
                 args.input,
                 fmt=args.format,
                 sample_rate_hz=args.sample_rate,
-                precision=args.precision,
+                precision=args.precision, channel=args.channel,
             )
             kind = 'cascade'
             rows = parsed.sections

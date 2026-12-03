@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dexted-dsp"
-version = "0.1.0"
+version = "0.02"
 description = "Zero-dependency exact H-infinity verifier, headroom calculator, and proof-carrying CI gate for IIR/SOS filters"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -33,6 +33,7 @@ Documentation = "https://github.com/dextune/dexted-dsp/blob/main/docs/README.md"
 Issues = "https://github.com/dextune/dexted-dsp/issues"
 
 [project.optional-dependencies]
+camilladsp = ["PyYAML>=6,<7"]
 bench = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8"]
 dev = ["build>=1.2", "twine>=5", "pytest>=8"]
 audit = ["sympy>=1.13,<2"]

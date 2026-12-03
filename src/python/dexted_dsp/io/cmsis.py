@@ -1,7 +1,7 @@
 """Certified CMSIS-DSP fixed-point (Q15/Q31) and float32 quantizer & C header generator.
 
 End-to-end embedded firmware pipeline:
-  1. Optional stage reordering (`optimize_stage_order`) to minimize internal overflow.
+  1. Optional stage reordering to reduce modeled inter-stage peak gain.
   2. Optional certified preamp scaling so the cascade stays within `max_gain`.
   3. Automatic `postShift` selection for CMSIS-DSP Q15/Q31 biquads.
   4. Exact post-quantization verification via Dexted DSP's integer Bernstein engine.
@@ -10,6 +10,7 @@ End-to-end embedded firmware pipeline:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
 import hashlib
 import math
 import re
@@ -17,12 +18,14 @@ import struct
 from typing import Sequence
 
 from dexted_dsp.certification.gate import check_sos
+from dexted_dsp.filters.biquad import certify
 from dexted_dsp.certification.headroom import compute_headroom, optimize_stage_order
 from dexted_dsp.filters.cascade import validate_sections
 from dexted_dsp.filters.model import Biquad, positive_gamma
+from dexted_dsp.io._eq import _apply_preamp_to_first
 from dexted_dsp.io.formats import from_cmsis_q
 
-_C_IDENT_RE = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*$')
+_C_IDENT_RE = re.compile(r'[A-Za-z][A-Za-z0-9_]*', re.ASCII)
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,31 +67,23 @@ class CmsisExportResult:
         }
 
 
-def _auto_post_shift(sections: Sequence[Biquad]) -> int:
-    """Choose the smallest non-negative postShift so all CMSIS coefficients fit in [-1, 1)."""
-    max_abs = 0.0
-    for s in sections:
-        for v in (s.b[0], s.b[1], s.b[2], -s.a[1], -s.a[2]):
-            av = abs(v)
-            if av > max_abs:
-                max_abs = av
-    if max_abs < 1.0 - 1e-6:
-        return 0
-    # Need max_abs / 2^shift < 1.0 (leave slight headroom for rounding to max int)
-    shift = int(math.floor(math.log2(max_abs))) + 1
-    if shift > 16:
-        raise ValueError(f'coefficient magnitude {max_abs} exceeds CMSIS-DSP postShift limit (16)')
-    return max(0, shift)
-
-
-def _scale_first_section(sections: Sequence[Biquad], gain_db: float) -> tuple[Biquad, ...]:
-    scale = 10.0 ** (gain_db / 20.0)
-    first = sections[0]
-    scaled = Biquad.from_coefficients(
-        [first.b[0] * scale, first.b[1] * scale, first.b[2] * scale, first.a[1], first.a[2]],
-        precision='float64',
-    )
-    return (scaled, *sections[1:])
+def _quantize_fixed(sections: Sequence[Biquad], fmt: str, post_shift: int | None):
+    frac_bits = 15 if fmt == 'q15' else 31
+    max_shift = 15 if fmt == 'q15' else 30
+    if post_shift is not None and (type(post_shift) is not int or not 0 <= post_shift <= max_shift):
+        raise ValueError(f'{fmt} post_shift must be an integer in 0..{max_shift}')
+    shifts = range(max_shift + 1) if post_shift is None else (post_shift,)
+    values = [(s.b[0], s.b[1], s.b[2], -s.a[1], -s.a[2]) for s in sections]
+    limit = 1 << frac_bits
+    for shift in shifts:
+        # Fraction keeps rounding exact even when the binary64 product would overflow.
+        multiplier = 1 << (frac_bits - shift)
+        rows = [tuple(round(Fraction(value) * multiplier) for value in row) for row in values]
+        if all(-limit <= value < limit for row in rows for value in row):
+            if fmt == 'q15':
+                rows = [(b0, 0, b1, b2, a1, a2) for b0, b1, b2, a1, a2 in rows]
+            return shift, rows
+    raise ValueError(f'coefficients cannot be represented in {fmt} with the requested post_shift')
 
 
 def _coefficients_digest(fmt: str, post_shift: int, raw_rows: Sequence[Sequence[int | float]]) -> str:
@@ -100,7 +95,7 @@ def _coefficients_digest(fmt: str, post_shift: int, raw_rows: Sequence[Sequence[
         elif fmt == 'q31':
             h.update(struct.pack('<5i', *(int(v) for v in row)))
         else:
-            h.update(struct.pack('<5h', *(int(v) for v in row)))
+            h.update(struct.pack('<6h', *(int(v) for v in row)))
     return h.hexdigest()
 
 
@@ -110,8 +105,6 @@ def _format_c_header(
     symbol: str,
     post_shift: int,
     max_gain: float,
-    verified: bool,
-    stable: bool,
     peak_upper_db: float | None,
     max_internal_stage_db: float | None,
     applied_preamp_db: float,
@@ -123,28 +116,20 @@ def _format_c_header(
     sym_upper = symbol.upper()
     n_stages = len(raw_rows)
 
-    if fmt == 'q31':
-        c_type = 'int32_t'
-        cmsis_type = 'q31_t'
-        init_fn = 'arm_biquad_cascade_df1_init_q31'
-    elif fmt == 'q15':
-        c_type = 'int16_t'
-        cmsis_type = 'q15_t'
-        init_fn = 'arm_biquad_cascade_df1_init_q15'
-    else:
-        c_type = 'float'
-        cmsis_type = 'float32_t'
-        init_fn = 'arm_biquad_cascade_df1_init_f32'
+    cmsis_type = {'q31': 'q31_t', 'q15': 'q15_t', 'f32': 'float32_t'}[fmt]
+    stride = 6 if fmt == 'q15' else 5
+    layout = 'b0, 0, b1, b2, -a1, -a2' if fmt == 'q15' else 'b0, b1, b2, -a1, -a2'
+    init_fn = f'arm_biquad_cascade_df1_init_{fmt}'
 
-    verdict = 'CERTIFIED_PASS' if verified else ('UNSTABLE_AFTER_QUANTIZATION' if not stable else 'GAIN_LIMIT_EXCEEDED')
     peak_str = 'UNSTABLE' if peak_upper_db is None else f'{peak_upper_db:.4f} dB'
     stage_str = 'N/A' if max_internal_stage_db is None else f'{max_internal_stage_db:.4f} dB'
 
     lines = [
         f'/* Auto-generated by Dexted DSP (exact whole-band H-infinity verifier)',
         f' * Format:             CMSIS-DSP {fmt.upper()} ({cmsis_type}, {init_fn})',
-        f' * Verification:       {verdict} (cap: {max_gain:g} linear)',
-        f' * Exact Peak Gain:    {peak_str}',
+        f' * Verification:       CERTIFIED_PASS (cap: {max_gain:g} linear)',
+        f' * Model Peak Upper:   {peak_str}',
+        ' * Scope: exact-arithmetic transfer; DSP roundoff and overflow are outside this proof.',
         f' * Max Internal Stage: {stage_str}',
         f' * Applied Preamp:     {applied_preamp_db:.2f} dB',
         f' * Stage Order:        {list(stage_order)}',
@@ -154,22 +139,22 @@ def _format_c_header(
         f'#ifndef {guard}',
         f'#define {guard}',
         '',
-        '#include <stdint.h>',
+        '#include <arm_math.h>',
         '',
         f'#define {sym_upper}_NUM_STAGES ({n_stages}U)',
         f'#define {sym_upper}_POST_SHIFT ({post_shift})',
-        f'#define {sym_upper}_VERIFIED ({1 if verified else 0})',
+        f'#define {sym_upper}_VERIFIED (1)',
         f'#define {sym_upper}_COEFFS_SHA256 "{digest}"',
         '',
-        f'/* Layout per stage: {{ b0, b1, b2, -a1, -a2 }} (CMSIS-DSP positive feedback sign) */',
-        f'static const {c_type} {symbol}_coeffs[{n_stages * 5}] = {{',
+        f'/* Layout per stage: {{ {layout} }} (CMSIS-DSP positive feedback sign) */',
+        f'static const {cmsis_type} {symbol}_coeffs[{n_stages * stride}] = {{',
     ]
 
     for idx, row in enumerate(raw_rows):
         if fmt == 'f32':
-            vals = ', '.join(f'{float(v):.9g}f' for v in row)
+            vals = ', '.join(f'{float(v).hex()}f' for v in row)
         elif fmt == 'q31':
-            vals = ', '.join(f'{int(v)}L' for v in row)
+            vals = ', '.join(f'INT32_C({v})' if v >= 0 else ('INT32_MIN' if v == -(1 << 31) else f'-INT32_C({-v})') for v in row)
         else:
             vals = ', '.join(f'{int(v)}' for v in row)
         comma = ',' if idx + 1 < n_stages else ''
@@ -198,7 +183,7 @@ def export_cmsis_c_header(
     """Quantize SOS sections for CMSIS-DSP, mathematically re-verify, and generate a C header."""
     if fmt not in ('q15', 'q31', 'f32'):
         raise ValueError("fmt must be 'q15', 'q31', or 'f32'")
-    if not _C_IDENT_RE.match(symbol):
+    if not isinstance(symbol, str) or not _C_IDENT_RE.fullmatch(symbol):
         raise ValueError(f'symbol must be a valid C identifier, got: {symbol!r}')
     gamma = positive_gamma(max_gain)
     rows = validate_sections(sections)
@@ -218,9 +203,11 @@ def export_cmsis_c_header(
         pre_rep = compute_headroom(working, target_db=target_db, peak_bits=peak_bits)
         if pre_rep.required_preamp_db is not None and pre_rep.required_preamp_db < 0.0:
             applied_preamp_db = pre_rep.required_preamp_db
-            working = _scale_first_section(working, applied_preamp_db)
+            working = _apply_preamp_to_first(working, applied_preamp_db, 'float64')
 
     if fmt == 'f32':
+        if post_shift is not None and (type(post_shift) is not int or post_shift != 0):
+            raise ValueError('f32 does not use post_shift')
         chosen_shift = 0
         quantized: list[Biquad] = []
         raw_rows: list[tuple[int | float, ...]] = []
@@ -230,36 +217,20 @@ def export_cmsis_c_header(
             raw_rows.append((q_sec.b[0], q_sec.b[1], q_sec.b[2], -q_sec.a[1], -q_sec.a[2]))
         q_tuple = tuple(quantized)
     else:
-        chosen_shift = _auto_post_shift(working) if post_shift is None else post_shift
-        if type(chosen_shift) is not int or not -16 <= chosen_shift <= 16:
-            raise ValueError('post_shift must be an integer in -16..16')
-        frac_bits = 15 if fmt == 'q15' else 31
-        min_int = -(1 << frac_bits)
-        max_int = (1 << frac_bits) - 1
-        scale = math.ldexp(1.0, frac_bits - chosen_shift)
-        raw_int_rows: list[tuple[int, ...]] = []
-        for s in working:
-            vals = (s.b[0], s.b[1], s.b[2], -s.a[1], -s.a[2])
-            q_row = tuple(max(min_int, min(max_int, int(round(v * scale)))) for v in vals)
-            raw_int_rows.append(q_row)
-        raw_rows = list(raw_int_rows)
-        q_tuple = from_cmsis_q(raw_int_rows, fmt=fmt, post_shift=chosen_shift, negate_feedback=True)
+        chosen_shift, raw_rows = _quantize_fixed(working, fmt, post_shift)
+        q_tuple = from_cmsis_q(raw_rows, fmt=fmt, post_shift=chosen_shift)
 
-    # Exact post-quantization verification
-    stable = True
+    # The verifier reads the exact values encoded by the generated literals/layout.
+    # Headroom diagnostics do not determine the deployment coefficient verdict.
+    stable = all(certify(section).denominator_stable for section in q_tuple)
+    verified = stable and check_sos(q_tuple, max_gain=gamma).verified
     peak_upper_db: float | None = None
     max_internal_db: float | None = None
-    verified = False
-    try:
+    if stable:
         rep = compute_headroom(q_tuple, target_db=20.0 * math.log10(gamma), peak_bits=peak_bits, check_stages=True)
         peak_upper_db = rep.peak_upper_db
         stage_dbs = [st.peak_upper_db for st in rep.stages if st.peak_upper_db is not None]
         max_internal_db = max(stage_dbs) if stage_dbs else None
-        gate_res = check_sos(q_tuple, max_gain=gamma)
-        verified = bool(gate_res.verified)
-    except ValueError:
-        stable = False
-        verified = False
 
     digest = _coefficients_digest(fmt, chosen_shift, raw_rows)
     header = _format_c_header(
@@ -267,15 +238,13 @@ def export_cmsis_c_header(
         symbol=symbol,
         post_shift=chosen_shift,
         max_gain=gamma,
-        verified=verified,
-        stable=stable,
         peak_upper_db=peak_upper_db,
         max_internal_stage_db=max_internal_db,
         applied_preamp_db=applied_preamp_db,
         stage_order=stage_order,
         digest=digest,
         raw_rows=raw_rows,
-    )
+    ) if verified else ''
     return CmsisExportResult(
         fmt=fmt,
         symbol=symbol,
