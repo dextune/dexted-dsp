@@ -3,10 +3,11 @@ import copy
 from fractions import Fraction as F
 from math import comb
 import random
+import math
 import unittest
 from unittest.mock import patch
 
-from dexted_dsp import certify_cascade, check_sos, from_sos, verify_cascade
+from dexted_dsp import Biquad, certify_cascade, check_sos, from_sos, verify_cascade
 from dexted_dsp.certification import reference
 from dexted_dsp.certification._dyadic_cover import (
     _halves,
@@ -44,6 +45,35 @@ class DyadicCoverTests(unittest.TestCase):
                 scale = F(controls[first]) / exact[first]
                 self.assertGreater(scale, 0)
                 self.assertEqual(list(controls), [scale * x for x in exact])
+
+    def test_dyadic_reconstruction_matches_fraction_reference(self):
+        rng = random.Random(620512)
+        for count in (1, 2, 5, 10, 32):
+            for trial in range(12):
+                rows = []
+                for i in range(count):
+                    values = [math.ldexp(rng.randint(-100, 100), -rng.randint(7, 20)) for _ in range(3)]
+                    values.extend([rng.choice((-.75, -.25, .25)), rng.choice((0., .125, -.125))])
+                    if trial % 3 == 0 and i == 0:
+                        values = [1., *values[3:], *values[3:]]  # Exact pole-zero cancellation.
+                    rows.append(Biquad.from_coefficients(values))
+                cap = rng.choice((.5, 1., math.nextafter(1., math.inf), 2.))
+                p, stable = reference._bounded_dyadic_gap(rows, cap, 8192)
+                exact, exact_stable = reference.polynomial(rows, cap)
+                self.assertEqual(stable, exact_stable)
+                self.assertEqual(len(p), len(exact))
+                idx = next((i for i, coefficient in enumerate(exact) if coefficient), None)
+                if idx is None:
+                    self.assertEqual(p, [0])
+                else:
+                    scale = F(p[idx]) / exact[idx]
+                    self.assertGreater(scale, 0)
+                    self.assertEqual(p, [c * scale for c in exact])
+        edge = Biquad.from_coefficients([1, 0, 0, -1, 0])
+        self.assertEqual(reference._bounded_dyadic_gap([edge], 1., 8192), ([], False))
+        tiny = float.fromhex('0x0.0000000000001p-1022')
+        extreme = Biquad.from_coefficients([tiny, 0, 0, 0, 0])
+        self.assertIsNone(reference._bounded_dyadic_gap([extreme] * 8, 1., 8192))
 
     def test_maximum_degree_and_depth_with_strict_cap(self):
         rows = from_sos([[3/8, 0, 0, 1, 0, 1/4]] * 32, precision="float64")
@@ -92,7 +122,9 @@ class DyadicCoverTests(unittest.TestCase):
     def test_public_check_retains_bytes_and_fail_closed_limits(self):
         rows = from_sos([[.25, .125, .0625, 1, -.125, .0625]])
         fast = check_sos(rows)
-        with patch("dexted_dsp.certification.verify._use_shared_cover", return_value=False):
+        with patch.object(reference, "_bounded_dyadic_gap", return_value=None), patch(
+            "dexted_dsp.certification.verify._use_shared_cover", return_value=False
+        ):
             slow = check_sos(rows)
         self.assertTrue(fast.verified)
         self.assertEqual(fast, slow)

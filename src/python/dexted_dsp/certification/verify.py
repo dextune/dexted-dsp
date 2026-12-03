@@ -4,7 +4,9 @@ from math import comb
 from dexted_dsp.filters.model import Biquad, positive_gamma
 from dexted_dsp.io.request import bounded_take
 from dexted_dsp.certification import reference
-from dexted_dsp.certification._dyadic_cover import _shared_cover_positive, _use_shared_cover
+from dexted_dsp.certification._dyadic_cover import (
+    _MAX_INPUT_BITS, _shared_cover_positive, _shared_cover_shape, _use_shared_cover,
+)
 
 
 def _strict_wire_equal(actual, expected):
@@ -51,6 +53,7 @@ def verify_cascade(report: dict, expected_sections, max_gain=1.0) -> bool:
                 'max_gain_hex','sections_hex','degree','scope','nodes','max_depth','cover'}
         if set(report) != fields:
             return False
+        gamma = positive_gamma(max_gain)
         if (report.get('schema')!='dexted-dsp/cascade/v1'
             or report.get('method')!='integer-bernstein-subdivision'
             or report.get('status')!='certified'
@@ -58,7 +61,7 @@ def verify_cascade(report: dict, expected_sections, max_gain=1.0) -> bool:
             or report.get('denominator_stable') is not True
             or report.get('scope') != 'fixed real LTI cascade; all section denominators stable; no runtime-roundoff guarantee'
             or report.get('sections_hex')!=[s.hex_coefficients() for s in rows]
-            or report.get('max_gain_hex')!=positive_gamma(max_gain).hex()):
+            or report.get('max_gain_hex')!=gamma.hex()):
             return False
         nodes,md,degree=report.get('nodes'),report.get('max_depth'),report.get('degree')
         if (type(nodes) is not int or not 1<=nodes<=100000
@@ -80,7 +83,12 @@ def verify_cascade(report: dict, expected_sections, max_gain=1.0) -> bool:
         # Reject fabricated work/depth receipts before checking positivity.
         if nodes != 2*len(cover)-1 or md != max(d for _,d in cover):
             return False
-        p,stable=reference.polynomial(rows,max_gain)
+        if _shared_cover_shape(degree + 1, len(cover), md):
+            dyadic = reference._bounded_dyadic_gap(rows, gamma, _MAX_INPUT_BITS)
+            if dyadic is not None:
+                scaled, stable = dyadic
+                return stable and degree == len(scaled)-1 and _shared_cover_positive(scaled, cover, md)
+        p,stable=reference.polynomial(rows,gamma)
         if not stable or degree!=len(p)-1:
             return False
         if any(max(abs(x.numerator).bit_length(),x.denominator.bit_length())>262144 for x in p):

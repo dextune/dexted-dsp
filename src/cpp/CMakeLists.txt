@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(DextedDSP VERSION 0.04 LANGUAGES CXX)
+project(DextedDSP VERSION 0.05 LANGUAGES CXX)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 find_package(Boost 1.74 REQUIRED)

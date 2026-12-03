@@ -113,7 +113,7 @@ python -m pip install build
 python -m build --outdir dist src/python
 python -m venv .wheel-test
 # POSIX:
-.wheel-test/bin/python -m pip install --no-deps dist/dexted_dsp-0.4-py3-none-any.whl
+.wheel-test/bin/python -m pip install --no-deps dist/dexted_dsp-0.5-py3-none-any.whl
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
 .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 # Windows: replace .wheel-test/bin/python with .wheel-test\Scripts\python.exe

@@ -6,7 +6,7 @@
 
 Check the final coefficients of an IIR filter before shipping an EQ preset or firmware update. Dexted DSP determines whether every supplied section is strictly stable and whether the whole cascade's gain stays **strictly below** a caller-set ceiling. An approval comes with a JSON proof that a second process can verify using the same coefficients and policy.
 
-**Version 0.04** · [MIT](LICENSE) · Python 3.10+ · Optional C++20 library
+**Version 0.05** · [MIT](LICENSE) · Python 3.10+ · Optional C++20 library
 
 ## Try it from a checkout
 
@@ -42,6 +42,8 @@ The fixture produces a verified approval. Repeat the preparation with `--max-gai
 The core Python checks use the standard library. Install optional CamillaDSP YAML support with `python -m pip install './src/python[camilladsp]'`. See [external formats](docs/guides/DSP_INTEGRATION.md) and [deployment examples](examples/README.md).
 
 ## What the evidence covers
+
+[0.05 verification benchmark](validation/runs/performance/20261203-031959-v1-proof-verifier/README.md) matches 136 decisions and certificate hashes against 0.04. On public approvals, in-process p95 fell from 11.63 to 4.07 ms.
 
 [0.04 adoption benchmark](validation/runs/adoption/20261203-024323-portable-proof/README.md) records 136 decisions. The legacy verified approval p95 was 8.19 ms for the public 10-section tier. The report shows the 64-section cases that reached checker limits, and the measured cost of independent rechecking.
 

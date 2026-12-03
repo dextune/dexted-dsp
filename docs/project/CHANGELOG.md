@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.05 · 2026-12-03
+
+- Accelerate independent v1 SOS proof verification by reconstructing bounded binary-rational inputs with scaled integers and speeding up exact midpoint subdivision. Retain the Fraction fallback for wider arithmetic and proof covers.
+- Add paired verifier and gate benchmarks, same-version controls, and differential tests for the exact arithmetic. Preserve prior certificate bytes and supported proof scope.
+
 ## 0.04 · 2026-12-03
 
 - Support the same format and caller policy options for check and verify. Add prepare for portable canonical requests with represented coefficient precision and optional sample rate.

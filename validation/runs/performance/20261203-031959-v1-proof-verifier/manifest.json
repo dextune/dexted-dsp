@@ -1,0 +1,147 @@
+{
+  "schema": "dexted-dsp/v1-verifier-comparison/v1",
+  "base_revision": "857046ca2d386c0d9b71f43c787027a71309d3ac",
+  "started_utc": "2026-12-03T03:19:59+00:00",
+  "environment": {
+    "cpu": 0,
+    "fixture_sha256": "10c080e65b7e93c4918dcebbb42639c21c0d0d6cf89686e86f600d0fa48660d9",
+    "paired_blocks": 4,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "repeats": 3
+  },
+  "runtime_replay_environment": {
+    "autoeq_revision": "7ae0f56d53074872b028649617a22bbb4232feb7",
+    "cmsis_revision": "e366b0761557f07c759c9e238a44b3b10bb1914b",
+    "camilla_version": "CamillaDSP 3.0.1",
+    "camilla_sha256": "00b4c4a726d7598df84776a1243a60ed3b669f7a13d51e37040a095457a54d3d",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0"
+  },
+  "comparison": {
+    "decisions": 136,
+    "holdout": 40,
+    "canonical_certificate_changes": 0,
+    "outcomes": {
+      "verified": 50,
+      "condition_failed": 67,
+      "denominator_not_schur": 9,
+      "resource_limited": 10
+    }
+  },
+  "iteration_source_sha256": {
+    "base": {
+      "src/python/dexted_dsp/certification/reference.py": "01ea6b1569beb998b8c00a8d45d4d1a36c02db923d978911993ae3d8ab22f71a",
+      "src/python/dexted_dsp/certification/verify.py": "3e980ed29d404f076bed8c963f2f34cbc6aa133ea8bed169dc2aa3f3a51f70ff",
+      "src/python/dexted_dsp/certification/_dyadic_cover.py": "cf0e619d9230d186b7b162fcfd3d5558df08ac3a3484bc3086caf70bccc92033"
+    },
+    "dyadic": {
+      "src/python/dexted_dsp/certification/reference.py": "fafbb005e8b9319ff79bc3aa7732c57b049bfaa22a19e1fb779f3250d422117e",
+      "src/python/dexted_dsp/certification/verify.py": "15380b3240e726a69c393724d85709b56ffef0689951cdce3fc1c6b7fd1ad529",
+      "src/python/dexted_dsp/certification/_dyadic_cover.py": "52ff00e7b30e0af8983d75ea0602440d14ed0cc747b358f8b8c3ebfd48ec9b16"
+    },
+    "midpoint": {
+      "src/python/dexted_dsp/certification/reference.py": "fafbb005e8b9319ff79bc3aa7732c57b049bfaa22a19e1fb779f3250d422117e",
+      "src/python/dexted_dsp/certification/verify.py": "15380b3240e726a69c393724d85709b56ffef0689951cdce3fc1c6b7fd1ad529",
+      "src/python/dexted_dsp/certification/_dyadic_cover.py": "fd7a23633efd461b89d02efcb42e57fd5bf63ecd88af5304a22693d55c7640d1"
+    },
+    "transform": {
+      "src/python/dexted_dsp/certification/reference.py": "fafbb005e8b9319ff79bc3aa7732c57b049bfaa22a19e1fb779f3250d422117e",
+      "src/python/dexted_dsp/certification/verify.py": "15380b3240e726a69c393724d85709b56ffef0689951cdce3fc1c6b7fd1ad529",
+      "src/python/dexted_dsp/certification/_dyadic_cover.py": "6665eb6cb0a7a7425d71da52bf4392f3f59961a08fc8a8e7fdd9ae41404b0c6d"
+    }
+  },
+  "process_exits": {
+    "baseline-clean-clone.log": 0,
+    "baseline-first-use.log": 0,
+    "control.log": 0,
+    "dyadic.log": 0,
+    "dyadic-differential.log": 0,
+    "midpoint.log": 0,
+    "transform.log": 0,
+    "transform-differential.log": 0,
+    "transform-repeat.log": 0,
+    "final-comparison.log": 0,
+    "distribution-build.log": 0,
+    "wheel-install.log": 0,
+    "wheel-tests.log": 0,
+    "sdist-install.log": 0,
+    "first-use.log": 0,
+    "native-build-and-ctest.log": 0,
+    "native-install-consumers.log": 0,
+    "runtime-replay-initial-env.log": 1,
+    "runtime-replay-install.log": 0,
+    "runtime-replay.log": 0,
+    "documentation-smoke.log": 0,
+    "doc-layout.log": 1,
+    "doc-links.log": 1,
+    "doc-metadata.log": 1
+  },
+  "legacy_unresolved_local_links": 34,
+  "new_unresolved_local_links": 0,
+  "source_sha256": {
+    "README.md": "7618caf0b7330f7fcee6742be0fceebb7376884eff0900bd1f768ad452af559b",
+    "benchmarks/README.md": "de024f46de39656e3658dcb4cc95cd80505a45c75ba075dabd938d61657962ca",
+    "benchmarks/competitive/runners/adoption_gate.py": "503d5b30aeeb0cf0b8c7f50b70210a1632ee077bcef0ebf075193fd55a17ff80",
+    "benchmarks/competitive/runners/deployment_replacement.py": "ce192f64386e26aaeeedf57baf7db1974e3bf99a2e0bb55e50382e95a67d3e74",
+    "benchmarks/competitive/runners/deployment_replay.py": "c9c72fb72040d78e42a5d08590b7c7036e8f4999400db2ec5e27f762d893695f",
+    "benchmarks/competitive/runners/v1_verifier_compare.py": "ff990cd96d2fb41cf071fdbc049e19a7d1431257f35e94669c689d33b6e6d92d",
+    "benchmarks/competitive/v1-verifier-protocol.md": "49e6c47c05e6416d889a856e8028c5f9a89adc70f60b8f3c5d3b5cbf599640c2",
+    "dev/tests/proof/test_dyadic_cover.py": "081b7096d630b60593baf4d23594c14efd6de33527303cf90c32b66144bd7e01",
+    "docs/guides/TESTING.md": "15fd188fd2e69c758b17ab6de900574fd4471ec1865cc3cd64d756a836911b72",
+    "docs/plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.json": "fc5ed70ee2043657e05c776c4c7024d1b4a6696a9a4cb6ab6b01845e212b18e9",
+    "docs/project/CHANGELOG.md": "ca5b02806d69f346c2a84e37e64cd8329806f47f4333537712e471cd54413714",
+    "docs/project/CITATION.cff": "111ccc225074417568d58d2c42ebbb9301d42765f440cdac55343c8f138794b3",
+    "docs/project/RELEASING.md": "ab2552a01a795c4172813024d035f62cf4d2a80873f424dc5e8f341eb2fd957d",
+    "src/cpp/CMakeLists.txt": "85e2099d5e9c44b63064035615f9da699fdc5cd6b3a9cba86a4491091149fafc",
+    "src/python/dexted_dsp/__init__.py": "c73554f1f5e2969572cddabccbe11b47cf610f6203f170283098f95ec219c48c",
+    "src/python/dexted_dsp/certification/_dyadic_cover.py": "6665eb6cb0a7a7425d71da52bf4392f3f59961a08fc8a8e7fdd9ae41404b0c6d",
+    "src/python/dexted_dsp/certification/reference.py": "fafbb005e8b9319ff79bc3aa7732c57b049bfaa22a19e1fb779f3250d422117e",
+    "src/python/dexted_dsp/certification/verify.py": "15380b3240e726a69c393724d85709b56ffef0689951cdce3fc1c6b7fd1ad529",
+    "src/python/pyproject.toml": "1d94bf1d4755c782710ad3f17685f07e1a8080c84cb1c4dacd812f08ce32ac4d",
+    "validation/README.md": "0a7f8920195e485aed436d3af11127b197e36be7f2a0e76d7248dd82c8d70e4d",
+    "validation/runs/adoption/20261203-024323-portable-proof/trials.json": "c52852ef94fc45742a4a3d80742aa88a9feea2031bf9bbb4f2d8d290e6935401"
+  },
+  "artifact_sha256": {
+    "README.md": "4721cd31405ac0137e3956d617b8727c22d540278b13d5be7044ad25256d290f",
+    "baseline-clean-clone.log": "3b2e2da6b9da97f4123fdf151ab271d80faa9360b5ec9c56b97be75ddec4680b",
+    "baseline-first-use.log": "355c6126784033f52a0eee73479d6e9b800f1df1de763293622a1002c565c72e",
+    "control-trials.json.gz": "fb93497ebb3878c5c56c5729e441a477498588b84c69c366597f9d3dd57e3ec3",
+    "control.log": "381d7826805e06c40ba6cea3edbfe0ff5e2aa6e05f356f55095de47c6274d380",
+    "distribution-build.log": "951b287d3a7fbf6c0e9b77465d225a5f059656505c29585716c10e33553d9169",
+    "distribution.sha256": "c2e3d751df186e4d87a0852df5ea821a24c85d5d42cfd16ac92671fc78b35aca",
+    "doc-layout.log": "9222d86c41eac5ebfbed0f7f82e371ef8e35be8f87a9b5acaad04a792faa32ae",
+    "doc-links.log": "fb1b356fbeb80782dae4a17c77fcb6c58a29b054082a180766908ad56f1a345b",
+    "doc-metadata.log": "07f23f235a28ee98bc75e1c1898dd84bb5c497c7d7e41dbb3ee3a660ce13fbd5",
+    "documentation-smoke.log": "e5eb0071d531bd6f8fe1db47135b46a1badf1cab9e3fa42ccd96adcc3a46e726",
+    "dyadic-differential.log": "e5774e0e80f541962227e520927df24cf0e579f755106bdfcdd9ccb2db94ecef",
+    "dyadic-trials.json.gz": "93d2a399a5e4c13d6f0f8527ad515d03952e2ec20dd7b147e826dd47777bc26d",
+    "dyadic.log": "f176f6cdb36cc24a8db19eee20affc65dc1078e4a4a0c675d2f8ced545bd22f2",
+    "dyadic.patch": "f039c6ba92e44524471a9e923795c31127926f394247a20946d123a317a212e9",
+    "final-comparison.log": "5b3594b6199d2623c734605130f50a7de9720dd2a5c40ba0721e94227c9ad077",
+    "final-trials.json.gz": "db09c03be5855a2a1bc790da1655cce89f73478f9a6e18aa3b5c2405362ceaf4",
+    "first-use.log": "3c7d29519ba3c8bf75ec3cfa344465ea05efa4a4dfe9152fde350f07b6db343a",
+    "midpoint-trials.json.gz": "55dac4d2ecd86f63ef9ff93a2dc6d5760b864b7fdb6456e8f70bbcb352a231eb",
+    "midpoint.log": "a0dd00ee32fefb7d638aa543f51434ba64e8c0c23ea247176d256b2b7469b6fa",
+    "midpoint.patch": "d34dc2aae3acd4cc4cf470324feb1fd77429d9af7a65a862a189abbadf549c1f",
+    "native-build-and-ctest.log": "94b04dfc631ecaa38157f4add271e037dbabf9aa1d8bcc0d6bdfe72184bdd1bc",
+    "native-install-consumers.log": "a91db21ba692d0b3ede80957b2500dfba822e4a6a217bf9a622ad543384bf9aa",
+    "runtime-replay-initial-env.log": "00c09d04080f51fcf6a962b5d571b2181b5c25c0d7aa73f80aa4db167535a007",
+    "runtime-replay-install.log": "8e756705cb26beadf944a9e99a2437a93043706c7f688998ddb2ed1b0ec1aa9b",
+    "runtime-replay.json": "02b6c46ad05da8aee07fe87cfc54a69c063e0d49dd15914e3521f34dfd9892e8",
+    "runtime-replay.log": "5a55d8a59fdac4718b870cffacc4a19339df4a5eb67ebbf6b97451e9e541a65d",
+    "sdist-install.log": "82a0d2a0ec815fec6142a5b4b4c49b91b9bea064a741f84c74241064b58eae8d",
+    "summary.json": "793c1af9ec74f97e55e0d4ab8233d9b04ef20ff5380e8c16ee6fbd1fe12e2471",
+    "transform-differential.log": "eb3fb38175364273cf4edbfa43fdf42ab67574b44bdbde1c067e73c8053d9f11",
+    "transform-repeat-trials.json.gz": "1bea03ceff9ccdb9177817a78e84ccc638f249edaf76ad3726b9c605cee202fc",
+    "transform-repeat.log": "3bcd3a6e899de5ae00622efac0093dccdc6ce347a01bb7e3ffc59edf9e0ba563",
+    "transform-trials.json.gz": "168b1ad29c23f2ce06c8042f526dde0c9d51e9232fa8717596baa05481414d68",
+    "transform.log": "cd6fbb8adbffad45638f8814520c4603af1756f553f55a8267c3340b9ea95824",
+    "transform.patch": "9869381c3198e42f33a3beb18ab24efcd193424c0d441322a7bae6099855f337",
+    "wheel-install.log": "2ef4bfd859d1ec54991b6a89be6bf59416eed54b03d9d157e11d5e35cea2a044",
+    "wheel-tests.log": "24a94e9389a6f7fb3d9b3791e7f74c03ed193c0a22c8efc4e939a917f1b8ef4e"
+  },
+  "distribution_sha256": {
+    "dexted_dsp-0.5-py3-none-any.whl": "5a302a5ef8dfead7e2bad119154152d85478bea650729492c0f0c61811b7225f",
+    "dexted_dsp-0.5.tar.gz": "5be79c64dab28236591647800db347525fdc5fd9732d0b7acdaa7ced7d6235c2"
+  }
+}

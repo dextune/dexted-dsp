@@ -1,0 +1,7 @@
+--- a/src/python/dexted_dsp/certification/_dyadic_cover.py
++++ b/src/python/dexted_dsp/certification/_dyadic_cover.py
+@@ -10,0 +11 @@
++from operator import add
+@@ -69 +70 @@
+-        row = tuple(a + b for a, b in zip(row, row[1:]))
++        row = tuple(map(add, row, row[1:]))

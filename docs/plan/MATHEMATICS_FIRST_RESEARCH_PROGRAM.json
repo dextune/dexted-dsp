@@ -1,7 +1,7 @@
 {
-  "checkpoint": "0.04",
-  "baseline": "eaa68a65f2d5362aa8da193088aa617d6a7f3e48",
-  "evidence": "../../validation/runs/adoption/20261203-024323-portable-proof/README.md",
+  "checkpoint": "0.05",
+  "baseline": "857046ca2d386c0d9b71f43c787027a71309d3ac",
+  "evidence": "../../validation/runs/performance/20261203-031959-v1-proof-verifier/README.md",
   "production": {
     "bibo": "exact represented coefficients and zero-state linear arithmetic",
     "deployment": "independent serialized-proof checks after final coefficient quantization or reparse",
@@ -19,7 +19,7 @@
     "general Crouzeix constant 2 and exact DFT power-saving implementation"
   ],
   "scheduler": "manual checkpoint",
-  "prior_evidence": "../../validation/runs/deployment/20261203-020022-eq-gate-replacement/README.md",
+  "prior_evidence": "../../validation/runs/adoption/20261203-024323-portable-proof/README.md",
   "deployment_benchmark": {
     "public_presets": 9,
     "public_cases": 36,
@@ -41,5 +41,11 @@
     "heldout": 40,
     "default_engine": "legacy",
     "scope": "Linux x86-64 local first-use and matched decision benchmarks"
+  },
+  "v1_verifier_performance": {
+    "cases": 136,
+    "holdout": 40,
+    "canonical_certificate_changes": 0,
+    "public_approval_p95_ms": 4.067681
   }
 }

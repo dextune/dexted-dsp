@@ -1,0 +1,115 @@
+--- a/src/python/dexted_dsp/certification/reference.py
++++ b/src/python/dexted_dsp/certification/reference.py
+@@ -37,0 +38,50 @@
++def _polynomial_by_quadratic(p, q):
++    """Independent verifier-only accumulation of one quadratic factor."""
++    q0, q1, q2 = q
++    out = [0] * (len(p) + 2)
++    for i, value in enumerate(p):
++        out[i] += value * q0
++        out[i+1] += value * q1
++        out[i+2] += value * q2
++    return out
++
++
++def _integer_magnitude(first, middle, last):
++    # Expand cos(2w) = 2*cos(w)**2 - 1 directly in the magnitude product.
++    edge_product = first * last
++    return (first*first + middle*middle + last*last - 2*edge_product,
++            2*(first*middle + middle*last),
++            4*edge_product)
++
++
++def _bounded_dyadic_gap(sections, gamma, max_bits):
++    """Reconstruct the Fraction gap times one positive binary scale.
++
++    Return None when the scaled representation leaves the fast work window.
++    This reconstruction uses no polynomial or witness supplied by the producer.
++    """
++    gain_n, gain_d = gamma.as_integer_ratio()
++    scale_exponent = 2 * (gain_d.bit_length() - 1)
++    num, den = [1], [1]
++    for row in sections:
++        ratios = [value.as_integer_ratio() for value in row.coefficients]
++        scale = max(d for _, d in ratios)
++        scale_exponent += 2 * (scale.bit_length() - 1)
++        if scale_exponent >= max_bits:
++            return None
++        b0, b1, b2, a1, a2 = (n * (scale // d) for n, d in ratios)
++        if not (abs(a2) < scale and scale+a2 > abs(a1)):
++            return [], False
++        num = _polynomial_by_quadratic(num, _integer_magnitude(b0, b1, b2))
++        den = _polynomial_by_quadratic(den, _integer_magnitude(scale, a1, a2))
++        if any(abs(value).bit_length() > max_bits for values in (num, den) for value in values):
++            return None
++    gain_n_squared, gain_d_squared = gain_n * gain_n, gain_d * gain_d
++    gap = [gain_n_squared*d - gain_d_squared*n for n, d in zip(num, den, strict=True)]
++    if any(abs(value).bit_length() > max_bits for value in gap):
++        return None
++    while len(gap) > 1 and gap[-1] == 0:
++        gap.pop()
++    return gap, True
++
++
+--- a/src/python/dexted_dsp/certification/verify.py
++++ b/src/python/dexted_dsp/certification/verify.py
+@@ -7 +7,3 @@
+-from dexted_dsp.certification._dyadic_cover import _shared_cover_positive, _use_shared_cover
++from dexted_dsp.certification._dyadic_cover import (
++    _MAX_INPUT_BITS, _shared_cover_positive, _shared_cover_shape, _use_shared_cover,
++)
+@@ -53,0 +56 @@
++        gamma = positive_gamma(max_gain)
+@@ -61 +64 @@
+-            or report.get('max_gain_hex')!=positive_gamma(max_gain).hex()):
++            or report.get('max_gain_hex')!=gamma.hex()):
+@@ -83 +86,6 @@
+-        p,stable=reference.polynomial(rows,max_gain)
++        if _shared_cover_shape(degree + 1, len(cover), md):
++            dyadic = reference._bounded_dyadic_gap(rows, gamma, _MAX_INPUT_BITS)
++            if dyadic is not None:
++                scaled, stable = dyadic
++                return stable and degree == len(scaled)-1 and _shared_cover_positive(scaled, cover, md)
++        p,stable=reference.polynomial(rows,gamma)
+--- a/src/python/dexted_dsp/certification/_dyadic_cover.py
++++ b/src/python/dexted_dsp/certification/_dyadic_cover.py
+@@ -18,0 +19,6 @@
++def _shared_cover_shape(coefficient_count: int, leaf_count: int, depth: int) -> bool:
++    return (1 <= coefficient_count <= _MAX_DEGREE + 1
++            and 1 <= leaf_count <= _MAX_SHARED_LEAVES
++            and 0 <= depth <= _MAX_DEPTH)
++
++
+@@ -21,12 +27,6 @@
+-    # a midpoint level adds at most degree bits to the common scale; DFS holds
+-    # only a bounded number of sibling vectors. Wider work uses the old path.
+-    return (
+-        1 <= len(p) <= _MAX_DEGREE + 1
+-        and 1 <= leaf_count <= _MAX_SHARED_LEAVES
+-        and 0 <= depth <= _MAX_DEPTH
+-        and all(
+-            abs(x.numerator).bit_length() <= _MAX_INPUT_BITS
+-            and x.denominator.bit_length() <= _MAX_INPUT_BITS
+-            and (x.denominator & (x.denominator - 1)) == 0
+-            for x in p
+-        )
++    # a midpoint level adds at most degree bits to the common scale.
++    return _shared_cover_shape(len(p), leaf_count, depth) and all(
++        abs(x.numerator).bit_length() <= _MAX_INPUT_BITS
++        and x.denominator.bit_length() <= _MAX_INPUT_BITS
++        and (x.denominator & (x.denominator - 1)) == 0
++        for x in p
+@@ -36 +36 @@
+-def _root_controls(p: Sequence[Fraction]) -> tuple[int, ...]:
++def _root_controls(p: Sequence[Fraction | int]) -> tuple[int, ...]:
+@@ -39,2 +39,5 @@
+-    denominator = max(x.denominator for x in p)
+-    coefficients = [x.numerator * (denominator // x.denominator) for x in p]
++    if type(p[0]) is int:
++        coefficients = p
++    else:
++        denominator = max(x.denominator for x in p)
++        coefficients = [x.numerator * (denominator // x.denominator) for x in p]
+@@ -72 +75 @@
+-def _shared_cover_positive(p: Sequence[Fraction], cover: Sequence[Sequence[int]], depth: int) -> bool:
++def _shared_cover_positive(p: Sequence[Fraction | int], cover: Sequence[Sequence[int]], depth: int) -> bool:

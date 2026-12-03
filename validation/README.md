@@ -1,5 +1,7 @@
 # Validation evidence
 
+[0.05 v1 proof verifier benchmark](runs/performance/20261203-031959-v1-proof-verifier/README.md) records matched acceptance and certificate bytes, three implementation iterations, and installed release checks.
+
 [0.04 portable proof and adoption run](runs/adoption/20261203-024323-portable-proof/README.md) contains 136 matched judgments, approval profiling, clean installation and DSP replays.
 
 [0.03 EQ deployment-gate replacement](runs/deployment/20261203-020022-eq-gate-replacement/README.md) records the public preset decisions, reference checks, comparative timings, and offline DSP replays.

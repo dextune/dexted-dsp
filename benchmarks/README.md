@@ -1,5 +1,7 @@
 # Benchmark reports
 
+[0.05 v1 verifier performance](../validation/runs/performance/20261203-031959-v1-proof-verifier/README.md) pairs the 0.04 and 0.05 gate and detached verifier on 136 identical requests.
+
 [0.04 adoption benchmark](../validation/runs/adoption/20261203-024323-portable-proof/README.md) compares checked approvals, resource limits, and startup costs across 136 inputs.
 
 ## Public EQ deployment-gate replacement (2026-12-03)

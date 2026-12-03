@@ -1,0 +1,269 @@
+* Getting build dependencies for wheel...
+running egg_info
+creating dexted_dsp.egg-info
+writing dexted_dsp.egg-info/PKG-INFO
+writing dependency_links to dexted_dsp.egg-info/dependency_links.txt
+writing entry points to dexted_dsp.egg-info/entry_points.txt
+writing requirements to dexted_dsp.egg-info/requires.txt
+writing top-level names to dexted_dsp.egg-info/top_level.txt
+writing manifest file 'dexted_dsp.egg-info/SOURCES.txt'
+reading manifest file 'dexted_dsp.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching 'packaging/_dexted_build_backend.py'
+writing manifest file 'dexted_dsp.egg-info/SOURCES.txt'
+WARNING `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+WARNING License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+WARNING License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/dexted_dsp
+copying dexted_dsp/_worker_verify_process.py -> build/lib/dexted_dsp
+copying dexted_dsp/_worker_process.py -> build/lib/dexted_dsp
+copying dexted_dsp/_compat.py -> build/lib/dexted_dsp
+copying dexted_dsp/__main__.py -> build/lib/dexted_dsp
+copying dexted_dsp/__init__.py -> build/lib/dexted_dsp
+creating build/lib/dexted_dsp/runtime
+copying dexted_dsp/runtime/worker_cgroup.py -> build/lib/dexted_dsp/runtime
+copying dexted_dsp/runtime/worker.py -> build/lib/dexted_dsp/runtime
+copying dexted_dsp/runtime/native.py -> build/lib/dexted_dsp/runtime
+copying dexted_dsp/runtime/_worker_verify_process.py -> build/lib/dexted_dsp/runtime
+copying dexted_dsp/runtime/_worker_process.py -> build/lib/dexted_dsp/runtime
+copying dexted_dsp/runtime/__init__.py -> build/lib/dexted_dsp/runtime
+creating build/lib/dexted_dsp/io
+copying dexted_dsp/io/request.py -> build/lib/dexted_dsp/io
+copying dexted_dsp/io/formats.py -> build/lib/dexted_dsp/io
+copying dexted_dsp/io/envelope.py -> build/lib/dexted_dsp/io
+copying dexted_dsp/io/demo.py -> build/lib/dexted_dsp/io
+copying dexted_dsp/io/compact.py -> build/lib/dexted_dsp/io
+copying dexted_dsp/io/cmsis.py -> build/lib/dexted_dsp/io
+copying dexted_dsp/io/cli.py -> build/lib/dexted_dsp/io
+copying dexted_dsp/io/camilladsp.py -> build/lib/dexted_dsp/io
+copying dexted_dsp/io/artifact.py -> build/lib/dexted_dsp/io
+copying dexted_dsp/io/_wire.py -> build/lib/dexted_dsp/io
+copying dexted_dsp/io/_eq.py -> build/lib/dexted_dsp/io
+copying dexted_dsp/io/__init__.py -> build/lib/dexted_dsp/io
+creating build/lib/dexted_dsp/filters
+copying dexted_dsp/filters/peak_region.py -> build/lib/dexted_dsp/filters
+copying dexted_dsp/filters/peak.py -> build/lib/dexted_dsp/filters
+copying dexted_dsp/filters/model.py -> build/lib/dexted_dsp/filters
+copying dexted_dsp/filters/cascade.py -> build/lib/dexted_dsp/filters
+copying dexted_dsp/filters/biquad.py -> build/lib/dexted_dsp/filters
+copying dexted_dsp/filters/__init__.py -> build/lib/dexted_dsp/filters
+creating build/lib/dexted_dsp/certification
+copying dexted_dsp/certification/verify_hybrid.py -> build/lib/dexted_dsp/certification
+copying dexted_dsp/certification/verify.py -> build/lib/dexted_dsp/certification
+copying dexted_dsp/certification/reference.py -> build/lib/dexted_dsp/certification
+copying dexted_dsp/certification/prepared.py -> build/lib/dexted_dsp/certification
+copying dexted_dsp/certification/inspection.py -> build/lib/dexted_dsp/certification
+copying dexted_dsp/certification/hybrid.py -> build/lib/dexted_dsp/certification
+copying dexted_dsp/certification/headroom.py -> build/lib/dexted_dsp/certification
+copying dexted_dsp/certification/gate.py -> build/lib/dexted_dsp/certification
+copying dexted_dsp/certification/_exact_poly.py -> build/lib/dexted_dsp/certification
+copying dexted_dsp/certification/_dyadic_cover.py -> build/lib/dexted_dsp/certification
+copying dexted_dsp/certification/__init__.py -> build/lib/dexted_dsp/certification
+running egg_info
+writing dexted_dsp.egg-info/PKG-INFO
+writing dependency_links to dexted_dsp.egg-info/dependency_links.txt
+writing entry points to dexted_dsp.egg-info/entry_points.txt
+writing requirements to dexted_dsp.egg-info/requires.txt
+writing top-level names to dexted_dsp.egg-info/top_level.txt
+reading manifest file 'dexted_dsp.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching 'packaging/_dexted_build_backend.py'
+writing manifest file 'dexted_dsp.egg-info/SOURCES.txt'
+copying dexted_dsp/artifact.pyi -> build/lib/dexted_dsp
+copying dexted_dsp/compact.pyi -> build/lib/dexted_dsp
+copying dexted_dsp/hybrid.pyi -> build/lib/dexted_dsp
+copying dexted_dsp/native.pyi -> build/lib/dexted_dsp
+copying dexted_dsp/py.typed -> build/lib/dexted_dsp
+copying dexted_dsp/verify_hybrid.pyi -> build/lib/dexted_dsp
+copying dexted_dsp/worker.pyi -> build/lib/dexted_dsp
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/dexted_dsp
+copying build/lib/dexted_dsp/worker.pyi -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+copying build/lib/dexted_dsp/verify_hybrid.pyi -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+copying build/lib/dexted_dsp/py.typed -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+copying build/lib/dexted_dsp/native.pyi -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+copying build/lib/dexted_dsp/hybrid.pyi -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+copying build/lib/dexted_dsp/compact.pyi -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+copying build/lib/dexted_dsp/artifact.pyi -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+creating build/bdist.linux-x86_64/wheel/dexted_dsp/certification
+copying build/lib/dexted_dsp/certification/__init__.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/certification
+copying build/lib/dexted_dsp/certification/_dyadic_cover.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/certification
+copying build/lib/dexted_dsp/certification/_exact_poly.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/certification
+copying build/lib/dexted_dsp/certification/gate.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/certification
+copying build/lib/dexted_dsp/certification/headroom.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/certification
+copying build/lib/dexted_dsp/certification/hybrid.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/certification
+copying build/lib/dexted_dsp/certification/inspection.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/certification
+copying build/lib/dexted_dsp/certification/prepared.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/certification
+copying build/lib/dexted_dsp/certification/reference.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/certification
+copying build/lib/dexted_dsp/certification/verify.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/certification
+copying build/lib/dexted_dsp/certification/verify_hybrid.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/certification
+creating build/bdist.linux-x86_64/wheel/dexted_dsp/filters
+copying build/lib/dexted_dsp/filters/__init__.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/filters
+copying build/lib/dexted_dsp/filters/biquad.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/filters
+copying build/lib/dexted_dsp/filters/cascade.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/filters
+copying build/lib/dexted_dsp/filters/model.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/filters
+copying build/lib/dexted_dsp/filters/peak.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/filters
+copying build/lib/dexted_dsp/filters/peak_region.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/filters
+creating build/bdist.linux-x86_64/wheel/dexted_dsp/io
+copying build/lib/dexted_dsp/io/__init__.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+copying build/lib/dexted_dsp/io/_eq.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+copying build/lib/dexted_dsp/io/_wire.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+copying build/lib/dexted_dsp/io/artifact.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+copying build/lib/dexted_dsp/io/camilladsp.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+copying build/lib/dexted_dsp/io/cli.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+copying build/lib/dexted_dsp/io/cmsis.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+copying build/lib/dexted_dsp/io/compact.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+copying build/lib/dexted_dsp/io/demo.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+copying build/lib/dexted_dsp/io/envelope.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+copying build/lib/dexted_dsp/io/formats.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+copying build/lib/dexted_dsp/io/request.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/io
+creating build/bdist.linux-x86_64/wheel/dexted_dsp/runtime
+copying build/lib/dexted_dsp/runtime/__init__.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/runtime
+copying build/lib/dexted_dsp/runtime/_worker_process.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/runtime
+copying build/lib/dexted_dsp/runtime/_worker_verify_process.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/runtime
+copying build/lib/dexted_dsp/runtime/native.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/runtime
+copying build/lib/dexted_dsp/runtime/worker.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/runtime
+copying build/lib/dexted_dsp/runtime/worker_cgroup.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp/runtime
+copying build/lib/dexted_dsp/__init__.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+copying build/lib/dexted_dsp/__main__.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+copying build/lib/dexted_dsp/_compat.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+copying build/lib/dexted_dsp/_worker_process.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+copying build/lib/dexted_dsp/_worker_verify_process.py -> build/bdist.linux-x86_64/wheel/./dexted_dsp
+running install_egg_info
+Copying dexted_dsp.egg-info to build/bdist.linux-x86_64/wheel/./dexted_dsp-0.4-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/dexted_dsp-0.4.dist-info/WHEEL
+creating '/tmp/dexted-05-baseline-dist/.tmp-mplxaewo/dexted_dsp-0.4-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'dexted_dsp/__init__.py'
+adding 'dexted_dsp/__main__.py'
+adding 'dexted_dsp/_compat.py'
+adding 'dexted_dsp/_worker_process.py'
+adding 'dexted_dsp/_worker_verify_process.py'
+adding 'dexted_dsp/artifact.pyi'
+adding 'dexted_dsp/compact.pyi'
+adding 'dexted_dsp/hybrid.pyi'
+adding 'dexted_dsp/native.pyi'
+adding 'dexted_dsp/py.typed'
+adding 'dexted_dsp/verify_hybrid.pyi'
+adding 'dexted_dsp/worker.pyi'
+adding 'dexted_dsp/certification/__init__.py'
+adding 'dexted_dsp/certification/_dyadic_cover.py'
+adding 'dexted_dsp/certification/_exact_poly.py'
+adding 'dexted_dsp/certification/gate.py'
+adding 'dexted_dsp/certification/headroom.py'
+adding 'dexted_dsp/certification/hybrid.py'
+adding 'dexted_dsp/certification/inspection.py'
+adding 'dexted_dsp/certification/prepared.py'
+adding 'dexted_dsp/certification/reference.py'
+adding 'dexted_dsp/certification/verify.py'
+adding 'dexted_dsp/certification/verify_hybrid.py'
+adding 'dexted_dsp/filters/__init__.py'
+adding 'dexted_dsp/filters/biquad.py'
+adding 'dexted_dsp/filters/cascade.py'
+adding 'dexted_dsp/filters/model.py'
+adding 'dexted_dsp/filters/peak.py'
+adding 'dexted_dsp/filters/peak_region.py'
+adding 'dexted_dsp/io/__init__.py'
+adding 'dexted_dsp/io/_eq.py'
+adding 'dexted_dsp/io/_wire.py'
+adding 'dexted_dsp/io/artifact.py'
+adding 'dexted_dsp/io/camilladsp.py'
+adding 'dexted_dsp/io/cli.py'
+adding 'dexted_dsp/io/cmsis.py'
+adding 'dexted_dsp/io/compact.py'
+adding 'dexted_dsp/io/demo.py'
+adding 'dexted_dsp/io/envelope.py'
+adding 'dexted_dsp/io/formats.py'
+adding 'dexted_dsp/io/request.py'
+adding 'dexted_dsp/runtime/__init__.py'
+adding 'dexted_dsp/runtime/_worker_process.py'
+adding 'dexted_dsp/runtime/_worker_verify_process.py'
+adding 'dexted_dsp/runtime/native.py'
+adding 'dexted_dsp/runtime/worker.py'
+adding 'dexted_dsp/runtime/worker_cgroup.py'
+adding 'dexted_dsp-0.4.dist-info/METADATA'
+adding 'dexted_dsp-0.4.dist-info/WHEEL'
+adding 'dexted_dsp-0.4.dist-info/entry_points.txt'
+adding 'dexted_dsp-0.4.dist-info/top_level.txt'
+adding 'dexted_dsp-0.4.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+WARNING `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+WARNING License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+WARNING License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+Successfully built dexted_dsp-0.4-py3-none-any.whl
+{"trial": 1, "wheel_install_seconds": 4.003, "first_result_seconds": 4.13, "verified": true, "reject_exit": 1, "unknown_exit": 3, "flow_seconds": 4.872}

@@ -1,0 +1,129 @@
+         3420042 function calls (3418042 primitive calls) in 1.831 seconds
+
+   Ordered by: cumulative time
+   List reduced from 68 to 18 due to restriction <18>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      200    0.015    0.000    1.830    0.009 verify.py:43(verify_cascade)
+      200    0.030    0.000    1.300    0.007 reference.py:23(polynomial)
+   280600    0.148    0.000    0.997    0.000 fractions.py:613(forward)
+     4000    0.117    0.000    0.986    0.000 reference.py:15(multiply)
+      200    0.012    0.000    0.470    0.002 _dyadic_cover.py:72(_shared_cover_positive)
+   134000    0.181    0.000    0.452    0.000 fractions.py:710(_add)
+     3120    0.221    0.000    0.362    0.000 _dyadic_cover.py:60(_halves)
+   148400    0.150    0.000    0.356    0.000 fractions.py:742(_mul)
+   529200    0.288    0.000    0.288    0.000 {built-in method math.gcd}
+   298600    0.164    0.000    0.215    0.000 fractions.py:317(_from_coprime_ints)
+     4000    0.014    0.000    0.141    0.000 reference.py:11(square)
+   717600    0.116    0.000    0.116    0.000 _dyadic_cover.py:66(<genexpr>)
+      200    0.011    0.000    0.088    0.000 _dyadic_cover.py:36(_root_controls)
+     8400    0.020    0.000    0.068    0.000 {built-in method builtins.sum}
+   329920    0.046    0.000    0.066    0.000 {built-in method builtins.isinstance}
+    12000    0.016    0.000    0.065    0.000 fractions.py:627(reverse)
+   327200    0.056    0.000    0.056    0.000 {built-in method __new__ of type object at 0x12a90b0}
+    28600    0.033    0.000    0.053    0.000 fractions.py:186(__new__)
+
+
+baseline block 1/4 0.04
+         1341242 function calls in 0.514 seconds
+
+   Ordered by: cumulative time
+   List reduced from 49 to 18 due to restriction <18>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      200    0.011    0.000    0.514    0.003 verify.py:45(verify_cascade)
+      200    0.011    0.000    0.391    0.002 _dyadic_cover.py:75(_shared_cover_positive)
+     3120    0.178    0.000    0.302    0.000 _dyadic_cover.py:63(_halves)
+   717600    0.106    0.000    0.106    0.000 _dyadic_cover.py:69(<genexpr>)
+      200    0.016    0.000    0.094    0.000 reference.py:57(_bounded_dyadic_gap)
+      200    0.006    0.000    0.072    0.000 _dyadic_cover.py:36(_root_controls)
+     8400    0.020    0.000    0.062    0.000 {built-in method builtins.sum}
+     2400    0.007    0.000    0.043    0.000 {built-in method builtins.any}
+    50000    0.020    0.000    0.032    0.000 reference.py:77(<genexpr>)
+     4400    0.003    0.000    0.030    0.000 _dyadic_cover.py:57(<genexpr>)
+    50400    0.019    0.000    0.025    0.000 _dyadic_cover.py:48(<genexpr>)
+     4000    0.023    0.000    0.023    0.000 reference.py:38(_polynomial_by_quadratic)
+   133040    0.019    0.000    0.019    0.000 {method 'append' of 'list' objects}
+    50400    0.012    0.000    0.017    0.000 _dyadic_cover.py:58(<genexpr>)
+    96600    0.011    0.000    0.011    0.000 {built-in method math.comb}
+    57720    0.008    0.000    0.008    0.000 {method 'bit_length' of 'int' objects}
+     2000    0.003    0.000    0.008    0.000 model.py:77(hex_coefficients)
+    56200    0.006    0.000    0.006    0.000 {built-in method builtins.abs}
+
+
+candidate block 1/4 0.04
+candidate block 2/4 0.04
+baseline block 2/4 0.04
+baseline block 3/4 0.04
+candidate block 3/4 0.04
+candidate block 4/4 0.04
+baseline block 4/4 0.04
+Matched all 136 decisions, proof states and canonical certificate hashes
+{
+  "baseline": {
+    "public": {
+      "gate_ns": {
+        "p50_ms": 5.623182,
+        "p95_ms": 8.306173
+      },
+      "verifier_ns": {
+        "p50_ms": 4.01765,
+        "p95_ms": 6.274791
+      }
+    },
+    "analytic": {
+      "gate_ns": {
+        "p50_ms": 1.79537,
+        "p95_ms": 10.452149
+      },
+      "verifier_ns": {
+        "p50_ms": 1.203844,
+        "p95_ms": 8.266542
+      }
+    },
+    "holdout": {
+      "gate_ns": {
+        "p50_ms": 1.933628,
+        "p95_ms": 10.910494
+      },
+      "verifier_ns": {
+        "p50_ms": 1.358604,
+        "p95_ms": 9.190614
+      }
+    },
+    "full_sweep_ms": 608.887341
+  },
+  "candidate": {
+    "public": {
+      "gate_ns": {
+        "p50_ms": 2.774748,
+        "p95_ms": 3.890354
+      },
+      "verifier_ns": {
+        "p50_ms": 1.189133,
+        "p95_ms": 1.987123
+      }
+    },
+    "analytic": {
+      "gate_ns": {
+        "p50_ms": 0.78937,
+        "p95_ms": 3.222892
+      },
+      "verifier_ns": {
+        "p50_ms": 0.236117,
+        "p95_ms": 1.084124
+      }
+    },
+    "holdout": {
+      "gate_ns": {
+        "p50_ms": 0.85807,
+        "p95_ms": 3.566421
+      },
+      "verifier_ns": {
+        "p50_ms": 0.263848,
+        "p95_ms": 1.112278
+      }
+    },
+    "full_sweep_ms": 462.76802
+  }
+}
