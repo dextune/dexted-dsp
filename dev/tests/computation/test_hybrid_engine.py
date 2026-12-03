@@ -9,7 +9,8 @@ import random
 import unittest
 
 from dexted_dsp import Biquad, certify_cascade, verify_cascade
-from dexted_dsp.cascade import gap_polynomial, prove_positive
+from dexted_dsp.cascade import gap_polynomial, prove_positive, split_scaled, to_bernstein_scaled
+from dexted_dsp.certification.reference import bernstein
 from dexted_dsp.hybrid import certify_hybrid_cascade, prove_positive_hybrid
 from dexted_dsp.prepared import prepare_cascade
 from dexted_dsp.verify_hybrid import verify_hybrid_cascade, verify_hybrid_rejection
@@ -34,6 +35,29 @@ def positive_scale_equal(a, b):
     index = next(i for i, v in enumerate(b) if v)
     scale = F(a[index], b[index])
     return scale > 0 and all(F(x) == scale*y for x, y in zip(a, b))
+
+
+class LegacyBernsteinTests(unittest.TestCase):
+    def test_cached_basis_matches_exact_fraction_controls(self):
+        rng = random.Random(20261203)
+        for degree in (13, 0, 1, 2, 3, 7, 16, 32, 64, 128, 13):
+            with self.subTest(degree=degree):
+                polynomial = [rng.getrandbits(81) - (1 << 80) for _ in range(degree + 1)]
+                scale = math.lcm(*(math.comb(degree, k) for k in range(degree + 1)))
+                self.assertEqual(to_bernstein_scaled(polynomial),
+                                 [scale * control for control in bernstein(list(map(F, polynomial)))])
+
+    def test_subdivision_preserves_scaled_de_casteljau_controls(self):
+        controls = [7, -12, 1 << 73, 0, -3, 29]
+        degree = len(controls) - 1
+        left, right = split_scaled(controls)
+        # Each edge is an exact weighted sum of the original controls.
+        for actual, source in ((left, controls), (right[::-1], controls[::-1])):
+            expected = [
+                (1 << (degree - row)) * sum(math.comb(row, k) * source[k] for k in range(row + 1))
+                for row in range(degree + 1)
+            ]
+            self.assertEqual(actual, expected)
 
 
 class PreparedEngineTests(unittest.TestCase):

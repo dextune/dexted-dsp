@@ -5,7 +5,9 @@ proof coverage. Exhausted bit, depth and node resources return UNKNOWN.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from math import comb, lcm
+from operator import add, mul as multiply_integer
 from dexted_dsp.filters.model import Biquad, positive_gamma
 from dexted_dsp.filters.biquad import integer_coefficients, squared_coefficients
 from dexted_dsp.io.request import bounded_take
@@ -68,17 +70,30 @@ def gap_polynomial(sections, gamma):
     return p, bool(stable)
 
 
+@lru_cache(maxsize=8)
+def _producer_bernstein_factors(n):
+    """Degree-only basis factors, independent of the filter and proof budget."""
+    choose = [comb(n, k) for k in range(n + 1)]
+    positive_lcm = lcm(*choose)
+    power_factors = tuple(
+        tuple(comb(j, k) * (1 << k) * (-1)**(j - k) for j in range(k, n + 1))
+        for k in range(n + 1)
+    )
+    scale = [positive_lcm // value for value in choose]
+    bernstein_factors = tuple(
+        tuple(comb(i, k) * scale[k] for k in range(i + 1))
+        for i in range(n + 1)
+    )
+    return power_factors, bernstein_factors
+
+
 def to_bernstein_scaled(p: list[int]) -> list[int]:
     if not p or len(p) > 129:
         raise ValueError('polynomial degree must be 0..128')
     _check_bits(p)
-    n = len(p)-1
-    choose = [comb(n, k) for k in range(n+1)]
-    positive_lcm = lcm(*choose)
-    a = [sum(p[j]*comb(j, k)*2**k*(-1)**(j-k)
-             for j in range(k, n+1)) for k in range(n+1)]
-    result = [sum(a[k]*comb(i, k)*(positive_lcm//choose[k])
-                  for k in range(i+1)) for i in range(n+1)]
+    power_factors, bernstein_factors = _producer_bernstein_factors(len(p) - 1)
+    a = [sum(map(multiply_integer, p[k:], factors)) for k, factors in enumerate(power_factors)]
+    result = [sum(map(multiply_integer, a, factors)) for factors in bernstein_factors]
     _check_bits(result)
     return result
 
@@ -93,7 +108,7 @@ def split_scaled(b: list[int]) -> tuple[list[int], list[int]]:
     v = b[:]
     left, right = [b[0] << n], [b[-1] << n]
     for r in range(1, n+1):
-        v = [x+y for x, y in zip(v[:-1], v[1:])]
+        v = list(map(add, v, v[1:]))
         left.append(v[0] << (n-r))
         right.append(v[-1] << (n-r))
     right.reverse()

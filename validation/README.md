@@ -1,5 +1,7 @@
 # Validation evidence
 
+[0.06 verified headphone EQ rollout](runs/deployment/20261203-081937-verified-headphone-eq/README.md) records the CamillaDSP correction, public Q31/F32/Q15 replays, independent exact comparison, and paired proof-generation performance.
+
 [0.05 standalone release candidate](runs/release/20261203-041718-standalone-candidate/README.md) records wheel and source installation without a checkout, MIT notice inclusion, and proof round trips.
 
 [0.05 v1 proof verifier benchmark](runs/performance/20261203-031959-v1-proof-verifier/README.md) records matched acceptance and certificate bytes, three implementation iterations, and installed release checks.

@@ -1,7 +1,7 @@
 {
-  "checkpoint": "0.05",
-  "baseline": "857046ca2d386c0d9b71f43c787027a71309d3ac",
-  "evidence": "../../validation/runs/performance/20261203-031959-v1-proof-verifier/README.md",
+  "checkpoint": "0.06",
+  "baseline": "4ed354cad26d6e7ff2d0acd4f775e8cc6b318b88",
+  "evidence": "../../validation/runs/deployment/20261203-081937-verified-headphone-eq/README.md",
   "production": {
     "bibo": "exact represented coefficients and zero-state linear arithmetic",
     "deployment": "independent serialized-proof checks after final coefficient quantization or reparse",
@@ -52,5 +52,18 @@
     "evidence": "../../validation/runs/release/20261203-041718-standalone-candidate/README.md",
     "scope": "Linux x86-64, CPython 3.12, Python wheel and sdist installed without a checkout",
     "registry_publication": false
+  },
+  "proof_verifier_evidence": "../../validation/runs/performance/20261203-031959-v1-proof-verifier/README.md",
+  "verified_headphone_eq": {
+    "public_cases": 36,
+    "designed_cases": 6,
+    "paired_cases": 136,
+    "unchanged_certificate_hashes": 136,
+    "public_cmsis_replays": [
+      "ATH-M50x Q31 at 48 kHz",
+      "ATH-M50x F32 at 48 kHz",
+      "AKG K371 Q15 at 44.1 kHz"
+    ],
+    "scope": "Linux x86-64 host kernels and offline CamillaDSP file replay"
   }
 }

@@ -6,7 +6,17 @@
 
 **Verify an IIR filter before you ship it.** Give Dexted DSP the final second-order section (SOS) coefficients and a gain ceiling in linear units. It checks that every section is strictly stable and that the cascade stays strictly below the ceiling across the whole frequency band. Share the resulting JSON proof with a second process for independent verification.
 
-**Version 0.05** · Python 3.10+ · Optional C++20 library · [MIT](LICENSE)
+**Version 0.06** · Python 3.10+ · Optional C++20 library · [MIT](LICENSE)
+
+## See the deployment results
+
+| Tested workflow | What changed in the deployment |
+| --- | --- |
+| **Sennheiser HD 650 · CamillaDSP** | CamillaDSP accepted a configuration that exceeded the −0.5 dB gain policy. Dexted blocked it, inserted −2.31 dB, and independently verified the corrected YAML. CamillaDSP then processed 12,000 stereo frames. |
+| **ATH-M50x · CMSIS-DSP** | At 48 kHz, the Q15 gate blocked the header, even after a headroom adjustment. Q31 and F32 passed and ran in the upstream engine. Q31 matched all 4,096 samples from the integer reference. |
+| **AKG K371 · CMSIS-DSP** | At 44.1 kHz, Q15 passed and matched all 4,096 samples from the integer reference. |
+
+[Walkthrough and exact commands](examples/20261203-verified-headphone-eq/verified-headphone-eq.md) · [Raw results and benchmark](validation/runs/deployment/20261203-081937-verified-headphone-eq/README.md)
 
 ## Try it without cloning
 
@@ -19,7 +29,7 @@ python -m dexted_dsp demo hidden-peak
 
 In this constructed example, a 1,024-point grid reports a peak gain of 0.03974, below the ceiling of 1.0. The filter's actual peak gain is 2.0. Dexted DSP detects the violation.
 
-For an offline install from an extracted 0.05 candidate bundle, run `python -m pip install --no-index --no-deps ./dexted_dsp-0.5-py3-none-any.whl`. See the [candidate validation report](validation/runs/release/20261203-041718-standalone-candidate/README.md) for the file checksums and test results.
+For local wheel builds and offline installation, see the [package guide](docs/project/RELEASING.md#4-build-and-check-the-real-distribution).
 
 ## Check a filter and verify its proof
 
@@ -46,10 +56,16 @@ Follow the [DSP integration guide](docs/guides/DSP_INTEGRATION.md) for supported
 
 ## What has been measured
 
-| Verification run | Observed result |
-| --- | --- |
-| [0.05 proof verifier](validation/runs/performance/20261203-031959-v1-proof-verifier/README.md) | All 136 decisions and certificate hashes matched 0.04. Public approval p95 fell from 11.63 ms to 4.07 ms in the same in-process benchmark. |
-| [EQ deployment benchmark](validation/runs/deployment/20261203-020022-eq-gate-replacement/README.md) | Dexted DSP agreed with an exact reference on 36 public preset and representation pairs and six designed cases. Dense SciPy grids missed two of the designed resonances. The report includes CamillaDSP and CMSIS-DSP host replays. |
+All four methods agreed on 36 public inputs. In six designed edge cases, both SciPy grids missed two off-grid violations. Dexted agreed with the independent exact SymPy reference on all 42 cases.
+
+| Strict gain decision | Public p50 / p95 | False approvals on designed cases |
+| --- | ---: | ---: |
+| SciPy · 512 intervals | 0.69 / 0.94 ms | 2 of 6 |
+| SciPy · 16,384 intervals | 4.78 / 5.85 ms | 2 of 6 |
+| python-control + Slycot | 2.41 / 3.25 ms | 0 of 6, one inconclusive |
+| Dexted 0.06 + serialized proof recheck | 0.57 / 1.79 ms | 0 of 6 |
+
+With the same 136 workloads on the same VM, 0.06 cut the warmed sweep from 264 to 181 ms in the confirmation run. All decisions and certificate hashes matched 0.05. Public approval p95 did not improve in the paired runs. [Raw data, first pairing, and timing scope](validation/runs/deployment/20261203-081937-verified-headphone-eq/README.md)
 
 The whole-band limit applies to sinusoidal gain in the ideal model at the represented coefficients. The separate BIBO bound covers zero-state peak gain for arbitrary bounded inputs in exact arithmetic. Accumulator overflow, saturation and rounding on a target require device-specific validation.
 

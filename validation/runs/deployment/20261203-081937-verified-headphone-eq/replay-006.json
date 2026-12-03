@@ -1,0 +1,139 @@
+{
+  "environment": {
+    "autoeq_revision": "7ae0f56d53074872b028649617a22bbb4232feb7",
+    "cmsis_revision": "e366b0761557f07c759c9e238a44b3b10bb1914b",
+    "camilla_version": "CamillaDSP 3.0.1",
+    "camilla_sha256": "00b4c4a726d7598df84776a1243a60ed3b669f7a13d51e37040a095457a54d3d",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0"
+  },
+  "results": [
+    {
+      "workflow": "camilladsp-eq-rollout",
+      "input": "results/oratory1990/over-ear/Sennheiser HD 650/Sennheiser HD 650 ParametricEQ.txt",
+      "target_db": -0.5,
+      "input_sha256": "c5bb0c16eccfedba82326eb68480f27f7e28ed92bb5534d2bb5d0a1d6c28ad67",
+      "correction_db": -2.31,
+      "candidate_gate_exit": 1,
+      "corrected_gate_exit": 0,
+      "independent_verify_exit": 0,
+      "changed_policy_verify_exit": 1,
+      "proof_sha256": "fdf28108113a88641972ee8ae87e97c7557ea956665605f5af799735b5a6c38a",
+      "measurements": [
+        {
+          "kind": "candidate",
+          "camilla_syntax_exit": 0,
+          "camilla_runtime_exit": 0,
+          "model_verified": false,
+          "max_abs_error_vs_scipy": 1.0435402542086081e-13,
+          "peak_observed": 0.08657325795825237,
+          "capture_frames": 12000,
+          "playback_frames": 12000,
+          "output_sha256": "27aea23af986c68b2bd5634b5c13a75ab20cd62a1836907f3afd0f359e311b10",
+          "process_wall_ns": 7363817,
+          "camilla_stderr": "2026-12-03 17:23:00.506628 INFO [src/bin.rs:781] CamillaDSP version 3.0.1\n2026-12-03 17:23:00.506640 INFO [src/bin.rs:782] Running on linux, x86_64\n2026-12-03 17:23:00.509773 INFO [src/bin.rs:390] Capture finished\n2026-12-03 17:23:00.509819 INFO [src/bin.rs:373] Playback finished\n"
+        },
+        {
+          "kind": "corrected",
+          "camilla_syntax_exit": 0,
+          "camilla_runtime_exit": 0,
+          "model_verified": true,
+          "max_abs_error_vs_scipy": 7.225817166833792e-14,
+          "peak_observed": 0.06635654437692634,
+          "capture_frames": 12000,
+          "playback_frames": 12000,
+          "output_sha256": "0603f18cf22e2f46c6d5e1547b7a2ef9e6b16e1b7325c812f24f1a09e926eb23",
+          "process_wall_ns": 6671017,
+          "camilla_stderr": "2026-12-03 17:23:00.526982 INFO [src/bin.rs:781] CamillaDSP version 3.0.1\n2026-12-03 17:23:00.526991 INFO [src/bin.rs:782] Running on linux, x86_64\n2026-12-03 17:23:00.529617 INFO [src/bin.rs:390] Capture finished\n2026-12-03 17:23:00.529642 INFO [src/bin.rs:373] Playback finished\n"
+        }
+      ]
+    },
+    {
+      "workflow": "cmsis-public-eq",
+      "input": "results/oratory1990/over-ear/Audio-Technica ATH-M50x/Audio-Technica ATH-M50x ParametricEQ.txt",
+      "input_sha256": "722719aded857efa6a106821b445694fb4ebcc5626be6275cfb40264ec9dd21c",
+      "headroom_target_db": -1.0,
+      "revised_autoeq_preamp_db": -4.15,
+      "positive_control_sha256": "76a99a4ac1e9e79152917c932e18acec2b7c15d24e9e927dde7488acb9367191",
+      "measurements": [
+        {
+          "variant": "stock-q15",
+          "format": "q15",
+          "approval": false,
+          "stable": true,
+          "preset": "results/oratory1990/over-ear/Audio-Technica ATH-M50x/Audio-Technica ATH-M50x ParametricEQ.txt",
+          "sample_rate_hz": 48000,
+          "coefficients_sha256": "a4ee4ea42a8fb491160bdf0d03b921b3f6dc26ed72993b159bb1ad94530ce4aa",
+          "export_attenuation_db": -0.05,
+          "post_shift": 1,
+          "runtime": "blocked"
+        },
+        {
+          "variant": "stock-f32",
+          "format": "f32",
+          "approval": true,
+          "stable": true,
+          "preset": "results/oratory1990/over-ear/Audio-Technica ATH-M50x/Audio-Technica ATH-M50x ParametricEQ.txt",
+          "sample_rate_hz": 48000,
+          "coefficients_sha256": "266d052dc4ad47e0e4e641d222320faa656b546ed35b1f7e3913c30196fa8485",
+          "export_attenuation_db": -0.05,
+          "post_shift": 0,
+          "runtime": "compared",
+          "build_exit": 0,
+          "runtime_exit": 0,
+          "samples": 4096,
+          "max_abs_error": 2.7469769043188957e-05,
+          "reference": "SciPy F64 SOS",
+          "response_sha256": "6ea9b392edbe4d52793eb4a62a305cde08158de2cfbfd8b035925d0cdfd37b66"
+        },
+        {
+          "variant": "headroom-q15",
+          "format": "q15",
+          "approval": false,
+          "stable": true,
+          "preset": "results/oratory1990/over-ear/Audio-Technica ATH-M50x/Audio-Technica ATH-M50x ParametricEQ.txt",
+          "sample_rate_hz": 48000,
+          "coefficients_sha256": "182f7e2eff8e1f82f4b0ddbb4175293687b4cc9747b38fa1a02cd834664f029a",
+          "export_attenuation_db": 0.0,
+          "post_shift": 1,
+          "runtime": "blocked"
+        },
+        {
+          "variant": "stock-q31",
+          "format": "q31",
+          "approval": true,
+          "stable": true,
+          "preset": "results/oratory1990/over-ear/Audio-Technica ATH-M50x/Audio-Technica ATH-M50x ParametricEQ.txt",
+          "sample_rate_hz": 48000,
+          "coefficients_sha256": "fd7d39b1b6be2c967bf2c294c9b049572da3c2322103ee14b2d05c7dd42dc4b9",
+          "export_attenuation_db": -0.05,
+          "post_shift": 1,
+          "runtime": "compared",
+          "build_exit": 0,
+          "runtime_exit": 0,
+          "samples": 4096,
+          "max_abs_error": 0.0,
+          "reference": "exact integer MAC",
+          "response_sha256": "8e2e10df32b275f51c10ba11bb4ee1387df4b691985ac02e13c6cfc76fd7d036"
+        },
+        {
+          "variant": "positive-control-q15",
+          "format": "q15",
+          "approval": true,
+          "stable": true,
+          "preset": "results/oratory1990/over-ear/AKG K371/AKG K371 ParametricEQ.txt",
+          "sample_rate_hz": 44100,
+          "coefficients_sha256": "fe7f1d13e9f8b98c05edd71223e5946fc73a89c890aa5db4520630154b4d828d",
+          "export_attenuation_db": 0.0,
+          "post_shift": 1,
+          "runtime": "compared",
+          "build_exit": 0,
+          "runtime_exit": 0,
+          "samples": 4096,
+          "max_abs_error": 0.0,
+          "reference": "exact integer MAC",
+          "response_sha256": "890e841a3f639e7168d65dfc7549cd605a98fd1dbc23774c499780de0985fcc5"
+        }
+      ]
+    }
+  ]
+}

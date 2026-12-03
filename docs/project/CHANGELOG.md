@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.06 · 2026-12-03
+
+- Add completed headphone EQ deployment examples with independent CamillaDSP proof verification and public Q31, F32 and Q15 CMSIS-DSP execution.
+- Reduce repeated v1 certificate-production work with bounded degree-only Bernstein factors and exact integer midpoint additions. Preserve proof bytes, validation limits, and independent verification.
+- Publish same-host benchmark comparisons, false approvals on designed resonances, and raw test and replay evidence.
+
 ## 0.05 · 2026-12-03
 
 - Accelerate independent v1 SOS proof verification by reconstructing bounded binary-rational inputs with scaled integers and speeding up exact midpoint subdivision. Retain the Fraction fallback for wider arithmetic and proof covers.

@@ -28,7 +28,7 @@ ctest --test-dir build -C Release --output-on-failure
 ```
 
 
-Review the raw logs and [the 0.05 candidate validation report](../../validation/runs/release/20261203-041718-standalone-candidate/README.md). Passing tests is a release check, not an independent proof audit. Benchmark runs need not become faster. If runtime code changes, create a new measured revision rather than rewriting archived hashes or selecting favorable runs.
+Review the raw logs and [the 0.06 candidate validation report](../../validation/runs/deployment/20261203-081937-verified-headphone-eq/README.md). Passing tests is a release check, not an independent proof audit. Benchmark runs need not become faster. If runtime code changes, create a new measured revision rather than rewriting archived hashes or selecting favorable runs.
 
 ## 3. Contribute to the existing repository
 
@@ -50,14 +50,14 @@ Run the release checks above before committing. Push a topic branch, review the 
 
 ## 4. Build and check the real distribution
 
-The current project and CLI version is `0.05`. Python packaging [normalizes numeric version segments](https://packaging.python.org/en/latest/specifications/version-specifiers/#integer-normalization), so the wheel and installed distribution metadata use `0.5`. Use the wheel shown by your build and follow the [version counter rule](../../AGENTS.md#public-examples-and-project-versions) before preparing the next meaningful change.
+The current project and CLI version is `0.06`. Python packaging [normalizes numeric version segments](https://packaging.python.org/en/latest/specifications/version-specifiers/#integer-normalization), so the wheel and installed distribution metadata use `0.6`. Use the wheel shown by your build and follow the [version counter rule](../../AGENTS.md#public-examples-and-project-versions) before preparing the next meaningful change.
 
 ```bash
 python -m build --outdir dist src/python
 python -m twine check --strict dist/*.whl dist/*.tar.gz
 python -m venv .wheel-test
 # POSIX; Windows: .wheel-test\Scripts\python.exe
-.wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.5-py3-none-any.whl
+.wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.6-py3-none-any.whl
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
 .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 ```

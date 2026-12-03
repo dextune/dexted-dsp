@@ -1,0 +1,3119 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": 0,
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "control": "0.10.2",
+    "slycot": "0.7.1",
+    "sympy": "1.14.0",
+    "dexted": "0.06",
+    "autoeq_revision": "7ae0f56d53074872b028649617a22bbb4232feb7",
+    "repeats": 7
+  },
+  "summary": {
+    "public": {
+      "cases": 36,
+      "norm_passes": 10,
+      "instability": 4,
+      "methods": {
+        "scipy-512": {
+          "correct_approve": 10,
+          "correct_reject": 26,
+          "false_approve": 0,
+          "false_reject": 0,
+          "unknown": 0,
+          "p50_us": 693.035,
+          "p95_us": 935.866
+        },
+        "scipy-16384": {
+          "correct_approve": 10,
+          "correct_reject": 26,
+          "false_approve": 0,
+          "false_reject": 0,
+          "unknown": 0,
+          "p50_us": 4774.809,
+          "p95_us": 5845.789
+        },
+        "python-control": {
+          "correct_approve": 10,
+          "correct_reject": 26,
+          "false_approve": 0,
+          "false_reject": 0,
+          "unknown": 0,
+          "p50_us": 2413.748,
+          "p95_us": 3248.31
+        },
+        "dexted": {
+          "correct_approve": 10,
+          "correct_reject": 26,
+          "false_approve": 0,
+          "false_reject": 0,
+          "unknown": 0,
+          "p50_us": 572.516,
+          "p95_us": 1792.556
+        }
+      }
+    },
+    "designed": {
+      "cases": 6,
+      "norm_passes": 3,
+      "instability": 0,
+      "methods": {
+        "scipy-512": {
+          "correct_approve": 3,
+          "correct_reject": 1,
+          "false_approve": 2,
+          "false_reject": 0,
+          "unknown": 0,
+          "p50_us": 128.361,
+          "p95_us": 202.603
+        },
+        "scipy-16384": {
+          "correct_approve": 3,
+          "correct_reject": 1,
+          "false_approve": 2,
+          "false_reject": 0,
+          "unknown": 0,
+          "p50_us": 537.038,
+          "p95_us": 1005.12
+        },
+        "python-control": {
+          "correct_approve": 3,
+          "correct_reject": 2,
+          "false_approve": 0,
+          "false_reject": 0,
+          "unknown": 1,
+          "p50_us": 187.078,
+          "p95_us": 354.833
+        },
+        "dexted": {
+          "correct_approve": 3,
+          "correct_reject": 3,
+          "false_approve": 0,
+          "false_reject": 0,
+          "unknown": 0,
+          "p50_us": 160.469,
+          "p95_us": 311.573
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/AKG K371/AKG K371 ParametricEQ.txt",
+      "source_sha256": "76a99a4ac1e9e79152917c932e18acec2b7c15d24e9e927dde7488acb9367191",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "AKG K371/44100/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "9fc17c10d2d08359669ecb7814aa89dc7b3875874f876acfb2b61b072288eff7",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.9979898688788791
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.9990142941732507
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.9990147552327925,
+          "peak_rad_per_sample": 0.5799083354035279
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "cebccb1b80f21f1452ad8992967da8871e23bb53e246195b6b6659326636fa48"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          766029,
+          632110,
+          686451,
+          739369,
+          702384,
+          700051,
+          2783618
+        ],
+        "scipy-16384": [
+          5633824,
+          5433316,
+          6436247,
+          7986321,
+          5241091,
+          5253379,
+          7164440
+        ],
+        "python-control": [
+          2984486,
+          3176912,
+          2700945,
+          2927502,
+          2444283,
+          2396423,
+          2484803
+        ],
+        "dexted": [
+          1447912,
+          1597824,
+          1550805,
+          1628201,
+          1562802,
+          1501803,
+          2163296
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/AKG K371/AKG K371 ParametricEQ.txt",
+      "source_sha256": "76a99a4ac1e9e79152917c932e18acec2b7c15d24e9e927dde7488acb9367191",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "AKG K371/44100/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": true,
+      "q15_coefficient_sha256": "fe7f1d13e9f8b98c05edd71223e5946fc73a89c890aa5db4520630154b4d828d",
+      "sections": 10,
+      "coefficient_sha256": "0c5a7f93075d1c216f1d41e7dca56ed768333939bc2d12194846b61877aea03e",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.9981455917885775
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.9991746658938707
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.9991750570142967,
+          "peak_rad_per_sample": 0.5799032810776712
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "05cad078b78378e94f0d86c769cf1f2c861cb83dede016095066d9bb3160559c"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          1135378,
+          923092,
+          809694,
+          638049,
+          703135,
+          666771,
+          627052
+        ],
+        "scipy-16384": [
+          4677183,
+          4864832,
+          5268632,
+          5293449,
+          4796109,
+          5170967,
+          5054504
+        ],
+        "python-control": [
+          2688106,
+          2848705,
+          2463532,
+          2791249,
+          2584572,
+          2467177,
+          2485255
+        ],
+        "dexted": [
+          1445569,
+          1804782,
+          1795239,
+          3238704,
+          1473751,
+          2108795,
+          1692936
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/AKG K371/AKG K371 ParametricEQ.txt",
+      "source_sha256": "76a99a4ac1e9e79152917c932e18acec2b7c15d24e9e927dde7488acb9367191",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "AKG K371/48000/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "f4c51f4d60406c36739e3b9d5a77ebb8de1f99984aceab87e313962a8b7a5028",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.9991441047409928
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.9992853973024305
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.9992861393199972,
+          "peak_rad_per_sample": 0.532791920224083
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "dcd06d4b6957fac743713d6d1878a1f52ac966f9def43666f54c0890a16e36c9"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          728363,
+          841601,
+          699189,
+          825017,
+          585510,
+          933427,
+          747031
+        ],
+        "scipy-16384": [
+          4989157,
+          5020153,
+          4777782,
+          4989106,
+          5255953,
+          4577123,
+          5541487
+        ],
+        "python-control": [
+          2411935,
+          3478231,
+          2579875,
+          2450723,
+          2831129,
+          2679764,
+          2354200
+        ],
+        "dexted": [
+          2010078,
+          1790361,
+          1483896,
+          1820827,
+          1497105,
+          1589153,
+          2343022
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/AKG K371/AKG K371 ParametricEQ.txt",
+      "source_sha256": "76a99a4ac1e9e79152917c932e18acec2b7c15d24e9e927dde7488acb9367191",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "AKG K371/48000/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "487af838d3656bcf8a80c73ff27d67bcd3f7f1c45e11ba2ba8b4c3d6ba7222e3",
+      "sections": 10,
+      "coefficient_sha256": "da3ff5264080b3817ba798b109ba66a0bead169a8dd152e6ef7034f6255a37d8",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0001530955745999
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0002823128176732
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0002824049942018,
+          "peak_rad_per_sample": 0.532840289819744
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "ccb450f95978001a6010be86d883388fd408ad182a031a7f9843678a0d0b4548"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          874710,
+          748262,
+          618350,
+          654373,
+          666220,
+          643286,
+          739870
+        ],
+        "scipy-16384": [
+          4698726,
+          4733557,
+          4647439,
+          4560780,
+          4617484,
+          4648650,
+          4541963
+        ],
+        "python-control": [
+          2680545,
+          5418204,
+          2830558,
+          2294491,
+          2432297,
+          2297596,
+          2831380
+        ],
+        "dexted": [
+          583247,
+          614464,
+          480024,
+          646361,
+          647232,
+          501225,
+          598760
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/AKG K702/AKG K702 ParametricEQ.txt",
+      "source_sha256": "a211d338fb13c6157a3aaa18bec4e3b52a3300a38e63fc19a863848f00b1feb9",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "AKG K702/44100/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "9c2c42129119d4aac8b561adb94ce3c18d07df34f62a05c3905c976be69a0d5a",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.1223203343855621
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.1223203343855621
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.1223203343866615,
+          "peak_rad_per_sample": 0.0
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "bd4b4d6bf5baa53785fa5bd6261a76af39cfbf415d054354f5f05f2640e7181a"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          753540,
+          941730,
+          629146,
+          745659,
+          711789,
+          656746,
+          619971
+        ],
+        "scipy-16384": [
+          5127482,
+          4930348,
+          4779305,
+          4859223,
+          5063797,
+          4695329,
+          5044499
+        ],
+        "python-control": [
+          2061965,
+          1811392,
+          2028325,
+          1844071,
+          2151629,
+          1722640,
+          2435661
+        ],
+        "dexted": [
+          382509,
+          282039,
+          376159,
+          716856,
+          510218,
+          387185,
+          282871
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/AKG K702/AKG K702 ParametricEQ.txt",
+      "source_sha256": "a211d338fb13c6157a3aaa18bec4e3b52a3300a38e63fc19a863848f00b1feb9",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "AKG K702/44100/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": true,
+      "q15_coefficient_sha256": "bb91927a13055f44ed96af087ff8675d63660be53b88f37365600c6d8bd6c14c",
+      "sections": 10,
+      "coefficient_sha256": "4bd15f796c6766bf452e964cc4d21b10a64bb93ccf0a1411ff460284111f60f8",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.9940373281075601
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.9940373281075601
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.9940373281072417,
+          "peak_rad_per_sample": 0.0
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "ef11e41ae63b56699cc5b72af3860125898ceb30f3e1518fd7ac6918d25e438b"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          764527,
+          623136,
+          769374,
+          659811,
+          725879,
+          877905,
+          784356
+        ],
+        "scipy-16384": [
+          4892443,
+          4852804,
+          4776661,
+          4849138,
+          5495879,
+          5366017,
+          4941706
+        ],
+        "python-control": [
+          1694899,
+          1761919,
+          1641089,
+          1749010,
+          1628972,
+          2324585,
+          1895498
+        ],
+        "dexted": [
+          1525978,
+          1206394,
+          1247395,
+          1246914,
+          1425409,
+          2361380,
+          1403536
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/AKG K702/AKG K702 ParametricEQ.txt",
+      "source_sha256": "a211d338fb13c6157a3aaa18bec4e3b52a3300a38e63fc19a863848f00b1feb9",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "AKG K702/48000/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "3dbb76884c86eed3845977b1cece659340ac8001077cf2d08c102c3967d902bf",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.121522864487666
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.121522864487666
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.121522864488334,
+          "peak_rad_per_sample": 0.0
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "251094345918412bf5d18f4573674d3193a4494012efdc0b656124a530c92268"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          741393,
+          635386,
+          812839,
+          723136,
+          721683,
+          710337,
+          636267
+        ],
+        "scipy-16384": [
+          5265303,
+          4752559,
+          4907260,
+          5208117,
+          5563937,
+          4833590,
+          4711248
+        ],
+        "python-control": [
+          2143829,
+          1866126,
+          2037130,
+          1851104,
+          2212120,
+          1898544,
+          1840969
+        ],
+        "dexted": [
+          346245,
+          386455,
+          342179,
+          413796,
+          290382,
+          522607,
+          412443
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/AKG K702/AKG K702 ParametricEQ.txt",
+      "source_sha256": "a211d338fb13c6157a3aaa18bec4e3b52a3300a38e63fc19a863848f00b1feb9",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "AKG K702/48000/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "a919b0a30e5adf23be96eb1425cf568adf4bf8d464d577ad0495d76116e15966",
+      "sections": 10,
+      "coefficient_sha256": "0f4a556480f0cb745b7a1877f53691b076073e81a9f3ae119675446b64dedfdc",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0748460935217652
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 2.070545334516951
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 2.074131036594532,
+          "peak_rad_per_sample": 0.00796558884501803
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "3a74f3b7ef6e45fa18369b8032c00b36a8c4c15dbcbea994bd648640d7742306"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          697928,
+          745579,
+          828412,
+          852538,
+          841310,
+          798677,
+          847681
+        ],
+        "scipy-16384": [
+          4861817,
+          5152890,
+          4518447,
+          4976618,
+          4914005,
+          4866504,
+          6152135
+        ],
+        "python-control": [
+          2769507,
+          2949915,
+          2832681,
+          2613515,
+          3269340,
+          2683138,
+          3181349
+        ],
+        "dexted": [
+          1156789,
+          1046075,
+          649936,
+          692870,
+          893448,
+          987778,
+          828371
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Audio-Technica ATH-M50x/Audio-Technica ATH-M50x ParametricEQ.txt",
+      "source_sha256": "722719aded857efa6a106821b445694fb4ebcc5626be6275cfb40264ec9dd21c",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Audio-Technica ATH-M50x/44100/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "b7eaa17bcc340a908a56b670943ac6b71855697e71ce31aca25f071ef77b6b65",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0017957693376387
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.004975065215865
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0049822505680612,
+          "peak_rad_per_sample": 0.04798745355959037
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "9081ab9e43f3254ce1ec16e279a663a475bc8774a7fd8be34949bb0c2b8fe315"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          709726,
+          2703162,
+          691639,
+          781923,
+          701934,
+          670057,
+          735955
+        ],
+        "scipy-16384": [
+          10026115,
+          7738462,
+          6358319,
+          4716116,
+          4888813,
+          4917205,
+          5027569
+        ],
+        "python-control": [
+          2990588,
+          3066061,
+          2783561,
+          2950620,
+          2616723,
+          2751874,
+          3094824
+        ],
+        "dexted": [
+          615065,
+          787963,
+          755574,
+          654634,
+          668825,
+          687964,
+          736216
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Audio-Technica ATH-M50x/Audio-Technica ATH-M50x ParametricEQ.txt",
+      "source_sha256": "722719aded857efa6a106821b445694fb4ebcc5626be6275cfb40264ec9dd21c",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Audio-Technica ATH-M50x/44100/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "a72aa46788ca7d0a213c826c86892c6e1ebd5d3b14fb763622bdb1637cdecc52",
+      "sections": 10,
+      "coefficient_sha256": "3b6e56aa1fa3d3ec793fab1df6df5eebee8f58d9806cf15c5294d79cfa0a5c18",
+      "oracle": "denominator_not_schur",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "python-control": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "denominator_not_schur",
+          "proof_status": "not_run",
+          "input_digest": "b3c65adc61c858430fecb5c5e389a171924c465d6650f9fcd080705d40f3809b"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          28873,
+          31738,
+          28522,
+          31977,
+          30585,
+          30796,
+          27962
+        ],
+        "scipy-16384": [
+          54762,
+          28482,
+          32248,
+          29604,
+          31918,
+          29854,
+          28893
+        ],
+        "python-control": [
+          135972,
+          29654,
+          28472,
+          28803,
+          29364,
+          28623,
+          28552
+        ],
+        "dexted": [
+          330722,
+          219486,
+          204684,
+          204284,
+          228340,
+          201169,
+          199627
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Audio-Technica ATH-M50x/Audio-Technica ATH-M50x ParametricEQ.txt",
+      "source_sha256": "722719aded857efa6a106821b445694fb4ebcc5626be6275cfb40264ec9dd21c",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Audio-Technica ATH-M50x/48000/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "0fdc47cae4bd4be6ac1c00a71619e6c257fde9cf26dda25934bd4b619f1022a9",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0004732321463257
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0050127655378884
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0050133176524507,
+          "peak_rad_per_sample": 0.04408905310739541
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "57493e703f412930a9ae9da2026e29fcbc06357fca0bbad13ed25ab06a59fce9"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          687582,
+          631248,
+          709745,
+          642696,
+          654313,
+          679089,
+          678048
+        ],
+        "scipy-16384": [
+          5400579,
+          4686297,
+          4586549,
+          4703443,
+          4562453,
+          4601420,
+          4637735
+        ],
+        "python-control": [
+          2597952,
+          2640996,
+          2652824,
+          2599084,
+          2489301,
+          2460108,
+          2487257
+        ],
+        "dexted": [
+          665029,
+          625530,
+          642585,
+          822002,
+          644488,
+          617618,
+          661763
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Audio-Technica ATH-M50x/Audio-Technica ATH-M50x ParametricEQ.txt",
+      "source_sha256": "722719aded857efa6a106821b445694fb4ebcc5626be6275cfb40264ec9dd21c",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Audio-Technica ATH-M50x/48000/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "ebaa979b8f52a00c94583d44ab023b89848eea33f40bdc7bb13cbd01dc616e46",
+      "sections": 10,
+      "coefficient_sha256": "c760ab1a8d30f7e6a052688f6689e95e99854f14e4377b70c09c1e3b832a3fed",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.1608846172094442
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.4103826912398718
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.4106353958026963,
+          "peak_rad_per_sample": 0.011290840788569272
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "4b1a436b73b50b65ca895a7f9269ff8f738ca078a4b14e46fea654d4485826a1"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          721993,
+          763535,
+          612180,
+          641254,
+          730045,
+          642676,
+          673111
+        ],
+        "scipy-16384": [
+          4828929,
+          4696933,
+          4604426,
+          4615932,
+          4751355,
+          4516274,
+          4674089
+        ],
+        "python-control": [
+          2643540,
+          3081161,
+          2618563,
+          2567357,
+          2472125,
+          2681055,
+          2879010
+        ],
+        "dexted": [
+          518471,
+          626561,
+          616737,
+          630097,
+          626451,
+          602215,
+          600042
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Beyerdynamic DT 770 Pro/Beyerdynamic DT 770 Pro ParametricEQ.txt",
+      "source_sha256": "b9e146f75938a4377c2c275773bbfc0a7f7f2bf27ac233f09aee5ac60024804f",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Beyerdynamic DT 770 Pro/44100/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "3f61a5f9622cb16c3ce85c8a408d5a3fa5bba10e4eb0265a283fb378062c9d4d",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0111112127789839
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0111195926614398
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0111205512345682,
+          "peak_rad_per_sample": 0.5212713168615379
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "258b1f49ae13b875188e42b916306a74385cc8c2da11f450b79cbc2212eee502"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          727151,
+          717967,
+          973036,
+          697557,
+          653111,
+          638749,
+          669475
+        ],
+        "scipy-16384": [
+          5395011,
+          5367450,
+          5588078,
+          4761329,
+          5068937,
+          4763511,
+          4710003
+        ],
+        "python-control": [
+          2519856,
+          2773864,
+          2386428,
+          2430664,
+          2309433,
+          2476341,
+          2335432
+        ],
+        "dexted": [
+          548325,
+          631399,
+          580583,
+          604338,
+          577378,
+          724287,
+          540303
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Beyerdynamic DT 770 Pro/Beyerdynamic DT 770 Pro ParametricEQ.txt",
+      "source_sha256": "b9e146f75938a4377c2c275773bbfc0a7f7f2bf27ac233f09aee5ac60024804f",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Beyerdynamic DT 770 Pro/44100/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "dba6929aeb60632436b46609ae49b1d2c09c770678bd138559061a8e8674ea99",
+      "sections": 10,
+      "coefficient_sha256": "568f4061a7319cb7bd17ddb13f9bab42b0d8bcfee3b7963b7dfbc9bb9f03b64a",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.011180459302458
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0111891249845018
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0111901943574917,
+          "peak_rad_per_sample": 0.5212645267279601
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "0e82ea306fd8f456f4adafe6cd4fd7b4f578f115ce34bb9efc65193e900feefd"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          820671,
+          733580,
+          748523,
+          653552,
+          759539,
+          682104,
+          629336
+        ],
+        "scipy-16384": [
+          4952734,
+          6019680,
+          4817373,
+          5120594,
+          4775621,
+          5232630,
+          4721751
+        ],
+        "python-control": [
+          3200669,
+          2471795,
+          2247401,
+          2042297,
+          2454419,
+          3299436,
+          1947115
+        ],
+        "dexted": [
+          609236,
+          564309,
+          732028,
+          577759,
+          543688,
+          654513,
+          553353
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Beyerdynamic DT 770 Pro/Beyerdynamic DT 770 Pro ParametricEQ.txt",
+      "source_sha256": "b9e146f75938a4377c2c275773bbfc0a7f7f2bf27ac233f09aee5ac60024804f",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Beyerdynamic DT 770 Pro/48000/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "48e136cd9a51910646b44ff91dfb415cf95856c80e7da6ecf99337b3e4e7392e",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.007492887724751
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0074996437564245
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0074997945374398,
+          "peak_rad_per_sample": 0.4788269929238629
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "97e29b33bb6234499201e42ebf1ca1f0f483d0fa20c5421e74d4aa53998f95a6"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          749795,
+          672750,
+          679210,
+          709495,
+          776714,
+          744968,
+          658860
+        ],
+        "scipy-16384": [
+          4771554,
+          4951201,
+          4837302,
+          4876260,
+          4807398,
+          4522424,
+          4754008
+        ],
+        "python-control": [
+          3042624,
+          2530903,
+          2385907,
+          2415561,
+          2622149,
+          2654136,
+          2236035
+        ],
+        "dexted": [
+          540884,
+          530458,
+          552311,
+          506504,
+          521675,
+          498491,
+          511951
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Beyerdynamic DT 770 Pro/Beyerdynamic DT 770 Pro ParametricEQ.txt",
+      "source_sha256": "b9e146f75938a4377c2c275773bbfc0a7f7f2bf27ac233f09aee5ac60024804f",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Beyerdynamic DT 770 Pro/48000/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "8112f923d4127ec325d4d83026148056fe8f456ee54a8b221137da84d3221fd9",
+      "sections": 10,
+      "coefficient_sha256": "9b0aa5c57a80c5748d93dcf9658ff020807ac970ab35a4aaa29c7e2edfe09174",
+      "oracle": "denominator_not_schur",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "python-control": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "denominator_not_schur",
+          "proof_status": "not_run",
+          "input_digest": "ef8dbab9c3c2ce1d0809a3d77c97ec9d8bcf4fc943657b1639d3d26beb7d302f"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          37275,
+          36444,
+          35613,
+          55112,
+          35233,
+          55693,
+          35783
+        ],
+        "scipy-16384": [
+          36855,
+          40510,
+          36013,
+          35623,
+          38417,
+          37275,
+          41001
+        ],
+        "python-control": [
+          105787,
+          38157,
+          36053,
+          35943,
+          37906,
+          37826,
+          35502
+        ],
+        "dexted": [
+          276060,
+          223151,
+          206427,
+          203403,
+          196663,
+          490309,
+          223843
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Sennheiser HD 600/Sennheiser HD 600 ParametricEQ.txt",
+      "source_sha256": "a1929b782f46c9f4e481b920e495fd574349994f598660b086388148a3813b00",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Sennheiser HD 600/44100/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "49e1ee43f0fba5bff78940761dd7d0de456fcb98f15200c48fc7dac16fb0723b",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0232423371160526
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0232423371160526
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0232423371153814,
+          "peak_rad_per_sample": 0.0
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "bced5fed6ce8fadeb4e6ae2d1a1c6a313703b4ffaf78eb49ccb4c79a3d6a5421"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          780080,
+          879778,
+          713180,
+          838867,
+          691769,
+          897875,
+          644508
+        ],
+        "scipy-16384": [
+          5223126,
+          4754388,
+          5755948,
+          5312669,
+          5343704,
+          5587507,
+          5459828
+        ],
+        "python-control": [
+          2207051,
+          2429022,
+          2785110,
+          2585243,
+          2835796,
+          1886545,
+          2183626
+        ],
+        "dexted": [
+          422128,
+          453234,
+          419524,
+          596958,
+          434876,
+          428297,
+          475346
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Sennheiser HD 600/Sennheiser HD 600 ParametricEQ.txt",
+      "source_sha256": "a1929b782f46c9f4e481b920e495fd574349994f598660b086388148a3813b00",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Sennheiser HD 600/44100/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "f8b45322c902cdf36cec6f1a2d2dee2f78a0ad1df437c9b2d7da414ca8456894",
+      "sections": 10,
+      "coefficient_sha256": "3f24097868a39b73831266f5b1bbd54d5d5ae3fedd94443e61cd005fbf08464d",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.4999999999999998
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.4999999999999998
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.4999999999988867,
+          "peak_rad_per_sample": 0.0
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "0125d20bded63edfe1758bece80377d4394be6752d06cb8d0ad75d22eaf20ea9"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          877775,
+          593873,
+          638489,
+          595415,
+          750836,
+          592450,
+          682214
+        ],
+        "scipy-16384": [
+          4661540,
+          4588331,
+          5191469,
+          5166631,
+          4635272,
+          4530105,
+          4687159
+        ],
+        "python-control": [
+          1927996,
+          1880686,
+          2594156,
+          1931040,
+          1585246,
+          1634320,
+          1792074
+        ],
+        "dexted": [
+          325234,
+          388107,
+          329740,
+          330211,
+          290372,
+          329340,
+          332675
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Sennheiser HD 600/Sennheiser HD 600 ParametricEQ.txt",
+      "source_sha256": "a1929b782f46c9f4e481b920e495fd574349994f598660b086388148a3813b00",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Sennheiser HD 600/48000/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "0514bcf527e6e4ac400f827214291d9c4325d14cd52e3af7fa04d94c26669c35",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0228855658971285
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0228855658971285
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0228855658965263,
+          "peak_rad_per_sample": 0.0
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "c053df1450a1d8d6201464df4b4e8a27f40c93724945a214bafa146b4781c144"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          844285,
+          647062,
+          694323,
+          702755,
+          692189,
+          685940,
+          685589
+        ],
+        "scipy-16384": [
+          4609193,
+          4630985,
+          4492349,
+          4773998,
+          4992412,
+          4842710,
+          5257817
+        ],
+        "python-control": [
+          1720097,
+          1912603,
+          2360299,
+          1610785,
+          1545007,
+          1665946,
+          1723022
+        ],
+        "dexted": [
+          336821,
+          464631,
+          352614,
+          340446,
+          353376,
+          327837,
+          387616
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Sennheiser HD 600/Sennheiser HD 600 ParametricEQ.txt",
+      "source_sha256": "a1929b782f46c9f4e481b920e495fd574349994f598660b086388148a3813b00",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Sennheiser HD 600/48000/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "aa95ae1b1c2709262534b8b3fa6085caf1ccf193c4b753745ee4d83ac47c42eb",
+      "sections": 10,
+      "coefficient_sha256": "38ba2d6e1610b684378a8ce938fa25bada5a067e562888042cf2b1f5053ea431",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0135824975533658
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0135824975533658
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0135824975527834,
+          "peak_rad_per_sample": 0.0
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "065f852dc83d97f7683ce26406dff06d8a17de604736a7ed61032528622dd605"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          623708,
+          595856,
+          865136,
+          693882,
+          637297,
+          674523,
+          610528
+        ],
+        "scipy-16384": [
+          4734739,
+          4441974,
+          4794178,
+          4500331,
+          4592487,
+          4547101,
+          4442254
+        ],
+        "python-control": [
+          1798103,
+          1750573,
+          1911842,
+          1579498,
+          1553800,
+          1603844,
+          1756241
+        ],
+        "dexted": [
+          356450,
+          379144,
+          289810,
+          378493,
+          305064,
+          326215,
+          341858
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Sennheiser HD 650/Sennheiser HD 650 ParametricEQ.txt",
+      "source_sha256": "c5bb0c16eccfedba82326eb68480f27f7e28ed92bb5534d2bb5d0a1d6c28ad67",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Sennheiser HD 650/44100/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "264de555083d88d04742d411b9840a49bcf26f75c6ec2ef8cfe204e6e27c40cb",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0355491015030054
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0355491015030054
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.035549101504277,
+          "peak_rad_per_sample": 0.0
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "be8cd849b82097f06f1bde62f6a795a088723a6ba34afd654c63463379c03e7f"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          717036,
+          629466,
+          634473,
+          684868,
+          713581,
+          697747,
+          629836
+        ],
+        "scipy-16384": [
+          4707268,
+          4639147,
+          4620689,
+          4522464,
+          4640309,
+          4553690,
+          4567370
+        ],
+        "python-control": [
+          1792175,
+          1724404,
+          1587901,
+          1963369,
+          1862359,
+          1597195,
+          1572738
+        ],
+        "dexted": [
+          361317,
+          384001,
+          378252,
+          347507,
+          345434,
+          350861,
+          357281
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Sennheiser HD 650/Sennheiser HD 650 ParametricEQ.txt",
+      "source_sha256": "c5bb0c16eccfedba82326eb68480f27f7e28ed92bb5534d2bb5d0a1d6c28ad67",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Sennheiser HD 650/44100/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "07a2bf73bb9a5ae1c8806977ca38bebf8cfbc9f4995ad74954f6eb291cbef39d",
+      "sections": 10,
+      "coefficient_sha256": "a89db7fbd2a902f10528ba6f196d712b6280d28bb8dba6fc65b7232270de61ef",
+      "oracle": "denominator_not_schur",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "python-control": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "denominator_not_schur",
+          "proof_status": "not_run",
+          "input_digest": "f2f1af4a109967ddd476c803d435a7025dde21bc087b4d83b617a2b2618ad01a"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          21382,
+          18707,
+          22483,
+          17547,
+          19178,
+          17346,
+          17095
+        ],
+        "scipy-16384": [
+          36384,
+          16654,
+          17626,
+          16755,
+          16504,
+          19228,
+          17396
+        ],
+        "python-control": [
+          18727,
+          19719,
+          19039,
+          19148,
+          17156,
+          17305,
+          28412
+        ],
+        "dexted": [
+          241879,
+          217663,
+          238715,
+          210914,
+          207358,
+          204474,
+          334237
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Sennheiser HD 650/Sennheiser HD 650 ParametricEQ.txt",
+      "source_sha256": "c5bb0c16eccfedba82326eb68480f27f7e28ed92bb5534d2bb5d0a1d6c28ad67",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Sennheiser HD 650/48000/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "9274234a96ed457680e853f8f6dd40ad9440118efa44f3edb3060ff91b0b643c",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0330123075331137
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0330123075331137
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0330123075362705,
+          "peak_rad_per_sample": 0.0
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "bdd29950f79d85ca47b9e35344e0056ec3cd534a03077e60beb6da8959f84ea2"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          703206,
+          669556,
+          763005,
+          707953,
+          957874,
+          875252,
+          668123
+        ],
+        "scipy-16384": [
+          5076239,
+          4738356,
+          4550677,
+          5630202,
+          5008598,
+          4979274,
+          4965443
+        ],
+        "python-control": [
+          1714981,
+          1870781,
+          2467800,
+          1605468,
+          1719807,
+          1748280,
+          1697394
+        ],
+        "dexted": [
+          360927,
+          339174,
+          346135,
+          351332,
+          336841,
+          437591,
+          369910
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/over-ear/Sennheiser HD 650/Sennheiser HD 650 ParametricEQ.txt",
+      "source_sha256": "c5bb0c16eccfedba82326eb68480f27f7e28ed92bb5534d2bb5d0a1d6c28ad67",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Sennheiser HD 650/48000/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": true,
+      "q15_coefficient_sha256": "e154dfd42546fbefb110cdf63876e897b22038ff15721d7919f740f30ccf66d1",
+      "sections": 10,
+      "coefficient_sha256": "c87b62ea0ea183560b242825a21fb05d1d8fe6d8dcf365a553192687a7ac4aa7",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.8186714823202115
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.8186753428190464
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.8186753770189512,
+          "peak_rad_per_sample": 1.134269196561319
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "3462eeebd1c7c058656c9c0bf4790324cdce24ca5359828462577f3b2f7edc6b"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          712841,
+          706702,
+          599702,
+          834461,
+          938846,
+          916223,
+          683076
+        ],
+        "scipy-16384": [
+          4874971,
+          4658468,
+          5047448,
+          4851536,
+          4665589,
+          7034934,
+          4649075
+        ],
+        "python-control": [
+          2611804,
+          2418017,
+          2279720,
+          2584414,
+          2752664,
+          2375113,
+          2394041
+        ],
+        "dexted": [
+          1717865,
+          1278602,
+          1624967,
+          1339292,
+          1368365,
+          1387083,
+          1322517
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Etymotic ER2XR/Etymotic ER2XR ParametricEQ.txt",
+      "source_sha256": "17df41f271903dcdd7473e79811cd96ba719632b5d89eccaed16d4808f076792",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Etymotic ER2XR/44100/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "3ada704c9fed339e358b569532a638e4d5f5ad8d1b33f6120cc8d5c86b972cc7",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0008408074075825
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0008420137403398
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0008420157060525,
+          "peak_rad_per_sample": 1.1725607244836525
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "95942528e532836269fb23a06a285dd447dc15d908134a363ad76635b33afa83"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          709865,
+          650147,
+          646612,
+          604319,
+          672721,
+          667213,
+          601264
+        ],
+        "scipy-16384": [
+          4597168,
+          4757356,
+          4747741,
+          4802193,
+          4772108,
+          4682204,
+          4670927
+        ],
+        "python-control": [
+          2277328,
+          2250748,
+          2211630,
+          2683221,
+          2228795,
+          2240111,
+          2278519
+        ],
+        "dexted": [
+          390812,
+          456388,
+          458162,
+          495878,
+          519523,
+          445432,
+          458972
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Etymotic ER2XR/Etymotic ER2XR ParametricEQ.txt",
+      "source_sha256": "17df41f271903dcdd7473e79811cd96ba719632b5d89eccaed16d4808f076792",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Etymotic ER2XR/44100/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "80b829b4b19709c2e05c3bd0e655173207c50b400b9d07fae990f8ac45d5f038",
+      "sections": 10,
+      "coefficient_sha256": "b813d3ba05b4350fd749ebf4821f778df51f62dafb005f3c10e6e6c11810de7a",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0008516613458094
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0008529329370464
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0008529385876437,
+          "peak_rad_per_sample": 1.1725775331790194
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "96288371c4b395083d275211448bd557c9800208a14d6542a804895b472eec6c"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          604759,
+          1243099,
+          684187,
+          613202,
+          703336,
+          666902,
+          638249
+        ],
+        "scipy-16384": [
+          4878997,
+          4667513,
+          4531039,
+          4986346,
+          5472479,
+          4796034,
+          4954799
+        ],
+        "python-control": [
+          2726966,
+          2325248,
+          2179862,
+          2704853,
+          2233913,
+          2317747,
+          2133253
+        ],
+        "dexted": [
+          457981,
+          443119,
+          454556,
+          446945,
+          455137,
+          490840,
+          435959
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Etymotic ER2XR/Etymotic ER2XR ParametricEQ.txt",
+      "source_sha256": "17df41f271903dcdd7473e79811cd96ba719632b5d89eccaed16d4808f076792",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Etymotic ER2XR/48000/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "87d11a9df8e5fc1be7c497c92ef49e7f6dfd2ef591cb48dbfedfe2ae8edc4ef8",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.9998148706851065
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.9998192240627829
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.999819236911417,
+          "peak_rad_per_sample": 1.0748778335658957
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "f1976df651aa4201e831a80f63ab5e78adb78d7ac2edcc15a36fc617c49fc013"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          838607,
+          699980,
+          805898,
+          710667,
+          717597,
+          684708,
+          841442
+        ],
+        "scipy-16384": [
+          5699395,
+          4658396,
+          5470775,
+          4569615,
+          5128205,
+          4792866,
+          4708161
+        ],
+        "python-control": [
+          2526897,
+          2411245,
+          2238008,
+          2534018,
+          2241744,
+          2286349,
+          2445206
+        ],
+        "dexted": [
+          1697174,
+          1574011,
+          1522964,
+          1915167,
+          1460902,
+          1843652,
+          1639668
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Etymotic ER2XR/Etymotic ER2XR ParametricEQ.txt",
+      "source_sha256": "17df41f271903dcdd7473e79811cd96ba719632b5d89eccaed16d4808f076792",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Etymotic ER2XR/48000/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": true,
+      "q15_coefficient_sha256": "3f53ec2b36ef28cef1cc29ffb15f9f13a9c8c4c9e5d02fe3bcc86c04fdbdf963",
+      "sections": 10,
+      "coefficient_sha256": "38a18798f06dbff26bed195b4f9f574015928c8fd79b2aa71c70e7d724ddb0fc",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.9999886927539906
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.9999927739755189
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.9999928046492021,
+          "peak_rad_per_sample": 1.0748455703720485
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "bb37701b1165a6bba7e22a210b946e220108c44c3ed29f36892dbf17054d5743"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          832297,
+          682936,
+          728083,
+          695835,
+          627293,
+          756985,
+          795082
+        ],
+        "scipy-16384": [
+          4736804,
+          4630685,
+          4629574,
+          4763513,
+          5087844,
+          5257117,
+          4872995
+        ],
+        "python-control": [
+          2441900,
+          2358116,
+          2259860,
+          2230997,
+          2577953,
+          2238359,
+          2465717
+        ],
+        "dexted": [
+          1737043,
+          1479780,
+          1585568,
+          1690253,
+          1411338,
+          1459321,
+          1606409
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Moondrop Aria/Moondrop Aria ParametricEQ.txt",
+      "source_sha256": "90c00cf1317eb22d2c37b1d9659733a2382564beec833d99f3bd1b8da53e97ad",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Moondrop Aria/44100/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "02ab4892a9a6a51b7e3742054f17b504e91cb41806bbbaf8731adc4ee8a06e73",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0001565042940843
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0001712809362717
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0001713027125692,
+          "peak_rad_per_sample": 0.9193915094772981
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "ffad0c1cbbf5e14e339f72c37e72f7218b9bf8e2fe4fdc96d4213651f813d534"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          647883,
+          7218978,
+          679280,
+          702565,
+          728703,
+          596126,
+          659120
+        ],
+        "scipy-16384": [
+          4737584,
+          4540942,
+          4662993,
+          4807849,
+          4634161,
+          4745316,
+          4643846
+        ],
+        "python-control": [
+          2329834,
+          2417725,
+          2724862,
+          2498274,
+          2270556,
+          2553236,
+          2245319
+        ],
+        "dexted": [
+          597348,
+          642535,
+          603407,
+          684888,
+          632751,
+          605280,
+          594073
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Moondrop Aria/Moondrop Aria ParametricEQ.txt",
+      "source_sha256": "90c00cf1317eb22d2c37b1d9659733a2382564beec833d99f3bd1b8da53e97ad",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Moondrop Aria/44100/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "8462ec0a26a3b16602051c70fd72764e2f7fae3042a030e499efe9a28d945b3e",
+      "sections": 10,
+      "coefficient_sha256": "9e098f4006e7876882d31aba186d797e782e6af19c4e522043b51f6d4acda335",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.532424170107369
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 14.860871094066496
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 14.87525536447953,
+          "peak_rad_per_sample": 0.007886688217141335
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "fe5f4906b99193ec21cb4699624a2d6c9cbc172562aa370b735fe304df929b3d"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          617288,
+          717297,
+          683457,
+          724357,
+          677637,
+          647493,
+          666420
+        ],
+        "scipy-16384": [
+          5254812,
+          4982368,
+          4922498,
+          4653088,
+          4896260,
+          4570075,
+          4685637
+        ],
+        "python-control": [
+          2845080,
+          3169082,
+          2283265,
+          3083264,
+          2240451,
+          2748066,
+          2512435
+        ],
+        "dexted": [
+          537459,
+          566493,
+          567654,
+          605160,
+          602125,
+          560483,
+          533893
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Moondrop Aria/Moondrop Aria ParametricEQ.txt",
+      "source_sha256": "90c00cf1317eb22d2c37b1d9659733a2382564beec833d99f3bd1b8da53e97ad",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Moondrop Aria/48000/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "d56657625a6def5dc8835f088645be03eee93d4d872ef461b6d2fd80b20c7dbe",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.9979432839349708
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.9980146532383635
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.9980146823055416,
+          "peak_rad_per_sample": 0.8446898492472084
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "5556114c40fadfb67a7ed0bfcbc7c4018871b45d6f841a5eea1e348158c265b8"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          2017240,
+          1058975,
+          627813,
+          754352,
+          756604,
+          593592,
+          662324
+        ],
+        "scipy-16384": [
+          29557225,
+          5581248,
+          4773467,
+          4921147,
+          4738716,
+          4579738,
+          4659257
+        ],
+        "python-control": [
+          2930758,
+          3226828,
+          2771351,
+          2454970,
+          2505284,
+          2196456,
+          2311076
+        ],
+        "dexted": [
+          8333530,
+          2066022,
+          1552168,
+          1497286,
+          1569002,
+          1659508,
+          1610755
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Moondrop Aria/Moondrop Aria ParametricEQ.txt",
+      "source_sha256": "90c00cf1317eb22d2c37b1d9659733a2382564beec833d99f3bd1b8da53e97ad",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Moondrop Aria/48000/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "e2404d5cab38ba9545c0057e401996835088b4eea2a078d18a7bff9614699228",
+      "sections": 10,
+      "coefficient_sha256": "064034d2fb5b4d776b03ce30c7e73818fa76e1aa5a5d013d646ec6053927e97a",
+      "oracle": "denominator_not_schur",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "python-control": {
+          "decision": "reject",
+          "reason": "section instability"
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "denominator_not_schur",
+          "proof_status": "not_run",
+          "input_digest": "f7d9a8f4310b2205122cef6fbede1fe3d5fc75e11f5190912d84e841765b2088"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          50265,
+          55102,
+          35553,
+          37626,
+          35663,
+          35803,
+          40330
+        ],
+        "scipy-16384": [
+          36685,
+          41682,
+          34972,
+          36534,
+          40480,
+          37266,
+          35783
+        ],
+        "python-control": [
+          61371,
+          35833,
+          35273,
+          37085,
+          36074,
+          35943,
+          36654
+        ],
+        "dexted": [
+          219406,
+          205425,
+          226627,
+          199697,
+          218465,
+          205305,
+          190804
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Shure SE215/Shure SE215 ParametricEQ.txt",
+      "source_sha256": "859f9a8703e630ce2541994a65caae5ee47a656d0cfbebbe446d8fcf452ca201",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Shure SE215/44100/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "df4d3a9dbf41c48f9d62da1e495bec8682086d242d84968d916fb0e45244e774",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0045073021727116
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0046017516786112
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0046017553879076,
+          "peak_rad_per_sample": 0.9282609840008682
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "a8dacd2fc88bae6deff79dc969c2ef14b9d1131252e36933f37877cc0e61b6b0"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          1037052,
+          664357,
+          672290,
+          756285,
+          748012,
+          687352,
+          770736
+        ],
+        "scipy-16384": [
+          4839404,
+          6035954,
+          4543996,
+          5955595,
+          4922188,
+          5009978,
+          4744023
+        ],
+        "python-control": [
+          2781646,
+          4860036,
+          3654383,
+          2868284,
+          3418903,
+          3399685,
+          3037396
+        ],
+        "dexted": [
+          498862,
+          524079,
+          444841,
+          657287,
+          489338,
+          512482,
+          489347
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Shure SE215/Shure SE215 ParametricEQ.txt",
+      "source_sha256": "859f9a8703e630ce2541994a65caae5ee47a656d0cfbebbe446d8fcf452ca201",
+      "sample_rate": 44100,
+      "cap": 1.0,
+      "id": "Shure SE215/44100/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": false,
+      "q15_coefficient_sha256": "949101369bf988ab98d59d92d518ea9d0b9d325093144f96c58dce72c084bd05",
+      "sections": 10,
+      "coefficient_sha256": "8c9eb9f560c3abac96a39c10ddeb8caa0963e8b95bc23001f27250aed994b73d",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0043411037377519
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.004436366149509
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0044363769168487,
+          "peak_rad_per_sample": 0.9282686279983366
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "be94ce63d5fe73ab942f70345f73f6989b9e5003ebd5c6e79dd469e7c874e63e"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          1273053,
+          767120,
+          619491,
+          748502,
+          873178,
+          752188,
+          801752
+        ],
+        "scipy-16384": [
+          5042887,
+          4860085,
+          5227381,
+          4983249,
+          5003078,
+          4777252,
+          6866468
+        ],
+        "python-control": [
+          3123113,
+          3311514,
+          4267334,
+          3034250,
+          3229241,
+          2995494,
+          3834300
+        ],
+        "dexted": [
+          885857,
+          790505,
+          428147,
+          548726,
+          856273,
+          481937,
+          464300
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Shure SE215/Shure SE215 ParametricEQ.txt",
+      "source_sha256": "859f9a8703e630ce2541994a65caae5ee47a656d0cfbebbe446d8fcf452ca201",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Shure SE215/48000/f32",
+      "precision": "f32",
+      "sections": 10,
+      "coefficient_sha256": "03e8574ee405925263ced58c5210e4dc8c9ecb61bf573a02f0600551ef21b5d1",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.9980359232140743
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.9980359232140743
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.9980361791246256,
+          "peak_rad_per_sample": 0.8528094222219875
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "62ac2bfe4d724dbc442117e74a7ba08f52185e6aad083f3a3ed126725fd34a21"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          886568,
+          738708,
+          663576,
+          663116,
+          709495,
+          710597,
+          776455
+        ],
+        "scipy-16384": [
+          5263456,
+          5007885,
+          4613400,
+          4827908,
+          4750743,
+          5495701,
+          4843951
+        ],
+        "python-control": [
+          3231104,
+          3560122,
+          3027741,
+          2944999,
+          2807334,
+          3217745,
+          3108702
+        ],
+        "dexted": [
+          1533009,
+          1336767,
+          1349486,
+          1211752,
+          1287214,
+          1228286,
+          1310558
+        ]
+      }
+    },
+    {
+      "group": "public",
+      "source": "results/oratory1990/in-ear/Shure SE215/Shure SE215 ParametricEQ.txt",
+      "source_sha256": "859f9a8703e630ce2541994a65caae5ee47a656d0cfbebbe446d8fcf452ca201",
+      "sample_rate": 48000,
+      "cap": 1.0,
+      "id": "Shure SE215/48000/q15",
+      "precision": "q15",
+      "post_shift": 1,
+      "export_approved": true,
+      "q15_coefficient_sha256": "88a81b1101c753837fa8f5919dd43929ed8373861ae328047988f11da13f8037",
+      "sections": 10,
+      "coefficient_sha256": "17fa2a9bbe96b760a012f401536287b6deae3d5830308a9243b94b47fea260d6",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.9984281642365371
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.9984281642365371
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.9984283356760681,
+          "peak_rad_per_sample": 0.8528246469995393
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "a5918ebbc7adaaff5cb05de590fd63e866c5f8f4fdee992592c8e7bfe4341139"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          641344,
+          711728,
+          675464,
+          659420,
+          675394,
+          738107,
+          775033
+        ],
+        "scipy-16384": [
+          5245568,
+          4666707,
+          4677744,
+          4641250,
+          4753937,
+          4862038,
+          4628692
+        ],
+        "python-control": [
+          3601715,
+          2744310,
+          2731961,
+          2643961,
+          2946060,
+          2706013,
+          2754255
+        ],
+        "dexted": [
+          1489695,
+          1115128,
+          1081097,
+          1061158,
+          1270880,
+          1059275,
+          1164892
+        ]
+      }
+    },
+    {
+      "id": "peak-under-cap",
+      "group": "designed",
+      "cap": 1.0,
+      "precision": "f64",
+      "sections": 1,
+      "coefficient_sha256": "f0e5930fa8ae605bc58806a39674cc8fad6b2fa1a455773c3ebd76a81d7567d7",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.37082196891127894
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.37082196891127894
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.9499999999990363,
+          "peak_rad_per_sample": 0.9755159072960247
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "004e5d9c688f0f5c7736231a76fc88684883a72af1545179ef65b5b1db542176"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          110685,
+          115101,
+          143974,
+          164955,
+          123043,
+          129683,
+          117715
+        ],
+        "scipy-16384": [
+          571460,
+          545521,
+          533924,
+          508806,
+          507214,
+          512633,
+          542937
+        ],
+        "python-control": [
+          205997,
+          181290,
+          201490,
+          173067,
+          181910,
+          193157,
+          176813
+        ],
+        "dexted": [
+          269841,
+          421406,
+          265455,
+          298033,
+          309270,
+          261499,
+          224053
+        ]
+      }
+    },
+    {
+      "id": "peak-over-cap",
+      "group": "designed",
+      "cap": 1.0,
+      "precision": "f64",
+      "sections": 1,
+      "coefficient_sha256": "b0c464959bd2156464a3f8d00f5ccd84034ef7e96739b99de8190312d28d3f64",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.40204908208275514
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.40204908208275514
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0299999999986431,
+          "peak_rad_per_sample": 0.9755159072960252
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "440e42e1af193fc3d96d8e6fb4d66edf6ea9c1e850500a58769e6dec54cf6353"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          128031,
+          108592,
+          119247,
+          87239,
+          128661,
+          114941,
+          93840
+        ],
+        "scipy-16384": [
+          516128,
+          551960,
+          552352,
+          537780,
+          479763,
+          536297,
+          494526
+        ],
+        "python-control": [
+          185516,
+          173658,
+          219215,
+          152336,
+          177193,
+          157934,
+          166388
+        ],
+        "dexted": [
+          87601,
+          108070,
+          311694,
+          118086,
+          109533,
+          108240,
+          136483
+        ]
+      }
+    },
+    {
+      "id": "narrow-monitor-peak",
+      "group": "designed",
+      "cap": 1.0,
+      "precision": "f64",
+      "sections": 1,
+      "coefficient_sha256": "b873971729378f61ee0528ccd196b06a7c6255ed1927d8b02aef649698b3ce91",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.06989959806108546
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.8295859228007165
+        },
+        "python-control": {
+          "decision": "reject",
+          "peak": 1.0049999999999373,
+          "peak_rad_per_sample": 0.6729381968855818
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "c791d5f3fba3d90b53ea008321621b71c9b46730a32f524f9c4d35a3ba0716dd"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          128281,
+          147970,
+          146127,
+          106048,
+          122883,
+          113319,
+          100139
+        ],
+        "scipy-16384": [
+          520905,
+          484761,
+          521445,
+          499182,
+          488306,
+          508606,
+          517480
+        ],
+        "python-control": [
+          210773,
+          169121,
+          178085,
+          165756,
+          179406,
+          188641,
+          239907
+        ],
+        "dexted": [
+          105927,
+          112036,
+          114911,
+          109854,
+          100519,
+          110234,
+          97785
+        ]
+      }
+    },
+    {
+      "id": "monitor-crossover",
+      "group": "designed",
+      "cap": 1.0,
+      "precision": "f64",
+      "sections": 2,
+      "coefficient_sha256": "dfecdfb9c4ed95b5ba3c807df35d712249bf4c7336bbf408e78a19cb5470f0e1",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.9499999999999951
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.9499999999999997
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.9500000000000002,
+          "peak_rad_per_sample": 0.0
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "297c1c4ce73ab91877ed47225beeac34f622587f8b15d42b2d59bbc2549df22d"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          239716,
+          185295,
+          192085,
+          168301,
+          185616,
+          185085,
+          183432
+        ],
+        "scipy-16384": [
+          959096,
+          948840,
+          1019055,
+          986797,
+          955390,
+          977233,
+          949652
+        ],
+        "python-control": [
+          350201,
+          330712,
+          331663,
+          354968,
+          333997,
+          327727,
+          348659
+        ],
+        "dexted": [
+          163073,
+          210072,
+          157864,
+          204825,
+          203112,
+          212346,
+          255710
+        ]
+      }
+    },
+    {
+      "id": "input-dc-blocker",
+      "group": "designed",
+      "cap": 1.0,
+      "precision": "f64",
+      "sections": 2,
+      "coefficient_sha256": "536241d19d04d34057dce8d70b1e810a7b6e5158170aeef3cdc989ae4014e79c",
+      "oracle": "certified",
+      "methods": {
+        "scipy-512": {
+          "decision": "approve",
+          "peak": 0.9500000000000004
+        },
+        "scipy-16384": {
+          "decision": "approve",
+          "peak": 0.9500000000000006
+        },
+        "python-control": {
+          "decision": "approve",
+          "peak": 0.9499999999999997,
+          "peak_rad_per_sample": 3.141592653589793
+        },
+        "dexted": {
+          "decision": "approve",
+          "math_status": "certified",
+          "proof_status": "valid",
+          "input_digest": "d26081cbba432fdf3fb3d6a5aaac6b40ff74a7c3a36f3b3259930674b5bda335"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          202871,
+          189601,
+          189201,
+          197503,
+          224353,
+          162201,
+          165236
+        ],
+        "scipy-16384": [
+          984844,
+          1021970,
+          1005726,
+          993237,
+          947539,
+          982221,
+          993597
+        ],
+        "python-control": [
+          374637,
+          325003,
+          319314,
+          363601,
+          345163,
+          299325,
+          352274
+        ],
+        "dexted": [
+          183283,
+          209241,
+          210734,
+          189522,
+          208370,
+          456950,
+          223041
+        ]
+      }
+    },
+    {
+      "id": "unity-strict-boundary",
+      "group": "designed",
+      "cap": 1.0,
+      "precision": "f64",
+      "sections": 1,
+      "coefficient_sha256": "4787a52766c2d47c0d1ba11d22ddb34a2beee258c82364eb9a6fbb8754c63d20",
+      "oracle": "gain_limit_not_met",
+      "methods": {
+        "scipy-512": {
+          "decision": "reject",
+          "peak": 1.0
+        },
+        "scipy-16384": {
+          "decision": "reject",
+          "peak": 1.0
+        },
+        "python-control": {
+          "decision": "unknown",
+          "peak": 1.0,
+          "peak_rad_per_sample": 0.0
+        },
+        "dexted": {
+          "decision": "reject",
+          "math_status": "condition_failed",
+          "proof_status": "not_run",
+          "input_digest": "1c9432431826ece949d9463fe5d5adf8205a2dcf3f6abb04a7fdd395c581ca8d"
+        }
+      },
+      "raw_ns": {
+        "scipy-512": [
+          102072,
+          80079,
+          98266,
+          128441,
+          98396,
+          92498,
+          108331
+        ],
+        "scipy-16384": [
+          543137,
+          518701,
+          508105,
+          488116,
+          493464,
+          519322,
+          465903
+        ],
+        "python-control": [
+          128010,
+          128561,
+          126418,
+          130995,
+          148461,
+          117945,
+          130534
+        ],
+        "dexted": [
+          41131,
+          44436,
+          46419,
+          43634,
+          49193,
+          42202,
+          43715
+        ]
+      }
+    }
+  ]
+}

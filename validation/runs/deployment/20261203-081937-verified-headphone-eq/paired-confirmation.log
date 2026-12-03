@@ -1,0 +1,77 @@
+baseline block 1/4 0.05
+candidate block 1/4 0.06
+candidate block 2/4 0.06
+baseline block 2/4 0.05
+baseline block 3/4 0.05
+candidate block 3/4 0.06
+candidate block 4/4 0.06
+baseline block 4/4 0.05
+Matched all 136 decisions, proof states and canonical certificate hashes
+{
+  "baseline": {
+    "public": {
+      "gate_ns": {
+        "p50_ms": 1.464366,
+        "p95_ms": 1.707702
+      },
+      "verifier_ns": {
+        "p50_ms": 0.513829,
+        "p95_ms": 0.764516
+      }
+    },
+    "analytic": {
+      "gate_ns": {
+        "p50_ms": 0.392207,
+        "p95_ms": 1.644735
+      },
+      "verifier_ns": {
+        "p50_ms": 0.100739,
+        "p95_ms": 0.47626
+      }
+    },
+    "holdout": {
+      "gate_ns": {
+        "p50_ms": 0.466218,
+        "p95_ms": 1.738316
+      },
+      "verifier_ns": {
+        "p50_ms": 0.128641,
+        "p95_ms": 0.492485
+      }
+    },
+    "full_sweep_ms": 263.85492
+  },
+  "candidate": {
+    "public": {
+      "gate_ns": {
+        "p50_ms": 1.308269,
+        "p95_ms": 1.711811
+      },
+      "verifier_ns": {
+        "p50_ms": 0.5151,
+        "p95_ms": 0.731814
+      }
+    },
+    "analytic": {
+      "gate_ns": {
+        "p50_ms": 0.377857,
+        "p95_ms": 1.355589
+      },
+      "verifier_ns": {
+        "p50_ms": 0.098601,
+        "p95_ms": 0.478474
+      }
+    },
+    "holdout": {
+      "gate_ns": {
+        "p50_ms": 0.441978,
+        "p95_ms": 1.400581
+      },
+      "verifier_ns": {
+        "p50_ms": 0.128615,
+        "p95_ms": 0.488138
+      }
+    },
+    "full_sweep_ms": 181.313039
+  }
+}
