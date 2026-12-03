@@ -1,7 +1,7 @@
 {
-  "checkpoint": "0.06",
-  "baseline": "4ed354cad26d6e7ff2d0acd4f775e8cc6b318b88",
-  "evidence": "../../validation/runs/deployment/20261203-081937-verified-headphone-eq/README.md",
+  "checkpoint": "0.07",
+  "baseline": "8d6a226f84229516f45cdb6c603ed1b35d296a63",
+  "evidence": "../../validation/runs/deployment/20261203-190647-verified-deployment-handoff/README.md",
   "production": {
     "bibo": "exact represented coefficients and zero-state linear arithmetic",
     "deployment": "independent serialized-proof checks after final coefficient quantization or reparse",
@@ -11,7 +11,8 @@
   "research": {
     "crouzeix": "established Crouzeix\u2013Palencia constant, nonnormal Jordan comparison",
     "exact_dft": "four Gaussian-rational samples compared with SciPy FFT and the exact whole-band predicate",
-    "production_constant_changed": false
+    "production_constant_changed": false,
+    "crouzeix_sos_screen": "three public SOS realizations, nine rigorous rectangle bounds, zero contraction proofs"
   },
   "unverified": [
     "Arm DSP and Helium/MVE target kernels",
@@ -65,5 +66,14 @@
       "AKG K371 Q15 at 44.1 kHz"
     ],
     "scope": "Linux x86-64 host kernels and offline CamillaDSP file replay"
+  },
+  "deployment_006_evidence": "../../validation/runs/deployment/20261203-081937-verified-headphone-eq/README.md",
+  "verified_deployment_handoff": {
+    "public_presets": 15,
+    "public_cases": 60,
+    "designed_cases": 6,
+    "paired_proof_cases": 136,
+    "physical_runtime_scope": "Linux x86-64 CamillaDSP file replay and CMSIS-DSP scalar host kernels",
+    "warm_oracle_and_cold_data": "../../validation/runs/deployment/20261203-190647-verified-deployment-handoff/README.md"
   }
 }

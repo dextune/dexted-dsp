@@ -35,6 +35,21 @@ class PortableRequestCliTests(unittest.TestCase):
             self.assertEqual(self.invoke('verify', source, proof, *options)[0], 1)
             self.assertEqual(self.invoke('verify', request, proof, '--max-gain', '0.8')[0], 1)
 
+    def test_cmsis_distinguishes_proof_budget_from_rejection(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / 'sos.json'
+            header = Path(temp) / 'previous.h'
+            header.write_text('previous verified output')
+            source.write_text(json.dumps([[0.5, 0, 0, 1, 0, 0]] * 33))
+            self.assertEqual(self.invoke('check', source)[0], 3)
+            status, report = self.invoke('export-cmsis', source, '--fmt', 'f32',
+                                         '--no-optimize-stages', '--output', header)
+            self.assertEqual((status, report['verification_status']), (3, 'resource_limited'))
+            source.write_text(json.dumps([[1, 0, 0, 1, 0, 0]]))
+            status, report = self.invoke('export-cmsis', source, '--fmt', 'f32', '--output', header)
+            self.assertEqual((status, report['verification_status']), (1, 'condition_failed'))
+            self.assertEqual(header.read_text(), 'previous verified output')
+
     def test_autoeq_roundtrip_and_failed_prepare_preserve_output(self):
         with tempfile.TemporaryDirectory() as temp:
             source, prepared, proof = (Path(temp) / name for name in ('preset.txt', 'request.json', 'proof.json'))

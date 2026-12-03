@@ -81,7 +81,7 @@ Reproduction on different hardware will have different latency distributions.
 ## Separate exact matrix benchmark (2026-11-30)
 
 The [public exact matrix protocol](matrix-external-protocol-v1.md) and
-[complete local result](../../validation/competitive-exact/external-20261130-7fa2/decision.md)
+complete local result (archived path `../../validation/competitive-exact/external-20261130-7fa2/decision.md`)
 compare full producer, canonical JSON and independently checked ideal tensor
 norm bounds with actual FLINT arithmetic. The original frequency sampling
 benchmark above is not pooled with these measurements. The exact SOS [separate protocol](exact-protocol-v1.md) was subsequently executed; see the evidence below.
@@ -98,7 +98,7 @@ adapter. For complex-matrix-power6, p50 was 1.921 ms vs 3.128 / 2.019 ms,
 with a 19.48% smaller verified upper. Other cases were slower or gave looser
 bounds; two Disk lanes did not finish external Gram audit within the CPU cap.
 These are not uniform superiority, audio throughput or independently
-reproduced claims. [Full matrix results and reproducible protocol](../../validation/competitive-exact/external-20261130-7fa2/decision.md).
+reproduced claims. Full matrix results and reproducible protocol (archived path `../../validation/competitive-exact/external-20261130-7fa2/decision.md`).
 
 ### Fixed norm target feasibility (2026-12-01)
 
@@ -108,7 +108,7 @@ targets and all 14 relaxed targets; the custom FLINT checked decision
 proved all 28. Quotient passed the predeclared speed/p95 gate on 2/14
 original and 8/14 relaxed targets. Large relaxed-target speed ratios
 do not establish equally tight bounds, general FLINT superiority, or
-audio throughput. [Protocol, complete observations and limitations](../../validation/competitive-exact/matched-20261201-e91a/decision.md).
+audio throughput. Protocol, complete observations and limitations (archived path `../../validation/competitive-exact/matched-20261201-e91a/decision.md`).
 
 **Exact SOS decision comparison (separate scope):** on the same N100
 single-core class, Dexted's portable proof plus independent verification
@@ -119,12 +119,12 @@ versus FLINT rational Sturm decision, and 31 versus a SymPy + independent
 FLINT recomputation workflow. The median case speed ratios were 2.205x,
 0.227x and 2.757x respectively; FLINT decision is usually faster.
 These are different proof-transport contracts, locally composed external
-adapters, and not audio throughput. [Full results and limitations](../../validation/competitive-exact/sos-20261201-b73c/decision.md).
+adapters, and not audio throughput. Full results and limitations (archived path `../../validation/competitive-exact/sos-20261201-b73c/decision.md`).
 
 ### Stronger SymPy FLINT-ground comparator
 
-[Separate exact SOS results](../../validation/competitive-exact/ground-20261201-c613/decision.md) compare Dexted's verified portable proof against both SymPy ground backends and a FLINT rational decision adapter. See complete outcome and latency distributions, including losses; no equivalent portable external witness or audio throughput claim.
+Separate exact SOS results (archived path `../../validation/competitive-exact/ground-20261201-c613/decision.md`) compare Dexted's verified portable proof against both SymPy ground backends and a FLINT rational decision adapter. See complete outcome and latency distributions, including losses; no equivalent portable external witness or audio throughput claim.
 
 ### Primitive integer Sturm comparator
 
-[Separate exact SOS evidence](../../validation/competitive-exact/primitive-20261201-a829/decision.md) compares a locally composed FLINT primitive pseudo-remainder decision, rational FLINT, SymPy, and Dexted portable proof. All outcomes retained; not a portable witness equivalence claim.
+Separate exact SOS evidence (archived path `../../validation/competitive-exact/primitive-20261201-a829/decision.md`) compares a locally composed FLINT primitive pseudo-remainder decision, rational FLINT, SymPy, and Dexted portable proof. All outcomes retained; not a portable witness equivalence claim.

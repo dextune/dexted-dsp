@@ -16,4 +16,4 @@ python "$EX/export_request.py" "$EX/preset.json" --sample-rate 44100 --precision
 dexted-dsp check "$OUT/fail.json"   # Expected exit 1: condition_failed
 ```
 
-Observed: the strict 1.125 cap certifies and independently rechecks. The same filter fails a strict 1.0 cap; reusing the 1.125 proof for 1.0 also fails. The cap is an example policy, not an upstream limit. This checks the modeled fixed coefficients, not a running DSP engine or actual clipping with audio input. The [earlier coefficient replay](../../validation/runs/performance/20261201-110550-published-filter-comparison/README.md#decision-checks) documents the exact expected peak and source.
+Observed: the strict 1.125 cap certifies and independently rechecks. The same filter fails a strict 1.0 cap; reusing the 1.125 proof for 1.0 also fails. The cap is an example policy, not an upstream limit. This checks the modeled fixed coefficients, not a running DSP engine or actual clipping with audio input. The earlier coefficient replay (archived path `../../validation/runs/performance/20261201-110550-published-filter-comparison/README.md`) documents the exact expected peak and source.

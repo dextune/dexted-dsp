@@ -1,5 +1,7 @@
 # Validation evidence
 
+[0.07 verified deployment handoff](runs/deployment/20261203-190647-verified-deployment-handoff/README.md) includes distinct-channel execution, header identity checks, expanded exact comparison, and paired process timing.
+
 [0.06 verified headphone EQ rollout](runs/deployment/20261203-081937-verified-headphone-eq/README.md) records the CamillaDSP correction, public Q31/F32/Q15 replays, independent exact comparison, and paired proof-generation performance.
 
 [0.05 standalone release candidate](runs/release/20261203-041718-standalone-candidate/README.md) records wheel and source installation without a checkout, MIT notice inclusion, and proof round trips.
@@ -14,4 +16,4 @@ The [production-readiness run](runs/production/20261203-014618-production-readin
 
 ## Legacy benchmark paths
 
-Some historical run links point to archived artifacts absent from the current Git tree. The active [benchmark index](../benchmarks/README.md) lists the available runners and linked historical evidence. Current production evidence has its own manifest.
+Historical references to artifacts absent from the current Git tree are shown as archive paths in the maintained documentation. The active [benchmark index](../benchmarks/README.md) lists the available runners and linked historical evidence. Current production evidence has its own manifest.

@@ -1,0 +1,95 @@
+Processing /tmp/dsp007/base-dist/dexted_dsp-0.6-py3-none-any.whl
+Installing collected packages: dexted-dsp
+Successfully installed dexted-dsp-0.6
+Processing /tmp/dsp007/dist/dexted_dsp-0.7-py3-none-any.whl
+Installing collected packages: dexted-dsp
+Successfully installed dexted-dsp-0.7
+{
+  "base": {
+    "p50_ms": 70.31525500000001,
+    "p95_ms": 90.54132839999998,
+    "peak_rss_kib": 14848
+  },
+  "candidate": {
+    "p50_ms": 53.0190895,
+    "p95_ms": 65.47521354999999,
+    "peak_rss_kib": 13440
+  }
+}
+baseline block 1/4 0.06
+candidate block 1/4 0.07
+candidate block 2/4 0.07
+baseline block 2/4 0.06
+baseline block 3/4 0.06
+candidate block 3/4 0.07
+candidate block 4/4 0.07
+baseline block 4/4 0.06
+Matched all 136 decisions, proof states and canonical certificate hashes
+{
+  "baseline": {
+    "public": {
+      "gate_ns": {
+        "p50_ms": 1.332518,
+        "p95_ms": 1.658306
+      },
+      "verifier_ns": {
+        "p50_ms": 0.513534,
+        "p95_ms": 0.715802
+      }
+    },
+    "analytic": {
+      "gate_ns": {
+        "p50_ms": 0.380879,
+        "p95_ms": 1.384668
+      },
+      "verifier_ns": {
+        "p50_ms": 0.098028,
+        "p95_ms": 0.485807
+      }
+    },
+    "holdout": {
+      "gate_ns": {
+        "p50_ms": 0.44489,
+        "p95_ms": 1.466417
+      },
+      "verifier_ns": {
+        "p50_ms": 0.126706,
+        "p95_ms": 0.528986
+      }
+    },
+    "full_sweep_ms": 180.633816
+  },
+  "candidate": {
+    "public": {
+      "gate_ns": {
+        "p50_ms": 1.301176,
+        "p95_ms": 1.449837
+      },
+      "verifier_ns": {
+        "p50_ms": 0.503389,
+        "p95_ms": 0.64707
+      }
+    },
+    "analytic": {
+      "gate_ns": {
+        "p50_ms": 0.373668,
+        "p95_ms": 1.326796
+      },
+      "verifier_ns": {
+        "p50_ms": 0.090962,
+        "p95_ms": 0.477633
+      }
+    },
+    "holdout": {
+      "gate_ns": {
+        "p50_ms": 0.434926,
+        "p95_ms": 1.375836
+      },
+      "verifier_ns": {
+        "p50_ms": 0.105284,
+        "p95_ms": 0.493116
+      }
+    },
+    "full_sweep_ms": 176.61049
+  }
+}

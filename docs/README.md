@@ -44,9 +44,9 @@ Reference command: run `python dev/tools/documentation/check_links.py`, `python 
 
 ## Industrial qualification plan
 
-[Goals, development, validation and release plan](plan/README.md) — twelve quantitative targets, 45 work packages, eight mandatory approval gates, and requirements for long-running and real customer data. Targets are not completed results.
+[Adoption readiness plan](plan/ADOPTION_READINESS_PLAN.md) and [current research program](plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md).
 
-[24-case, 76-hour data plan](plan/04_DATASET_AND_LONGRUN.md) · [Runnable generation and validation runbook](plan/10_EXECUTION_RUNBOOK.md) · [Six 30-minute reference processor runs](plan/evidence/README.md). Synthetic reference-processor checks do not replace industrial qualification or field-data validation.
+24-case, 76-hour data plan (archived path `plan/04_DATASET_AND_LONGRUN.md`) · Runnable generation and validation runbook (archived path `plan/10_EXECUTION_RUNBOOK.md`) · Six 30-minute reference processor runs (archived path `plan/evidence/README.md`). Synthetic reference-processor checks do not replace industrial qualification or field-data validation.
 
 ## Contributing and security
 

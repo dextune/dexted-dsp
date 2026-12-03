@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 import json
 from math import acos, pi
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
@@ -15,7 +17,10 @@ from scipy.signal import freqz_sos, sosfilt
 import yaml
 
 from deployment_replacement import AUTOEQ_REV, ROOT, git_at, preset_bytes, sha256
-from dexted_dsp import check_sos, export_cmsis_c_header, parse_autoeq_txt, parse_camilladsp_yaml
+from dexted_dsp import (ArtifactPolicy, Biquad, approve_artifact, check_sos,
+                        export_cmsis_c_header, parse_autoeq_txt, parse_camilladsp_yaml,
+                        read_artifact_bundle, publish_artifact_bundle)
+from dexted_dsp.io.envelope import read_bounded_file
 
 sys.path.insert(0, str(ROOT / 'dev' / 'tools' / 'validation'))
 from production_integrations import as_sos, reference_fixed
@@ -130,6 +135,131 @@ def camilla_replay(args, work):
             'measurements': measurements}
 
 
+def channel_replay(args, work):
+    presets = [
+        preset_bytes(args.autoeq, 'over-ear', name)
+        for name in ('Sennheiser HD 560S', 'Sennheiser HD 599')
+    ]
+    rows = [parse_autoeq_txt(data.decode(), sample_rate_hz=FS).sections for _, data in presets]
+    inputs, output = work / 'stereo.raw', work / 'stereo-out.raw'
+    samples = stereo_samples()
+    inputs.write_bytes(samples.tobytes())
+    config = {'devices': {'samplerate': FS, 'chunksize': 128,
+                          'capture': dict(type='RawFile', channels=2, filename=str(inputs), format='FLOAT64LE'),
+                          'playback': dict(type='File', channels=2, filename=str(output), format='FLOAT64LE')},
+              'filters': {}, 'pipeline': []}
+    orders = []
+    for ch, sections in enumerate(rows):
+        names = [f'channel{ch}_eq{i}' for i in range(len(sections))]
+        for name, section in zip(names, sections, strict=True):
+            config['filters'][name] = {'type': 'Biquad', 'parameters': {
+                'type': 'Free', **dict(zip(('b0', 'b1', 'b2', 'a1', 'a2'), section.coefficients, strict=True)),
+            }}
+        # Different gain placement and deliberate reverse order in the second channel.
+        gain_name = f'gain{ch}'
+        config['filters'][gain_name] = {'type': 'Gain', 'parameters': {'gain': 6.0 if ch == 0 else -6.0}}
+        order = names[:1] + [gain_name] + names[1:] if ch == 0 else names[::-1] + [gain_name]
+        orders.append(order)
+        config['pipeline'].extend({'type': 'Filter', 'channels': [ch], 'names': [name]} for name in order)
+    measured = []
+    for tag, left_db, expected_exits in (('candidate', 6.0, [1, 0]), ('corrected', -6.0, [0, 0])):
+        config['filters']['gain0']['parameters']['gain'] = left_db
+        path = work / (tag + '-stereo.yml')
+        serialized = yaml.safe_dump(config, sort_keys=False)
+        path.write_text(serialized, encoding='utf-8')
+        syntax = execute(str(args.camilla), '--check', str(path), text=True)
+        assert syntax.returncode == 0, syntax.stderr
+        no_channel = cli('check', path, '--max-gain', 1.0)
+        assert no_channel.returncode == 2
+        gates, proof_exits, reference = [], [], []
+        for ch, gain_db in enumerate((left_db, -6.0)):
+            gain = Biquad.from_coefficients([10 ** (gain_db / 20), 0, 0, 0, 0])
+            expected = (rows[ch][:1] + (gain,) + rows[ch][1:] if ch == 0
+                        else rows[ch][::-1] + (gain,))
+            assert parse_camilladsp_yaml(serialized, channel=ch).sections == expected
+            proof = work / f'{tag}-channel-{ch}.json'
+            checked = cli('check', path, '--channel', ch, '--max-gain', 1.0, '--output', proof)
+            gates.append(checked.returncode)
+            if checked.returncode == 0:
+                verified = cli('verify', path, proof, '--channel', ch, '--max-gain', 1.0)
+                assert verified.returncode == 0, verified.stderr
+                proof_exits.append(verified.returncode)
+            reference.append(sosfilt(as_sos(expected), samples[:, ch]))
+        assert gates == expected_exits, gates
+        output.unlink(missing_ok=True)
+        result = execute(str(args.camilla), str(path), text=True)
+        assert result.returncode == 0, result.stderr
+        actual = np.fromfile(output, dtype='<f8').reshape(-1, 2)
+        assert actual.shape == samples.shape
+        errors = np.max(np.abs(actual - np.column_stack(reference)), axis=0)
+        assert max(errors) < 1e-9, errors
+        measured.append({'variant': tag, 'gate_exits': gates, 'verify_exits': proof_exits,
+                         'no_channel_exit': no_channel.returncode, 'left_gain_db': left_db,
+                         'syntax_exit': syntax.returncode, 'runtime_exit': result.returncode,
+                         'frames': len(actual), 'max_abs_error_by_channel': errors.tolist(),
+                         'output_sha256': sha256(output.read_bytes()).hexdigest()})
+    return {'workflow': 'camilladsp-distinct-channels', 'pipeline_order': orders,
+            'presets': [{'path': path, 'sha256': sha256(data).hexdigest()} for path, data in presets],
+            'measurements': measured}
+
+
+def bound_header(work, export):
+    """Stage only a header that matches the trusted model, policy and release pins."""
+    rows = export.quantized_sections
+    policy = ArtifactPolicy('firmware-eq', 1, 'float32', 'little',
+                            tuple(f'biquad{i}' for i in range(len(rows))),
+                            export.max_gain, proof_schema='dexted-dsp/cascade/v1')
+    coefficients = b''.join(struct.pack('<5f', *row.coefficients) for row in rows)
+    proof = check_sos(rows, policy.max_gain)
+    assert proof.verified
+    proof_bytes = json.dumps(proof.proof, sort_keys=True).encode()
+    coefficient_pin = sha256(coefficients).hexdigest()
+    bundle = approve_artifact(coefficients, proof_bytes, policy, expected_artifact_sha256=coefficient_pin)
+    assert bundle.artifact_release_allowed, bundle.reason
+    bundle_path = work / 'firmware-coefficients.bundle.json'
+    published = publish_artifact_bundle(bundle_path, bundle.artifact.bundle_bytes, policy,
+                                        expected_artifact_sha256=coefficient_pin)
+    assert published.published, published.reason
+    header = export.header_text.encode()
+    header_pin = sha256(header).hexdigest()
+    incoming = work / 'incoming.h'
+
+    def stage(expected_policy, expected_header_pin):
+        approved = read_artifact_bundle(bundle_path, expected_policy, expected_artifact_sha256=coefficient_pin)
+        if not approved.artifact_release_allowed:
+            return approved.status
+        snapshot = read_bounded_file(incoming, max_bytes=65_536)
+        if sha256(snapshot).hexdigest() != expected_header_pin or snapshot != header:
+            return 'header_mismatch'
+        (work / 'eq.h').write_bytes(snapshot)
+        return 'ready'
+
+    first_literal = f'{float(export.raw_coefficients[0][0]).hex()}f'.encode()
+    changed_header = header.replace(first_literal, b'0x1.0p+0f', 1)
+    earlier = export_cmsis_c_header(rows[:-1], fmt='f32', symbol=export.symbol,
+                                   max_gain=policy.max_gain, optimize_stages=False, apply_safe_preamp=True)
+    assert earlier.verified and earlier.header_text.encode() != header and changed_header != header
+    changed_coefficients = coefficients[:-1] + bytes([coefficients[-1] ^ 1])
+    changed = approve_artifact(changed_coefficients, proof_bytes, policy, expected_artifact_sha256=coefficient_pin)
+    assert changed.status == 'binding_mismatch'
+    (work / 'eq.h').unlink(missing_ok=True)
+    outcomes = {'changed_coefficients': changed.status}
+    for label, payload, caller_policy, pin in (
+        ('changed_header', changed_header, policy, header_pin),
+        ('changed_header_with_new_digest', changed_header, policy, sha256(changed_header).hexdigest()),
+        ('wrong_policy', header, replace(policy, max_gain=0.9), header_pin),
+        ('prior_verified_header', earlier.header_text.encode(), policy, header_pin),
+        ('correct_header', header, policy, header_pin),
+    ):
+        incoming.write_bytes(payload)
+        status = stage(caller_policy, pin)
+        assert (status == 'ready') == (label == 'correct_header'), (label, status)
+        assert (work / 'eq.h').exists() == (label == 'correct_header')
+        outcomes[label] = status
+    return {'header_sha256': header_pin, 'coefficient_artifact_sha256': coefficient_pin,
+            'policy_sha256': policy.sha256, 'outcomes': outcomes}
+
+
 def cmsis_replay(args, work):
     path, preset = preset_bytes(args.autoeq, 'over-ear', 'Audio-Technica ATH-M50x')
     sections = parse_autoeq_txt(preset.decode(), sample_rate_hz=FS).sections
@@ -176,7 +306,10 @@ def cmsis_replay(args, work):
                                scipy_gain_estimate_at_witness=float(abs(response[0])))
             records.append({**details, 'runtime': 'blocked'})
             continue
-        (work/'eq.h').write_text(export.header_text, encoding='utf-8')
+        if args.handoff and variant == 'stock-f32':
+            details['deployment_handoff'] = bound_header(work, export)
+        else:
+            (work/'eq.h').write_text(export.header_text, encoding='utf-8')
         (work/'driver.c').write_text(FIRMWARE_SOURCE, encoding='utf-8')
         binary = work/'external-filter'
         build = execute(args.cc, '-std=c99', '-O2', '-Wall', '-Wextra', '-Werror', '-D__GNUC_PYTHON__',
@@ -221,6 +354,7 @@ def main():
     parser.add_argument('--cmsis', required=True, type=lambda s: Path(s).resolve())
     parser.add_argument('--cc', default='cc')
     parser.add_argument('--public-q31', action='store_true', help='also compile and execute the public ATH-M50x Q31 variant')
+    parser.add_argument('--handoff', action='store_true', help='replay distinct stereo channels and a pinned F32 header handoff')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     if args.output.exists():
@@ -234,7 +368,8 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
         results = []
-        for replay in (camilla_replay, cmsis_replay):
+        replays = (camilla_replay, cmsis_replay, channel_replay) if args.handoff else (camilla_replay, cmsis_replay)
+        for replay in replays:
             observation = replay(args, work)
             print(json.dumps(observation, allow_nan=False), flush=True)
             results.append(observation)

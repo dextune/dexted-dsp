@@ -1,0 +1,13 @@
+Processing /tmp/dsp007/base-source/src/python
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: dexted-dsp
+  Building wheel for dexted-dsp (pyproject.toml): started
+  Building wheel for dexted-dsp (pyproject.toml): finished with status 'done'
+  Created wheel for dexted-dsp: filename=dexted_dsp-0.6-py3-none-any.whl size=108139 sha256=7b329c1ca80695ce4048730ed15e0e4b7c6496e3db75671f7a7ea38e19a51040
+  Stored in directory: /tmp/pip-ephem-wheel-cache-a5epj6kp/wheels/3b/8c/d4/cf0b74bc240ae1f99f07c77f387d2aa8c4613fdebcc8570890
+Successfully built dexted-dsp

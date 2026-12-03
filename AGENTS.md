@@ -14,7 +14,7 @@ Use this file as the first project reference for each scheduled research run or 
 | `benchmarks/` | Keep only its index README and role directories at the top level. Put executable harnesses, dependency lists, protocols and fixed inputs under their benchmark component or shared tooling. Archive paths stay in place. |
 | `validation/` | Run archives, manifests and evidence index. Keep frozen observations immutable, including failures. |
 
-Keep the root limited to the six role directories above and `README.md`, `AGENTS.md`, `LICENSE`, `.gitattributes`, and `.gitignore`. Place build metadata with its component and [citation metadata](docs/project/CITATION.cff) under project documentation. Do not add root compatibility wrappers or generated files.
+Keep the root limited to the six role directories above and `README.md`, `AGENTS.md`, `LICENSE`, `.gitattributes`, and `.gitignore`. Place build metadata with its component and [citation metadata](docs/project/CITATION.cff) under project documentation. The existing GitHub composite action and workflow definitions are compatibility paths. Do not add root compatibility wrappers or generated files.
 
 ## Public examples and project versions
 

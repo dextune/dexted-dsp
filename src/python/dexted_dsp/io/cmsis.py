@@ -47,6 +47,7 @@ class CmsisExportResult:
     quantized_sections: tuple[Biquad, ...]
     raw_coefficients: tuple[tuple[int | float, ...], ...]
     header_text: str
+    verification_status: str = 'not_run'
 
     def as_dict(self) -> dict:
         return {
@@ -56,6 +57,7 @@ class CmsisExportResult:
             'post_shift': self.post_shift,
             'max_gain': self.max_gain,
             'verified': self.verified,
+            'verification_status': self.verification_status,
             'stable': self.stable,
             'peak_upper_db': self.peak_upper_db,
             'max_internal_stage_db': self.max_internal_stage_db,
@@ -223,7 +225,16 @@ def export_cmsis_c_header(
     # The verifier reads the exact values encoded by the generated literals/layout.
     # Headroom diagnostics do not determine the deployment coefficient verdict.
     stable = all(certify(section).denominator_stable for section in q_tuple)
-    verified = stable and check_sos(q_tuple, max_gain=gamma).verified
+    gate = check_sos(q_tuple, max_gain=gamma) if stable else None
+    verified = gate is not None and gate.verified
+    if gate is None:
+        verification_status = 'denominator_not_schur'
+    elif gate.execution_status == 'resource_limited':
+        verification_status = 'resource_limited'
+    elif gate.math_status == 'certified' and not verified:
+        verification_status = 'verification_failed'
+    else:
+        verification_status = gate.math_status
     peak_upper_db: float | None = None
     max_internal_db: float | None = None
     if stable:
@@ -262,4 +273,5 @@ def export_cmsis_c_header(
         quantized_sections=q_tuple,
         raw_coefficients=tuple(raw_rows),
         header_text=header,
+        verification_status=verification_status,
     )

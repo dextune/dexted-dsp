@@ -12,6 +12,8 @@
 
 Fixed-point shifts are chosen from the ranges above. The exporter chooses the smallest shift for which rounding to nearest, ties to even fits every coefficient, or rejects an unrepresentable explicit shift. The Q15 decoder also accepts legacy unpadded rows for existing callers. Headers include `arm_math.h`, use exact C99 hexadecimal float literals, and bind the actual coefficient layout and postShift by SHA-256. Use four zero-initialized state values per stage through the corresponding CMSIS initialization function. The recorded run covers host scalar kernels and C99/C++20 consumers. Check the Arm-specific DSP/MVE kernels and deployed input range on the target when evaluating overflow, saturation, or fixed-point feedback effects.
 
+The exporter uses the default v1 independent checker, which can approve up to 32 sections. `export-cmsis` reports the result in `verification_status`. Exit 1 indicates a mathematical failure. Exit 3 indicates an inconclusive or resource-limited check. Both preserve an existing output file. A build must require exit 0 and check the intended header identity.
+
 ## CamillaDSP and AutoEq
 
 Install `./src/python[camilladsp]` for YAML. The parser follows the configured processing sample rate, channel assignment, bypass flags, reference order, and repeated filters. It supports static `Gain` in dB or linear scale with inversion and mute, `Free` biquads, and supported Q-parameter RBJ biquads. An active mixer, processor, resampler, or unsupported filter is rejected. Parametric import computes model coefficients from the configuration. A `Free` stage carries supplied coefficients directly.

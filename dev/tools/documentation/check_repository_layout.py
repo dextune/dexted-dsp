@@ -13,6 +13,8 @@ from datetime import datetime, timedelta
 ROOT = Path(__file__).resolve().parents[3]
 ROOT_FILES = {"README.md", "AGENTS.md", "LICENSE", ".gitignore", ".gitattributes"}
 ROOT_DIRS = {"docs", "src", "dev", "benchmarks", "validation", "examples"}
+GITHUB_COMPAT_FILES = {"action.yml"}
+GITHUB_COMPAT_DIRS = {".github"}
 GENERATED_DIRS = {".git", ".venv", ".wheel-test", ".pytest_cache", "build", "dist", "local-install", "_build", "__pycache__"}
 REQUIRED_DOCS = (
     "docs/README.md", "docs/project/OVERVIEW.md", "docs/project/RELEASING.md",
@@ -22,7 +24,7 @@ REQUIRED_DOCS = (
     "docs/SECURITY.md", "docs/ISSUE_TEMPLATE/bug_report.md", "docs/legal/NOTICE.md", "validation/README.md",
     "dev/github/README.md", "dev/tools/documentation/check_links.py",
     "docs/project/CITATION.cff", "src/cpp/CMakeLists.txt", "src/python/pyproject.toml",
-    "src/python/MANIFEST.in", "src/python/packaging/_dexted_build_backend.py",
+    "src/python/MANIFEST.in", "src/python/packaging/LICENSE", "src/python/packaging/NOTICE",
     "benchmarks/README.md", "dev/tools/benchmark/run_evidence.py", "examples/README.md",
 )
 ROLE_DIRS = {
@@ -30,11 +32,11 @@ ROLE_DIRS = {
     "dev": {"examples", "github", "tests", "tools"},
     "dev/tests": {"computation", "proof", "runtime", "integration"},
     "dev/tools": {"benchmark", "build", "documentation", "validation"},
-    "benchmarks": {"archive", "biquad", "competitive", "figures", "mathematics", "numerical", "results", "shared", "suites"},
+    "benchmarks": {"biquad", "competitive", "figures", "numerical", "results", "shared", "suites"},
     "benchmarks/competitive": {"audits", "figures", "results", "runners"},
     "benchmarks/numerical": {"runners"},
     "benchmarks/suites": {"audits", "fixtures", "runners"},
-    "src/python/dexted_dsp": {"certification", "experimental", "filters", "io", "runtime"},
+    "src/python/dexted_dsp": {"certification", "filters", "io", "runtime"},
 }
 LOCALE_DIRS = {"en", "ko", "zh-CN", "ja"}
 LEGACY_RUNS = {"v0.1.0"}
@@ -182,6 +184,8 @@ def check_public_examples(root=ROOT):
 def check():
     files = {p.name for p in ROOT.iterdir() if p.is_file() and p.name != ".git"}
     folders = {p.name for p in ROOT.iterdir() if p.is_dir() and p.name not in GENERATED_DIRS and not p.name.endswith('.egg-info')}
+    files -= GITHUB_COMPAT_FILES
+    folders -= GITHUB_COMPAT_DIRS
     failures=[]
     if files!=ROOT_FILES:
         failures.append(f'root files: unexpected={sorted(files-ROOT_FILES)}, missing={sorted(ROOT_FILES-files)}')

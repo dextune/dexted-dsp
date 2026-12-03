@@ -122,7 +122,9 @@ The exact cascade transfer here is 0.75. Joint certification preserves frequency
 
 Cascade statuses are `certified`, `denominator_not_schur`, `condition_failed`, and `unknown`. `condition_failed` has an exact nonpositive strict-gap witness. `unknown` means the resource budget did not produce a proof; it does not mean stable, unstable, or acceptable. Individual unstable sections are rejected even if poles appear algebraically canceled by other sections.
 
-Default budgets: `max_depth=48`, `max_nodes=20000`. Supported maxima: depth 128, nodes 100,000, sections 32. Increasing budgets can help but does not guarantee fast completion on near-zero high-degree cases.
+The default v1 gate independently verifies approvals for 1–32 sections. Python's cascade producer can analyze up to 64 sections. If it finds a positive claim above 32, `check_sos` returns `resource_limited` with no verified proof and the CLI returns exit 3. A definite mathematical failure detected by the producer still returns exit 1. The optional hybrid engine has separate algebraic work limits.
+
+Default budgets are `max_depth=48` and `max_nodes=20000`, with maxima of 128 and 100,000. Increasing these budgets cannot change the v1 consumer's 32-section limit.
 
 ## 6. JSON CLI, saved certificates and expected failures
 
@@ -179,7 +181,7 @@ int main() {
 
 Return codes: `1` certified, `0` not certified, `-1` invalid input. The C ABI additionally catches exceptions and returns/stores `-2`. **Never cast these integer codes directly to bool:** negative error codes would become true. The header API can throw allocation exceptions. Do not use fast-math.
 
-A CMake consumer uses `find_package(DextedDSP CONFIG REQUIRED)` and links `DextedDSP::dexted_dsp`; configure it with the installed prefix in `CMAKE_PREFIX_PATH`. C++ coefficients are binary32 only; its threshold is binary64. Native cascades are not implemented.
+A CMake consumer uses `find_package(DextedDSP CONFIG REQUIRED)` and links `DextedDSP::dexted_dsp`; configure it with the installed prefix in `CMAKE_PREFIX_PATH`. The installed C API exposes binary32 and binary64 biquad and cascade entry points. Its v1 cascade entry points support 1–32 sections and use a binary64 threshold.
 
 Optional Python native smoke check, Linux example:
 

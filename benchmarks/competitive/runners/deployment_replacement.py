@@ -35,6 +35,10 @@ PRESETS = {
                  'Beyerdynamic DT 770 Pro', 'Sennheiser HD 600', 'Sennheiser HD 650'),
     'in-ear': ('Etymotic ER2XR', 'Moondrop Aria', 'Shure SE215'),
 }
+ADDITIONAL_PRESETS = {
+    'over-ear': ('Beyerdynamic DT 990 Pro', 'Sennheiser HD 560S', 'Sennheiser HD 599'),
+    'in-ear': ('Etymotic ER4XR', 'Moondrop Blessing 2', 'Tin HiFi T2'),
+}
 METHODS = ('scipy-512', 'scipy-16384', 'python-control', 'dexted')
 TRIALS = 7
 
@@ -48,8 +52,9 @@ def preset_bytes(checkout, family, name):
     return path, git_at(checkout, 'show', f'{AUTOEQ_REV}:{path}')
 
 
-def public_cases(checkout):
-    for family, names in PRESETS.items():
+def public_cases(checkout, *, expanded=False):
+    for family, original in PRESETS.items():
+        names = original + ADDITIONAL_PRESETS[family] if expanded else original
         for name in names:
             path, source = preset_bytes(checkout, family, name)
             for fs in (44100, 48000):
@@ -180,6 +185,7 @@ def summarize(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--autoeq', required=True, type=Path)
+    parser.add_argument('--expanded', action='store_true', help='include six additional pinned public presets')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     if args.output.exists():
@@ -191,9 +197,9 @@ def main():
     environment = dict(platform=platform.platform(), cpu=cpu, python=platform.python_version(),
                        numpy=np.__version__, scipy=scipy.__version__, control=control.__version__,
                        slycot=slycot.__version__, sympy=sympy.__version__, dexted=dexted_dsp.__version__,
-                       autoeq_revision=AUTOEQ_REV, repeats=TRIALS)
+                       autoeq_revision=AUTOEQ_REV, repeats=TRIALS, expanded=args.expanded)
     print(json.dumps({'environment': environment}), flush=True)
-    cases = list(public_cases(args.autoeq))
+    cases = list(public_cases(args.autoeq, expanded=args.expanded))
     for name, sections in designed_cases():
         cases.append(({'id': name, 'group': 'designed', 'cap': 1.0, 'precision': 'f64'}, sections))
     rows = []

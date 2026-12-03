@@ -140,7 +140,7 @@ The hidden-peak example has an exact magnitude of 2 at `omega=pi/2`. The curve i
 
 ### Evidence and reproduction
 
-[Raw JSON and repeated timings](../../benchmarks/results/benchmark.json) · [CSV summary](../../benchmarks/results/summary.csv) · [Coefficient arrays](../../dev/tools/benchmark/restore_fixtures.py) · [Protocol and source hashes](../../benchmarks/results/protocol.json) · [Environment](../../benchmarks/results/environment.json) · [Recorded run log](../../validation/runs/v0.1.0/benchmark_run.log)
+[Raw JSON and repeated timings](../../benchmarks/results/benchmark.json) · [CSV summary](../../benchmarks/results/summary.csv) · [Coefficient arrays](../../dev/tools/benchmark/restore_fixtures.py) · [Protocol and source hashes](../../benchmarks/results/protocol.json) · [Environment](../../benchmarks/results/environment.json) · Recorded run log (archived path `../../validation/runs/v0.1.0/benchmark_run.log`)
 
 ```bash
 python -m pip install './src/python[bench]'
@@ -182,7 +182,7 @@ The core suite has **35 unittest methods**, with randomized checks inside severa
 
 A certificate describes the ideal fixed linear system with the supplied deployed coefficients. It does **not** prove all runtime roundoff, overflow, limit cycles, arbitrary modulation, feedback topology, AI behavior, hearing protection, PSNR, STOI or PESQ. `unknown` must fail closed. A JSON certificate is not a digital signature or a hardened untrusted-input sandbox.
 
-[MIT license](../../LICENSE) · [NOTICE](../legal/NOTICE.md) · [Security](../SECURITY.md) · [Issues](https://github.com/dextune/dexted-dsp/issues). Mathematical methods are classical unless explicitly marked as an external conditional theorem. No claim of novel mathematics, independent audit, or physical-device safety certification is made. The CI badge reflects GitHub Actions dynamically; [local validation records](../../validation/rebrand) are a separate evidence source.
+[MIT license](../../LICENSE) · [NOTICE](../legal/NOTICE.md) · [Security](../SECURITY.md) · [Issues](https://github.com/dextune/dexted-dsp/issues). Mathematical methods are classical unless explicitly marked as an external conditional theorem. No claim of novel mathematics, independent audit, or physical-device safety certification is made. The CI badge reflects GitHub Actions dynamically; local validation records (archived path `../../validation/rebrand`) are a separate evidence source.
 
 [OAI-README]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/README.md
 [OAI-325]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-direct-proof-of-the-complete-Crouzeix-inequality-September-26-2026/build/main.tex

@@ -67,7 +67,7 @@ def check() -> dict:
             failures.append(f"Missing pinned reference: {file.relative_to(ROOT)}")
     translated = list((ROOT / "docs" / "plan").glob("*.md"))
     translated += list((ROOT / "docs" / "plan" / "core").glob("*.md"))
-    translated += [ROOT / "docs" / "plan" / "manifests" / "work-packages-v1.json"]
+    translated += [ROOT / "docs" / "plan" / "MATHEMATICS_FIRST_RESEARCH_PROGRAM.json"]
     for file in translated:
         if RETIRED_LOCALE_SCRIPTS.search(file.read_text(encoding="utf-8")):
             failures.append(f"Review non-English text in maintained planning prose: {file.relative_to(ROOT)}")

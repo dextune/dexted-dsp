@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.07 · 2026-12-04
+
+- Verify distinct CamillaDSP channel paths and replay an F32 deployment with coefficient, policy, and header identities bound before compiler staging.
+- Separate inconclusive or resource-limited CMSIS-DSP exports from mathematical failures.
+- Load advanced Python features on demand to reduce fresh CLI startup work.
+- Reconcile repository layout, documentation metadata and references to absent archival material.
+
 ## 0.06 · 2026-12-03
 
 - Add completed headphone EQ deployment examples with independent CamillaDSP proof verification and public Q31, F32 and Q15 CMSIS-DSP execution.

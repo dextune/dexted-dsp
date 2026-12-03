@@ -1,13 +1,10 @@
 # Implementation progress against the 9.5/10 plan
 
-Current mathematics-first execution is tracked in the
-[2026-11-29 ledger](../plan/MATHEMATICS_FIRST_EXECUTION.md), against the
-[committed master plan](../plan/MATHEMATICS_FIRST_95_MASTER_PLAN.md). This page
-retains the earlier implementation and benchmark record below.
+Current work is tracked in the [research ledger](../plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.json) and the [research program](../plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md). The earlier assessments below provide historical context.
 
 ## 2026-12-01 Python v1 SOS consumer
 
-The default Python v1 checker reuses exact Bernstein work for bounded dyadic covers. The existing Fraction verifier remains the fallback. The producer, proof schema and native ABI are unchanged. [Installed-package verification and matched VM benchmarks](../../validation/runs/performance/20261201-090959-integrated-sos-verifier/README.md) apply only to the documented configuration and workload; the research-alpha and external validation restrictions below still apply.
+The default Python v1 checker reuses exact Bernstein work for bounded dyadic covers. The existing Fraction verifier remains the fallback. The producer, proof schema and native ABI are unchanged. Installed-package verification and matched VM benchmarks (archived path `../../validation/runs/performance/20261201-090959-integrated-sos-verifier/README.md`) apply only to the documented configuration and workload; the research-alpha and external validation restrictions below still apply.
 
 ## 2026-11-29 source update
 
@@ -18,7 +15,7 @@ CLI requests and subprocess supervision. The experimental matrix engine has
 exact support enclosures, complete Crouzeix-Palencia polynomial bounds and
 fixed zero-input transient bounds. The proposed theorem constant 2 is disabled.
 
-The [hybrid pilot archive](../../validation/hybrid/README.md) retains untrimmed
+The hybrid pilot archive (archived path `../../validation/hybrid/README.md`) retains untrimmed
 measurements and the strongest existing single-biquad comparator, including
 regressions. The [internal implementation review](../research/review/2026-11-29_IMPLEMENTATION_CROSS_REVIEW.md)
 records its exact scope and reviewed revisions. Neither record is an independent

@@ -113,7 +113,7 @@ python -m pip install build
 python -m build --outdir dist src/python
 python -m venv .wheel-test
 # POSIX:
-.wheel-test/bin/python -m pip install --no-deps dist/dexted_dsp-0.6-py3-none-any.whl
+.wheel-test/bin/python -m pip install --no-deps dist/dexted_dsp-0.7-py3-none-any.whl
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
 .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 # Windows: replace .wheel-test/bin/python with .wheel-test\Scripts\python.exe
@@ -135,7 +135,7 @@ python dev/tools/benchmark/audit_benchmark.py
 
 These checks validate local links, the required English documents, shared benchmark identity, required result tables, and archived source consistency. They do not evaluate editorial quality or prove the mathematics. No hosted GitHub Actions or independent external audit is implied.
 
-Before publication inspect [validation/docs_refresh/summary.json](../../validation/docs_refresh/summary.json), retain raw logs, ensure README numbers refer to the intended run, rebuild the distribution metadata, and only then follow the [release guide](../project/RELEASING.md). The ZIP checksum and `MANIFEST.sha256` identify the delivered artifact; hashes detect byte changes, not mathematical correctness.
+Before publication inspect validation/docs_refresh/summary.json (archived path `../../validation/docs_refresh/summary.json`), retain raw logs, ensure README numbers refer to the intended run, rebuild the distribution metadata, and only then follow the [release guide](../project/RELEASING.md). The ZIP checksum and `MANIFEST.sha256` identify the delivered artifact; hashes detect byte changes, not mathematical correctness.
 
 [OAI-README]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/README.md
 [OAI-325]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-direct-proof-of-the-complete-Crouzeix-inequality-September-26-2026/build/main.tex

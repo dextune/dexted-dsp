@@ -6,7 +6,7 @@
 
 **Verify an IIR filter before you ship it.** Give Dexted DSP the final second-order section (SOS) coefficients and a gain ceiling in linear units. It checks that every section is strictly stable and that the cascade stays strictly below the ceiling across the whole frequency band. Share the resulting JSON proof with a second process for independent verification.
 
-**Version 0.06** · Python 3.10+ · Optional C++20 library · [MIT](LICENSE)
+**Version 0.07** · Python 3.10+ · Optional C++20 library · [MIT](LICENSE)
 
 ## See the deployment results
 
@@ -17,6 +17,10 @@
 | **AKG K371 · CMSIS-DSP** | At 44.1 kHz, Q15 passed and matched all 4,096 samples from the integer reference. |
 
 [Walkthrough and exact commands](examples/20261203-verified-headphone-eq/verified-headphone-eq.md) · [Raw results and benchmark](validation/runs/deployment/20261203-081937-verified-headphone-eq/README.md)
+
+In 0.07, a two-channel CamillaDSP replay caught a gain violation on the left while the right passed. The CMSIS-DSP build replay blocked edited coefficients, an edited header, the wrong policy, and reuse of an earlier valid header. [Verified deployment handoff](examples/20261203-verified-deployment-handoff/verified-deployment-handoff.md)
+
+The default v1 check can independently approve up to **32 sections**. If the producer finds a positive claim above that limit, the CLI returns **3** and withholds approval. A definite mathematical rejection returns **1**. [Input and proof limits](docs/guides/USER_GUIDE.md)
 
 ## Try it without cloning
 
@@ -54,18 +58,16 @@ Try `--max-gain 0.5` for a rejection at the strict boundary. In a deployment scr
 
 Follow the [DSP integration guide](docs/guides/DSP_INTEGRATION.md) for supported formats and optional CamillaDSP YAML support. See the [deployment examples](examples/README.md) for complete workflows.
 
-## What has been measured
+## Measured in 0.07
 
-All four methods agreed on 36 public inputs. In six designed edge cases, both SciPy grids missed two off-grid violations. Dexted agreed with the independent exact SymPy reference on all 42 cases.
+All four methods agreed with the exact reference on **60 public inputs from 15 presets**. In six designed cases, both SciPy grids missed two violations. Dexted matched all six exact decisions.
 
-| Strict gain decision | Public p50 / p95 | False approvals on designed cases |
+| Same-VM check | 0.06 | 0.07 |
 | --- | ---: | ---: |
-| SciPy · 512 intervals | 0.69 / 0.94 ms | 2 of 6 |
-| SciPy · 16,384 intervals | 4.78 / 5.85 ms | 2 of 6 |
-| python-control + Slycot | 2.41 / 3.25 ms | 0 of 6, one inconclusive |
-| Dexted 0.06 + serialized proof recheck | 0.57 / 1.79 ms | 0 of 6 |
+| Fresh CLI p95, 30 pairs | 90.54 ms | 65.48 ms |
+| Peak child memory | 14,848 KiB | 13,440 KiB |
 
-With the same 136 workloads on the same VM, 0.06 cut the warmed sweep from 264 to 181 ms in the confirmation run. All decisions and certificate hashes matched 0.05. Public approval p95 did not improve in the paired runs. [Raw data, first pairing, and timing scope](validation/runs/deployment/20261203-081937-verified-headphone-eq/README.md)
+The installed packages returned byte-identical CLI proofs on the cold input. The separate 136-input regression also preserved decisions and proof hashes. [Benchmark tables, raw data and replay commands](validation/runs/deployment/20261203-190647-verified-deployment-handoff/README.md)
 
 The whole-band limit applies to sinusoidal gain in the ideal model at the represented coefficients. The separate BIBO bound covers zero-state peak gain for arbitrary bounded inputs in exact arithmetic. Accumulator overflow, saturation and rounding on a target require device-specific validation.
 

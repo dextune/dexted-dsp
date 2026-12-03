@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/7ad9a2766182/dexted-dsp/benchmarks/competitive/runners/crouzeix_sos_screen.py", line 75, in <module>
+    main()
+  File "/workspace/scratch/7ad9a2766182/dexted-dsp/benchmarks/competitive/runners/crouzeix_sos_screen.py", line 64, in main
+    'sections': len(sections), 'exponent': exponent, 'enclosure_squared': str(upper_square),
+                                                                          ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py", line 415, in __str__
+    return '%s/%s' % (self._numerator, self._denominator)
+                      ^^^^^^^^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit

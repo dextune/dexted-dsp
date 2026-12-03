@@ -32,7 +32,7 @@ The old root `tests/`, `examples/` and `tools/` are now grouped under `dev/`. Th
 
 The multilingual duplicate guides were retired, and the unique maintained planning chapters and work-package descriptions were translated into English. Requirements, gate IDs, technical constants, examples and source links remain traceable. Engineering plans still distinguish desired future gates from observed results.
 
-The benchmark audit tools can check the [exact pre-layout source pins](../../benchmarks/archive/layout-20261201/README.md) by recorded hash. These are frozen references, not current tools. Historical raw data, measurement and proof manifests, and benchmark result files were not rewritten. A few archived report navigation links now point to the original source at a Git revision, verified against the historical manifest hashes where recorded.
+The benchmark audit tools can check the exact pre-layout source pins (archived path `../../benchmarks/archive/layout-20261201/README.md`) by recorded hash. These are frozen references, not current tools. Historical raw data, measurement and proof manifests, and benchmark result files were not rewritten. A few archived report navigation links now point to the original source at a Git revision, verified against the historical manifest hashes where recorded.
 
 ## Component builds and compatibility
 

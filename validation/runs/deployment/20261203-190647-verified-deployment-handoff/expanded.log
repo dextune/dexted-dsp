@@ -1,0 +1,155 @@
+{"environment": {"platform": "Linux-6.18.64-x86_64-with-glibc2.41", "cpu": 0, "python": "3.12.16", "numpy": "2.3.5", "scipy": "1.17.0", "control": "0.10.2", "slycot": "0.7.1", "sympy": "1.14.0", "dexted": "0.07", "autoeq_revision": "7ae0f56d53074872b028649617a22bbb4232feb7", "repeats": 7, "expanded": true}}
+{"id": "AKG K371/44100/f32", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "AKG K371/44100/q15", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "AKG K371/48000/f32", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "AKG K371/48000/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "AKG K702/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "AKG K702/44100/q15", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "AKG K702/48000/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "AKG K702/48000/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Audio-Technica ATH-M50x/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Audio-Technica ATH-M50x/44100/q15", "oracle": "denominator_not_schur", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Audio-Technica ATH-M50x/48000/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Audio-Technica ATH-M50x/48000/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Beyerdynamic DT 770 Pro/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Beyerdynamic DT 770 Pro/44100/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Beyerdynamic DT 770 Pro/48000/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Beyerdynamic DT 770 Pro/48000/q15", "oracle": "denominator_not_schur", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 600/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 600/44100/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 600/48000/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 600/48000/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 650/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 650/44100/q15", "oracle": "denominator_not_schur", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 650/48000/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 650/48000/q15", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "Beyerdynamic DT 990 Pro/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Beyerdynamic DT 990 Pro/44100/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Beyerdynamic DT 990 Pro/48000/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Beyerdynamic DT 990 Pro/48000/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 560S/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 560S/44100/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 560S/48000/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 560S/48000/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 599/44100/f32", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "Sennheiser HD 599/44100/q15", "oracle": "denominator_not_schur", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Sennheiser HD 599/48000/f32", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "Sennheiser HD 599/48000/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Etymotic ER2XR/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Etymotic ER2XR/44100/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Etymotic ER2XR/48000/f32", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "Etymotic ER2XR/48000/q15", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "Moondrop Aria/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Moondrop Aria/44100/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Moondrop Aria/48000/f32", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "Moondrop Aria/48000/q15", "oracle": "denominator_not_schur", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Shure SE215/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Shure SE215/44100/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Shure SE215/48000/f32", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "Shure SE215/48000/q15", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "Etymotic ER4XR/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Etymotic ER4XR/44100/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Etymotic ER4XR/48000/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Etymotic ER4XR/48000/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Moondrop Blessing 2/44100/f32", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "Moondrop Blessing 2/44100/q15", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Moondrop Blessing 2/48000/f32", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "Moondrop Blessing 2/48000/q15", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "Tin HiFi T2/44100/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Tin HiFi T2/44100/q15", "oracle": "denominator_not_schur", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Tin HiFi T2/48000/f32", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "Tin HiFi T2/48000/q15", "oracle": "denominator_not_schur", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "reject", "dexted": "reject"}}
+{"id": "peak-under-cap", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "peak-over-cap", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "reject", "dexted": "reject"}}
+{"id": "narrow-monitor-peak", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "reject", "dexted": "reject"}}
+{"id": "monitor-crossover", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "input-dc-blocker", "oracle": "certified", "decisions": {"scipy-512": "approve", "scipy-16384": "approve", "python-control": "approve", "dexted": "approve"}}
+{"id": "unity-strict-boundary", "oracle": "gain_limit_not_met", "decisions": {"scipy-512": "reject", "scipy-16384": "reject", "python-control": "unknown", "dexted": "reject"}}
+{
+  "public": {
+    "cases": 60,
+    "norm_passes": 15,
+    "instability": 7,
+    "methods": {
+      "scipy-512": {
+        "correct_approve": 15,
+        "correct_reject": 45,
+        "false_approve": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_us": 693.505,
+        "p95_us": 1149.084
+      },
+      "scipy-16384": {
+        "correct_approve": 15,
+        "correct_reject": 45,
+        "false_approve": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_us": 4868.03,
+        "p95_us": 7679.967
+      },
+      "python-control": {
+        "correct_approve": 15,
+        "correct_reject": 45,
+        "false_approve": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_us": 2237.932,
+        "p95_us": 4225.019
+      },
+      "dexted": {
+        "correct_approve": 15,
+        "correct_reject": 45,
+        "false_approve": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_us": 505.26,
+        "p95_us": 1703.146
+      }
+    }
+  },
+  "designed": {
+    "cases": 6,
+    "norm_passes": 3,
+    "instability": 0,
+    "methods": {
+      "scipy-512": {
+        "correct_approve": 3,
+        "correct_reject": 1,
+        "false_approve": 2,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_us": 130.065,
+        "p95_us": 237.613
+      },
+      "scipy-16384": {
+        "correct_approve": 3,
+        "correct_reject": 1,
+        "false_approve": 2,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_us": 633.299,
+        "p95_us": 1212.458
+      },
+      "python-control": {
+        "correct_approve": 3,
+        "correct_reject": 2,
+        "false_approve": 0,
+        "false_reject": 0,
+        "unknown": 1,
+        "p50_us": 212.555,
+        "p95_us": 406.047
+      },
+      "dexted": {
+        "correct_approve": 3,
+        "correct_reject": 3,
+        "false_approve": 0,
+        "false_reject": 0,
+        "unknown": 0,
+        "p50_us": 181.062,
+        "p95_us": 314.387
+      }
+    }
+  }
+}

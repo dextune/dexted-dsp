@@ -234,7 +234,9 @@ def main(argv=None):
                         break
                 else:
                     print(json.dumps({'status': 'verification_failed', 'math_status': verification.math_status}))
-                    return 3 if verification.math_status == 'unknown' else 1
+                    if verification.math_status == 'unknown' or verification.execution_status == 'resource_limited':
+                        return 3
+                    return 2 if verification.math_status == 'certified' else 1
                 payload.update(applied_preamp_db=candidate, applied_path=str(dest), verified=True,
                                model_scope='exact arithmetic on imported coefficients')
                 _write_deployment_file(dest, patched_text)
@@ -275,7 +277,11 @@ def main(argv=None):
                 else:
                     payload['header_text'] = exp.header_text
             print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
-            return 0 if exp.verified else 1
+            if exp.verified:
+                return 0
+            if exp.verification_status in ('unknown', 'resource_limited'):
+                return 3
+            return 2 if exp.verification_status == 'verification_failed' else 1
 
         if args.command == 'optimize-stages':
             from dexted_dsp.io.formats import load_filter_file

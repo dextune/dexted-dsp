@@ -26,7 +26,7 @@ reproduction commands. Numbers refer to the unchanged original v0.1.0 run.
 
 [Raw result JSON](results/benchmark.json) · [CSV summary](results/summary.csv) ·
 [Exact binary32 fixtures](../dev/tools/benchmark/restore_fixtures.py) · [Recorded protocol](results/protocol.json) ·
-[Environment](results/environment.json) · [Original run log](../validation/runs/v0.1.0/benchmark_run.log)
+[Environment](results/environment.json) · Original run log (archived path `../validation/runs/v0.1.0/benchmark_run.log`)
 
 ```bash
 python -m pip install './src/python[bench]'

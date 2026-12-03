@@ -96,7 +96,7 @@ Every case agreed with the existing independent Fraction reference. The same
 witness was checked at 32,767 and 32,768 bits, and again with the binary64-host
 fast-path flag forced false. Results: **zero mismatches**. Full raw coefficient
 hex values, threshold hex values, outcomes and source-file SHA-256 digests are
-stored in the [review record](../../../validation/reviews/2026-11-29-quadratic-guard-crossreview.json).
+stored in the review record (archived path `../../../validation/reviews/2026-11-29-quadratic-guard-crossreview.json`).
 
 The stored inputs can be replayed against the frozen source without regenerating
 random data:

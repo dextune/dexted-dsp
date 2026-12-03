@@ -17,7 +17,7 @@ for every supported input.
 | Experimental matrix certificates, including budget fix | `ce7cef258024f313566146a5447a9e9c0c4239bf` |
 | Prepared products and hybrid positivity consumer | `f1bc2f4f322df17a24e0679c647f8ed859f12a7d` |
 
-The [source manifest](../../../validation/reviews/2026-11-29-crossreview-manifest.json)
+The source manifest (archived path `../../../validation/reviews/2026-11-29-crossreview-manifest.json`)
 records per-file SHA-256 digests and native library digests. Detached review
 worktrees, rather than moving author branches, were used for these tests.
 The native precision implementation was also integrated under another commit
@@ -85,7 +85,7 @@ The Python native precision suite passed **5/5 tests**.
 An independent rerun of the native exact audit used seed `31415926`, 64
 generated cases per precision plus analytic cases: **156 cases, zero
 mismatches, zero UNKNOWN**. The full inputs/results are preserved in the
-[native cross-review record](../../../validation/reviews/2026-11-29-native-precision-crossreview.json).
+native cross-review record (archived path `../../../validation/reviews/2026-11-29-native-precision-crossreview.json`).
 An additional exploratory raw-bit run compared 500 finite biquads per
 precision with the Fraction reference and found zero mismatches; that run is
 not promoted to a reproducible release gate because its original inline
@@ -237,7 +237,7 @@ nondyadic tangency, malformed covers and resource exhaustion.
 The separate [constructed-factor generator](https://github.com/dextune/dexted-dsp/blob/43f2bf1938d4126df1abbc87d2019722ef8dd6c8/dev/tools/audit_hybrid_constructed.py)
 uses known real roots and strictly positive quadratic factors to establish
 expected answers without a root solver. The preserved
-[result](../../../validation/reviews/2026-11-29-hybrid-crossreview.json) covers
+result (archived path `../../../validation/reviews/2026-11-29-hybrid-crossreview.json`) covers
 **251 polynomials of degree at most 18**: 20 strictly positive cases, 231
 nonpositive cases, and 81 endpoint/zero cases. For the other 170 cases it
 checks distinct-root counts in both the primitive producer and Fraction
