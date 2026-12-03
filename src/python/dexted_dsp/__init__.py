@@ -54,7 +54,7 @@ from dexted_dsp.io.artifact import (
     publish_artifact_bundle,
 )
 
-__version__ = '0.02'
+__version__ = '0.03'
 __all__ = [
     'Biquad', 'BiquadCertificate', 'certify', 'from_sos', 'certify_cascade', 'verify_biquad', 'verify_cascade',
     'GainBounds', 'bound_peak_gain', 'bound_sos_peak_gain', 'InspectionReport', 'inspect_biquad', 'inspect_sos',

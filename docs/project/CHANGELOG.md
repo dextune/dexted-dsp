@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.03 · 2026-12-03
+
+- Add a reproducible EQ rollout workflow with a matched strict-gain comparison against SciPy grids and python-control/Slycot, checked with an exact SymPy oracle.
+- Record public AutoEq preset decisions and offline CamillaDSP and CMSIS-DSP executions with source pins, raw trials, and licensing provenance.
+
 ## 0.02 · 2026-12-03
 
 - Emit CMSIS-DSP Direct Form I headers with the native coefficient layout and types. Reject unrepresentable shifts or coefficients and suppress headers that fail the serialized-proof check.

@@ -1,9 +1,10 @@
 # Practical Dexted DSP examples
 
-Run these workflows against an installed checkout. Each guide records the library version actually used. They are offline demonstrations using public inputs, not reports of deployments or hardware tests.
+Run these workflows against an installed checkout. Each guide records the library version actually used. The examples use public inputs and record their offline execution scope.
 
 | Goal | Workflow |
 | :-- | :-- |
+| Replace a sampled EQ release check with a verified decision | [Proof-gated EQ rollout](20261203-proof-gated-eq-rollout/proof-gated-eq-rollout.md) |
 | Verify EQ headroom before applying a preset | [CamillaDSP headroom](20261201-camilladsp-headroom/camilladsp-headroom.md) |
 | Catch changes introduced by a coefficient export | [miniDSP precision audit](20261201-minidsp-precision-audit/minidsp-precision-audit.md) |
 | Hand a verified filter bundle to a separate reviewer | [WebRTC proof bundle](20261201-webrtc-proof-bundle/webrtc-proof-bundle.md) |

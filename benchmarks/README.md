@@ -1,6 +1,10 @@
 # Benchmark reports
 
-## Current SciPy + python-control Before/After evidence (2026-10-08)
+## Public EQ deployment-gate replacement (2026-12-03)
+
+[Decision and runtime results](../validation/runs/deployment/20261203-020022-eq-gate-replacement/README.md) · [protocol](competitive/deployment-replacement-protocol.md) · [rollout example](../examples/20261203-proof-gated-eq-rollout/proof-gated-eq-rollout.md).
+
+## Historical SciPy and python-control comparison (2026-10-08)
 
 **[9-case synthetic competitive protocol](competitive/README.md)** ·
 [untrimmed time/memory results](competitive/results/run-20261008.json) ·
@@ -30,8 +34,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python dev/tools/benchmark/run_evidence
 
 Use a separate output directory. Do not overwrite old timing evidence or select only
 favorable repeats. The C++ grid/algebra comparators are project-local kernels; the
-Python SciPy comparison calls `signal.freqz`. There is no ADAC end-to-end,
-python-control/SLICOT, perceptual-quality or Crouzeix-runtime benchmark.
+Python SciPy comparison calls `signal.freqz`. That historical run covers sampled responses. The public EQ replacement run above adds the python-control/Slycot numerical comparator.
 
 Native batch overhead and Python per-call overhead are different experiments.
 Python filter objects are created before timing; certificate allocation and Python

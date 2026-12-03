@@ -1,0 +1,4 @@
+{'group': 'public', 'source': 'results/oratory1990/over-ear/AKG K371/AKG K371 ParametricEQ.txt', 'source_sha256': '76a99a4ac1e9e79152917c932e18acec2b7c15d24e9e927dde7488acb9367191', 'sample_rate': 44100, 'cap': 1.0, 'id': 'AKG K371/44100/f32', 'precision': 'f32'}
+construct 0.0653955230000065 20
+[] 0.06775968199985982
+0 8.966081868999936

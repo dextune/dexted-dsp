@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Exact whole-band $H_\infty$ verification, safe headroom calculation, and proof-carrying CI gates for IIR/SOS filters.</strong><br>
-  Version 0.02 · Exact integer arithmetic · Python 3.10+ &amp; C++20
+  Version 0.03 · Exact integer arithmetic · Python 3.10+ &amp; C++20
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 
 ## Latest verified checkpoint
 
-[0.02 production-readiness evidence](validation/README.md) covers scalar CMSIS-DSP Q15/Q31/F32 execution, CamillaDSP pipeline comparison, public AutoEq presets, and the exact BIBO tail bound. See [external integration](docs/guides/DSP_INTEGRATION.md) for supported configurations and hardware limits.
+[0.03 EQ deployment-gate benchmark](validation/runs/deployment/20261203-020022-eq-gate-replacement/README.md) compares Dexted DSP, SciPy and python-control/Slycot on public EQ presets and designed boundary cases, then replays approved configurations in CamillaDSP and CMSIS-DSP. All methods agreed on 36 public cases. Dexted DSP matched the exact reference on all 42 cases, including two designed off-grid violations missed by the sampled gates. See the [rollout guide](examples/20261203-proof-gated-eq-rollout/proof-gated-eq-rollout.md) for integration and the [evidence index](validation/README.md) for earlier runs.
 
 ## The Problem: Frequency Grids Lie
 

@@ -1,7 +1,7 @@
 {
-  "checkpoint": "0.02",
-  "baseline": "1104bff84b5eb81b3ed8501e10ad5ce6b05d0912",
-  "evidence": "../../validation/runs/production/20261203-014618-production-readiness/README.md",
+  "checkpoint": "0.03",
+  "baseline": "e4dbbd81ca0506d9c541e9b763de59c76776a337",
+  "evidence": "../../validation/runs/deployment/20261203-020022-eq-gate-replacement/README.md",
   "production": {
     "bibo": "exact represented coefficients and zero-state linear arithmetic",
     "deployment": "independent serialized-proof checks after final coefficient quantization or reparse",
@@ -18,5 +18,21 @@
     "runtime accumulation overflow and finite-precision feedback guarantees",
     "general Crouzeix constant 2 and exact DFT power-saving implementation"
   ],
-  "scheduler": "manual checkpoint"
+  "scheduler": "manual checkpoint",
+  "prior_evidence": "../../validation/runs/production/20261203-014618-production-readiness/README.md",
+  "deployment_benchmark": {
+    "public_presets": 9,
+    "public_cases": 36,
+    "designed_cases": 6,
+    "comparators": [
+      "SciPy 512-interval grid",
+      "SciPy 16,384-interval grid",
+      "python-control/Slycot"
+    ],
+    "reference": "SymPy exact rational root counting",
+    "replays": [
+      "CamillaDSP 3.0.1 offline stereo",
+      "CMSIS-DSP v1.17.0 x86-64 scalar"
+    ]
+  }
 }
