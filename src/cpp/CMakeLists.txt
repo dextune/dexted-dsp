@@ -1,8 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
-project(DextedDSP VERSION 0.08 LANGUAGES CXX)
+project(DextedDSP VERSION 0.2.0 LANGUAGES CXX)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
-find_package(Boost 1.74 REQUIRED)
 add_library(dexted_dsp SHARED src/c_api.cpp)
 add_library(DextedDSP::dexted_dsp ALIAS dexted_dsp)
 target_compile_features(dexted_dsp PUBLIC cxx_std_20)
@@ -10,7 +9,6 @@ target_compile_definitions(dexted_dsp PRIVATE DEXTED_DSP_BUILD)
 target_include_directories(dexted_dsp PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
-target_link_libraries(dexted_dsp PUBLIC Boost::headers)
 set_target_properties(dexted_dsp PROPERTIES CXX_VISIBILITY_PRESET hidden VERSION ${PROJECT_VERSION} SOVERSION 0)
 include(CTest)
 if(BUILD_TESTING)

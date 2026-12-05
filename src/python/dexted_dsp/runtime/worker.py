@@ -48,8 +48,8 @@ class WorkerLimits:
     max_sturm_steps: int = 100_000
 
     def __post_init__(self):
-        if self.engine not in ('legacy', 'hybrid'):
-            raise ValueError('worker engine must be legacy or hybrid')
+        if self.engine not in ('legacy', 'hybrid', 'partitioned'):
+            raise ValueError('worker engine must be legacy, hybrid, or partitioned')
         if (type(self.wall_seconds) not in (int, float)
                 or not math.isfinite(self.wall_seconds)
                 or not 0 < self.wall_seconds <= 30):
@@ -445,6 +445,11 @@ def _execute(payload: bytes, limits: WorkerLimits) -> CheckResult:
                                 max_depth=limits.max_depth, max_nodes=limits.max_nodes,
                                 max_sturm_steps=limits.max_sturm_steps,
                                 max_proof_bytes=limits.max_proof_bytes)
+    if limits.engine == 'partitioned':
+        from dexted_dsp.certification.gate import check_partitioned_sos
+        return check_partitioned_sos(request.sections, request.max_gain, precision=request.precision,
+                                     max_depth=limits.max_depth, max_nodes=limits.max_nodes,
+                                     max_proof_bytes=limits.max_proof_bytes)
     if request.kind == 'biquad':
         return check_biquad(request.sections[0], request.max_gain,
                             max_proof_bytes=limits.max_proof_bytes)

@@ -31,14 +31,14 @@ python -m pip install ./src/python
 python -m dexted_dsp --version
 ```
 
-Expected version: `0.1.0`. Activation is optional: invoke `.venv/bin/python` on POSIX or `.venv\Scripts\python.exe` on Windows directly. This avoids modifying PowerShell execution policy. Core support is declared for Python >=3.10; some OS/version combinations remain unverified. Do not infer success from inactive hosted workflows.
+Expected version: `0.2.0`. Activation is optional: invoke `.venv/bin/python` on POSIX or `.venv\Scripts\python.exe` on Windows directly. This avoids modifying PowerShell execution policy. Core support is declared for Python >=3.10.
 
 ### Offline wheel / editable development
 
 ```bash
 python -m pip install build
 python -m build --outdir dist src/python
-python -m pip install --no-deps dist/dexted_dsp-0.1.0-py3-none-any.whl
+python -m pip install --no-deps dist/dexted_dsp-0.2.0-py3-none-any.whl
 # Alternative for source edits; build backend may need downloading:
 python -m pip install -e ./src/python
 ```
@@ -122,7 +122,7 @@ The exact cascade transfer here is 0.75. Joint certification preserves frequency
 
 Cascade statuses are `certified`, `denominator_not_schur`, `condition_failed`, and `unknown`. `condition_failed` has an exact nonpositive strict-gap witness. `unknown` means the resource budget did not produce a proof; it does not mean stable, unstable, or acceptable. Individual unstable sections are rejected even if poles appear algebraically canceled by other sections.
 
-The default v1 gate independently verifies approvals for 1–32 sections. Python's cascade producer can analyze up to 64 sections. If it finds a positive claim above 32, `check_sos` returns `resource_limited` with no verified proof and the CLI returns exit 3. A definite mathematical failure detected by the producer still returns exit 1. The optional hybrid engine has separate algebraic work limits.
+The default v1 gate independently verifies approvals for 1–32 sections. Python's cascade producer can analyze up to 64 sections. If it finds a positive claim above 32, `check_sos` returns `resource_limited` with no verified proof and the CLI returns exit 3. For 33–64 section cascades (such as multi-way crossovers and room correction), pass `--engine partitioned` (`check_partitioned_sos`), which uses per-section quadratic Bernstein enclosures over a shared dyadic cover (`dexted-dsp/cascade-partitioned/v1`) and independently verifies up to 64 sections. A definite mathematical failure detected by any producer still returns exit 1. The optional hybrid engine has separate algebraic work limits.
 
 Default budgets are `max_depth=48` and `max_nodes=20000`, with maxima of 128 and 100,000. Increasing these budgets cannot change the v1 consumer's 32-section limit.
 
@@ -228,6 +228,6 @@ For a bug report attach the minimal coefficient JSON, expected condition, actual
 
 ## Prepare a portable request
 
-A SciPy JSON array, AutoEq TXT file, or supported CamillaDSP YAML pipeline can be imported with the same options in prepare, check, and verify. The [portable SOS example](../../examples/20261203-portable-sos-proof/portable-sos-proof.md) shows the complete workflow. Prepare outputs the represented coefficients and explicit gain policy as a canonical request. With a deployed binary32 model, use the same explicit precision on import and recheck. Use a canonical request for isolated checks.
+A SciPy JSON array, AutoEq TXT file, or supported CamillaDSP YAML pipeline can be imported with the same options in prepare, check, and verify. The [portable SOS example](../../examples/portable-sos-proof/portable-sos-proof.md) shows the complete workflow. Prepare outputs the represented coefficients and explicit gain policy as a canonical request. With a deployed binary32 model, use the same explicit precision on import and recheck. Use a canonical request for isolated checks.
 
 When verifying an original external file, supply any threshold, precision, sample rate, or channel override again. The verifier takes the expected threshold from the caller or request. A standard whole-band proof applies to those coefficients and threshold. Preserve the canonical request separately when the source format or sample-rate metadata matters to the deployment record.

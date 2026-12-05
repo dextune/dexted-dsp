@@ -94,7 +94,7 @@ python dev/tools/benchmark/run_evidence.py --suite biquad --title smoke -- --n 3
 python dev/tools/benchmark/run_evidence.py --suite biquad --title reproduction --figures -- --n 1024 --trials 9 --seed 20261007
 ```
 
-Use one thread for OpenBLAS/OMP when reproducing the recorded configuration. For native measurements use a supported C++ compiler and Boost; Windows users should use WSL for this script. Read [BENCHMARKS.md](../benchmarks/BENCHMARKS.md) for exact distributions, timing exclusions and library versions.
+Use one thread for OpenBLAS/OMP when reproducing the recorded configuration. The native C++20 library has zero third-party dependencies and builds directly on Linux (GCC/Clang), macOS (AppleClang), and Windows (MSVC). Read [BENCHMARKS.md](../benchmarks/BENCHMARKS.md) for exact distributions, timing exclusions and library versions.
 
 Successful reproduction means: no exact-reference discrepancy, valid output artifacts, and an honestly recorded environment. **It does not require a faster timing result.** Do not repeatedly discard slow measurements until a desired headline appears. Keep before/after runs and compare the same fixture values and code revision.
 
@@ -113,7 +113,7 @@ python -m pip install build
 python -m build --outdir dist src/python
 python -m venv .wheel-test
 # POSIX:
-.wheel-test/bin/python -m pip install --no-deps dist/dexted_dsp-0.7-py3-none-any.whl
+.wheel-test/bin/python -m pip install --no-deps dist/dexted_dsp-0.2.0-py3-none-any.whl
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
 .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 # Windows: replace .wheel-test/bin/python with .wheel-test\Scripts\python.exe

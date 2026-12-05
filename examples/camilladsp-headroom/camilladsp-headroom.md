@@ -7,7 +7,7 @@ Use this before applying a fixed EQ chain to check that the gain stays below a c
 From the repository root with the [Python package installed](../../README.md#quick-start):
 
 ```bash
-EX=examples/20261201-camilladsp-headroom
+EX=examples/camilladsp-headroom
 OUT="$(mktemp -d)"
 python "$EX/export_request.py" "$EX/preset.json" --sample-rate 44100 --precision float64 --cap 1.125 > "$OUT/pass.json"
 dexted-dsp check "$OUT/pass.json" --output "$OUT/proof.json"

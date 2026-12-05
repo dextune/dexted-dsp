@@ -19,7 +19,7 @@ def _policy_metadata_ok(proof, limits):
     Producer accounting is not an OS resource receipt. The second process is
     independently supervised by the parent's remaining deadline and AS cap.
     """
-    if proof['schema'] == 'dexted-dsp/cascade/v1':
+    if proof['schema'] in ('dexted-dsp/cascade/v1', 'dexted-dsp/cascade-partitioned/v1'):
         fields = {'nodes': limits.max_nodes, 'max_depth': limits.max_depth}
         source = proof
     elif proof['schema'] == 'dexted-dsp/cascade/v2':
@@ -45,6 +45,13 @@ def _verified_identity(request, proof, limits):
         valid = (proof['schema'] == schema and _policy_metadata_ok(proof, limits)
                  and verify_hybrid_cascade(proof, request.sections, request.max_gain,
                                            precision=request.precision))
+    elif limits.engine == 'partitioned':
+        from dexted_dsp.certification.verify_partitioned import verify_partitioned_cascade
+        raw['precision'] = request.precision
+        schema = 'dexted-dsp/cascade-partitioned/v1'
+        valid = (proof['schema'] == schema and _policy_metadata_ok(proof, limits)
+                 and verify_partitioned_cascade(proof, request.sections, request.max_gain,
+                                                precision=request.precision))
     elif request.kind == 'biquad':
         schema = 'dexted-dsp/biquad/v1'
         valid = (proof['schema'] == schema

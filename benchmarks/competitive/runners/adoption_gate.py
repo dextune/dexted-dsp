@@ -152,7 +152,7 @@ def metrics(rows, key):
 
 
 def starter_processes():
-    path = ROOT/'examples/20261203-portable-sos-proof/sos.json'
+    path = ROOT/'examples/portable-sos-proof/sos.json'
     trials = []
     for _ in range(15):
         result, elapsed = timed(subprocess.run, [sys.executable, '-m', 'dexted_dsp', 'check', str(path)],

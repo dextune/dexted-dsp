@@ -1,0 +1,52 @@
+Filter Settings file
+Room EQ V5.31.3
+Equaliser: Generic
+Preamp: -5.0 dB
+Filter  1: ON  PEQ  Fc   200.0 Hz  Gain   8.0 dB  Q 2.00
+Filter  2: ON  PEQ  Fc    40.0 Hz  Gain   1.8 dB  Q 3.50
+Filter  3: ON  PEQ  Fc    44.2 Hz  Gain  -2.2 dB  Q 3.50
+Filter  4: ON  PEQ  Fc    48.8 Hz  Gain   1.8 dB  Q 3.50
+Filter  5: ON  PEQ  Fc    54.0 Hz  Gain  -2.2 dB  Q 3.50
+Filter  6: ON  PEQ  Fc    59.6 Hz  Gain   1.8 dB  Q 3.50
+Filter  7: ON  PEQ  Fc    65.9 Hz  Gain  -2.2 dB  Q 3.50
+Filter  8: ON  PEQ  Fc    72.8 Hz  Gain   1.8 dB  Q 3.50
+Filter  9: ON  PEQ  Fc    80.5 Hz  Gain  -2.2 dB  Q 3.50
+Filter 10: ON  PEQ  Fc    88.9 Hz  Gain   1.8 dB  Q 3.50
+Filter 11: ON  PEQ  Fc    98.2 Hz  Gain  -2.2 dB  Q 3.50
+Filter 12: ON  PEQ  Fc   108.6 Hz  Gain   1.8 dB  Q 3.50
+Filter 13: ON  PEQ  Fc   120.0 Hz  Gain  -2.2 dB  Q 3.50
+Filter 14: ON  PEQ  Fc   132.6 Hz  Gain   1.8 dB  Q 3.50
+Filter 15: ON  PEQ  Fc   146.5 Hz  Gain  -2.2 dB  Q 3.50
+Filter 16: ON  PEQ  Fc   161.9 Hz  Gain   1.8 dB  Q 3.50
+Filter 17: ON  PEQ  Fc   178.9 Hz  Gain  -2.2 dB  Q 3.50
+Filter 18: ON  PEQ  Fc   197.6 Hz  Gain   1.8 dB  Q 3.50
+Filter 19: ON  PEQ  Fc   218.4 Hz  Gain  -2.2 dB  Q 3.50
+Filter 20: ON  PEQ  Fc   241.3 Hz  Gain   1.8 dB  Q 3.50
+Filter 21: ON  PEQ  Fc   266.7 Hz  Gain  -2.2 dB  Q 3.50
+Filter 22: ON  PEQ  Fc   294.6 Hz  Gain   1.8 dB  Q 3.50
+Filter 23: ON  PEQ  Fc   325.6 Hz  Gain  -2.2 dB  Q 3.50
+Filter 24: ON  PEQ  Fc   359.8 Hz  Gain   1.8 dB  Q 3.50
+Filter 25: ON  PEQ  Fc   397.6 Hz  Gain  -2.2 dB  Q 3.50
+Filter 26: ON  PEQ  Fc   439.3 Hz  Gain   1.8 dB  Q 3.50
+Filter 27: ON  PEQ  Fc   485.4 Hz  Gain  -2.2 dB  Q 3.50
+Filter 28: ON  PEQ  Fc   536.4 Hz  Gain   1.8 dB  Q 3.50
+Filter 29: ON  PEQ  Fc   592.7 Hz  Gain  -2.2 dB  Q 3.50
+Filter 30: ON  PEQ  Fc   654.9 Hz  Gain   1.8 dB  Q 3.50
+Filter 31: ON  PEQ  Fc   723.7 Hz  Gain  -2.2 dB  Q 3.50
+Filter 32: ON  PEQ  Fc   799.7 Hz  Gain   1.8 dB  Q 3.50
+Filter 33: ON  PEQ  Fc   883.7 Hz  Gain  -2.2 dB  Q 3.50
+Filter 34: ON  PEQ  Fc   976.5 Hz  Gain   1.8 dB  Q 3.50
+Filter 35: ON  PEQ  Fc  1079.0 Hz  Gain  -2.2 dB  Q 3.50
+Filter 36: ON  PEQ  Fc  1192.3 Hz  Gain   1.8 dB  Q 3.50
+Filter 37: ON  PEQ  Fc  1317.5 Hz  Gain  -2.2 dB  Q 3.50
+Filter 38: ON  PEQ  Fc  1455.8 Hz  Gain   1.8 dB  Q 3.50
+Filter 39: ON  PEQ  Fc  1608.7 Hz  Gain  -2.2 dB  Q 3.50
+Filter 40: ON  PEQ  Fc  1777.6 Hz  Gain   1.8 dB  Q 3.50
+Filter 41: ON  PEQ  Fc  1964.2 Hz  Gain  -2.2 dB  Q 3.50
+Filter 42: ON  PEQ  Fc  2170.5 Hz  Gain   1.8 dB  Q 3.50
+Filter 43: ON  PEQ  Fc  2398.4 Hz  Gain  -2.2 dB  Q 3.50
+Filter 44: ON  PEQ  Fc  2650.2 Hz  Gain   1.8 dB  Q 3.50
+Filter 45: ON  PEQ  Fc  2928.5 Hz  Gain  -2.2 dB  Q 3.50
+Filter 46: ON  PEQ  Fc  3235.9 Hz  Gain   1.8 dB  Q 3.50
+Filter 47: ON  PEQ  Fc  3575.7 Hz  Gain  -2.2 dB  Q 3.50
+Filter 48: ON  PEQ  Fc   200.0 Hz  Gain  -9.0 dB  Q 1.80

@@ -21,8 +21,7 @@ struct IntegerBudgetExceeded : std::runtime_error {
     IntegerBudgetExceeded():std::runtime_error("native integer bit budget exhausted") {}
 };
 inline unsigned integer_bits(const cpp_int& x) {
-    if(x==0) return 0;
-    return boost::multiprecision::msb(x<0?-x:x)+1;
+    return x.bit_width();
 }
 inline unsigned check_bits(const std::vector<cpp_int>& values) {
     unsigned largest=0;
@@ -87,7 +86,7 @@ inline std::vector<cpp_int> bernstein_scaled(const std::vector<cpp_int>& p) {
             const cpp_int term=p[j]*choose[j][k];
             if((j-k)%2) acc-=term;else acc+=term;
         }
-        power[k]=acc*(cpp_int(1)<<k);
+        power[k]=acc*(cpp_int(1)<<static_cast<unsigned>(k));
     }
     for(std::size_t i=0;i<=n;++i)
         for(std::size_t k=0;k<=i;++k)
@@ -103,12 +102,12 @@ inline std::pair<std::vector<cpp_int>,std::vector<cpp_int>> split_scaled(
     if(check_bits(coeffs)+n+2>max_integer_bits) throw IntegerBudgetExceeded();
     std::vector<cpp_int> v=coeffs,left,right;
     left.reserve(n+1);right.reserve(n+1);
-    left.push_back(coeffs.front()*(cpp_int(1)<<n));
-    right.push_back(coeffs.back()*(cpp_int(1)<<n));
+    left.push_back(coeffs.front()*(cpp_int(1)<<static_cast<unsigned>(n)));
+    right.push_back(coeffs.back()*(cpp_int(1)<<static_cast<unsigned>(n)));
     for(std::size_t r=1;r<=n;++r) {
         for(std::size_t i=0;i<=n-r;++i) v[i]+=v[i+1];
-        left.push_back(v[0]*(cpp_int(1)<<(n-r)));
-        right.push_back(v[n-r]*(cpp_int(1)<<(n-r)));
+        left.push_back(v[0]*(cpp_int(1)<<static_cast<unsigned>(n-r)));
+        right.push_back(v[n-r]*(cpp_int(1)<<static_cast<unsigned>(n-r)));
     }
     std::reverse(right.begin(),right.end());
     check_bits(left);check_bits(right);
@@ -158,7 +157,7 @@ template<class Float> inline PreparedCascade prepare_cascade(const Float* rows,s
         const cpp_int scale=cpp_int(1)<<decoded.scale_exp;
         std::array<cpp_int,5> w;
         for(unsigned j=0;j<5;++j) w[j]=scaled_integer<cpp_int>(decoded.row[j],decoded.scale_exp);
-        if(boost::multiprecision::abs(w[4])>=scale ||
+        if(abs(w[4])>=scale ||
            scale+w[3]+w[4]<=0 || scale-w[3]+w[4]<=0) return {};
         const auto n=square_values(w[0],w[1],w[2]);
         const auto d=square_values(scale,w[3],w[4]);

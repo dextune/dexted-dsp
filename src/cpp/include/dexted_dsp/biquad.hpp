@@ -2,7 +2,7 @@
 // Exact represented binary32/binary64 coefficients, positive binary64 gamma.
 // 1=certified, 0=condition failed, -1=invalid. Header calls may allocate/throw.
 #pragma once
-#include <boost/multiprecision/cpp_int.hpp>
+#include "dexted_dsp/bigint.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -16,7 +16,6 @@
 #endif
 
 namespace dexted_dsp {
-using boost::multiprecision::cpp_int;
 static_assert(sizeof(float)==4 && sizeof(double)==8);
 static_assert(std::numeric_limits<float>::is_iec559 && std::numeric_limits<double>::is_iec559);
 struct Dyadic { std::int64_t mant; int exp; };
@@ -116,10 +115,7 @@ template<class Int> inline int biquad_integer_decision(const DecodedBiquad& d) {
     }
     return 1;
 }
-template<unsigned Bits> using CheckedInteger=boost::multiprecision::number<
-    boost::multiprecision::cpp_int_backend<Bits,Bits,
-        boost::multiprecision::signed_magnitude,boost::multiprecision::checked,void>,
-    boost::multiprecision::et_off>;
+template<unsigned Bits> using CheckedInteger=CheckedBigInt<Bits>;
 
 // The width estimate selects a path, never a mathematical answer. Checked
 // arithmetic traps overflow before accepting a result, then exact cpp_int runs.
@@ -127,7 +123,7 @@ template<unsigned Bits> using CheckedInteger=boost::multiprecision::number<
 struct BiquadEvaluation { int status; unsigned arithmetic_bits; bool fallback; };
 inline BiquadEvaluation evaluate_biquad(const DecodedBiquad& d) {
 #ifndef DEXTED_DSP_DISABLE_FIXED_WIDTH
-    const unsigned gm=std::bit_width(static_cast<std::uint64_t>(d.gamma.mant));
+    const unsigned gm=static_cast<unsigned>(std::bit_width(static_cast<std::uint64_t>(d.gamma.mant)));
     const unsigned gwidth=std::max(gm+static_cast<unsigned>(std::max(d.gamma.exp,0)),
                                   1+static_cast<unsigned>(std::max(-d.gamma.exp,0)));
     const unsigned gap_width=2*(d.width+gwidth)+4;

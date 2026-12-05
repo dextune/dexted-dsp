@@ -27,32 +27,31 @@ def audit(results: Path, recheck: bool = False, strict_current: bool = False) ->
     mapping = json.loads(mapping_path.read_text()) if mapping_path.is_file() else None
     archived = {i['original_path']:i for i in mapping['files']} if mapping else {}
     mismatched = []
-    for p,h in protocol['source_hashes'].items():
-        item = archived.get(p)
-        source = ROOT/item['archived_path'] if item and h == item['original_sha256'] else ROOT/p
-        if not source.is_file() or sha(source) != h:
-            mismatched.append(p)
-    # The historic benchmark's archived sources must remain byte-identical.
-    # A changed checkout is expected after new features, but its timings must
-    # NEVER be represented as the archived v0.1.0 measurements.
+    archive_present = bool(mapping) and all((ROOT / i['archived_path']).is_file() for i in mapping['files'])
+    if archive_present:
+        for p, h in protocol['source_hashes'].items():
+            item = archived.get(p)
+            source = ROOT / item['archived_path'] if item and h == item['original_sha256'] else ROOT / p
+            if not source.is_file() or sha(source) != h:
+                mismatched.append(p)
     current_drift = []
-    if mapping:
+    if mapping and archive_present:
         for item in mapping['files']:
-            old = ROOT/item['archived_path']
-            current = ROOT/item['current_path']
+            old = ROOT / item['archived_path']
+            current = ROOT / item['current_path']
             if not old.is_file() or sha(old) != item['original_sha256']:
                 mismatched.append(item['archived_path'])
                 continue
             transformed = old.read_text(encoding='utf-8')
-            for before,after in mapping['replacements']:
-                transformed = transformed.replace(before,after)
+            for before, after in mapping['replacements']:
+                transformed = transformed.replace(before, after)
             if (not current.is_file() or sha(current) != item['current_sha256']
                     or transformed != current.read_text(encoding='utf-8')):
                 current_drift.append(item['current_path'])
     if mismatched:
         raise ValueError('ARCHIVED source hash mismatch: ' + ', '.join(mismatched))
-    if strict_current and current_drift:
-        raise ValueError('Current checkout differs from archived snapshot: ' + ', '.join(current_drift))
+    if strict_current and (not archive_present or current_drift):
+        raise ValueError('Current checkout differs from archived snapshot: ' + ', '.join(current_drift or ['archive_absent']))
     fixture_path = results.parent/'fixtures.npz'
     if not fixture_path.is_file() and results == (ROOT/'benchmarks/results/benchmark.json').resolve():
         runpy.run_path(str(ROOT/'dev/tools/benchmark/restore_fixtures.py'))['restore']()

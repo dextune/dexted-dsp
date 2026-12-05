@@ -1,11 +1,11 @@
 name: 'Dexted DSP Filter Gate'
-description: 'Verify IIR/SOS filter gain bounds, compute safe headroom, and optimize stage ordering in CI with zero-dependency exact arithmetic'
+description: 'Verify IIR/SOS filter gain bounds, compute headroom, optimize stage order, or export verified CMSIS-DSP headers in CI'
 inputs:
   filter-file:
-    description: 'Path to filter file (Dexted JSON, SciPy SOS JSON, AutoEq .txt, or CamillaDSP .yml)'
+    description: 'Path to filter file (Dexted JSON, SciPy SOS JSON, AutoEq/REW .txt, or CamillaDSP .yml)'
     required: true
   mode:
-    description: 'Action mode: check (strict pass/fail gate), headroom (report safe preamp dB), or optimize-stages (minimize internal peaks)'
+    description: 'Action mode: check, headroom, optimize-stages, or export-cmsis'
     required: false
     default: 'check'
   format:
@@ -21,9 +21,17 @@ inputs:
     required: false
     default: 'float64'
   max-gain:
-    description: 'Linear max gain cap for check mode (default 1.0)'
+    description: 'Strict linear max gain ceiling (default 1.0)'
     required: false
     default: '1.0'
+  engine:
+    description: 'Verification engine: auto (default, 1..64 sections), legacy, partitioned, or hybrid'
+    required: false
+    default: 'auto'
+  cmsis-format:
+    description: 'CMSIS-DSP export format when mode=export-cmsis (q15, q31, f32, df2t_f32, df2t_f64)'
+    required: false
+    default: 'df2t_f32'
 runs:
   using: 'composite'
   steps:
@@ -32,7 +40,7 @@ runs:
         python-version: '3.12'
     - name: Install Dexted DSP
       shell: bash
-      run: python -m pip install --quiet "${{ github.action_path }}/src/python"
+      run: python -m pip install --quiet "${{ github.action_path }}/src/python[camilladsp]"
     - name: Run Dexted DSP verification and publish Step Summary
       shell: bash
       env:
@@ -42,6 +50,8 @@ runs:
         DEXTED_SR: ${{ inputs.sample-rate }}
         DEXTED_PREC: ${{ inputs.precision }}
         DEXTED_MAX_GAIN: ${{ inputs.max-gain }}
+        DEXTED_ENGINE: ${{ inputs.engine }}
+        DEXTED_CMSIS_FMT: ${{ inputs.cmsis-format }}
       run: |
         set +e
         OUT_FILE=$(mktemp)
@@ -58,11 +68,20 @@ runs:
             --sample-rate "$DEXTED_SR" \
             --precision "$DEXTED_PREC" > "$OUT_FILE"
           RC=$?
+        elif [ "$DEXTED_MODE" = "export-cmsis" ]; then
+          dexted-dsp export-cmsis "$DEXTED_FILE" \
+            --format "$DEXTED_FORMAT" \
+            --sample-rate "$DEXTED_SR" \
+            --fmt "$DEXTED_CMSIS_FMT" \
+            --engine "$DEXTED_ENGINE" \
+            --max-gain "$DEXTED_MAX_GAIN" > "$OUT_FILE"
+          RC=$?
         else
           dexted-dsp check "$DEXTED_FILE" \
             --format "$DEXTED_FORMAT" \
             --sample-rate "$DEXTED_SR" \
             --precision "$DEXTED_PREC" \
+            --engine "$DEXTED_ENGINE" \
             --max-gain "$DEXTED_MAX_GAIN" > "$OUT_FILE"
           RC=$?
         fi
@@ -87,16 +106,10 @@ runs:
             print(f"| Sections | {data.get('sections_count')} |")
             print(f"| Exact Peak Gain (upper) | `{data.get('peak_upper_db'):.3f} dB` |")
             print(f"| Required Preamp | `{data.get('required_preamp_db')} dB` |")
-            if "max_internal_stage_db" in data:
-                print(f"| Max Internal Stage | Stage {data.get('max_internal_stage')} (`{data.get('max_internal_stage_db'):.3f} dB`) |")
-            if "bibo_l1" in data:
-                print(f"| BIBO L1 Transient Bound | `{data['bibo_l1']['l1_upper_db']:.3f} dB` |")
         elif mode == "optimize-stages" and "optimized_order" in data:
-            print("| Metric | Original | Optimized |")
-            print("| :--- | :--- | :--- |")
-            print(f"| Section Order | `{data.get('original_order')}` | `{data.get('optimized_order')}` |")
-            print(f"| Max Internal Peak | `{data.get('original_max_internal_db'):.3f} dB` | `{data.get('optimized_max_internal_db'):.3f} dB` |")
-            print(f"\n**Internal headroom improvement:** `{data.get('improvement_db'):.3f} dB`")
+            print(f"- **Section order:** `{data.get('original_order')}` → `{data.get('optimized_order')}` (`{data.get('improvement_db'):.2f} dB` internal peak reduction)")
+        elif mode == "export-cmsis":
+            print(f"- **CMSIS Format:** `{data.get('format')}` · **Verified:** `{data.get('verified')}` · **SHA-256:** `{data.get('coefficients_sha256', '')[:16]}...`")
         else:
             status = data.get("status", "certified" if rc == 0 else "failed")
             print(f"- **Status:** `{status}` · **Max Gain Cap:** `{os.environ['DEXTED_MAX_GAIN']}`")

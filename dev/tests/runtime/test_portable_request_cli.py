@@ -41,9 +41,12 @@ class PortableRequestCliTests(unittest.TestCase):
             header = Path(temp) / 'previous.h'
             header.write_text('previous verified output')
             source.write_text(json.dumps([[0.5, 0, 0, 1, 0, 0]] * 33))
-            self.assertEqual(self.invoke('check', source)[0], 3)
+            # Explicit legacy v1 engine caps verified approvals at 32 sections (exit 3),
+            # whereas default --engine auto seamlessly verifies 33..64 sections (exit 0).
+            self.assertEqual(self.invoke('check', source, '--engine', 'legacy')[0], 3)
+            self.assertEqual(self.invoke('check', source)[0], 0)
             status, report = self.invoke('export-cmsis', source, '--fmt', 'f32',
-                                         '--no-optimize-stages', '--output', header)
+                                         '--engine', 'legacy', '--no-optimize-stages', '--output', header)
             self.assertEqual((status, report['verification_status']), (3, 'resource_limited'))
             source.write_text(json.dumps([[1, 0, 0, 1, 0, 0]]))
             status, report = self.invoke('export-cmsis', source, '--fmt', 'f32', '--output', header)
@@ -125,12 +128,13 @@ pipeline:
             sections = [row] * 64
             sections[0] = [0.25, 0.125, 0.125, 1, 0, 0]
             source.write_text(json.dumps(sections), encoding='utf-8')
-            status, report = self.invoke('check', source)
+            status, report = self.invoke('check', source, '--engine', 'legacy')
             self.assertEqual(status, 3)
             self.assertIn('legacy proof checker', report['reason'])
+            self.assertEqual(self.invoke('check', source)[0], 0)
 
     def test_public_dsp_quantization_failure_examples(self):
-        example_dir = Path(__file__).resolve().parents[3] / 'examples' / '20261206-dsp-quantization-failures'
+        example_dir = Path(__file__).resolve().parents[3] / 'examples' / 'dsp-quantization-failures'
         rc_off, rep_off = self.invoke(
             'check', example_dir / 'offgrid_resonance_sos.json', '--precision', 'float32', '--max-gain', '1.0'
         )

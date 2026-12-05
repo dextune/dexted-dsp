@@ -7,7 +7,7 @@ Use this as a regression check when an EQ tool changes its coefficient export pr
 From the repository root with the [Python package installed](../../README.md#quick-start):
 
 ```bash
-python examples/20261201-minidsp-precision-audit/audit.py validation/minidsp_fl12/case.json
+python examples/minidsp-precision-audit/audit.py validation/minidsp_fl12/case.json
 ```
 
 | Export | Observed result |

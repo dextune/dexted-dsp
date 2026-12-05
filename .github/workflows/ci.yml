@@ -22,29 +22,52 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install package
-        run: python -m pip install --upgrade pip && python -m pip install ./src/python
-      - name: Verify version alignment
+      - name: Install package and optional YAML/audit extras
+        run: python -m pip install --upgrade pip && python -m pip install "./src/python[camilladsp,audit]"
+      - name: Verify SemVer package alignment
         run: |
           python -c "import importlib.metadata, dexted_dsp; assert dexted_dsp.__version__ == importlib.metadata.version('dexted-dsp'), (dexted_dsp.__version__, importlib.metadata.version('dexted-dsp'))"
-      - name: Run Python unit tests
-        run: python -m unittest discover -s dev/tests/computation -v && python -m unittest discover -s dev/tests/proof -v && python -m unittest discover -s dev/tests/runtime -v
-      - name: Smoke test CLI workflows
+      - name: Run repository layout, documentation, and link checks
+        run: |
+          python dev/tools/documentation/check_repository_layout.py
+          python dev/tools/documentation/check_documentation.py
+          python dev/tools/documentation/check_links.py
+          python dev/tools/documentation/render_hidden_peak_svg.py --check
+          python dev/tools/documentation/render_readme_diagrams.py --check
+      - name: Run full Python test suite and SymPy holdout oracle
+        run: |
+          python -m unittest discover -s dev/tests -v
+          python dev/tools/documentation/documentation_smoke.py
+          python dev/tools/validation/sympy_oracle_audit.py --count 64 --split holdout --check-reference validation/oracle/reference_holdout_64.json
+      - name: Smoke test CLI workflows (1..64 sections and CMSIS-DSP DF2T)
         run: |
           dexted-dsp --version
           dexted-dsp demo hidden-peak
-          dexted-dsp check dev/examples/compensating_cascade.json --output proof.json
-          dexted-dsp verify dev/examples/compensating_cascade.json proof.json
-          dexted-dsp headroom dev/examples/compensating_cascade.json --check-stages --bibo-l1
+          dexted-dsp check examples/high-order-room-eq/room_crossover_48_rew.txt --sample-rate 48000 --max-gain 1.0 --output proof48.json
+          dexted-dsp verify examples/high-order-room-eq/room_crossover_48_rew.txt proof48.json --sample-rate 48000 --max-gain 1.0
+          dexted-dsp export-cmsis examples/dsp-quantization-failures/subbass_96k_rew.txt --sample-rate 96000 --fmt df2t_f32 --symbol room_eq --output room_eq.h
+          rm -f proof48.json room_eq.h
 
   cpp:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install Boost headers
-        run: sudo apt-get update && sudo apt-get install -y libboost-dev cmake ninja-build
-      - name: Configure and build C++20 native library
+      - name: Configure, build, and test zero-dependency C++20 library
         run: |
-          cmake -S src/cpp -B build-cpp -G Ninja -DBUILD_TESTING=ON
-          cmake --build build-cpp
-          ctest --test-dir build-cpp --output-on-failure
+          cmake -S src/cpp -B build-cpp -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-cpp --config Release
+          ctest --test-dir build-cpp -C Release --output-on-failure
+          cmake --install build-cpp --config Release --prefix "${{ runner.temp }}/dexted-install"
+      - name: Verify standalone installed CMake consumer
+        shell: bash
+        run: |
+          cmake -S dev/examples/native_consumer -B build-consumer -DCMAKE_PREFIX_PATH="${{ runner.temp }}/dexted-install" -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-consumer --config Release
+          export PATH="${{ runner.temp }}/dexted-install/bin:$PATH"
+          export LD_LIBRARY_PATH="${{ runner.temp }}/dexted-install/lib:${{ runner.temp }}/dexted-install/lib64:${LD_LIBRARY_PATH:-}"
+          export DYLD_LIBRARY_PATH="${{ runner.temp }}/dexted-install/lib:${DYLD_LIBRARY_PATH:-}"
+          ctest --test-dir build-consumer -C Release --output-on-failure

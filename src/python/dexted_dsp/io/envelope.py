@@ -18,6 +18,7 @@ KNOWN_SCHEMAS = {
     'dexted-dsp/biquad/v1',
     'dexted-dsp/cascade/v1',
     'dexted-dsp/cascade/v2',
+    'dexted-dsp/cascade-partitioned/v1',
     'dexted-dsp/inspection/v1',
     'dexted-dsp/inspection/v2',
 }
@@ -176,6 +177,9 @@ def verify_serialized_certificate(payload: bytes, expected, max_gain: float = 1.
         if schema == 'dexted-dsp/cascade/v2':
             from dexted_dsp.certification.verify_hybrid import verify_hybrid_cascade
             return verify_hybrid_cascade(report, expected, max_gain, precision=precision)
+        if schema == 'dexted-dsp/cascade-partitioned/v1':
+            from dexted_dsp.certification.verify_partitioned import verify_partitioned_cascade
+            return verify_partitioned_cascade(report, expected, max_gain, precision=precision)
         from dexted_dsp.certification.inspection import verify_inspection
         return verify_inspection(report, expected, precision=precision, max_gain=max_gain, fs=fs)
     except (TypeError, ValueError, KeyError, OverflowError, RecursionError, MemoryError):

@@ -97,8 +97,8 @@ def main(argv=None):
     check.add_argument('--output', type=Path)
     check.add_argument('--max-depth', type=int, default=48)
     check.add_argument('--max-nodes', type=int, default=20000)
-    check.add_argument('--engine', choices=['legacy', 'hybrid'], default='legacy',
-                       help='hybrid uses v2 proofs and an independent checker; legacy preserves v1 output')
+    check.add_argument('--engine', choices=['auto', 'legacy', 'hybrid', 'partitioned'], default='auto',
+                       help='auto uses v1 for 1..32 sections and partitioned for 33..64 (default auto)')
     check.add_argument('--isolated', action='store_true', help='produce and independently verify in a supervised child')
     check.add_argument('--timeout', type=float, help='whole isolated-request deadline in seconds (default 5)')
     check.add_argument('--address-space-mib', type=int,
@@ -145,6 +145,8 @@ def main(argv=None):
     exp_cmsis.add_argument('--max-gain', type=float, default=1.0, help='linear max gain cap for post-quantization verification')
     exp_cmsis.add_argument('--no-optimize-stages', action='store_true', help='keep original section ordering instead of minimizing internal peaks')
     exp_cmsis.add_argument('--safe-preamp', action='store_true', help='fold certified preamp attenuation before quantization')
+    exp_cmsis.add_argument('--engine', choices=['auto', 'legacy', 'partitioned'], default='auto',
+                           help='post-quantization verifier (auto uses v1 up to 32 sections, partitioned up to 64)')
     exp_cmsis.add_argument('--output', type=Path, help='write generated C header to file (JSON summary always printed to stdout)')
 
     verify = subs.add_parser('verify', help='recheck a PASS certificate against original input')
@@ -271,6 +273,7 @@ def main(argv=None):
                 max_gain=args.max_gain,
                 optimize_stages=not args.no_optimize_stages,
                 apply_safe_preamp=args.safe_preamp,
+                engine=args.engine,
             )
             payload = exp.as_dict()
             payload['input_format'] = parsed.format
@@ -356,9 +359,13 @@ def main(argv=None):
             if args.output is not None and _same_file(args.output, args.input):
                 raise ValueError('output must not overwrite input')
             address_mib = 256 if args.address_space_mib is None else args.address_space_mib
+            iso_engine = args.engine
+            if iso_engine == 'auto':
+                req_preview = parse_filter_request(read_bounded_file(args.input))
+                iso_engine = 'legacy' if len(req_preview.sections) <= 32 else 'partitioned'
             policy = WorkerLimits(wall_seconds=5.0 if args.timeout is None else args.timeout,
                                   address_space_bytes=None if address_mib == 0 else address_mib * 1024 * 1024,
-                                  max_depth=args.max_depth, max_nodes=args.max_nodes, engine=args.engine)
+                                  max_depth=args.max_depth, max_nodes=args.max_nodes, engine=iso_engine)
             result = run_isolated(read_bounded_file(args.input), policy)
             if args.output is not None and result.decision is not None and result.decision.proof is not None:
                 args.output.write_text(json.dumps(result.decision.proof, indent=2, allow_nan=False) + '\n', encoding='utf-8')
@@ -389,6 +396,9 @@ def main(argv=None):
             if certificate.get('schema') == 'dexted-dsp/cascade/v2':
                 from dexted_dsp.certification.verify_hybrid import verify_hybrid_cascade
                 ok = verify_hybrid_cascade(certificate, rows, gamma, precision=precision)
+            elif certificate.get('schema') == 'dexted-dsp/cascade-partitioned/v1':
+                from dexted_dsp.certification.verify_partitioned import verify_partitioned_cascade
+                ok = verify_partitioned_cascade(certificate, rows, gamma, precision=precision)
             elif certificate.get('schema') in ('dexted-dsp/inspection/v1', 'dexted-dsp/inspection/v2'):
                 from dexted_dsp.certification.inspection import verify_inspection
                 ok = verify_inspection(certificate, rows[0] if kind == 'biquad' else rows,
@@ -423,10 +433,15 @@ def main(argv=None):
             print(text, end='')
             return 0 if report.certified else 3 if report.status == 'unknown' else 1
 
-        if args.engine == 'hybrid':
+        chosen_engine = ('legacy' if len(rows) <= 32 else 'partitioned') if args.engine == 'auto' else args.engine
+        if chosen_engine == 'hybrid':
             from dexted_dsp.certification.gate import check_hybrid_sos
             result = check_hybrid_sos(rows, gamma, precision=precision,
                                       max_depth=args.max_depth, max_nodes=args.max_nodes)
+        elif chosen_engine == 'partitioned':
+            from dexted_dsp.certification.gate import check_partitioned_sos
+            result = check_partitioned_sos(rows, gamma, precision=precision,
+                                           max_depth=args.max_depth, max_nodes=args.max_nodes)
         else:
             from dexted_dsp.certification.gate import check_biquad, check_sos
             result = (check_biquad(rows[0], gamma) if kind == 'biquad' else

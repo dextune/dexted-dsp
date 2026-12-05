@@ -6,13 +6,13 @@ from . import _compat
 
 _compat.install()
 
-from dexted_dsp.filters.model import Biquad, from_sos
+from dexted_dsp.filters.model import Biquad, coerce_sos, from_sos
 from dexted_dsp.filters.biquad import BiquadCertificate, certify
 from dexted_dsp.filters.cascade import certify_cascade
 from dexted_dsp.certification.verify import verify_biquad, verify_cascade
 from dexted_dsp.filters.peak import GainBounds, bound_peak_gain, bound_sos_peak_gain
 from dexted_dsp.filters.peak_region import PeakRegion, localize_peak
-from dexted_dsp.certification.gate import CheckResult, check_sos, check_biquad, check_hybrid_sos
+from dexted_dsp.certification.gate import CheckResult, check_filter, check_sos, check_biquad, check_hybrid_sos, check_partitioned_sos
 from dexted_dsp.io.envelope import parse_certificate_json, verify_serialized_certificate
 from dexted_dsp.io.request import FilterRequest, parse_filter_request
 from dexted_dsp.io.formats import (
@@ -39,6 +39,8 @@ if TYPE_CHECKING:
     )
     from dexted_dsp.certification.prepared import PreparedCascade, prepare_cascade
     from dexted_dsp.certification.hybrid import certify_hybrid_cascade
+    from dexted_dsp.certification.partitioned import certify_partitioned_cascade
+    from dexted_dsp.certification.verify_partitioned import verify_partitioned_cascade
     from dexted_dsp.certification.verify_hybrid import (
         verify_hybrid_cascade,
         verify_hybrid_rejection,
@@ -76,6 +78,8 @@ _LAZY_EXPORTS = {
     'PreparedCascade': '.certification.prepared',
     'prepare_cascade': '.certification.prepared',
     'certify_hybrid_cascade': '.certification.hybrid',
+    'certify_partitioned_cascade': '.certification.partitioned',
+    'verify_partitioned_cascade': '.certification.verify_partitioned',
     'verify_hybrid_cascade': '.certification.verify_hybrid',
     'verify_hybrid_rejection': '.certification.verify_hybrid',
     'PreparedFactorVerifier': '.certification.verify_hybrid',
@@ -98,15 +102,16 @@ _LAZY_EXPORTS = {
     'publish_artifact_bundle': '.io.artifact',
 }
 
-__version__ = '0.08'
+__version__ = '0.2.0'
 __all__ = [
-    'Biquad', 'BiquadCertificate', 'certify', 'from_sos', 'certify_cascade', 'verify_biquad', 'verify_cascade',
+    'Biquad', 'BiquadCertificate', 'certify', 'coerce_sos', 'from_sos', 'certify_cascade', 'verify_biquad', 'verify_cascade',
     'GainBounds', 'bound_peak_gain', 'bound_sos_peak_gain', 'InspectionReport', 'inspect_biquad', 'inspect_sos',
     'inspect_cascade', 'verify_inspection', 'PeakRegion', 'localize_peak',
-    'CheckResult', 'check_sos', 'check_biquad', 'check_hybrid_sos',
+    'CheckResult', 'check_filter', 'check_sos', 'check_biquad', 'check_hybrid_sos', 'check_partitioned_sos',
     'BiboL1Bound', 'HeadroomReport', 'StageGainBound', 'StageOrderResult', 'bibo_l1_bound', 'compute_headroom', 'optimize_stage_order',
     'parse_certificate_json', 'verify_serialized_certificate',
     'PreparedCascade', 'prepare_cascade', 'certify_hybrid_cascade',
+    'certify_partitioned_cascade', 'verify_partitioned_cascade',
     'verify_hybrid_cascade', 'verify_hybrid_rejection',
     'PreparedFactorVerifier', 'prepare_factor_verifier',
     'FilterRequest', 'parse_filter_request',

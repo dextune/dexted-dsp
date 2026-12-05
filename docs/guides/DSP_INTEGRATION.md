@@ -14,7 +14,7 @@
 
 Fixed-point shifts are chosen from the ranges above. The exporter chooses the smallest shift for which rounding to nearest, ties to even fits every coefficient, or rejects an unrepresentable explicit shift. The Q15 decoder also accepts legacy unpadded rows for existing callers. Headers include `arm_math.h`, emit `#define <SYMBOL>_STATE_LEN` (`4 * numStages` for DF1, `2 * numStages` for DF2T), use exact C99 hexadecimal float literals (`float32_t` with `f` suffix, `float64_t` without suffix), and bind the topology, coefficient layout, and `postShift` by domain-separated SHA-256. Zero-initialize `<SYMBOL>_STATE_LEN` state elements through the matching `arm_biquad_cascade_df1_init_*` or `arm_biquad_cascade_df2T_init_*` function. Check Arm DSP/Helium (MVE) kernels and deployed input range on the target when evaluating overflow, saturation, or fixed-point feedback effects.
 
-The exporter uses the default v1 independent checker, which can approve up to 32 sections. `export-cmsis` reports the result in `verification_status`. Exit 1 indicates a mathematical failure. Exit 3 indicates an inconclusive or resource-limited check. Both preserve an existing output file. A build must require exit 0 and check the intended header identity.
+The exporter uses the default v1 independent checker (`--engine legacy`), which can approve up to 32 sections, or `--engine partitioned` to approve 1–64 sections via `dexted-dsp/cascade-partitioned/v1`. `export-cmsis` reports the result in `verification_status`. Exit 1 indicates a mathematical failure. Exit 3 indicates an inconclusive or resource-limited check. Both preserve an existing output file. A build must require exit 0 and check the intended header identity.
 
 ## CamillaDSP, AutoEq, and Room EQ Wizard (REW)
 

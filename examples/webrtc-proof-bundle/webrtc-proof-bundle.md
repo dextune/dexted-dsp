@@ -7,7 +7,7 @@ A release reviewer needs more than a passing check: they need to know the filter
 On Linux, from the repository root with the [Python package installed](../../README.md#quick-start):
 
 ```bash
-EX=examples/20261201-webrtc-proof-bundle
+EX=examples/webrtc-proof-bundle
 OUT="$(mktemp -d)"
 PIN="$(python "$EX/build_inputs.py" validation/webrtc_highpass/case.json "$OUT/input")"
 dexted-dsp artifact-check "$OUT/input/coefficients.bin" --proof "$OUT/input/proof.json" \

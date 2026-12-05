@@ -10,7 +10,7 @@ Start from the repository root with the installed package.
 
 ```bash
 python -m pip install ./src/python
-dexted-dsp prepare examples/20261203-portable-sos-proof/sos.json --sample-rate 48000 --precision float32 --max-gain 1.0 --output request.json
+dexted-dsp prepare examples/portable-sos-proof/sos.json --sample-rate 48000 --precision float32 --max-gain 1.0 --output request.json
 dexted-dsp check request.json --output proof.json
 dexted-dsp verify request.json proof.json
 ```
@@ -22,10 +22,10 @@ To confirm rejection, repeat preparation with `--max-gain 0.1 --output rejected-
 You can also verify the source directly by supplying the same representation and gain options:
 
 ```bash
-dexted-dsp check examples/20261203-portable-sos-proof/sos.json --precision float32 --sample-rate 48000 --max-gain 1.0 --output proof.json
-dexted-dsp verify examples/20261203-portable-sos-proof/sos.json proof.json --precision float32 --sample-rate 48000 --max-gain 1.0
+dexted-dsp check examples/portable-sos-proof/sos.json --precision float32 --sample-rate 48000 --max-gain 1.0 --output proof.json
+dexted-dsp verify examples/portable-sos-proof/sos.json proof.json --precision float32 --sample-rate 48000 --max-gain 1.0
 ```
 
 For CamillaDSP configurations with distinct channel paths, set the same `--channel` on both commands. A canonical request retains the selected coefficients and the processing sample rate. Whole-band proofs bind the coefficients and gain policy. Optional rate metadata records how to interpret the model, and device configuration remains a separate check.
 
-[CamillaDSP correction and CMSIS-DSP export replay](../20261203-proof-gated-eq-rollout/proof-gated-eq-rollout.md)
+[CamillaDSP correction and CMSIS-DSP export replay](../proof-gated-eq-rollout/proof-gated-eq-rollout.md)

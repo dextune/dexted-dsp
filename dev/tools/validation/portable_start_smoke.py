@@ -23,7 +23,7 @@ def main():
     if args.trials < 1:
         parser.error('--trials must be positive')
     repo, wheel = ROOT, args.wheel
-    fixture = repo/'examples/20261203-portable-sos-proof/sos.json'
+    fixture = repo/'examples/portable-sos-proof/sos.json'
     for repeat in range(args.trials):
         with tempfile.TemporaryDirectory(prefix='dexted-first-use-') as directory:
             folder = Path(directory)

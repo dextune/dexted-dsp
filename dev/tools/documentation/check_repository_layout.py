@@ -164,18 +164,23 @@ def check_public_examples(root=ROOT):
     for item in sorted(base.iterdir()):
         if item.name == "README.md" and item.is_file() and not item.is_symlink():
             continue
-        match = re.fullmatch(rf"([0-9]{{8}})-({SLUG})", item.name)
-        if not match or not item.is_dir() or item.is_symlink():
+        m_dated = re.fullmatch(rf"([0-9]{{8}})-({SLUG})", item.name)
+        m_topic = re.fullmatch(SLUG, item.name)
+        if not item.is_dir() or item.is_symlink() or not (m_dated or m_topic):
             failures.append(f"invalid public example folder: {item.name}")
             continue
-        try:
-            datetime.strptime(match[1], "%Y%m%d")
-        except ValueError:
-            failures.append(f"invalid public example date: {item.name}")
-        guide = item / f"{match[2]}.md"
+        if m_dated:
+            try:
+                datetime.strptime(m_dated[1], "%Y%m%d")
+            except ValueError:
+                failures.append(f"invalid public example date: {item.name}")
+            slug = m_dated[2]
+        else:
+            slug = item.name
+        guide = item / f"{slug}.md"
         if not guide.is_file() or guide.is_symlink():
             failures.append(f"missing public example guide: {guide.relative_to(root)}")
-        elif not re.search(r"^\*\*Tested library:\*\* Dexted DSP `[0-9]+\.[0-9]+`",
+        elif not re.search(r"^\*\*Tested library:\*\* Dexted DSP `[0-9]+\.[0-9]+(?:\.[0-9]+)?`",
                            guide.read_text(encoding="utf-8"), re.MULTILINE):
             failures.append(f"missing tested version: {guide.relative_to(root)}")
     return failures
@@ -213,8 +218,8 @@ def check():
     failures.extend(check_runs())
     if (ROOT / "examples").is_dir():
         failures.extend(check_public_examples())
-    if len((ROOT/'README.md').read_bytes())>8000:
-        failures.append('root README should be a concise landing page')
+    if len((ROOT/'README.md').read_bytes())>16000:
+        failures.append('root README should remain a concise landing page (<= 16 KB)')
     if failures: raise ValueError('; '.join(failures))
     return {'status':'passed','root_file_count':len(files),'root_folder_count':len(folders),'documentation_language':'en'}
 

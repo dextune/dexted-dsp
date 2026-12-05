@@ -3,98 +3,245 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dexted DSP — Browser Exact IIR/SOS Verifier (Pyodide)</title>
+<title>Dexted DSP — Pinned Browser IIR/SOS Verifier</title>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px; color: #0f172a; background: #f8fafc; line-height: 1.6; }
-  h1 { margin-bottom: 6px; }
-  .sub { color: #475569; margin-top: 0; }
-  textarea { width: 100%; height: 170px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
-  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
-  select, input, button { padding: 8px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #cbd5e1; }
-  button { background: #1d4ed8; color: #fff; border: none; cursor: pointer; font-weight: 600; }
-  button:disabled { background: #94a3b8; cursor: wait; }
-  pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-  #status { font-size: 13px; color: #475569; }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 920px; margin: 36px auto; padding: 0 20px; color: #0f172a; background: #f8fafc; line-height: 1.55; }
+  h1 { margin-bottom: 4px; font-size: 26px; }
+  .sub { color: #475569; margin-top: 0; font-size: 14.5px; }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .presets button { background: #e2e8f0; color: #0f172a; font-weight: 500; font-size: 12.5px; padding: 6px 10px; }
+  textarea { width: 100%; height: 180px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; background: #fff; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  select, input, button { padding: 8px 12px; font-size: 13.5px; border-radius: 6px; border: 1px solid #cbd5e1; }
+  button.primary { background: #1d4ed8; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+  button.secondary { background: #0f766e; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+  button:disabled { background: #94a3b8; color: #f8fafc; cursor: not-allowed; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; max-height: 440px; }
+  #status { font-size: 12.5px; color: #334155; font-family: ui-monospace, monospace; }
 </style>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" crossorigin="anonymous"></script>
 </head>
 <body>
-  <h1>Dexted DSP — Zero-Install Browser Verifier</h1>
-  <p class="sub">Runs 100% client-side via Pyodide (WebAssembly). Paste an AutoEq <code>.txt</code>, CamillaDSP <code>.yml</code>, or SciPy 6-column SOS JSON array to compute certified worst-case peak gain, safe preamp attenuation, inter-stage peaks, and BIBO L1 bounds.</p>
+  <h1>Dexted DSP — Pinned Browser Verifier</h1>
+  <p class="sub">Runs client-side in WebAssembly via a same-origin wheel verified against <code>web-demo-manifest.json</code> (WebCrypto SHA-256). Never installs unpinned packages from a public registry.</p>
+
+  <div class="presets">
+    <button type="button" data-preset="rew">Preset: Safe REW Sub-Bass (96 kHz)</button>
+    <button type="button" data-preset="offgrid">Preset: Off-Grid Resonance (Rejected)</button>
+    <button type="button" data-preset="deep48">Preset: 48-Section Room EQ (Partitioned)</button>
+  </div>
 
   <div class="row">
     <label>Format:
       <select id="fmt">
-        <option value="autoeq">AutoEq / Equalizer APO (.txt)</option>
-        <option value="camilladsp">CamillaDSP (.yml)</option>
+        <option value="autoeq">AutoEq / REW (.txt)</option>
         <option value="json">SciPy / Dexted JSON</option>
       </select>
     </label>
-    <label>Sample Rate (Hz): <input id="fs" type="number" value="48000" style="width:96px"></label>
+    <label>Sample Rate (Hz): <input id="fs" type="number" value="96000" style="width:92px"></label>
     <label>Precision:
       <select id="prec">
         <option value="float64">float64</option>
         <option value="float32">float32</option>
       </select>
     </label>
-    <button id="runBtn" disabled>Loading Pyodide...</button>
-    <span id="status"></span>
+    <label>Max Gain (linear): <input id="cap" type="number" step="0.05" value="1.0" style="width:76px"></label>
+    <label>Engine:
+      <select id="engine">
+        <option value="legacy">legacy (1..32 sections)</option>
+        <option value="partitioned">partitioned (1..64 sections)</option>
+        <option value="hybrid">hybrid (v2)</option>
+      </select>
+    </label>
   </div>
 
-  <textarea id="input">Preamp: -2.0 dB
-Filter 1: ON LSC Fc 105 Hz Gain 5.5 dB Q 0.71
-Filter 2: ON PK Fc 2500 Hz Gain -3.0 dB Q 2.0</textarea>
+  <textarea id="input">Filter Settings file
+Room EQ V5.31.3
+Preamp: -6.50 dB
+Filter  1: ON  PEQ      Fc    28.0 Hz  Gain  -9.0 dB  Q  8.00
+Filter  2: ON  PEQ      Fc    45.0 Hz  Gain   5.5 dB  Q  4.50
+Filter  3: ON  NO       Fc    60.0 Hz  Q 12.00</textarea>
 
-  <pre id="output">Waiting for Python runtime...</pre>
+  <div class="row">
+    <button id="runBtn" class="primary" disabled>Initializing...</button>
+    <button id="dlBtn" class="secondary" disabled>Download Verified Proof JSON</button>
+    <span id="status">Loading manifest...</span>
+  </div>
+
+  <pre id="output">Waiting for pinned wheel verification...</pre>
 
 <script>
+const PRESETS = {
+  rew: {
+    fmt: 'autoeq', fs: 96000, prec: 'float64', cap: 1.0, engine: 'legacy',
+    text: `Filter Settings file\nRoom EQ V5.31.3\nPreamp: -6.50 dB\nFilter  1: ON  PEQ      Fc    28.0 Hz  Gain  -9.0 dB  Q  8.00\nFilter  2: ON  PEQ      Fc    45.0 Hz  Gain   5.5 dB  Q  4.50\nFilter  3: ON  NO       Fc    60.0 Hz  Q 12.00`
+  },
+  offgrid: {
+    fmt: 'json', fs: 48000, prec: 'float32', cap: 1.0, engine: 'legacy',
+    text: `[\n  [0.0006248437566682696, 0.0, -0.0006248437566682696, 1.0, -1.4113365411758423, 0.9990002512931824]\n]`
+  },
+  deep48: {
+    fmt: 'autoeq', fs: 48000, prec: 'float64', cap: 1.0, engine: 'partitioned',
+    text: (() => {
+      const rows = ['Preamp: -5.0 dB', 'Filter 1: ON PEQ Fc 200 Hz Gain 8.0 dB Q 2.0'];
+      for (let i = 0; i < 46; i++) {
+        const fc = (40.0 * Math.pow(1.105, i)).toFixed(1);
+        const gain = (i % 2 === 0) ? '1.8' : '-2.2';
+        rows.push(`Filter ${i + 2}: ON PEQ Fc ${fc} Hz Gain ${gain} dB Q 3.5`);
+      }
+      rows.push('Filter 48: ON PEQ Fc 200 Hz Gain -9.0 dB Q 1.8');
+      return rows.join('\n');
+    })()
+  }
+};
+
+document.querySelectorAll('[data-preset]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const p = PRESETS[btn.dataset.preset];
+    document.getElementById('fmt').value = p.fmt;
+    document.getElementById('fs').value = p.fs;
+    document.getElementById('prec').value = p.prec;
+    document.getElementById('cap').value = p.cap;
+    document.getElementById('engine').value = p.engine;
+    document.getElementById('input').value = p.text;
+  });
+});
+
+async function sha256Hex(buffer) {
+  const digest = await crypto.subtle.digest('SHA-256', buffer);
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 let pyodide = null;
+let lastProofText = null;
+
 async function init() {
-  const btn = document.getElementById('runBtn');
+  const runBtn = document.getElementById('runBtn');
   const status = document.getElementById('status');
+  const out = document.getElementById('output');
   try {
+    const manifestResp = await fetch('./web-demo-manifest.json', { cache: 'no-store' });
+    if (!manifestResp.ok) {
+      throw new Error('web-demo-manifest.json not staged');
+    }
+    const manifest = await manifestResp.json();
+    if (manifest.schema !== 'dexted-dsp/web-demo-manifest/v1' || typeof manifest.wheel !== 'string' || typeof manifest.sha256 !== 'string') {
+      throw new Error('invalid web-demo-manifest.json');
+    }
+    const wheelResp = await fetch('./' + encodeURIComponent(manifest.wheel), { cache: 'no-store' });
+    if (!wheelResp.ok) {
+      throw new Error('staged wheel missing');
+    }
+    const wheelBuf = await wheelResp.arrayBuffer();
+    const actualSha = await sha256Hex(wheelBuf);
+    if (actualSha !== manifest.sha256 || wheelBuf.byteLength !== manifest.bytes) {
+      throw new Error(`wheel SHA-256 mismatch (expected ${manifest.sha256}, got ${actualSha})`);
+    }
+    status.textContent = `Wheel SHA-256 verified (${actualSha.slice(0, 12)}...). Starting Pyodide...`;
     pyodide = await loadPyodide();
-    await pyodide.loadPackage('micropip');
-    status.textContent = 'Installing dexted-dsp wheel...';
-    await pyodide.runPythonAsync(`
-      import micropip
-      await micropip.install("dexted-dsp")
+    pyodide.FS.writeFile('/tmp/' + manifest.wheel, new Uint8Array(wheelBuf));
+    pyodide.globals.set('WHEEL_PATH', '/tmp/' + manifest.wheel);
+    const loadedVer = await pyodide.runPythonAsync(`
+      import sys, zipfile
+      with zipfile.ZipFile(WHEEL_PATH) as zf:
+          zf.extractall('/tmp/dexted_site')
+      sys.path.insert(0, '/tmp/dexted_site')
+      import dexted_dsp
+      dexted_dsp.__version__
     `);
-    btn.disabled = false;
-    btn.textContent = 'Verify & Compute Headroom';
-    status.textContent = 'Ready (zero server upload).';
-  } catch (e) {
-    status.textContent = 'Publish dexted-dsp to PyPI (or point micropip.install to your local .whl URL) to activate.';
-    btn.textContent = 'Awaiting PyPI Wheel';
+    runBtn.disabled = false;
+    runBtn.textContent = 'Check & Independently Verify';
+    status.textContent = `Ready · Dexted DSP ${loadedVer} · SHA-256 ${actualSha.slice(0, 12)}...`;
+    out.textContent = 'Select a preset or paste coefficients, then click "Check & Independently Verify".';
+  } catch (err) {
+    runBtn.textContent = 'Staging Required';
+    status.textContent = 'Unstaged checkout';
+    out.textContent = [
+      'This demo refuses unpinned registry downloads and requires a locally staged, SHA-256 pinned wheel.',
+      '',
+      'Stage and serve from the repository root:',
+      '  python dev/tools/build/stage_web_demo.py --out _build/web-demo',
+      '  python -m http.server --directory _build/web-demo 8000',
+      '',
+      'Reason: ' + err.message
+    ].join('\n');
   }
 }
 
 document.getElementById('runBtn').addEventListener('click', async () => {
-  const fmt = document.getElementById('fmt').value;
-  const fs = parseFloat(document.getElementById('fs').value) || 48000;
-  const prec = document.getElementById('prec').value;
-  const text = document.getElementById('input').value;
-  pyodide.globals.set('USER_TEXT', text);
-  pyodide.globals.set('USER_FMT', fmt);
-  pyodide.globals.set('USER_FS', fs);
-  pyodide.globals.set('USER_PREC', prec);
+  const dlBtn = document.getElementById('dlBtn');
+  dlBtn.disabled = true;
+  lastProofText = null;
+  pyodide.globals.set('USER_TEXT', document.getElementById('input').value);
+  pyodide.globals.set('USER_FMT', document.getElementById('fmt').value);
+  pyodide.globals.set('USER_FS', parseFloat(document.getElementById('fs').value) || 48000);
+  pyodide.globals.set('USER_PREC', document.getElementById('prec').value);
+  pyodide.globals.set('USER_CAP', parseFloat(document.getElementById('cap').value) || 1.0);
+  pyodide.globals.set('USER_ENGINE', document.getElementById('engine').value);
   try {
-    const out = await pyodide.runPythonAsync(`
+    const raw = await pyodide.runPythonAsync(`
       import json
-      from dexted_dsp import compute_headroom, parse_autoeq_txt, parse_camilladsp_yaml, from_sos
+      from dexted_dsp import (
+          check_hybrid_sos, check_partitioned_sos, check_sos,
+          compute_headroom, from_sos, parse_autoeq_txt, verify_serialized_certificate,
+      )
+      from dexted_dsp.io._wire import canonical_json_bytes
+
       if USER_FMT == 'autoeq':
           sections = parse_autoeq_txt(USER_TEXT, sample_rate_hz=USER_FS, precision=USER_PREC).sections
-      elif USER_FMT == 'camilladsp':
-          sections = parse_camilladsp_yaml(USER_TEXT, sample_rate_hz=USER_FS, precision=USER_PREC).sections
       else:
-          sections = from_sos(json.loads(USER_TEXT), precision=USER_PREC)
-      rep = compute_headroom(sections, check_stages=True, include_bibo_l1=True)
-      json.dumps(rep.as_dict(), indent=2)
+          doc = json.loads(USER_TEXT)
+          sections = from_sos(doc, precision=USER_PREC)
+
+      if USER_ENGINE == 'partitioned':
+          gate = check_partitioned_sos(sections, max_gain=USER_CAP, precision=USER_PREC)
+      elif USER_ENGINE == 'hybrid':
+          gate = check_hybrid_sos(sections, max_gain=USER_CAP, precision=USER_PREC)
+      else:
+          gate = check_sos(sections, max_gain=USER_CAP)
+
+      rechecked = False
+      proof_json = None
+      if gate.verified and gate.proof is not None:
+          wire = canonical_json_bytes(gate.proof)
+          rechecked = verify_serialized_certificate(wire, sections, max_gain=USER_CAP, precision=USER_PREC)
+          proof_json = json.dumps(gate.proof, indent=2)
+
+      headroom = compute_headroom(sections, check_stages=(len(sections) <= 16), include_bibo_l1=(len(sections) <= 16))
+      json.dumps({
+          'summary': {
+              'sections': len(sections),
+              'engine': USER_ENGINE,
+              'verified': gate.verified and rechecked,
+              'math_status': gate.math_status,
+              'execution_status': gate.execution_status,
+              'independent_serialized_recheck': rechecked,
+              'reason': gate.reason,
+              'headroom': headroom.as_dict(),
+          },
+          'proof_json': proof_json,
+      })
     `);
-    document.getElementById('output').textContent = out;
+    const parsed = JSON.parse(raw);
+    document.getElementById('output').textContent = JSON.stringify(parsed.summary, null, 2);
+    if (parsed.proof_json) {
+      lastProofText = parsed.proof_json;
+      dlBtn.disabled = false;
+    }
   } catch (err) {
     document.getElementById('output').textContent = 'Error: ' + err;
   }
+});
+
+document.getElementById('dlBtn').addEventListener('click', () => {
+  if (!lastProofText) return;
+  const blob = new Blob([lastProofText + '\n'], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'dexted-proof.json';
+  a.click();
+  URL.revokeObjectURL(url);
 });
 
 init();

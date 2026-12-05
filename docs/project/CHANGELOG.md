@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 · 2026-12-06
+
+- **Zero-dependency C++20 native library:** Replace `Boost.Multiprecision` with a standalone standard C++20 exact integer and rational implementation (`dexted_dsp/bigint.hpp`), enabling out-of-the-box CMake builds and CTest execution across Linux (GCC/Clang), macOS (AppleClang), and Windows (MSVC).
+- **1–64 section automatic verification (`--engine auto`) & `check_filter` API:** Add `dexted-dsp/cascade-partitioned/v1` (`partitioned.py` / `verify_partitioned.py`) using per-section quadratic Bernstein bounds over a shared dyadic cover, make `--engine auto` the CLI and `export-cmsis` default, and add `check_filter` / `coerce_sos` accepting SciPy/NumPy 6-column SOS arrays, 5-column rows, `Biquad` instances, or `.json`/`.txt`/`.yml` files directly.
+- **Pinned WebAssembly browser demo:** Replace unpinned registry lookups in `docs/web-demo/index.html` with a WebCrypto SHA-256 verified local wheel staged via `dev/tools/build/stage_web_demo.py`.
+- **Standard Semantic Versioning & repository modernization:** Adopt standard SemVer (`0.2.0`) so `dexted_dsp.__version__` matches installed PEP-440 distribution metadata, enable 3-OS Python + C++20 GitHub Actions CI, rename `examples/` to clean topic slugs, and rewrite `AGENTS.md` and `OVERVIEW.md` for practical library adoption.
+
 ## 0.08 · 2026-12-06
 
 - Add CMSIS-DSP Direct Form II Transposed (`df2t_f32` and `df2t_f64`) C header export, `*_STATE_LEN` macros, and `from_cmsis_float` round-trip decoding.

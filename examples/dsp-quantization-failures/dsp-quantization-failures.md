@@ -1,6 +1,6 @@
 # Catch DSP quantization, pole-crowding, and stage-ordering failures
 
-**Tested library:** Dexted DSP `0.08` on Windows x86-64 (Python 3.10.4, SciPy 1.15.3, SymPy 1.14.0).
+**Tested library:** Dexted DSP `0.2.0` on Windows x86-64 (Python 3.10.4, SciPy 1.15.3, SymPy 1.14.0).
 
 Standard frequency-grid checks evaluate end-to-end gain at a finite list of frequencies before target quantization. In audio and embedded DSP pipelines, three distinct failure modes slip past that check or break fixed-point deployment:
 
@@ -21,7 +21,7 @@ All three fixtures in this folder are deterministic synthetic DSP configurations
 | Dexted DSP exact check (`--precision float32 --max-gain 1.0`) | `1.25000` (+1.94 dB) | **Rejected (`exit 1`, `condition_failed`)** |
 
 ```bash
-python -m dexted_dsp check examples/20261206-dsp-quantization-failures/offgrid_resonance_sos.json \
+python -m dexted_dsp check examples/dsp-quantization-failures/offgrid_resonance_sos.json \
   --precision float32 --max-gain 1.0
 ```
 
@@ -42,11 +42,11 @@ At 96 kHz, 28 Hz places poles at angle `ω₀ = 0.00183 rad` near `z = 1`. Round
 
 ```bash
 # Q15 fails closed (exit 1) and does not emit an unsafe header:
-python -m dexted_dsp export-cmsis examples/20261206-dsp-quantization-failures/subbass_96k_rew.txt \
+python -m dexted_dsp export-cmsis examples/dsp-quantization-failures/subbass_96k_rew.txt \
   --sample-rate 96000 --fmt q15 --symbol room_eq --max-gain 1.0
 
 # Cortex-M4F/M7 Direct Form II Transposed float32 passes (exit 0):
-python -m dexted_dsp export-cmsis examples/20261206-dsp-quantization-failures/subbass_96k_rew.txt \
+python -m dexted_dsp export-cmsis examples/dsp-quantization-failures/subbass_96k_rew.txt \
   --sample-rate 96000 --fmt df2t_f32 --symbol room_eq --max-gain 1.0
 ```
 
@@ -55,9 +55,9 @@ python -m dexted_dsp export-cmsis examples/20261206-dsp-quantization-failures/su
 [`interstage_clip_sos.json`](interstage_clip_sos.json) contains three 48 kHz sections whose end-to-end peak gain is `−0.50 dB` (`< 1.0`), so output-only checks pass. Inspecting cumulative internal stages reveals that Stage 1 boosts 1 kHz to **`+18.51 dB` (`8.42×`)** before Stage 2 attenuates it—enough to saturate fixed-point state registers without sufficient guard bits.
 
 ```bash
-python -m dexted_dsp headroom examples/20261206-dsp-quantization-failures/interstage_clip_sos.json \
+python -m dexted_dsp headroom examples/dsp-quantization-failures/interstage_clip_sos.json \
   --check-stages --bibo-l1
-python -m dexted_dsp optimize-stages examples/20261206-dsp-quantization-failures/interstage_clip_sos.json
+python -m dexted_dsp optimize-stages examples/dsp-quantization-failures/interstage_clip_sos.json
 ```
 
 | Section ordering | Overall cascade peak | Worst-case internal stage peak | Improvement |

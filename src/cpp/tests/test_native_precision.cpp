@@ -100,6 +100,44 @@ int main() {
     std::vector<cpp_int> n{0,12,24},d{6,18,30};
     detail::normalize_pair(n,d);
     expect(n==std::vector<cpp_int>({0,2,4}) && d==std::vector<cpp_int>({1,3,5}),"relative scale preserved");
+
+    // Stress BigInt Knuth-D division, shifts, and add-back boundary cases.
+    {
+        // Classic Knuth D qhat add-back trigger: u = (2^64 - 1) * 2^64, v = (2^32 - 1) * 2^32 + (2^32 - 1)
+        const cpp_int u_edge = ((cpp_int(1) << 64) - 1) << 64;
+        const cpp_int v_edge = ((cpp_int(1) << 63) + ((cpp_int(1) << 32) - 1));
+        const auto [q_e, r_e] = divmod(u_edge, v_edge);
+        expect(q_e * v_edge + r_e == u_edge && r_e >= 0 && r_e < v_edge, "Knuth D add-back boundary");
+
+        for (unsigned trial = 0; trial < 10000; ++trial) {
+            cpp_int a = 0, b = 0;
+            const unsigned a_limbs = 1 + static_cast<unsigned>(rng() % 8);
+            const unsigned b_limbs = 1 + static_cast<unsigned>(rng() % 5);
+            for (unsigned k = 0; k < a_limbs; ++k) {
+                const std::uint32_t word = (trial % 7 == 0) ? 0xFFFFFFFFu : static_cast<std::uint32_t>(rng());
+                a = (a << 32) + word;
+            }
+            for (unsigned k = 0; k < b_limbs; ++k) {
+                const std::uint32_t word = (trial % 11 == 0) ? 0xFFFFFFFFu : static_cast<std::uint32_t>(rng());
+                b = (b << 32) + word;
+            }
+            if (b == 0) b = 1;
+            if (rng() & 1) a = -a;
+            if (rng() & 2) b = -b;
+            const cpp_int q = a / b;
+            const cpp_int r = a % b;
+            if (q * b + r != a || abs(r) >= abs(b) || (r != 0 && (r < 0) != (a < 0))) {
+                expect(false, "BigInt randomized divmod identity");
+                break;
+            }
+            const unsigned sh = static_cast<unsigned>(rng() % 100);
+            if (a >= 0 && ((a << sh) >> sh) != a) {
+                expect(false, "BigInt shift roundtrip");
+                break;
+            }
+        }
+    }
+
     std::cout<<"native precision tests: "<<(errors?"FAIL":"PASS")<<"\n";
     return errors?1:0;
 }

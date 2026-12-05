@@ -3,14 +3,16 @@
 // does not include or call the integer producer, its decoder or subdivision.
 #pragma once
 #include "dexted_dsp/c_api.h"
-#include <boost/multiprecision/cpp_int.hpp>
+#include "dexted_dsp/bigint.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
+#include <compare>
 #include <cstdint>
 #include <limits>
 #include <stdexcept>
 #include <type_traits>
+#include <utility>
 #include <vector>
 
 #if defined(__FAST_MATH__) || (defined(_M_FP_FAST) && _M_FP_FAST)
@@ -19,16 +21,137 @@
 
 namespace dexted_dsp {
 namespace verifier_detail {
-using Integer=boost::multiprecision::cpp_int;
-using Rational=boost::multiprecision::cpp_rational;
+using Integer=BigInt;
+
+inline Integer gcd_int(Integer a, Integer b) {
+    if (a < 0) a = -a;
+    if (b < 0) b = -b;
+    while (b != 0) {
+        Integer r = a % b;
+        a = std::move(b);
+        b = std::move(r);
+    }
+    return a;
+}
+
+class Rational {
+public:
+    Rational() : num_(0), den_(1) {}
+    Rational(const Integer& n) : num_(n), den_(1) {}
+    template <NonBoolIntegral T>
+    Rational(T n) : num_(n), den_(1) {}
+    Rational(Integer n, Integer d) : num_(std::move(n)), den_(std::move(d)) { normalize(); }
+
+    const Integer& num() const noexcept { return num_; }
+    const Integer& den() const noexcept { return den_; }
+
+    Rational operator-() const {
+        Rational out = *this;
+        out.num_ = -out.num_;
+        return out;
+    }
+
+    friend bool operator==(const Rational& a, const Rational& b) {
+        return a.num_ == b.num_ && a.den_ == b.den_;
+    }
+
+    friend std::strong_ordering operator<=>(const Rational& a, const Rational& b) {
+        return (a.num_ * b.den_) <=> (b.num_ * a.den_);
+    }
+
+    template <NonBoolIntegral T>
+    friend bool operator==(const Rational& a, T b) { return a == Rational(b); }
+    template <NonBoolIntegral T>
+    friend std::strong_ordering operator<=>(const Rational& a, T b) { return a <=> Rational(b); }
+
+    friend Rational operator+(const Rational& a, const Rational& b) {
+        if (a.num_ == 0) return b;
+        if (b.num_ == 0) return a;
+        const Integer g = gcd_int(a.den_, b.den_);
+        const Integer bd = b.den_ / g;
+        const Integer ad = a.den_ / g;
+        return Rational(a.num_ * bd + b.num_ * ad, ad * b.den_);
+    }
+
+    friend Rational operator-(const Rational& a, const Rational& b) {
+        return a + (-b);
+    }
+
+    friend Rational operator*(const Rational& a, const Rational& b) {
+        if (a.num_ == 0 || b.num_ == 0) return Rational(0);
+        const Integer g1 = gcd_int(a.num_, b.den_);
+        const Integer g2 = gcd_int(b.num_, a.den_);
+        return Rational((a.num_ / g1) * (b.num_ / g2), (a.den_ / g2) * (b.den_ / g1), true);
+    }
+
+    friend Rational operator/(const Rational& a, const Rational& b) {
+        if (b.num_ == 0) throw std::domain_error("Rational division by zero");
+        if (a.num_ == 0) return Rational(0);
+        Integer bn = b.num_;
+        Integer bd = b.den_;
+        if (bn < 0) {
+            bn = -bn;
+            bd = -bd;
+        }
+        return a * Rational(std::move(bd), std::move(bn), true);
+    }
+
+    template <NonBoolIntegral T>
+    friend Rational operator+(const Rational& a, T b) { return a + Rational(b); }
+    template <NonBoolIntegral T>
+    friend Rational operator+(T a, const Rational& b) { return Rational(a) + b; }
+    template <NonBoolIntegral T>
+    friend Rational operator-(const Rational& a, T b) { return a - Rational(b); }
+    template <NonBoolIntegral T>
+    friend Rational operator-(T a, const Rational& b) { return Rational(a) - b; }
+    template <NonBoolIntegral T>
+    friend Rational operator*(const Rational& a, T b) { return a * Rational(b); }
+    template <NonBoolIntegral T>
+    friend Rational operator*(T a, const Rational& b) { return Rational(a) * b; }
+    template <NonBoolIntegral T>
+    friend Rational operator/(const Rational& a, T b) { return a / Rational(b); }
+    template <NonBoolIntegral T>
+    friend Rational operator/(T a, const Rational& b) { return Rational(a) / b; }
+
+private:
+    Integer num_;
+    Integer den_;
+
+    Rational(Integer n, Integer d, bool /*pre_reduced*/) : num_(std::move(n)), den_(std::move(d)) {
+        if (den_ < 0) {
+            num_ = -num_;
+            den_ = -den_;
+        }
+        if (num_ == 0) den_ = 1;
+    }
+
+    void normalize() {
+        if (den_ == 0) throw std::domain_error("Rational zero denominator");
+        if (den_ < 0) {
+            num_ = -num_;
+            den_ = -den_;
+        }
+        if (num_ == 0) {
+            den_ = 1;
+            return;
+        }
+        const Integer g = gcd_int(num_, den_);
+        if (g > 1) {
+            num_ /= g;
+            den_ /= g;
+        }
+    }
+};
+
+inline const Integer& numerator(const Rational& r) noexcept { return r.num(); }
+inline const Integer& denominator(const Rational& r) noexcept { return r.den(); }
+
 inline constexpr unsigned integer_limit=262144;
 struct VerificationBudgetExceeded : std::runtime_error {
     VerificationBudgetExceeded():std::runtime_error("native verifier resource budget exhausted") {}
 };
 inline unsigned bits(const Integer& x) {
-    if(x==0) return 0;
-    const Integer magnitude=x<0?-x:x;
-    return boost::multiprecision::msb(magnitude)+1;
+    return x.bit_width();
 }
 struct Budget {
     std::size_t maximum, used=0;

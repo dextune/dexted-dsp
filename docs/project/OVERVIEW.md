@@ -1,207 +1,68 @@
-<div align="center">
+# Dexted DSP — architecture and capabilities overview
 
-# Dexted DSP
+**Version 0.2.0** · Zero-dependency Python 3.10+ & C++20 · [MIT License](../../LICENSE)
 
-**Exact filter checks. Inspectable evidence.**
-
-Offline verification for fixed digital filters · Python & C++20
-
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](../../src/python/pyproject.toml)
-[![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)](../../src/cpp/CMakeLists.txt)
-[![Research alpha](https://img.shields.io/badge/status-research%20alpha-orange.svg)](CHANGELOG.md)
-
-
-[Get started](#install-and-run) · [Benchmarks](#benchmarks-what-was-measured) · [Documentation](../README.md) · [Contributing](../CONTRIBUTING.md)
-
-</div>
+[Get started](../../README.md#quickstart) · [User guide](../guides/USER_GUIDE.md) · [DSP & CI integration](../guides/DSP_INTEGRATION.md) · [Benchmarks](../benchmarks/BENCHMARKS.md) · [Mathematics](../research/MATHEMATICS.md)
 
 ---
 
-**Check a fixed digital filter over the entire frequency range, rather than hoping a sampling grid catches its largest peak.**
+## Why exact continuous-frequency verification matters
 
-Python · C++20 · CLI · exact arithmetic · inspectable certificates · reproducible measurements
+Standard DSP pipelines check exported IIR filters by sampling `scipy.signal.freqz_sos` on a 512- or 1,024-point grid in `float64` before quantizing coefficients for target deployment. Three real-world failure modes slip past that check:
 
-**v0.08 · research alpha.** An independent, AI-assisted project maintained in [dextune/dexted-dsp](https://github.com/dextune/dexted-dsp). Not an OpenAI product, endorsed integration, or externally audited safety tool. Install from this repository; a PyPI release is not implied.
+1. **Sub-grid high-Q peaks:** High-Q notches, peaking bands, or acoustic resonators can exceed a 0 dBFS ceiling strictly between adjacent FFT bins.
+2. **Quantization-induced instability (pole crowding):** Low-frequency filters at 48–192 kHz place poles close to `z = 1`. Rounding coefficients to `Q15` or `float32` can push poles onto or outside the unit circle (`denominator_not_schur`) or shift peak gain past the ceiling.
+3. **Internal stage clipping:** Even when the overall cascade gain stays below 0 dB, an early boost stage can peak at +15 to +20 dB internally and clip fixed-point state registers before a later cut attenuates the signal.
 
-## What you can use today
+Dexted DSP operates **offline, after coefficient quantization**, using exact integer and rational polynomial arithmetic to produce deterministic, independently verifiable proofs before coefficients ship to production.
 
-The executable library checks **fixed real biquads** and, in Python, **serial cascades**. It checks both strict denominator stability and a requested strict frequency-gain limit. Use it offline, after rounding the coefficients to the precision that will actually be deployed. It does not process audio, optimize filters, inspect arbitrary neural networks, or certify physical device safety.
+## Core library architecture
 
-A fixed temporal filter applied independently to video pixels can fit this model. A complete video-restoration network generally does not. Arbitrary-precision arithmetic and allocation make the certifier unsuitable for an audio callback.
+| Component | Module / header | Role |
+| --- | --- | --- |
+| **High-level Python gate & CLI** | `dexted_dsp.check_filter`, `dexted_dsp.io.cli` | Unified API and CLI (`prepare`, `check`, `verify`, `headroom`, `optimize-stages`, `export-cmsis`, `inspect`) supporting 1–64 sections via `--engine auto`. |
+| **Exact biquad & v1 cascade** | `filters/biquad.py`, `filters/cascade.py`, `certification/verify.py` | Exact Jury stability + integer Bernstein subdivision (`dexted-dsp/cascade/v1`) for 1–32 sections, paired with a scaled-integer / `Fraction` independent verifier. |
+| **High-order partitioned cascade** | `certification/partitioned.py`, `certification/verify_partitioned.py` | Shared dyadic cover with per-section quadratic Bernstein bounds (`dexted-dsp/cascade-partitioned/v1`) for 1–64 sections, preserving cross-section compensation without degree-128 expansion. |
+| **Hybrid Sturm v2 engine** | `certification/hybrid.py`, `certification/verify_hybrid.py` | Prepared product trees, factorized upper bounds, and exact primitive Sturm root counting (`dexted-dsp/cascade/v2`). |
+| **Headroom, stage order & BIBO $\ell_1$** | `certification/headroom.py`, `filters/peak.py` | Certified rational gain enclosures, safe `Preamp` patching, internal stage peak minimization (`optimize_stage_order`), and exact zero-state impulse $\ell_1$ bounds (`bibo_l1_bound`). |
+| **External DSP & firmware I/O** | `io/formats.py`, `io/camilladsp.py`, `io/cmsis.py` | Parsers and verified exporters for SciPy SOS, AutoEq, Room EQ Wizard (REW), CamillaDSP YAML, and Arm CMSIS-DSP (`q15`, `q31`, `f32` DF1 and `df2t_f32`, `df2t_f64` DF2T). |
+| **Zero-dependency C++20 & C ABI** | `src/cpp/include/dexted_dsp/` (`bigint.hpp`, `biquad.hpp`, `cascade.hpp`, `verify.hpp`, `c_api.h`) | Standalone standard C++20 implementation (no Boost or external libraries) with exception-safe C ABI and `ctypes` bridge (`dexted_dsp.runtime.native`). |
 
-## Install and run
-
-Clone the repository (GitHub access is required while it is private), then install from source:
-
-```bash
-git clone https://github.com/dextune/dexted-dsp.git
-cd dexted-dsp
-python -m venv .venv
-# Linux / macOS:
-source .venv/bin/activate
-# Windows PowerShell instead: .venv\Scripts\Activate.ps1
-python -m pip install ./src/python
-python dev/examples/basic.py
-python dev/tools/documentation/documentation_smoke.py
-```
-
-Python 3.10 or newer; no third-party **core runtime** dependency. The source build backend may be downloaded during installation. For offline use, first build a wheel using [the release guide](RELEASING.md); generated `dist/` files are not tracked in Git.
+## End-to-end Python usage
 
 ```python
-from dexted_dsp import Biquad, certify, verify_biquad
-
-f = Biquad.from_coefficients(
-    [0.25, 0.0, 0.0, -0.5, 0.0],  # b0, b1, b2, a1, a2; a0 is 1
-    precision="float32",
+from dexted_dsp import (
+    check_filter,
+    compute_headroom,
+    export_cmsis_c_header,
+    optimize_stage_order,
+    parse_autoeq_txt,
+    verify_serialized_certificate,
 )
-report = certify(f, max_gain=1.0)
-assert report.certified
-assert verify_biquad(report.as_dict(), f, max_gain=1.0)
-print(report.status)  # certified
+from dexted_dsp.io._wire import canonical_json_bytes
+
+preset = """Filter Settings file
+Room EQ V5.31.3
+Preamp: -6.50 dB
+Filter 1: ON PEQ Fc 28.0 Hz Gain -9.0 dB Q 8.00
+Filter 2: ON PEQ Fc 45.0 Hz Gain  5.5 dB Q 4.50
+Filter 3: ON NO  Fc 60.0 Hz Q 12.00
+"""
+
+sections = parse_autoeq_txt(preset, sample_rate_hz=96000.0).sections
+ordered = optimize_stage_order(sections).optimized_sections
+
+decision = check_filter(ordered, max_gain=1.0)
+assert decision.verified
+assert verify_serialized_certificate(canonical_json_bytes(decision.proof), ordered, max_gain=1.0)
+
+headroom = compute_headroom(ordered, check_stages=True, include_bibo_l1=True)
+cmsis = export_cmsis_c_header(ordered, fmt="df2t_f32", symbol="sub_eq", max_gain=1.0)
+assert cmsis.verified
 ```
 
-`max_gain` is an input **threshold**, not a returned peak estimate. The condition is `<`, not `<=`. Changing the coefficients or threshold invalidates the input binding of a saved certificate.
+## Verification boundaries and mathematical provenance
 
-```bash
-python -m dexted_dsp check dev/examples/safe.json --output certificate.json
-python -m dexted_dsp verify dev/examples/safe.json certificate.json
-python -m dexted_dsp check dev/examples/hidden_peak.json
-# The last command intentionally exits 1; it is a successful negative test.
-```
-
-CLI exit codes: `0` certified/verified; `1` condition not met or invalid certificate; `2` invalid input; `3` resource-limited **unknown**. Only exit zero may pass a deployment gate. `dexted-dsp` is an equivalent installed command.
-
-## Precisely what came from OpenAI?
-
-The research started from the mathematical manuscript collection in [`openai/math`][OAI-README]. We pin the research source to commit **`adc7f1241b42e322a6451854ab7e4b4c146bf78a`**, rather than silently tracking revisions. Its README warns that verification status varies across manuscripts.
-
-| Source or method | Role here | Executed in the benchmark? |
-|---|---|---|
-| OpenAI result family 325, *A direct proof of the complete Crouzeix inequality*, §1 main theorem [OAI-325] | Conditional extensions for matrix-polynomial error and restricted time-varying systems; see the research note | **No** |
-| OpenAI exact-DFT paper, introduction and computational-model caveats [OAI-DFT] | Exploratory scoping; its asymptotic exact-arithmetic result is not a practical FFT speed claim | **No** |
-| Classical second-order Schur/Jury test and a quadratic in `cos(omega)` | Executable exact biquad predicate | **Yes** |
-| Classical Bernstein positivity and exact subdivision | Python cascade certificate and rational rechecker | Cascade demonstration only; **not native latency bars** |
-
-**The measured speedups do not come from the Crouzeix theorem.** No OpenAI proof code or DSP source is copied into the runtime. The general constant-two theorem has not been independently verified here, and no `crouzeix_certify()` API is shipped. OpenAI's original manuscript generation is separate from the AI-assisted engineering work in this project.
-
-The development sequence was: inspect candidate mathematics → separate theoretical assumptions from runnable methods → implement exact predicates → compare against separately expressed rational arithmetic → port to C++ → measure stronger numerical baselines → retain review failures → package and document. Each stage and its evidence is mapped in [Research provenance](../research/PROVENANCE.md).
-
-## Benchmarks: what was measured
-
-These are the **saved v0.1.0 measurements**, not newly selected timings for this guide. The documentation refresh checks their hashes and decisions; its separate small smoke run does not replace them.
-
-| Protocol field | Recorded value |
-|---|---|
-| Data | 4 synthetic families × 1,024 binary32 filters = **4,096** |
-| Threshold / randomness | Binary64 `max_gain=0.9999`; fixture seed `20261007`; method-order seed `932851` |
-| Timing | 9 trials; 4 native batch repetitions per timed trial; `perf_counter_ns` |
-| Native build | GCC 14.2.0; `-O3 -std=c++20 -ffp-contract=off`; no fast-math |
-| Host | AMD EPYC 9V74 reported by a shared Linux x86-64 host; 5 visible logical CPUs; no affinity pinning |
-| Python environment | Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0; benchmark requirements record Matplotlib 3.10.8 |
-
-Native timings are **µs/filter, medians of 9 trials**. All four implementations include validity and denominator checks. The grids have prewarmed trigonometric caches, use early rejection, and do not pay for cache construction inside the timed interval.
-
-| Family | Exact integer | Grid 1,024 | Grid 16,384 | Float64 algebraic | Grid 1,024 / exact¹ |
-| --- | --- | --- | --- | --- | --- |
-| Ordinary filters | 0.564106 | 1.686392 | 27.877729 | 0.011137 | 2.989× |
-| High-Q stress | 0.599275 | 2.161358 | 33.816509 | 0.012064 | 3.607× |
-| Near gain threshold | 0.377707 | 0.932293 | 16.152820 | 0.011086 | 2.468× |
-| Unstable denominators | 0.008509 | 0.006741 | 0.007093 | 0.006717 | 0.792× |
-
-¹ This column is **ratio of the two medians**, not the median of paired trial ratios. Both statistics, observed min/max, and the exact timing boundary are documented in [Benchmark details](../benchmarks/BENCHMARKS.md).
-
-![Native latency: four methods and four filter families](../../benchmarks/figures/native_latency.svg)
-
-The integer predicate is faster than the 1,024-point grid on the first three recorded families, but slower on immediate unstable-denominator rejection. **Float64 algebra is much faster**, and remains in the comparison despite its rounding-sensitive decisions. These are certification latencies, not audio-processing throughput or improved perceptual quality.
-
-### Accuracy and Python overhead are separate questions
-
-On the high-Q family, exact rational arithmetic accepts 539 filters and rejects 485. The following are counts, not population failure-rate estimates:
-
-| Method | False accepts / 485 reference failures | False rejects / 539 reference passes |
-| --- | --- | --- |
-| Exact integer | 0 | 0 |
-| Grid 1,024 | 356 | 0 |
-| Grid 16,384 | 213 | 0 |
-| Float64 algebraic | 2 | 5 |
-
-The other three families have zero recorded disagreements for all four native methods. A false accept means a failed **mathematical condition** was accepted; it is not automatically proof that an arbitrary feedback network explodes.
-
-![High-Q correctness against the rational reference](../../benchmarks/figures/high_q_correctness.svg)
-
-![Python API comparison, with per-call overhead](../../benchmarks/figures/python_latency.svg)
-
-The Python graph uses 128 high-Q filters and calls the installed SciPy `signal.freqz` directly. That function evaluates a response at requested frequencies; it is not sold as an exact certificate [SCIPY-FREQZ]. Do not combine its per-filter API timings with native batch-kernel timings.
-
-![An analytically established peak between grid points](../../benchmarks/figures/hidden_peak.svg)
-
-The hidden-peak example has an exact magnitude of 2 at `omega=pi/2`. The curve illustrates that algebraic fact; a dense graph is not the proof.
-
-### Evidence and reproduction
-
-[Raw JSON and repeated timings](../../benchmarks/results/benchmark.json) · [CSV summary](../../benchmarks/results/summary.csv) · [Coefficient arrays](../../dev/tools/benchmark/restore_fixtures.py) · [Protocol and source hashes](../../benchmarks/results/protocol.json) · [Environment](../../benchmarks/results/environment.json) · Recorded run log (archived path `../../validation/runs/v0.1.0/benchmark_run.log`)
-
-```bash
-python -m pip install './src/python[bench]'
-python -m pip install -r benchmarks/biquad/requirements-bench-tested.txt
-python dev/tools/benchmark/restore_fixtures.py
-python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
-# Quick command-path check; not the published dataset:
-python dev/tools/benchmark/run_evidence.py --suite biquad --title smoke -- --n 32 --trials 3
-# Full new measurement, leaving the published artifacts intact:
-python dev/tools/benchmark/run_evidence.py --suite biquad --title reproduction --figures -- --n 1024 --trials 9 --seed 20261007
-```
-
-Native benchmark reproduction currently targets Linux/macOS with GNU/Clang tooling; use WSL on Windows. Historical charts use shared English labels; the linked guides provide localized legends and interpretation.
-
-## Tests and integration
-
-```bash
-python -m unittest discover -s dev/tests -v
-python dev/tools/documentation/documentation_smoke.py
-python dev/examples/cascade.py
-# Optional C++ build: C++20, CMake >=3.20 and Boost >=1.74 headers
-cmake -S src/cpp -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release
-ctest --test-dir build -C Release --output-on-failure
-```
-
-The core suite has **35 unittest methods**, with randomized checks inside several methods. The documentation smoke script adds **12 scenario checks**. Historical benchmarks contain 4,096 deployed fixtures and a separate 2,048-row native bit-pattern check. These counts are different layers, not independent external audits. Read [Testing](../guides/TESTING.md) for negative tests, budget exhaustion, installed-wheel tests, and troubleshooting.
-
-## Documentation and limitations
-
-| Document | What it explains |
-|---|---|
-| [User guide](../guides/USER_GUIDE.md) | Installation, input semantics, Python/SOS/CLI, budgets, C++, CI, troubleshooting |
-| [Testing guide](../guides/TESTING.md) | Expected outputs, pass/fail/unknown, regression and benchmark reproduction |
-| [Benchmark report](../benchmarks/BENCHMARKS.md) | Distributions, all methods, timing boundaries, raw fields, limitations |
-| [Research provenance](../research/PROVENANCE.md) | OpenAI source locations, dependency boundaries, development evidence |
-| [Mathematical guide](../research/MATHEMATICS.md) | Derivations, certificate semantics, and conditional extensions |
-| [API reference](../reference/API.md) / [Publication guide](RELEASING.md) | Low-level contracts and repository/package release procedure |
-
-A certificate describes the ideal fixed linear system with the supplied deployed coefficients. It does **not** prove all runtime roundoff, overflow, limit cycles, arbitrary modulation, feedback topology, AI behavior, hearing protection, PSNR, STOI or PESQ. `unknown` must fail closed. A JSON certificate is not a digital signature or a hardened untrusted-input sandbox.
-
-[MIT license](../../LICENSE) · [NOTICE](../legal/NOTICE.md) · [Security](../SECURITY.md) · [Issues](https://github.com/dextune/dexted-dsp/issues). Mathematical methods are classical unless explicitly marked as an external conditional theorem. No claim of novel mathematics, independent audit, or physical-device safety certification is made. The CI badge reflects GitHub Actions dynamically; local validation records (archived path `../../validation/rebrand`) are a separate evidence source.
-
-[OAI-README]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/README.md
-[OAI-325]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-direct-proof-of-the-complete-Crouzeix-inequality-September-26-2026/build/main.tex
-[OAI-DFT]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026/build/sections/introduction.tex
-[CP-2017]: https://arxiv.org/abs/1702.00668
-[SCIPY-FREQZ]: https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.freqz.html
-[PYPA]: https://packaging.python.org/en/latest/tutorials/packaging-projects/
-
-**Measurement provenance.** These numbers were recorded under the former research name **CertifiedDSP**. The Dexted DSP rename changes names, namespaces, CLI and certificate schemas—not the algebraic predicates. The original measurements and benchmarked source snapshots are retained. [Migration and reproducibility](REBRANDING.md) · [Source mapping](../../benchmarks/results/rebrand-map.json).
-
-**Source checkout data:** the NPZ is generated on demand, not stored in Git. Install the pinned benchmark requirements and run `python dev/tools/benchmark/restore_fixtures.py`. Reconstruction must match the original SHA-256; no measurement is replaced.
-
-<!-- benchmark-sha256: 0332cbc6a22ebf2da482a043b3f206ae175bcab5d71f640417c96c46c7ac99a0 -->
-
-## What's new in source (unreleased)
-
-[Try the exact-grid hidden-peak demo](../../dev/examples/hidden_peak/README.md), [inspect SciPy SOS and bound peak gain](../product/inspection.md), or view [current implementation gates](../product/implementation-status.md). New API benchmarks have **not** been run; existing tables are historical v0.1.0 measurements.
-
-
-## Current source: exact peak-location region
-
-For a single stable fixed real biquad, `localize_peak` now certifies rational intervals in `cos(ω)` that cover every global peak, including ties. Ordinary Hz values are **approximations, not certified Hz bounds**. See the [derivation](../research/proofs/peak-localization.md) and the [25-case designed-SOS pilot](../../benchmarks/suites/PROTOCOL_V2.md); neither supplies an external audit.
+- **What is proven:** Strict discrete-time denominator stability ($|z_p| < 1$ for every section) and strict continuous-frequency gain ceiling ($\sup_{\omega \in [0, \pi]} |H(e^{i\omega})| < \gamma$) for the **exact represented coefficients**, plus optional zero-state time-domain BIBO $\ell_1$ bounds in exact linear arithmetic.
+- **What requires target validation:** Finite-precision runtime state rounding, fixed-point accumulator overflow, saturation, and zero-input limit cycles depend on target DSP kernel instructions and signal scaling.
+- **Provenance:** All shipped runtime verifiers use classical Jury/Schur stability, Bernstein polynomial positivity, and Sturm root-counting theorems. Exploratory notes inspired by external mathematical preprints (`openai/math`) are isolated from the runtime and documented in [Research provenance](../research/PROVENANCE.md).

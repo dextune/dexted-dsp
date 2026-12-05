@@ -14,7 +14,7 @@ missing = []
 checked = 0
 for file in ROOT.rglob('*.md'):
     rel = file.relative_to(ROOT)
-    if any(p in SKIP or p.endswith('.egg-info') for p in rel.parts):
+    if any(p in SKIP or p.endswith('.egg-info') for p in rel.parts) or rel.parts[:2] == ('validation', 'runs'):
         continue
     text = file.read_text(encoding='utf-8')
     text = re.sub(r'^```[^\n]*\n.*?^```[^\n]*$', '', text, flags=re.M|re.S)

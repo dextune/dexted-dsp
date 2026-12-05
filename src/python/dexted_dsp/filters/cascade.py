@@ -8,7 +8,7 @@ from __future__ import annotations
 from functools import lru_cache
 from math import comb, lcm
 from operator import add, mul as multiply_integer
-from dexted_dsp.filters.model import Biquad, positive_gamma
+from dexted_dsp.filters.model import Biquad, coerce_sos, positive_gamma
 from dexted_dsp.filters.biquad import integer_coefficients, squared_coefficients
 from dexted_dsp.io.request import bounded_take
 
@@ -28,10 +28,9 @@ def _check_bits(values) -> None:
 
 
 def validate_sections(sections) -> tuple[Biquad, ...]:
-    rows = bounded_take(sections, MAX_SECTIONS, 'SOS sections')
-    if not 1 <= len(rows) <= MAX_SECTIONS or any(not isinstance(s, Biquad) for s in rows):
-        raise ValueError(f'one to {MAX_SECTIONS} Biquad objects are required')
-    return rows
+    if isinstance(sections, Biquad):
+        raise ValueError(f'one to {MAX_SECTIONS} Biquad objects or SOS rows are required')
+    return coerce_sos(sections)
 
 
 def mul(a: list[int], b: list[int]) -> list[int]:
@@ -145,7 +144,7 @@ def prove_positive(p: list[int], max_depth: int = 60,
         if min(b) > 0:
             leaves.append([index, depth])
             continue
-        if depth >= max_depth or nodes >= max_nodes:
+        if depth >= max_depth or nodes >= max_nodes or len(b) > 65:
             unknown = True
             if nodes >= max_nodes:
                 break

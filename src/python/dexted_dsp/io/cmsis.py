@@ -17,7 +17,7 @@ import re
 import struct
 from typing import Sequence
 
-from dexted_dsp.certification.gate import check_sos
+from dexted_dsp.certification.gate import check_partitioned_sos, check_sos
 from dexted_dsp.filters.biquad import certify
 from dexted_dsp.certification.headroom import compute_headroom, optimize_stage_order
 from dexted_dsp.filters.cascade import validate_sections
@@ -199,10 +199,13 @@ def export_cmsis_c_header(
     optimize_stages: bool = True,
     apply_safe_preamp: bool = False,
     peak_bits: int = 10,
+    engine: str = 'auto',
 ) -> CmsisExportResult:
     """Quantize SOS sections for CMSIS-DSP, mathematically re-verify, and generate a C header."""
     if fmt not in _SUPPORTED_CMSIS_FORMATS:
         raise ValueError("fmt must be 'q15', 'q31', 'f32', 'df2t_f32', or 'df2t_f64'")
+    if engine not in ('auto', 'legacy', 'partitioned'):
+        raise ValueError("engine must be 'auto', 'legacy', or 'partitioned'")
     if not isinstance(symbol, str) or not _C_IDENT_RE.fullmatch(symbol):
         raise ValueError(f'symbol must be a valid C identifier, got: {symbol!r}')
     gamma = positive_gamma(max_gain)
@@ -241,8 +244,15 @@ def export_cmsis_c_header(
 
     # The verifier reads the exact values encoded by the generated literals/layout.
     # Headroom diagnostics do not determine the deployment coefficient verdict.
+    chosen_engine = ('legacy' if len(q_tuple) <= 32 else 'partitioned') if engine == 'auto' else engine
     stable = all(certify(section).denominator_stable for section in q_tuple)
-    gate = check_sos(q_tuple, max_gain=gamma) if stable else None
+    if not stable:
+        gate = None
+    elif chosen_engine == 'partitioned':
+        prec_check = 'float32' if fmt in ('f32', 'df2t_f32') else 'float64'
+        gate = check_partitioned_sos(q_tuple, max_gain=gamma, precision=prec_check)
+    else:
+        gate = check_sos(q_tuple, max_gain=gamma)
     verified = gate is not None and gate.verified
     if gate is None:
         verification_status = 'denominator_not_schur'

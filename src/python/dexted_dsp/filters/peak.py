@@ -172,19 +172,27 @@ def bound_sos_peak_gain(sections: Sequence[Biquad], *, precision_bits: int = 10,
         raise ValueError('max_nodes must be an integer in [1,100000]')
     if type(max_bracket_steps) is not int or not 1 <= max_bracket_steps <= 128:
         raise ValueError('max_bracket_steps must be an integer in [1,128]')
-    try:
-        _, stable = gap_polynomial(rows,Fraction(1))
-    except ResourceLimitError:
-        return None
-    if not stable:
-        return None
-    lo = _sos_sample_lower(rows)
-    def verdict(gamma: Fraction) -> str:
+    if len(rows) > 32:
+        from dexted_dsp.certification.partitioned import partitioned_verdict_fraction
+        if partitioned_verdict_fraction(rows, Fraction(1), max_depth=0, max_nodes=1) == 'denominator_not_schur':
+            return None
+        verdict = lambda gamma: partitioned_verdict_fraction(rows, gamma, max_depth=max_depth, max_nodes=max_nodes)
+        method_name = 'dyadic-quadratic-bernstein-plus-point-witness'
+    else:
         try:
-            p,_ = gap_polynomial(rows,gamma)
+            _, stable = gap_polynomial(rows,Fraction(1))
         except ResourceLimitError:
-            return 'unknown'
-        return prove_positive(p,max_depth,max_nodes)['verdict']
+            return None
+        if not stable:
+            return None
+        def verdict(gamma: Fraction) -> str:
+            try:
+                p,_ = gap_polynomial(rows,gamma)
+            except ResourceLimitError:
+                return 'unknown'
+            return prove_positive(p,max_depth,max_nodes)['verdict']
+        method_name = 'integer-bernstein-plus-point-witness'
+    lo = _sos_sample_lower(rows)
     # Start with a known lower witness; do not mistake UNKNOWN for failure.
     hi = max(Fraction(1),lo*2)
     for _ in range(max_bracket_steps):
@@ -205,7 +213,7 @@ def bound_sos_peak_gain(sections: Sequence[Biquad], *, precision_bits: int = 10,
         elif v == 'condition_failed':
             lo = mid
         else:
-            return _make_bounds(lo,hi,'budget_limited','integer-bernstein-plus-point-witness',
+            return _make_bounds(lo,hi,'budget_limited',method_name,
                                 completed,precision_bits)
         completed += 1
-    return _make_bounds(lo,hi,'bounded','integer-bernstein-plus-point-witness',completed,precision_bits)
+    return _make_bounds(lo,hi,'bounded',method_name,completed,precision_bits)

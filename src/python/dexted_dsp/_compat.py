@@ -20,6 +20,7 @@ _ALIASES = {
     'dexted_dsp.inspection': 'dexted_dsp.certification.inspection',
     'dexted_dsp.model': 'dexted_dsp.filters.model',
     'dexted_dsp.native': 'dexted_dsp.runtime.native',
+    'dexted_dsp.partitioned': 'dexted_dsp.certification.partitioned',
     'dexted_dsp.peak': 'dexted_dsp.filters.peak',
     'dexted_dsp.peak_region': 'dexted_dsp.filters.peak_region',
     'dexted_dsp.prepared': 'dexted_dsp.certification.prepared',
@@ -27,6 +28,7 @@ _ALIASES = {
     'dexted_dsp.request': 'dexted_dsp.io.request',
     'dexted_dsp.verify': 'dexted_dsp.certification.verify',
     'dexted_dsp.verify_hybrid': 'dexted_dsp.certification.verify_hybrid',
+    'dexted_dsp.verify_partitioned': 'dexted_dsp.certification.verify_partitioned',
     'dexted_dsp.worker': 'dexted_dsp.runtime.worker',
     'dexted_dsp.worker_cgroup': 'dexted_dsp.runtime.worker_cgroup',
 }
