@@ -134,7 +134,12 @@ def main(argv=None):
     exp_cmsis.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
     exp_cmsis.add_argument('--sample-rate', type=float, help='sample rate in Hz (default 48000 for parametric formats)')
     exp_cmsis.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
-    exp_cmsis.add_argument('--fmt', choices=['q15', 'q31', 'f32'], default='q31', help='target CMSIS-DSP numeric format (default q31)')
+    exp_cmsis.add_argument(
+        '--fmt',
+        choices=['q15', 'q31', 'f32', 'df2t_f32', 'df2t_f64'],
+        default='q31',
+        help='target CMSIS-DSP numeric and topology format (default q31)',
+    )
     exp_cmsis.add_argument('--symbol', default='dexted_eq', help='C identifier prefix for generated arrays and macros')
     exp_cmsis.add_argument('--post-shift', type=int, help='override automatic CMSIS-DSP postShift (for q15/q31)')
     exp_cmsis.add_argument('--max-gain', type=float, default=1.0, help='linear max gain cap for post-quantization verification')

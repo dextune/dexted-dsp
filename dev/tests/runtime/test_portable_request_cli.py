@@ -128,3 +128,27 @@ pipeline:
             status, report = self.invoke('check', source)
             self.assertEqual(status, 3)
             self.assertIn('legacy proof checker', report['reason'])
+
+    def test_public_dsp_quantization_failure_examples(self):
+        example_dir = Path(__file__).resolve().parents[3] / 'examples' / '20261206-dsp-quantization-failures'
+        rc_off, rep_off = self.invoke(
+            'check', example_dir / 'offgrid_resonance_sos.json', '--precision', 'float32', '--max-gain', '1.0'
+        )
+        self.assertEqual((rc_off, rep_off['status']), (1, 'condition_failed'))
+
+        rc_q15, rep_q15 = self.invoke(
+            'export-cmsis', example_dir / 'subbass_96k_rew.txt',
+            '--sample-rate', '96000', '--fmt', 'q15', '--symbol', 'room_eq', '--max-gain', '1.0',
+        )
+        self.assertEqual((rc_q15, rep_q15['verification_status']), (1, 'denominator_not_schur'))
+
+        rc_df2t, rep_df2t = self.invoke(
+            'export-cmsis', example_dir / 'subbass_96k_rew.txt',
+            '--sample-rate', '96000', '--fmt', 'df2t_f32', '--symbol', 'room_eq', '--max-gain', '1.0',
+        )
+        self.assertEqual((rc_df2t, rep_df2t['verified']), (0, True))
+        self.assertIn('#define ROOM_EQ_STATE_LEN (6U)', rep_df2t['header_text'])
+
+        rc_opt, rep_opt = self.invoke('optimize-stages', example_dir / 'interstage_clip_sos.json')
+        self.assertEqual(rc_opt, 0)
+        self.assertGreater(rep_opt['improvement_db'], 18.0)

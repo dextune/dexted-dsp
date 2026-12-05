@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.08 · 2026-12-06
+
+- Add CMSIS-DSP Direct Form II Transposed (`df2t_f32` and `df2t_f64`) C header export, `*_STATE_LEN` macros, and `from_cmsis_float` round-trip decoding.
+- Extend Equalizer APO / AutoEq `.txt` parsing to accept Room EQ Wizard (REW) export metadata, unused `None` filter slots, comma-formatted frequencies, and `PEQ`, `NO`, `AP`, and `BP` biquad types.
+- Add a deterministic hidden-peak versus sampled-grid SVG figure, a public failure-corpus walkthrough covering off-grid resonance, 96 kHz Q15 pole crowding, and internal stage clipping, and downstream CMake/Makefile/pre-commit build-gate recipes.
+- Align version `0.08` across Python, CMake, README, project overview, release guide, and citation metadata.
+
 ## 0.07 · 2026-12-04
 
 - Verify distinct CamillaDSP channel paths and replay an F32 deployment with coefficient, policy, and header identities bound before compiler staging.

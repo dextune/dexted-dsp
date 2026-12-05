@@ -2,9 +2,9 @@
 
 Supported formats:
 - SciPy 6-column SOS arrays: [b0, b1, b2, a0, a1, a2]
-- AutoEq / Equalizer APO ParametricEQ.txt (Preamp + PK/LSC/HSC/LP/HP filters)
+- AutoEq / Equalizer APO / Room EQ Wizard (REW) ParametricEQ.txt
 - CamillaDSP YAML filter definitions (Biquad Free/Peaking/Lowshelf/Highshelf/Lowpass/Highpass + Gain)
-- CMSIS-DSP fixed-point Q15 / Q31 coefficients with postShift
+- CMSIS-DSP fixed-point Q15 / Q31 and floating-point F32 / DF2T F32 / DF2T F64 coefficients
 """
 from __future__ import annotations
 
@@ -58,12 +58,50 @@ def from_cmsis_q(
     return tuple(out)
 
 
+def from_cmsis_float(
+    sections_f: Iterable[Sequence[float]],
+    *,
+    fmt: str = 'f32',
+    negate_feedback: bool = True,
+) -> tuple[Biquad, ...]:
+    """Convert CMSIS-DSP floating-point (DF1 F32 or DF2T F32/F64) rows to exact Biquads.
+
+    Both Direct Form I (`f32`) and Direct Form II Transposed (`df2t_f32`, `df2t_f64`)
+    store five coefficients per stage `[b0, b1, b2, a1, a2]` with positive feedback
+    signs (`-a1_std`, `-a2_std`). Values are rounded to the target IEEE-754 precision.
+    """
+    if fmt not in ('f32', 'df2t_f32', 'df2t_f64'):
+        raise ValueError("fmt must be 'f32', 'df2t_f32', or 'df2t_f64'")
+    precision = 'float64' if fmt == 'df2t_f64' else 'float32'
+    out: list[Biquad] = []
+    for row in sections_f:
+        vals = [finite_float(v) for v in row]
+        if len(vals) != 5:
+            raise ValueError('each CMSIS-DSP floating-point stage requires 5 coefficients')
+        b0, b1, b2, a1, a2 = vals
+        if negate_feedback:
+            a1, a2 = -a1, -a2
+        out.append(Biquad.from_coefficients([b0, b1, b2, a1, a2], precision=precision))
+    if not out:
+        raise ValueError('at least one CMSIS-DSP section is required')
+    return tuple(out)
+
+
 _NUMBER = r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?'
+_FC_NUMBER = r'[+]?(?:(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?'
 _PREAMP_RE = re.compile(rf'Preamp\s*:\s*({_NUMBER})\s*dB', re.IGNORECASE)
-_DISABLED_FILTER_RE = re.compile(r'Filter(?:\s+[0-9]+)?\s*:\s*OFF(?:\s+.*)?', re.IGNORECASE)
+_REW_METADATA_RE = re.compile(
+    r'(?:Filter\s+Settings\s+file|Room\s+EQ\s+V[0-9A-Za-z._-]+|Dated\s*:.*|Notes\s*:.*|Equalis(?:er|zer)\s*:.*)',
+    re.IGNORECASE,
+)
+_DISABLED_FILTER_RE = re.compile(
+    r'Filter(?:\s+[0-9]+)?\s*:\s*(?:OFF(?:\s+.*)?|ON\s+None)',
+    re.IGNORECASE,
+)
 _FILTER_RE = re.compile(
-    rf'Filter(?:\s+[0-9]+)?\s*:\s*ON\s+(PK|LSC|LS|HSC|HS|LP|LPQ|HP|HPQ|NOTCH)\s+'
-    rf'Fc\s+({_NUMBER})\s*Hz'
+    rf'Filter(?:\s+[0-9]+)?\s*:\s*ON\s+'
+    rf'(PK|PEQ|LSC|LS|HSC|HS|LP|LPQ|HP|HPQ|NO|NOTCH|AP|ALLPASS|BP|BANDPASS)\s+'
+    rf'Fc\s+({_FC_NUMBER})\s*Hz'
     rf'(?:\s+Gain\s+({_NUMBER})\s*dB)?'
     rf'(?:\s+Q\s+({_NUMBER}))?',
     re.IGNORECASE,
@@ -77,14 +115,14 @@ def parse_autoeq_txt(
     precision: str = 'float64',
     apply_preamp: bool = True,
 ) -> ParsedFilterInput:
-    """Parse Equalizer APO / AutoEq ParametricEQ.txt into exact Biquad sections."""
+    """Parse Equalizer APO / AutoEq / REW ParametricEQ.txt into exact Biquad sections."""
     fs = positive_gamma(sample_rate_hz)
     preamp_db: float | None = None
     sections: list[Biquad] = []
 
     for line_number, line in enumerate(text.splitlines(), 1):
         stripped = line.partition('#')[0].strip()
-        if not stripped or _DISABLED_FILTER_RE.fullmatch(stripped):
+        if not stripped or _DISABLED_FILTER_RE.fullmatch(stripped) or _REW_METADATA_RE.fullmatch(stripped):
             continue
         m_pre = _PREAMP_RE.fullmatch(stripped)
         if m_pre:
@@ -97,14 +135,16 @@ def parse_autoeq_txt(
             raise ValueError(f'unsupported or malformed AutoEq command on line {line_number}')
         ftype, fc_s, gain_s, q_s = m_flt.groups()
         ftype = ftype.upper()
-        gain_filter = ftype in ('PK', 'LSC', 'LS', 'HSC', 'HS')
+        gain_filter = ftype in ('PK', 'PEQ', 'LSC', 'LS', 'HSC', 'HS')
+        requires_q = ftype in ('PK', 'PEQ', 'LPQ', 'HPQ', 'AP', 'ALLPASS', 'BP', 'BANDPASS')
         if gain_filter != (gain_s is not None) or (
-            (ftype in ('PK', 'LPQ', 'HPQ') and q_s is None)
+            (requires_q and q_s is None)
             or (ftype in ('LP', 'HP') and q_s is not None)
         ):
             raise ValueError(f'unsupported AutoEq filter parameters on line {line_number}')
+        fc_val = float(fc_s.replace(',', ''))
         sections.append(_rbj_biquad(
-            ftype, float(fc_s), fs, gain_db=float(gain_s) if gain_filter else 0.0,
+            ftype, fc_val, fs, gain_db=float(gain_s) if gain_filter else 0.0,
             q=float(q_s) if q_s is not None else math.sqrt(0.5), precision=precision,
         ))
 

@@ -1,4 +1,4 @@
-"""Certified CMSIS-DSP fixed-point (Q15/Q31) and float32 quantizer & C header generator.
+"""Certified CMSIS-DSP fixed-point (Q15/Q31) and floating-point (DF1 F32 / DF2T F32 & F64) C header generator.
 
 End-to-end embedded firmware pipeline:
   1. Optional stage reordering to reduce modeled inter-stage peak gain.
@@ -23,9 +23,10 @@ from dexted_dsp.certification.headroom import compute_headroom, optimize_stage_o
 from dexted_dsp.filters.cascade import validate_sections
 from dexted_dsp.filters.model import Biquad, positive_gamma
 from dexted_dsp.io._eq import _apply_preamp_to_first
-from dexted_dsp.io.formats import from_cmsis_q
+from dexted_dsp.io.formats import from_cmsis_float, from_cmsis_q
 
 _C_IDENT_RE = re.compile(r'[A-Za-z][A-Za-z0-9_]*', re.ASCII)
+_SUPPORTED_CMSIS_FORMATS = ('q15', 'q31', 'f32', 'df2t_f32', 'df2t_f64')
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,8 +93,10 @@ def _coefficients_digest(fmt: str, post_shift: int, raw_rows: Sequence[Sequence[
     h = hashlib.sha256()
     h.update(f'dexted-dsp/cmsis/{fmt}/shift={post_shift}\n'.encode('ascii'))
     for row in raw_rows:
-        if fmt == 'f32':
+        if fmt in ('f32', 'df2t_f32'):
             h.update(struct.pack('<5f', *(float(v) for v in row)))
+        elif fmt == 'df2t_f64':
+            h.update(struct.pack('<5d', *(float(v) for v in row)))
         elif fmt == 'q31':
             h.update(struct.pack('<5i', *(int(v) for v in row)))
         else:
@@ -118,10 +121,22 @@ def _format_c_header(
     sym_upper = symbol.upper()
     n_stages = len(raw_rows)
 
-    cmsis_type = {'q31': 'q31_t', 'q15': 'q15_t', 'f32': 'float32_t'}[fmt]
+    cmsis_type = {
+        'q31': 'q31_t',
+        'q15': 'q15_t',
+        'f32': 'float32_t',
+        'df2t_f32': 'float32_t',
+        'df2t_f64': 'float64_t',
+    }[fmt]
+    is_df2t = fmt in ('df2t_f32', 'df2t_f64')
     stride = 6 if fmt == 'q15' else 5
+    state_per_stage = 2 if is_df2t else 4
     layout = 'b0, 0, b1, b2, -a1, -a2' if fmt == 'q15' else 'b0, b1, b2, -a1, -a2'
-    init_fn = f'arm_biquad_cascade_df1_init_{fmt}'
+    init_fn = (
+        f'arm_biquad_cascade_df2T_init_{fmt.removeprefix("df2t_")}'
+        if is_df2t
+        else f'arm_biquad_cascade_df1_init_{fmt}'
+    )
 
     peak_str = 'UNSTABLE' if peak_upper_db is None else f'{peak_upper_db:.4f} dB'
     stage_str = 'N/A' if max_internal_stage_db is None else f'{max_internal_stage_db:.4f} dB'
@@ -144,6 +159,7 @@ def _format_c_header(
         '#include <arm_math.h>',
         '',
         f'#define {sym_upper}_NUM_STAGES ({n_stages}U)',
+        f'#define {sym_upper}_STATE_LEN ({n_stages * state_per_stage}U)',
         f'#define {sym_upper}_POST_SHIFT ({post_shift})',
         f'#define {sym_upper}_VERIFIED (1)',
         f'#define {sym_upper}_COEFFS_SHA256 "{digest}"',
@@ -153,8 +169,10 @@ def _format_c_header(
     ]
 
     for idx, row in enumerate(raw_rows):
-        if fmt == 'f32':
+        if fmt in ('f32', 'df2t_f32'):
             vals = ', '.join(f'{float(v).hex()}f' for v in row)
+        elif fmt == 'df2t_f64':
+            vals = ', '.join(f'{float(v).hex()}' for v in row)
         elif fmt == 'q31':
             vals = ', '.join(f'INT32_C({v})' if v >= 0 else ('INT32_MIN' if v == -(1 << 31) else f'-INT32_C({-v})') for v in row)
         else:
@@ -183,8 +201,8 @@ def export_cmsis_c_header(
     peak_bits: int = 10,
 ) -> CmsisExportResult:
     """Quantize SOS sections for CMSIS-DSP, mathematically re-verify, and generate a C header."""
-    if fmt not in ('q15', 'q31', 'f32'):
-        raise ValueError("fmt must be 'q15', 'q31', or 'f32'")
+    if fmt not in _SUPPORTED_CMSIS_FORMATS:
+        raise ValueError("fmt must be 'q15', 'q31', 'f32', 'df2t_f32', or 'df2t_f64'")
     if not isinstance(symbol, str) or not _C_IDENT_RE.fullmatch(symbol):
         raise ValueError(f'symbol must be a valid C identifier, got: {symbol!r}')
     gamma = positive_gamma(max_gain)
@@ -207,17 +225,16 @@ def export_cmsis_c_header(
             applied_preamp_db = pre_rep.required_preamp_db
             working = _apply_preamp_to_first(working, applied_preamp_db, 'float64')
 
-    if fmt == 'f32':
+    if fmt in ('f32', 'df2t_f32', 'df2t_f64'):
         if post_shift is not None and (type(post_shift) is not int or post_shift != 0):
-            raise ValueError('f32 does not use post_shift')
+            raise ValueError(f'{fmt} does not use post_shift')
         chosen_shift = 0
-        quantized: list[Biquad] = []
+        target_prec = 'float64' if fmt == 'df2t_f64' else 'float32'
         raw_rows: list[tuple[int | float, ...]] = []
         for s in working:
-            q_sec = Biquad.from_coefficients(s.coefficients, precision='float32')
-            quantized.append(q_sec)
+            q_sec = Biquad.from_coefficients(s.coefficients, precision=target_prec)
             raw_rows.append((q_sec.b[0], q_sec.b[1], q_sec.b[2], -q_sec.a[1], -q_sec.a[2]))
-        q_tuple = tuple(quantized)
+        q_tuple = from_cmsis_float(raw_rows, fmt=fmt)
     else:
         chosen_shift, raw_rows = _quantize_fixed(working, fmt, post_shift)
         q_tuple = from_cmsis_q(raw_rows, fmt=fmt, post_shift=chosen_shift)

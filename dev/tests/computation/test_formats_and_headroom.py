@@ -14,6 +14,7 @@ from dexted_dsp import (
     check_sos,
     compute_headroom,
     export_cmsis_c_header,
+    from_cmsis_float,
     from_cmsis_q,
     load_filter_file,
     optimize_stage_order,
@@ -332,6 +333,61 @@ class FormatAndHeadroomTests(unittest.TestCase):
             self.assertEqual(verify.call_count, 2)
             self.assertEqual(output_path.read_text(), 'previous verified config')
             self.assertEqual(input_path.read_text(), AUTOEQ_SAMPLE)
+
+    def test_cmsis_df2t_f32_and_f64_export_and_roundtrip(self):
+        parsed = parse_autoeq_txt(AUTOEQ_SAMPLE, sample_rate_hz=48000.0, apply_preamp=True)
+        exp_df1 = export_cmsis_c_header(
+            parsed.sections, fmt='f32', symbol='eq_df1', max_gain=1.0, apply_safe_preamp=True
+        )
+        exp_df2t_32 = export_cmsis_c_header(
+            parsed.sections, fmt='df2t_f32', symbol='eq_df2t', max_gain=1.0, apply_safe_preamp=True
+        )
+        exp_df2t_64 = export_cmsis_c_header(
+            parsed.sections, fmt='df2t_f64', symbol='eq_df2t64', max_gain=1.0, apply_safe_preamp=True
+        )
+        self.assertTrue(exp_df1.verified and exp_df2t_32.verified and exp_df2t_64.verified)
+        # Domain separation between DF1 F32 and DF2T F32 digests
+        self.assertNotEqual(exp_df1.coefficients_sha256, exp_df2t_32.coefficients_sha256)
+        self.assertIn('#define EQ_DF1_STATE_LEN (8U)', exp_df1.header_text)
+        self.assertIn('#define EQ_DF2T_STATE_LEN (4U)', exp_df2t_32.header_text)
+        self.assertIn('arm_biquad_cascade_df2T_init_f32', exp_df2t_32.header_text)
+        self.assertIn('#define EQ_DF2T64_STATE_LEN (4U)', exp_df2t_64.header_text)
+        self.assertIn('static const float64_t eq_df2t64_coeffs[10]', exp_df2t_64.header_text)
+        self.assertIn('arm_biquad_cascade_df2T_init_f64', exp_df2t_64.header_text)
+
+        decoded_32 = from_cmsis_float(exp_df2t_32.raw_coefficients, fmt='df2t_f32')
+        decoded_64 = from_cmsis_float(exp_df2t_64.raw_coefficients, fmt='df2t_f64')
+        self.assertEqual(decoded_32, exp_df2t_32.quantized_sections)
+        self.assertEqual(decoded_64, exp_df2t_64.quantized_sections)
+
+        with self.assertRaisesRegex(ValueError, 'does not use post_shift'):
+            export_cmsis_c_header(parsed.sections, fmt='df2t_f32', post_shift=1)
+        with self.assertRaisesRegex(ValueError, '5 coefficients'):
+            from_cmsis_float([[0.5, 0.0, 0.0, 0.0]], fmt='df2t_f32')
+
+    def test_rew_metadata_none_slots_and_extended_rbj_types(self):
+        rew_text = """Filter Settings file
+Room EQ V5.31.3
+Dated: 2026-12-06
+Notes: Subwoofer and phase alignment
+Equaliser: Generic
+Preamp: -4.0 dB
+Filter  1: ON  PEQ      Fc    32.0 Hz  Gain  -6.0 dB  Q  6.00
+Filter  2: ON  NO       Fc    60.0 Hz  Q 10.00
+Filter  3: ON  AP       Fc  1,000 Hz  Q  0.7071
+Filter  4: ON  BP       Fc  2,500 Hz  Q  2.00
+Filter  5: ON  None
+"""
+        parsed = parse_autoeq_txt(rew_text, sample_rate_hz=48000.0, apply_preamp=True)
+        self.assertEqual(len(parsed.sections), 4)
+        self.assertTrue(check_sos(parsed.sections, max_gain=1.0).verified)
+
+        # Standalone Allpass has exact unity magnitude everywhere: < 1.0 fails, < 1.0001 certifies
+        ap_only = parse_autoeq_txt('Filter 1: ON AP Fc 1000 Hz Q 1.2', sample_rate_hz=48000.0).sections
+        self.assertFalse(check_sos(ap_only, max_gain=1.0).verified)
+        self.assertTrue(check_sos(ap_only, max_gain=1.0001).verified)
+        with self.assertRaises(ValueError):
+            parse_autoeq_txt('Filter 1: ON AP Fc 1000 Hz', sample_rate_hz=48000.0)
 
 
 if __name__ == '__main__':

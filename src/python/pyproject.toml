@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dexted-dsp"
-version = "0.07"
+version = "0.08"
 description = "Zero-dependency exact H-infinity verifier, headroom calculator, and proof-carrying CI gate for IIR/SOS filters"
 readme = "README.md"
 requires-python = ">=3.10"

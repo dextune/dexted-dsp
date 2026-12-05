@@ -45,7 +45,7 @@ def _rbj_biquad(
     a_amp = 10.0 ** (gain_db / 40.0)
 
     ft = filter_type.upper()
-    if ft in ('PK', 'PEAKING'):
+    if ft in ('PK', 'PEQ', 'PEAKING'):
         b0 = 1.0 + alpha * a_amp
         b1 = -2.0 * cos_w0
         b2 = 1.0 - alpha * a_amp
@@ -84,10 +84,24 @@ def _rbj_biquad(
         a0 = 1.0 + alpha
         a1 = -2.0 * cos_w0
         a2 = 1.0 - alpha
-    elif ft == 'NOTCH':
+    elif ft in ('NO', 'NOTCH'):
         b0 = 1.0
         b1 = -2.0 * cos_w0
         b2 = 1.0
+        a0 = 1.0 + alpha
+        a1 = -2.0 * cos_w0
+        a2 = 1.0 - alpha
+    elif ft in ('AP', 'ALLPASS'):
+        b0 = 1.0 - alpha
+        b1 = -2.0 * cos_w0
+        b2 = 1.0 + alpha
+        a0 = 1.0 + alpha
+        a1 = -2.0 * cos_w0
+        a2 = 1.0 - alpha
+    elif ft in ('BP', 'BANDPASS'):
+        b0 = alpha
+        b1 = 0.0
+        b2 = -alpha
         a0 = 1.0 + alpha
         a1 = -2.0 * cos_w0
         a2 = 1.0 - alpha

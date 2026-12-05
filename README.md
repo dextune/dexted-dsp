@@ -6,7 +6,7 @@
 
 **Verify an IIR filter before you ship it.** Give Dexted DSP the final second-order section (SOS) coefficients and a gain ceiling in linear units. It checks that every section is strictly stable and that the cascade stays strictly below the ceiling across the whole frequency band. Share the resulting JSON proof with a second process for independent verification.
 
-**Version 0.07** · Python 3.10+ · Optional C++20 library · [MIT](LICENSE)
+**Version 0.08** · Python 3.10+ · Optional C++20 library · [MIT](LICENSE)
 
 ## See the deployment results
 
@@ -33,7 +33,11 @@ python -m dexted_dsp demo hidden-peak
 
 In this constructed example, a 1,024-point grid reports a peak gain of 0.03974, below the ceiling of 1.0. The filter's actual peak gain is 2.0. Dexted DSP detects the violation.
 
-For local wheel builds and offline installation, see the [package guide](docs/project/RELEASING.md#4-build-and-check-the-real-distribution).
+<p align="center">
+  <img src="docs/project/assets/hidden-peak-vs-grid.svg" alt="Sampled frequency grid versus exact whole-band IIR verification" width="760">
+</p>
+
+See also [DSP quantization, pole-crowding, and stage-ordering failures](examples/20261206-dsp-quantization-failures/dsp-quantization-failures.md) for 96 kHz REW Q15 Schur breakdown, CMSIS-DSP DF2T exports, and +18.5 dB internal stage clipping mitigation. For local wheel builds and offline installation, see the [package guide](docs/project/RELEASING.md#4-build-and-check-the-real-distribution).
 
 ## Check a filter and verify its proof
 
@@ -53,8 +57,8 @@ Try `--max-gain 0.5` for a rejection at the strict boundary. In a deployment scr
 | Workflow | What you can verify |
 | --- | --- |
 | SciPy SOS | Check exported coefficients at deployment precision and send a reviewer the request and proof. |
-| CamillaDSP and AutoEq | Check supported static EQ pipelines and reverify the configuration after headroom correction. |
-| CMSIS-DSP | Verify the quantized Q15, Q31 or F32 model before emitting a C header. |
+| CamillaDSP, AutoEq and REW | Check supported static EQ pipelines and Room EQ Wizard `.txt` presets, then reverify after headroom correction. |
+| CMSIS-DSP (DF1 and DF2T) | Verify quantized Q15/Q31/F32 Direct Form I or F32/F64 Direct Form II Transposed models before emitting a C header. |
 
 Follow the [DSP integration guide](docs/guides/DSP_INTEGRATION.md) for supported formats and optional CamillaDSP YAML support. See the [deployment examples](examples/README.md) for complete workflows.
 

@@ -17,6 +17,7 @@ from dexted_dsp.io.envelope import parse_certificate_json, verify_serialized_cer
 from dexted_dsp.io.request import FilterRequest, parse_filter_request
 from dexted_dsp.io.formats import (
     ParsedFilterInput,
+    from_cmsis_float,
     from_cmsis_q,
     load_filter_file,
     parse_autoeq_txt,
@@ -97,7 +98,7 @@ _LAZY_EXPORTS = {
     'publish_artifact_bundle': '.io.artifact',
 }
 
-__version__ = '0.07'
+__version__ = '0.08'
 __all__ = [
     'Biquad', 'BiquadCertificate', 'certify', 'from_sos', 'certify_cascade', 'verify_biquad', 'verify_cascade',
     'GainBounds', 'bound_peak_gain', 'bound_sos_peak_gain', 'InspectionReport', 'inspect_biquad', 'inspect_sos',
@@ -109,7 +110,7 @@ __all__ = [
     'verify_hybrid_cascade', 'verify_hybrid_rejection',
     'PreparedFactorVerifier', 'prepare_factor_verifier',
     'FilterRequest', 'parse_filter_request',
-    'ParsedFilterInput', 'from_cmsis_q', 'load_filter_file', 'parse_autoeq_txt', 'parse_camilladsp_yaml',
+    'ParsedFilterInput', 'from_cmsis_float', 'from_cmsis_q', 'load_filter_file', 'parse_autoeq_txt', 'parse_camilladsp_yaml',
     'patch_autoeq_preamp', 'patch_camilladsp_preamp',
     'CmsisExportResult', 'export_cmsis_c_header',
     'WorkerLimits', 'IsolatedResult', 'run_isolated',
