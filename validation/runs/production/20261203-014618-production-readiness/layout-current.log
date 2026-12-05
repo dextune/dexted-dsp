@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/workspace/scratch/7ad9a2766182/dexted-dsp/dev/tools/documentation/check_repository_layout.py", line 218, in <module>
-    print(json.dumps(check(), indent=2))
-                     ^^^^^^^
-  File "/workspace/scratch/7ad9a2766182/dexted-dsp/dev/tools/documentation/check_repository_layout.py", line 214, in check
-    if failures: raise ValueError('; '.join(failures))
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: root files: unexpected=['action.yml'], missing=[]; root folders: unexpected=['.github'], missing=[]; dev role folders: unexpected=[], missing=['github']; benchmarks role folders: unexpected=[], missing=['archive', 'mathematics']; src/python/dexted_dsp role folders: unexpected=[], missing=['experimental']; missing: dev/github/README.md; missing: src/python/packaging/_dexted_build_backend.py; root README should be a concise landing page

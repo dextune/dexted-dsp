@@ -39,7 +39,7 @@ Continuity on a compact interval makes pointwise strict positivity equivalent to
 
 $$4AC-B^2>0.$$
 
-Every finite binary float is an integer divided by a power of two. Multiplying by a common **positive** denominator clears fractions without changing signs. Python integers and Boost `cpp_int` evaluate these predicates without cancellation error. This does not make the runtime constant-time in input bit length.
+Every finite binary float is an integer divided by a power of two. Multiplying by a common **positive** denominator clears fractions without changing signs. Python arbitrary-precision integers and C++20 `dexted_dsp::BigInt` evaluate these predicates without cancellation error. This does not make the runtime constant-time in input bit length.
 
 Full derivation and boundary treatment: [biquad.md](proofs/biquad.md). Implementation: `biquad.py`, native header; separately expressed reference: `reference.py`.
 

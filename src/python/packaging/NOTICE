@@ -8,9 +8,8 @@ Packaging, public interfaces, documentation, tests and benchmark integration
 were prepared with AI assistance for this release. They have not received an
 independent external audit. No claim of peer review or novel mathematics is made.
 
-Boost headers are required only when building C++; they are NOT vendored.
-Boost.Multiprecision is distributed under the Boost Software License 1.0.
-NumPy, SciPy and Matplotlib are optional benchmark dependencies, not bundled code.
+Both the Python core and the C++20 native library have zero external runtime or header dependencies (earlier versions prior to 0.2.0 used unvendored Boost.Multiprecision headers).
+NumPy, SciPy, Matplotlib and SymPy are optional benchmark and oracle-audit dependencies, not bundled code.
 No OpenAI math source, ADAC source, third-party media, credentials, or model
 weights are redistributed. References are links, not software endorsements.
 The project is not affiliated with OpenAI, ADAC, SciPy or Boost.

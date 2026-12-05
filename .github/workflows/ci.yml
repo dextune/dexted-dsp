@@ -22,12 +22,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install package and optional YAML/audit extras
-        run: python -m pip install --upgrade pip && python -m pip install "./src/python[camilladsp,audit]"
+      - name: Install package from repository root with optional YAML/audit extras
+        shell: bash
+        run: python -m pip install --upgrade pip && python -m pip install ".[camilladsp,audit]"
       - name: Verify SemVer package alignment
+        shell: bash
         run: |
           python -c "import importlib.metadata, dexted_dsp; assert dexted_dsp.__version__ == importlib.metadata.version('dexted-dsp'), (dexted_dsp.__version__, importlib.metadata.version('dexted-dsp'))"
       - name: Run repository layout, documentation, and link checks
+        shell: bash
         run: |
           python dev/tools/documentation/check_repository_layout.py
           python dev/tools/documentation/check_documentation.py
@@ -35,18 +38,24 @@ jobs:
           python dev/tools/documentation/render_hidden_peak_svg.py --check
           python dev/tools/documentation/render_readme_diagrams.py --check
       - name: Run full Python test suite and SymPy holdout oracle
+        shell: bash
         run: |
           python -m unittest discover -s dev/tests -v
           python dev/tools/documentation/documentation_smoke.py
           python dev/tools/validation/sympy_oracle_audit.py --count 64 --split holdout --check-reference validation/oracle/reference_holdout_64.json
-      - name: Smoke test CLI workflows (1..64 sections and CMSIS-DSP DF2T)
+          python dev/tools/validation/multidomain_sympy_audit.py
+      - name: Smoke test CLI workflows (1..64 sections, masks, fixed-point audit, and CMSIS-DSP DF2T)
+        shell: bash
         run: |
           dexted-dsp --version
           dexted-dsp demo hidden-peak
+          dexted-dsp check-mask examples/filter-mask-verification/elliptic8_48k_sos.json --sample-rate 48000 --mask examples/filter-mask-verification/mask_spec.json --output mask_proof.json
+          dexted-dsp verify examples/filter-mask-verification/elliptic8_48k_sos.json mask_proof.json --sample-rate 48000 --mask examples/filter-mask-verification/mask_spec.json
+          dexted-dsp fixed-point-audit examples/filter-mask-verification/elliptic8_48k_sos.json --fmt q31 > /dev/null
           dexted-dsp check examples/high-order-room-eq/room_crossover_48_rew.txt --sample-rate 48000 --max-gain 1.0 --output proof48.json
           dexted-dsp verify examples/high-order-room-eq/room_crossover_48_rew.txt proof48.json --sample-rate 48000 --max-gain 1.0
           dexted-dsp export-cmsis examples/dsp-quantization-failures/subbass_96k_rew.txt --sample-rate 96000 --fmt df2t_f32 --symbol room_eq --output room_eq.h
-          rm -f proof48.json room_eq.h
+          rm -f mask_proof.json proof48.json room_eq.h
 
   cpp:
     strategy:

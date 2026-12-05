@@ -14,11 +14,12 @@ Maintain the canonical English README, strict input contract, fail-closed `unkno
 From the extracted source root, in a suitable environment:
 
 ```bash
-python -m pip install './src/python[dev,bench]'
+python -m pip install '.[dev,bench,audit]'
 python -m unittest discover -s dev/tests -v
 python dev/tools/documentation/documentation_smoke.py
 python dev/tools/documentation/check_documentation.py
 python dev/tools/documentation/check_links.py
+python dev/tools/validation/multidomain_sympy_audit.py
 python -m pip install -r benchmarks/biquad/requirements-bench-tested.txt
 python dev/tools/benchmark/restore_fixtures.py
 python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
@@ -50,14 +51,14 @@ Run the release checks above before committing. Push a topic branch, review the 
 
 ## 4. Build and check the real distribution
 
-The current project and CLI version is `0.2.0` (standard Semantic Versioning, so `dexted_dsp.__version__` and installed wheel metadata both report `0.2.0`). Follow the [versioning rules](../../AGENTS.md#versioning-and-releases) when preparing a release.
+The current project and CLI version is `0.3.0` (standard Semantic Versioning, so `dexted_dsp.__version__` and installed wheel metadata both report `0.3.0`). Follow the [versioning rules](../../AGENTS.md#versioning-and-releases) when preparing a release.
 
 ```bash
-python -m build --outdir dist src/python
+python -m build --outdir dist .
 python -m twine check --strict dist/*.whl dist/*.tar.gz
 python -m venv .wheel-test
 # POSIX; Windows: .wheel-test\Scripts\python.exe
-.wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.2.0-py3-none-any.whl
+.wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.3.0-py3-none-any.whl
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
 .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 ```

@@ -11,7 +11,7 @@ import re
 from datetime import datetime, timedelta
 
 ROOT = Path(__file__).resolve().parents[3]
-ROOT_FILES = {"README.md", "AGENTS.md", "LICENSE", ".gitignore", ".gitattributes"}
+ROOT_FILES = {"README.md", "AGENTS.md", "LICENSE", "pyproject.toml", ".gitignore", ".gitattributes"}
 ROOT_DIRS = {"docs", "src", "dev", "benchmarks", "validation", "examples"}
 GITHUB_COMPAT_FILES = {"action.yml"}
 GITHUB_COMPAT_DIRS = {".github"}
@@ -23,7 +23,7 @@ REQUIRED_DOCS = (
     "docs/research/README.md", "docs/project/README.md", "docs/CONTRIBUTING.md",
     "docs/SECURITY.md", "docs/ISSUE_TEMPLATE/bug_report.md", "docs/legal/NOTICE.md", "validation/README.md",
     "dev/github/README.md", "dev/tools/documentation/check_links.py",
-    "docs/project/CITATION.cff", "src/cpp/CMakeLists.txt", "src/python/pyproject.toml",
+    "docs/project/CITATION.cff", "pyproject.toml", "src/cpp/CMakeLists.txt", "src/python/pyproject.toml",
     "src/python/MANIFEST.in", "src/python/packaging/LICENSE", "src/python/packaging/NOTICE",
     "benchmarks/README.md", "dev/tools/benchmark/run_evidence.py", "examples/README.md",
 )

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 · 2026-12-06
+
+- **Piecewise frequency-mask verifier (`dexted-dsp/mask/v1`):** Add `BandSpec`, `certify_mask`, `check_mask`, `hz_to_cos_enclosure`, CLI `check-mask` / `verify --mask`, and an independent consumer (`verify_mask_certificate`) using certified outward rational Taylor cosine enclosures and upper/lower quadratic Bernstein bounds over 1–64 sections.
+- **Pole-zero pairing, $L_\infty$ inter-stage scaling & fixed-point audit:** Add Jackson/Oppenheim pole-zero proximity pairing (`pair_and_scale_sos`), inter-stage $L_\infty$ dynamic-range scaling (`balance_cascade_gains`, `--scale-gains`), and exact rational Åström/Jury Parseval $L_2$ quantization noise, accumulator guard-bit, and granular limit-cycle analysis (`analyze_fixed_point`, CLI `fixed-point-audit`).
+- **Actionable Hz/dB failure diagnostics (`DiagnosticWitness`):** Report exact rational cosine, radian frequency, Hz frequency, and linear/dB magnitude witnesses in `CheckResult.diagnostic`, `CheckResult.summary()`, and CLI rejection JSON across all gates.
+- **First-class C++20 native parity (1–64 sections & peak bounds):** Add `dexted_dsp/partitioned.hpp` (`dexted_dsp_partitioned_*`, `dexted_dsp_verify_partitioned_cover_*`) and `dexted_dsp/peak.hpp` (`dexted_dsp_biquad_peak_*`, `dexted_dsp_cascade_peak_*`), strict `/W4` / `-Wall -Wextra -Wpedantic` builds, and Python `ctypes` wrappers (`NativePartitionedCascade`, `NativePartitionedVerifier`, `NativePeakBounder`).
+- **Root `pyproject.toml`, CI hardening & 520-filter + compiled C-kernel validation:** Support standard `pip install .` and `pip install git+https://...` from the repository root, fix cross-OS `shell: bash` steps in `ci.yml`, prune 2.78 MiB of unreferenced historical run logs, validate exported `Q15`/`Q31`/`F32`/`DF2T` headers in compiled C++ kernels, and verify 520 multi-domain filters against SymPy Sturm root isolation with zero false approvals.
+
 ## 0.2.0 · 2026-12-06
 
 - **Zero-dependency C++20 native library:** Replace `Boost.Multiprecision` with a standalone standard C++20 exact integer and rational implementation (`dexted_dsp/bigint.hpp`), enabling out-of-the-box CMake builds and CTest execution across Linux (GCC/Clang), macOS (AppleClang), and Windows (MSVC).

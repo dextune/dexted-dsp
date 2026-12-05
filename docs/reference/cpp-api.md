@@ -1,6 +1,6 @@
 # C++20 / C ABI
 
-Build with CMake >= 3.20, Boost headers >= 1.74, and a C++20 compiler.
+Build with CMake >= 3.20 and a standard C++20 compiler (zero external dependencies; no Boost required).
 The native predicates accept explicitly represented binary32 **or binary64**
 coefficients and a positive finite binary64 threshold. They decide ideal fixed
 real LTI biquad/SOS properties; they do not model runtime rounding.
@@ -17,8 +17,11 @@ ctest --test-dir build --output-on-failure
 |---|---|---|
 | binary32 biquad | `certify_biquad_f32` | `dexted_dsp_biquad_f32` |
 | binary64 biquad | `certify_biquad_f64` | `dexted_dsp_biquad_f64` |
-| binary32 SOS | `certify_cascade_f32` | `dexted_dsp_cascade_f32` |
-| binary64 SOS | `certify_cascade_f64` | `dexted_dsp_cascade_f64` |
+| binary32 SOS (1–32) | `certify_cascade_f32` | `dexted_dsp_cascade_f32` |
+| binary64 SOS (1–32) | `certify_cascade_f64` | `dexted_dsp_cascade_f64` |
+| binary32 SOS (1–64 partitioned) | `certify_partitioned_cascade_f32` | `dexted_dsp_partitioned_f32` |
+| binary64 SOS (1–64 partitioned) | `certify_partitioned_cascade_f64` | `dexted_dsp_partitioned_f64` |
+| biquad / SOS peak enclosure | `bound_biquad_peak_*`, `bound_cascade_peak_*` | `dexted_dsp_biquad_peak_*`, `dexted_dsp_cascade_peak_*` |
 
 Header functions are in namespace `dexted_dsp`. Include `biquad.hpp` or
 `cascade.hpp` from `dexted_dsp/`. C clients include `dexted_dsp/c_api.h`.
@@ -50,7 +53,7 @@ consumer, to obtain a verified proof pipeline.
 Input decoding reads IEEE bits, retaining subnormal values without float
 arithmetic. The biquad decision first selects a conservative checked 64-bit
 or 128-bit *magnitude* path when suitable, otherwise arbitrary precision.
-Boost checked overflow restarts the calculation in `cpp_int`; there is no
+Checked fixed-width overflow (`CheckedBigInt`) restarts the calculation in `BigInt`; there is no
 signed native-integer overflow or modular-arithmetic acceptance. These types
 also carry a sign bit and are not C/C++ two's-complement `int64_t`/`__int128`.
 Define `DEXTED_DSP_DISABLE_FIXED_WIDTH` for an arbitrary-precision-only
@@ -151,9 +154,12 @@ The checker independently imports IEEE values into rational arithmetic,
 reconstructs the original-section Jury conditions and the cascade polynomial,
 then performs a direct rational affine/Bernstein transformation. Its header
 neither includes nor calls producer decoding, polynomial or subdivision helpers.
-It does share Boost arbitrary-precision arithmetic, so this implementation
+It shares `dexted_dsp::BigInt` arbitrary-precision arithmetic (`bigint.hpp`), so this implementation
 separation is not an external mathematical audit or an independent arithmetic
-trust base.
+trust base. `dexted_dsp/partitioned.hpp` provides the corresponding 1–64 section
+producer (`dexted_dsp_partitioned_proof_f32/f64`) and independent consumer
+(`dexted_dsp_verify_partitioned_cover_f32/f64`), wrapped in Python by
+`NativePartitionedCascade`, `NativePartitionedVerifier`, and `NativePeakBounder`.
 
 ```python
 from dexted_dsp import certify_cascade
@@ -192,8 +198,7 @@ exercise native export, canonical serialization, parsing and both independent
 consumers. Audit output paths must be new files; existing evidence is never
 overwritten. Source/binary changes during an audit abort the run.
 
-The exported `DextedDSPConfig.cmake` resolves `Boost::headers` via
-`find_dependency(Boost 1.74)`. Run
+The exported `DextedDSPConfig.cmake` is completely self-contained with zero external dependencies. Run
 `python dev/tools/build/native_consumer_smoke.py --build-dir build` to install to a
 temporary prefix and build/run an external standalone C++ client.
 [Consumer source](../../dev/examples/native_consumer/CMakeLists.txt).

@@ -40,7 +40,7 @@ runs:
         python-version: '3.12'
     - name: Install Dexted DSP
       shell: bash
-      run: python -m pip install --quiet "${{ github.action_path }}/src/python[camilladsp]"
+      run: python -m pip install --quiet "${{ github.action_path }}[camilladsp]"
     - name: Run Dexted DSP verification and publish Step Summary
       shell: bash
       env:

@@ -1,12 +1,17 @@
 # Command-line interface
 
-The CLI processes JSON coefficient/config files without executing them. It is an **offline verifier**, not an audio processor.
+The CLI processes Dexted JSON, raw SciPy SOS JSON, AutoEq / Room EQ Wizard `.txt`, and CamillaDSP `.yml`/`.yaml` filter files offline without executing untrusted code or playing audio.
 
 ```bash
 dexted-dsp check dev/examples/safe.json --output certificate.json
 dexted-dsp verify dev/examples/safe.json certificate.json
-# The following example deliberately fails the strict-gain condition:
-dexted-dsp check dev/examples/hidden_peak.json
+dexted-dsp check-mask examples/filter-mask-verification/elliptic8_48k_sos.json --sample-rate 48000 --mask examples/filter-mask-verification/mask_spec.json
+dexted-dsp headroom examples/dsp-quantization-failures/subbass_96k_rew.txt --sample-rate 96000 --check-stages --bibo-l1
+dexted-dsp optimize-stages examples/dsp-quantization-failures/bad_stage_order_sos.json --pair-poles-zeros --scale-gains
+dexted-dsp fixed-point-audit examples/filter-mask-verification/elliptic8_48k_sos.json --fmt q31
+dexted-dsp export-cmsis examples/dsp-quantization-failures/subbass_96k_rew.txt --sample-rate 96000 --fmt df2t_f32 --output eq.h
+# The following example deliberately fails the strict-gain condition (reporting Hz/dB witness):
+dexted-dsp check dev/examples/hidden_peak.json --sample-rate 48000
 ```
 
 | Exit code | Meaning |

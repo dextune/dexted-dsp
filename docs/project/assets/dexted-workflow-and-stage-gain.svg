@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="488" viewBox="0 0 920 488" role="img" aria-labelledby="wf-title wf-desc">
   <title id="wf-title">Dexted DSP verification pipeline, stage-order optimization, and post-quantization gate</title>
-  <desc id="wf-desc">Top: end-to-end flow from SciPy/AutoEq/REW/CamillaDSP inputs through exact Jury and Bernstein/Sturm solvers and independent second verifier to proof JSON and CMSIS-DSP headers. Bottom-left: internal stage peak drops by 19.00 dB after stage reordering. Bottom-right: 96 kHz REW preset blocked in Q15 due to Schur instability while Q31, DF2T F32, and DF2T F64 pass.</desc>
+  <desc id="wf-desc">Top: end-to-end flow from SciPy/AutoEq/REW/CamillaDSP inputs through pole-zero pairing, L-infinity stage scaling, exact Jury + Bernstein/Sturm solvers, and independent second verifier to proof JSON and CMSIS-DSP headers. Bottom-left: internal stage peak drops by 19.00 dB. Bottom-right: 96 kHz REW preset blocked in Q15 while Q31, DF2T F32, and DF2T F64 pass.</desc>
   <rect x="1" y="1" width="918" height="486" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
   <text x="28" y="32" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="700" fill="#0f172a">How Dexted DSP guards filter deployments end-to-end</text>
-  <text x="28" y="50" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Zero-dependency exact integer &amp; rational verification · Producer + independent serialized-proof consumer</text>
+  <text x="28" y="50" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Zero-dependency Python 3.10+ &amp; C++20 · Producer + independent serialized-proof consumer · Hz/dB failure witnesses</text>
   <rect x="28" y="66" width="196" height="112" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
-  <text x="42" y="88" font-family="monospace" font-size="11" font-weight="700" fill="#1d4ed8">1. FILTER INPUTS</text>
+  <text x="42" y="88" font-family="monospace" font-size="11" font-weight="700" fill="#1d4ed8">1. FILTER &amp; SPEC INPUTS</text>
   <text x="42" y="109" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• SciPy / NumPy SOS (1..64)</text>
-  <text x="42" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• AutoEq &amp; REW (.txt)</text>
-  <text x="42" y="147" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• CamillaDSP (.yml)</text>
+  <text x="42" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• AutoEq, REW &amp; CamillaDSP</text>
+  <text x="42" y="147" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• Pass/Stop BandSpec masks</text>
   <text x="42" y="166" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• CMSIS Q15/Q31/F32/DF2T</text>
   <text x="239" y="127" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">→</text>
   <rect x="254" y="66" width="228" height="112" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="268" y="88" font-family="monospace" font-size="11" font-weight="700" fill="#1d4ed8">2. EXACT PRODUCER &amp; OPTIMIZER</text>
-  <text x="268" y="109" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• Strict Jury pole stability</text>
-  <text x="268" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• Whole-band |H(e^iω)| &lt; γ</text>
-  <text x="268" y="147" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• Stage-order &amp; BIBO L1 bounds</text>
+  <text x="268" y="88" font-family="monospace" font-size="11" font-weight="700" fill="#1d4ed8">2. SCALING &amp; EXACT PRODUCER</text>
+  <text x="268" y="109" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• Pole-zero pair &amp; L∞ scaling</text>
+  <text x="268" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• Jury + Bernstein / Sturm</text>
+  <text x="268" y="147" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• Parseval L2 SNR &amp; BIBO L1</text>
   <text x="268" y="166" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• Target Q15/Q31/F32/F64 round</text>
   <text x="497" y="127" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">→</text>
   <rect x="512" y="66" width="182" height="112" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
@@ -23,11 +23,11 @@
   <text x="526" y="109" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#0f172a">Separate rational consumer</text>
   <text x="526" y="126" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#0f172a">rechecks serialized JSON:</text>
   <text x="526" y="147" font-family="monospace" font-size="11.5" font-weight="700" fill="#15803d">exit 0 : Verified PASS</text>
-  <text x="526" y="164" font-family="monospace" font-size="11.5" font-weight="700" fill="#b91c1c">exit 1/2/3 : Fail-Closed</text>
+  <text x="526" y="164" font-family="monospace" font-size="11.5" font-weight="700" fill="#b91c1c">exit 1/2/3 : Hz/dB Witness</text>
   <text x="709" y="127" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#15803d" text-anchor="middle">→</text>
   <rect x="724" y="66" width="168" height="112" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
   <text x="738" y="88" font-family="monospace" font-size="11" font-weight="700" fill="#0f766e">4. SHIP ARTIFACTS</text>
-  <text x="738" y="109" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• Detached proof.json</text>
+  <text x="738" y="109" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• v1 / mask / 64-sec proof</text>
   <text x="738" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• Patched Preamp EQ</text>
   <text x="738" y="147" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">• CMSIS C99/C++20 .h</text>
   <text x="738" y="166" font-family="monospace" font-size="11" fill="#475569">(SHA-256 bound)</text>

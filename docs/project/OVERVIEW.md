@@ -1,6 +1,6 @@
 # Dexted DSP — architecture and capabilities overview
 
-**Version 0.2.0** · Zero-dependency Python 3.10+ & C++20 · [MIT License](../../LICENSE)
+**Version 0.3.0** · Zero-dependency Python 3.10+ & C++20 · [MIT License](../../LICENSE)
 
 [Get started](../../README.md#quickstart) · [User guide](../guides/USER_GUIDE.md) · [DSP & CI integration](../guides/DSP_INTEGRATION.md) · [Benchmarks](../benchmarks/BENCHMARKS.md) · [Mathematics](../research/MATHEMATICS.md)
 
@@ -20,13 +20,14 @@ Dexted DSP operates **offline, after coefficient quantization**, using exact int
 
 | Component | Module / header | Role |
 | --- | --- | --- |
-| **High-level Python gate & CLI** | `dexted_dsp.check_filter`, `dexted_dsp.io.cli` | Unified API and CLI (`prepare`, `check`, `verify`, `headroom`, `optimize-stages`, `export-cmsis`, `inspect`) supporting 1–64 sections via `--engine auto`. |
+| **High-level Python gate & CLI** | `dexted_dsp.check_filter`, `dexted_dsp.check_mask`, `dexted_dsp.io.cli` | Unified API and CLI (`prepare`, `check`, `check-mask`, `verify`, `headroom`, `optimize-stages`, `fixed-point-audit`, `export-cmsis`, `inspect`) with Hz/dB `DiagnosticWitness` reporting across 1–64 sections. |
 | **Exact biquad & v1 cascade** | `filters/biquad.py`, `filters/cascade.py`, `certification/verify.py` | Exact Jury stability + integer Bernstein subdivision (`dexted-dsp/cascade/v1`) for 1–32 sections, paired with a scaled-integer / `Fraction` independent verifier. |
+| **Piecewise frequency-mask verifier** | `certification/mask.py`, `certification/verify_mask.py` | Certified outward rational Taylor cosine enclosures + upper/lower quadratic Bernstein dyadic covers (`dexted-dsp/mask/v1`) proving passband ripple `[min_gain, max_gain]` and stopband attenuation `< max_gain`. |
 | **High-order partitioned cascade** | `certification/partitioned.py`, `certification/verify_partitioned.py` | Shared dyadic cover with per-section quadratic Bernstein bounds (`dexted-dsp/cascade-partitioned/v1`) for 1–64 sections, preserving cross-section compensation without degree-128 expansion. |
 | **Hybrid Sturm v2 engine** | `certification/hybrid.py`, `certification/verify_hybrid.py` | Prepared product trees, factorized upper bounds, and exact primitive Sturm root counting (`dexted-dsp/cascade/v2`). |
-| **Headroom, stage order & BIBO $\ell_1$** | `certification/headroom.py`, `filters/peak.py` | Certified rational gain enclosures, safe `Preamp` patching, internal stage peak minimization (`optimize_stage_order`), and exact zero-state impulse $\ell_1$ bounds (`bibo_l1_bound`). |
+| **Headroom, pairing, $L_\infty$ scaling & fixed-point audit** | `certification/headroom.py`, `certification/scaling.py`, `filters/peak.py` | Certified rational gain enclosures, safe `Preamp` patching, pole-zero proximity pairing (`pair_and_scale_sos`), inter-stage $L_\infty$ scaling (`balance_cascade_gains`), exact Åström/Jury Parseval $L_2$ Q15/Q31 noise & limit-cycle analysis (`analyze_fixed_point`), and exact impulse $\ell_1$ bounds (`bibo_l1_bound`). |
 | **External DSP & firmware I/O** | `io/formats.py`, `io/camilladsp.py`, `io/cmsis.py` | Parsers and verified exporters for SciPy SOS, AutoEq, Room EQ Wizard (REW), CamillaDSP YAML, and Arm CMSIS-DSP (`q15`, `q31`, `f32` DF1 and `df2t_f32`, `df2t_f64` DF2T). |
-| **Zero-dependency C++20 & C ABI** | `src/cpp/include/dexted_dsp/` (`bigint.hpp`, `biquad.hpp`, `cascade.hpp`, `verify.hpp`, `c_api.h`) | Standalone standard C++20 implementation (no Boost or external libraries) with exception-safe C ABI and `ctypes` bridge (`dexted_dsp.runtime.native`). |
+| **Zero-dependency C++20 & C ABI** | `src/cpp/include/dexted_dsp/` (`bigint.hpp`, `biquad.hpp`, `cascade.hpp`, `partitioned.hpp`, `peak.hpp`, `verify.hpp`, `c_api.h`) | Standalone standard C++20 implementation (1–32 section v1, 1–64 section partitioned producer/verifier, and peak-gain bounds) with exception-safe C ABI and `ctypes` bridge (`dexted_dsp.runtime.native`). |
 
 ## End-to-end Python usage
 

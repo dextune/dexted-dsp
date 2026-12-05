@@ -12,7 +12,7 @@ from dexted_dsp.filters.cascade import certify_cascade
 from dexted_dsp.certification.verify import verify_biquad, verify_cascade
 from dexted_dsp.filters.peak import GainBounds, bound_peak_gain, bound_sos_peak_gain
 from dexted_dsp.filters.peak_region import PeakRegion, localize_peak
-from dexted_dsp.certification.gate import CheckResult, check_filter, check_sos, check_biquad, check_hybrid_sos, check_partitioned_sos
+from dexted_dsp.certification.gate import CheckResult, DiagnosticWitness, check_filter, check_sos, check_biquad, check_hybrid_sos, check_partitioned_sos
 from dexted_dsp.io.envelope import parse_certificate_json, verify_serialized_certificate
 from dexted_dsp.io.request import FilterRequest, parse_filter_request
 from dexted_dsp.io.formats import (
@@ -41,6 +41,17 @@ if TYPE_CHECKING:
     from dexted_dsp.certification.hybrid import certify_hybrid_cascade
     from dexted_dsp.certification.partitioned import certify_partitioned_cascade
     from dexted_dsp.certification.verify_partitioned import verify_partitioned_cascade
+    from dexted_dsp.certification.mask import BandSpec, certify_mask, check_mask, hz_to_cos_enclosure
+    from dexted_dsp.certification.verify_mask import verify_mask_certificate
+    from dexted_dsp.certification.scaling import (
+        CascadeScalingResult,
+        FixedPointReport,
+        StageFixedPointMetrics,
+        analyze_fixed_point,
+        balance_cascade_gains,
+        exact_sos_l2_norm_sq,
+        pair_and_scale_sos,
+    )
     from dexted_dsp.certification.verify_hybrid import (
         verify_hybrid_cascade,
         verify_hybrid_rejection,
@@ -80,6 +91,18 @@ _LAZY_EXPORTS = {
     'certify_hybrid_cascade': '.certification.hybrid',
     'certify_partitioned_cascade': '.certification.partitioned',
     'verify_partitioned_cascade': '.certification.verify_partitioned',
+    'BandSpec': '.certification.mask',
+    'certify_mask': '.certification.mask',
+    'check_mask': '.certification.mask',
+    'hz_to_cos_enclosure': '.certification.mask',
+    'verify_mask_certificate': '.certification.verify_mask',
+    'CascadeScalingResult': '.certification.scaling',
+    'FixedPointReport': '.certification.scaling',
+    'StageFixedPointMetrics': '.certification.scaling',
+    'analyze_fixed_point': '.certification.scaling',
+    'balance_cascade_gains': '.certification.scaling',
+    'exact_sos_l2_norm_sq': '.certification.scaling',
+    'pair_and_scale_sos': '.certification.scaling',
     'verify_hybrid_cascade': '.certification.verify_hybrid',
     'verify_hybrid_rejection': '.certification.verify_hybrid',
     'PreparedFactorVerifier': '.certification.verify_hybrid',
@@ -102,27 +125,20 @@ _LAZY_EXPORTS = {
     'publish_artifact_bundle': '.io.artifact',
 }
 
-__version__ = '0.2.0'
+__version__ = '0.3.0'
 __all__ = [
-    'Biquad', 'BiquadCertificate', 'certify', 'coerce_sos', 'from_sos', 'certify_cascade', 'verify_biquad', 'verify_cascade',
-    'GainBounds', 'bound_peak_gain', 'bound_sos_peak_gain', 'InspectionReport', 'inspect_biquad', 'inspect_sos',
-    'inspect_cascade', 'verify_inspection', 'PeakRegion', 'localize_peak',
-    'CheckResult', 'check_filter', 'check_sos', 'check_biquad', 'check_hybrid_sos', 'check_partitioned_sos',
-    'BiboL1Bound', 'HeadroomReport', 'StageGainBound', 'StageOrderResult', 'bibo_l1_bound', 'compute_headroom', 'optimize_stage_order',
-    'parse_certificate_json', 'verify_serialized_certificate',
-    'PreparedCascade', 'prepare_cascade', 'certify_hybrid_cascade',
-    'certify_partitioned_cascade', 'verify_partitioned_cascade',
-    'verify_hybrid_cascade', 'verify_hybrid_rejection',
-    'PreparedFactorVerifier', 'prepare_factor_verifier',
-    'FilterRequest', 'parse_filter_request',
-    'ParsedFilterInput', 'from_cmsis_float', 'from_cmsis_q', 'load_filter_file', 'parse_autoeq_txt', 'parse_camilladsp_yaml',
-    'patch_autoeq_preamp', 'patch_camilladsp_preamp',
+    'Biquad', 'coerce_sos', 'from_sos',
+    'CheckResult', 'DiagnosticWitness',
+    'check_filter', 'check_biquad', 'check_sos', 'check_partitioned_sos', 'check_hybrid_sos',
+    'BandSpec', 'check_mask', 'verify_mask_certificate',
+    'GainBounds', 'bound_peak_gain', 'bound_sos_peak_gain',
+    'HeadroomReport', 'compute_headroom', 'bibo_l1_bound',
+    'optimize_stage_order', 'balance_cascade_gains', 'pair_and_scale_sos',
+    'FixedPointReport', 'analyze_fixed_point',
     'CmsisExportResult', 'export_cmsis_c_header',
-    'WorkerLimits', 'IsolatedResult', 'run_isolated',
-    'CgroupMemoryPolicy', 'CgroupReceipt',
-    'ArtifactPolicy', 'ArtifactResult', 'PublicationResult',
-    'decode_coefficient_artifact', 'approve_artifact', 'approve_artifact_file',
-    'verify_artifact_bundle', 'read_artifact_bundle', 'publish_artifact_bundle',
+    'from_cmsis_float', 'from_cmsis_q', 'load_filter_file',
+    'parse_autoeq_txt', 'parse_camilladsp_yaml',
+    'verify_serialized_certificate',
 ]
 
 

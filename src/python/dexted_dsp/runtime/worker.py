@@ -20,7 +20,7 @@ import tempfile
 import time
 
 from dexted_dsp.io.envelope import MAX_INPUT_BYTES, MAX_PROOF_BYTES, parse_json_object, read_bounded_file
-from dexted_dsp.certification.gate import CheckResult, check_biquad, check_sos
+from dexted_dsp.certification.gate import CheckResult, DiagnosticWitness, check_biquad, check_sos
 from dexted_dsp.io.request import parse_filter_request
 from dexted_dsp.io._wire import canonical_json_bytes
 from dexted_dsp.runtime.worker_cgroup import CgroupMemoryPolicy, CgroupReceipt, _CgroupSession
@@ -324,9 +324,20 @@ def _run_isolated(payload: bytes, limits: WorkerLimits | None = None, *,
                         or type(wire.get('input_digest')) is not str
                         or len(wire['input_digest']) != 64
                         or type(wire.get('reason')) is not str
-                        or (wire.get('proof') is not None and type(wire['proof']) is not dict)):
+                        or (wire.get('proof') is not None and type(wire['proof']) is not dict)
+                        or (wire.get('diagnostic') is not None and type(wire['diagnostic']) is not dict)):
                     return finish('internal_error', 'invalid worker decision envelope')
-                decision = CheckResult(**wire)
+                diag_wire = wire.get('diagnostic')
+                diag_obj = None if diag_wire is None else DiagnosticWitness.from_dict(diag_wire)
+                decision = CheckResult(
+                    math_status=wire['math_status'],
+                    execution_status=wire['execution_status'],
+                    proof_status=wire['proof_status'],
+                    input_digest=wire['input_digest'],
+                    proof=wire['proof'],
+                    reason=wire['reason'],
+                    diagnostic=diag_obj,
+                )
                 if decision.proof_status == 'valid' and (decision.math_status != 'certified'
                         or status != 'completed' or decision.proof is None):
                     return finish('internal_error', 'inconsistent worker proof status')
@@ -444,17 +455,21 @@ def _execute(payload: bytes, limits: WorkerLimits) -> CheckResult:
         return check_hybrid_sos(request.sections, request.max_gain, precision=request.precision,
                                 max_depth=limits.max_depth, max_nodes=limits.max_nodes,
                                 max_sturm_steps=limits.max_sturm_steps,
-                                max_proof_bytes=limits.max_proof_bytes)
+                                max_proof_bytes=limits.max_proof_bytes,
+                                sample_rate_hz=request.sample_rate_hz)
     if limits.engine == 'partitioned':
         from dexted_dsp.certification.gate import check_partitioned_sos
         return check_partitioned_sos(request.sections, request.max_gain, precision=request.precision,
                                      max_depth=limits.max_depth, max_nodes=limits.max_nodes,
-                                     max_proof_bytes=limits.max_proof_bytes)
+                                     max_proof_bytes=limits.max_proof_bytes,
+                                     sample_rate_hz=request.sample_rate_hz)
     if request.kind == 'biquad':
         return check_biquad(request.sections[0], request.max_gain,
-                            max_proof_bytes=limits.max_proof_bytes)
+                            max_proof_bytes=limits.max_proof_bytes,
+                            sample_rate_hz=request.sample_rate_hz)
     return check_sos(request.sections, request.max_gain, max_depth=limits.max_depth,
-                     max_nodes=limits.max_nodes, max_proof_bytes=limits.max_proof_bytes)
+                     max_nodes=limits.max_nodes, max_proof_bytes=limits.max_proof_bytes,
+                     sample_rate_hz=request.sample_rate_hz)
 
 
 def _write_terminal(path: Path, result: dict) -> None:

@@ -19,6 +19,7 @@ KNOWN_SCHEMAS = {
     'dexted-dsp/cascade/v1',
     'dexted-dsp/cascade/v2',
     'dexted-dsp/cascade-partitioned/v1',
+    'dexted-dsp/mask/v1',
     'dexted-dsp/inspection/v1',
     'dexted-dsp/inspection/v2',
 }
@@ -163,7 +164,8 @@ def parse_certificate_json(payload: bytes, *, max_bytes: int = MAX_PROOF_BYTES) 
 
 def verify_serialized_certificate(payload: bytes, expected, max_gain: float = 1.0, *,
                                   precision: str = 'float64',
-                                  fs: float | None = None) -> bool:
+                                  fs: float | None = None,
+                                  bands=None) -> bool:
     """Reject malformed or unsupported payload and recheck it against caller data."""
     try:
         report = parse_certificate_json(payload)
@@ -180,6 +182,11 @@ def verify_serialized_certificate(payload: bytes, expected, max_gain: float = 1.
         if schema == 'dexted-dsp/cascade-partitioned/v1':
             from dexted_dsp.certification.verify_partitioned import verify_partitioned_cascade
             return verify_partitioned_cascade(report, expected, max_gain, precision=precision)
+        if schema == 'dexted-dsp/mask/v1':
+            if bands is None or fs is None:
+                return False
+            from dexted_dsp.certification.verify_mask import verify_mask_certificate
+            return verify_mask_certificate(report, expected, bands, sample_rate_hz=fs, precision=precision)
         from dexted_dsp.certification.inspection import verify_inspection
         return verify_inspection(report, expected, precision=precision, max_gain=max_gain, fs=fs)
     except (TypeError, ValueError, KeyError, OverflowError, RecursionError, MemoryError):

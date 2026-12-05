@@ -14,6 +14,6 @@
 
 The [production-readiness run](runs/production/20261203-014618-production-readiness/README.md) records the source baseline, environment, third-party pins, comparison cases, failures, and observed results for the 0.02 change set. The [exact SymPy oracle holdout](oracle/reference_holdout_64.json) remains available for regression checks.
 
-## Legacy benchmark paths
+## Legacy benchmark paths and pruned raw logs
 
-Historical references to artifacts absent from the current Git tree are shown as archive paths in the maintained documentation. The active [benchmark index](../benchmarks/README.md) lists the available runners and linked historical evidence. Current production evidence has its own manifest.
+Concise run reports (`README.md`), SHA-256 provenance manifests (`manifest.json`), and benchmark comparison fixtures (`decisions.json`, `trials.json`, and `oracle/reference_holdout_64.json`) remain in the active repository tree. Bulky raw execution logs (`.log`) and compressed trial dumps (`.json.gz`) from `0.02` through `0.07` are preserved in Git history at commit `e1f2239` with SHA-256 digests recorded in each run's `manifest.json`. The active [benchmark index](../benchmarks/README.md) lists the available runners and linked historical evidence.

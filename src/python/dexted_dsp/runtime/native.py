@@ -285,3 +285,283 @@ class NativeCascadeVerifier:
             return code == 1
         except (TypeError, ValueError, KeyError, OverflowError, ArithmeticError, MemoryError):
             return False
+
+
+class _PeakBounds(ctypes.Structure):
+    _fields_ = [
+        ('lower_bound', ctypes.c_double),
+        ('upper_bound', ctypes.c_double),
+        ('refinements', ctypes.c_uint32),
+        ('status', ctypes.c_int32),
+    ]
+
+
+class NativePartitionedCascade:
+    """1..64-section native C++20 partitioned producer (`dexted-dsp/cascade-partitioned/v1`)."""
+    def __init__(self, library_path, *, precision='float64'):
+        if precision not in ('float32', 'float64'):
+            raise ValueError('precision must be float32 or float64')
+        self.precision = precision
+        ctype = ctypes.c_float if precision == 'float32' else ctypes.c_double
+        path = Path(library_path)
+        if not path.is_absolute() or not path.is_file():
+            raise ValueError('an existing absolute library path is required')
+        self._library = ctypes.CDLL(str(path))
+        self._call = getattr(
+            self._library,
+            'dexted_dsp_partitioned_f32' if precision == 'float32' else 'dexted_dsp_partitioned_f64',
+        )
+        self._call.argtypes = [
+            ctypes.POINTER(ctype), ctypes.c_size_t, ctypes.c_double, ctypes.c_uint, ctypes.c_size_t
+        ]
+        self._call.restype = ctypes.c_int
+
+    def check(self, sections, max_gain=1.0, *, max_depth=48, max_nodes=20000) -> str:
+        rows = validate_sections(sections)
+        if len(rows) > 64:
+            raise ValueError('at most 64 sections are supported')
+        if type(max_depth) is not int or not 0 <= max_depth <= 128:
+            raise ValueError('max_depth must be in [0,128]')
+        if type(max_nodes) is not int or not 1 <= max_nodes <= 100000:
+            raise ValueError('max_nodes must be in [1,100000]')
+        packed = []
+        for s in rows:
+            rep = Biquad.from_coefficients(s.coefficients, precision=self.precision)
+            if rep.hex_coefficients() != s.hex_coefficients():
+                raise ValueError('every section must have deployed ' + self.precision + ' coefficients')
+            packed.extend(rep.coefficients)
+        ctype = ctypes.c_float if self.precision == 'float32' else ctypes.c_double
+        arr = (ctype * len(packed))(*packed)
+        code = self._call(arr, len(rows), positive_gamma(max_gain), max_depth, max_nodes)
+        if code == 1:
+            return 'certified'
+        if code == 0:
+            return 'condition_failed'
+        if code == -3:
+            return 'unknown'
+        if code == -1:
+            raise ValueError('native partitioned cascade rejected invalid input')
+        raise RuntimeError(f'native partitioned cascade returned error code {code}')
+
+    def certify(self, sections, max_gain=1.0, *, max_depth=48, max_nodes=20000) -> dict:
+        from dexted_dsp.certification.partitioned import _input_digest, METHOD, SCHEMA
+        rows = validate_sections(sections)
+        if len(rows) > 64:
+            raise ValueError('at most 64 sections are supported')
+        gamma = positive_gamma(max_gain)
+        if type(max_depth) is not int or not 0 <= max_depth <= 128:
+            raise ValueError('max_depth must be in [0,128]')
+        if type(max_nodes) is not int or not 1 <= max_nodes <= 100000:
+            raise ValueError('max_nodes must be in [1,100000]')
+        frozen = []
+        for s in rows:
+            rep = Biquad.from_coefficients(s.coefficients, precision=self.precision)
+            if rep.hex_coefficients() != s.hex_coefficients():
+                raise ValueError('every section must have deployed ' + self.precision + ' coefficients')
+            frozen.append(rep)
+        ctype = ctypes.c_float if self.precision == 'float32' else ctypes.c_double
+        packed = [v for s in frozen for v in s.coefficients]
+        native_rows = (ctype * len(packed))(*packed)
+        call = getattr(
+            self._library,
+            'dexted_dsp_partitioned_proof_f32' if self.precision == 'float32' else 'dexted_dsp_partitioned_proof_f64',
+        )
+        call.argtypes = [
+            ctypes.POINTER(ctype), ctypes.c_size_t, ctypes.c_double, ctypes.c_uint,
+            ctypes.c_size_t, ctypes.POINTER(_ProofInfo), ctypes.POINTER(_DyadicLeaf), ctypes.c_size_t,
+        ]
+        call.restype = ctypes.c_int
+        info = _ProofInfo()
+        info.struct_size = ctypes.sizeof(_ProofInfo)
+        info.abi_version = 1
+        capacity = _NATIVE_INLINE_LEAVES
+        buffer = (_DyadicLeaf * capacity)()
+        code = call(native_rows, len(frozen), gamma, max_depth, max_nodes, ctypes.byref(info), buffer, capacity)
+        if code == -4:
+            required = info.required_leaves
+            if required > 50000 or required <= capacity:
+                raise RuntimeError('native partitioned proof returned invalid capacity metadata')
+            buffer = (_DyadicLeaf * required)()
+            code = call(native_rows, len(frozen), gamma, max_depth, max_nodes, ctypes.byref(info), buffer, required)
+            capacity = required
+        if code == -1:
+            raise ValueError('native partitioned proof rejected invalid input')
+        if code not in (0, 1, -3):
+            raise RuntimeError(f'native partitioned proof returned error code {code}')
+        stable = bool(info.flags & 1)
+        status = (
+            'certified' if code == 1 else
+            'unknown' if code == -3 else
+            'condition_failed' if stable else 'denominator_not_schur'
+        )
+        digest = _input_digest(tuple(frozen), self.precision)
+        report = {
+            'schema': SCHEMA,
+            'method': METHOD,
+            'status': status,
+            'certified': code == 1,
+            'strict': True,
+            'denominator_stable': stable,
+            'precision': self.precision,
+            'section_count': len(frozen),
+            'max_gain_hex': gamma.hex(),
+            'sections_hex': [s.hex_coefficients() for s in frozen],
+            'input_digest': digest,
+            'nodes': int(info.nodes),
+            'max_depth': int(info.max_depth),
+            'scope': _CASCADE_SCOPE,
+        }
+        if code == 1:
+            cover = []
+            for leaf in buffer[: info.required_leaves]:
+                idx = (leaf.index_hi << 64) | leaf.index_lo
+                cover.append([int(idx), int(leaf.depth)])
+            report['cover'] = cover
+        else:
+            report['reason'] = (
+                'dyadic depth or node budget exhausted' if code == -3 else
+                'section denominator fails strict Jury stability' if not stable else
+                'exact frequency witness violates strict gain ceiling'
+            )
+        return report
+
+
+class NativePartitionedVerifier:
+    """Independent native C++20 consumer for `dexted-dsp/cascade-partitioned/v1` certificates."""
+    def __init__(self, library_path, *, precision='float64'):
+        if precision not in ('float32', 'float64'):
+            raise ValueError('precision must be float32 or float64')
+        self.precision = precision
+        path = Path(library_path)
+        if not path.is_absolute() or not path.is_file():
+            raise ValueError('an existing absolute library path is required')
+        self._library = ctypes.CDLL(str(path))
+        self._call = getattr(
+            self._library,
+            'dexted_dsp_verify_partitioned_cover_f32' if precision == 'float32' else 'dexted_dsp_verify_partitioned_cover_f64',
+        )
+        ctype = ctypes.c_float if precision == 'float32' else ctypes.c_double
+        self._call.argtypes = [
+            ctypes.POINTER(ctype), ctypes.c_size_t, ctypes.c_double,
+            ctypes.POINTER(_DyadicLeaf), ctypes.c_size_t, ctypes.c_size_t,
+        ]
+        self._call.restype = ctypes.c_int
+
+    def verify(self, report: dict, expected_sections, max_gain=1.0, *, max_operations=2_000_000) -> bool:
+        try:
+            from dexted_dsp.certification.partitioned import _input_digest, METHOD, SCHEMA
+            if type(max_operations) is not int or not 1 <= max_operations <= 20_000_000:
+                return False
+            rows = validate_sections(expected_sections)
+            if len(rows) > 64:
+                return False
+            gamma = positive_gamma(max_gain)
+            if not isinstance(report, dict) or report.get('schema') != SCHEMA or report.get('method') != METHOD:
+                return False
+            if (
+                report.get('status') != 'certified'
+                or report.get('certified') is not True
+                or report.get('strict') is not True
+                or report.get('denominator_stable') is not True
+                or report.get('precision') != self.precision
+                or report.get('section_count') != len(rows)
+                or report.get('max_gain_hex') != gamma.hex()
+                or report.get('sections_hex') != [s.hex_coefficients() for s in rows]
+                or report.get('input_digest') != _input_digest(rows, self.precision)
+            ):
+                return False
+            cover = report.get('cover')
+            if not isinstance(cover, list) or not 1 <= len(cover) <= 50_000:
+                return False
+            leaves = []
+            for item in cover:
+                if not isinstance(item, list) or len(item) != 2:
+                    return False
+                idx, d = item
+                if type(idx) is not int or type(d) is not int or not 0 <= d <= 128 or idx < 0 or idx >= (1 << d):
+                    return False
+                leaves.append(_DyadicLeaf(idx >> 64, idx & ((1 << 64) - 1), d, 0))
+            packed = []
+            for s in rows:
+                rep = Biquad.from_coefficients(s.coefficients, precision=self.precision)
+                if rep.hex_coefficients() != s.hex_coefficients():
+                    return False
+                packed.extend(rep.coefficients)
+            ctype = ctypes.c_float if self.precision == 'float32' else ctypes.c_double
+            native_rows = (ctype * len(packed))(*packed)
+            native_cover = (_DyadicLeaf * len(leaves))(*leaves)
+            return self._call(native_rows, len(rows), gamma, native_cover, len(leaves), max_operations) == 1
+        except (TypeError, ValueError, KeyError, OverflowError, ArithmeticError, MemoryError):
+            return False
+
+
+class NativePeakBounder:
+    """Native C++20 certified `[lower_bound, upper_bound]` peak-gain bounder."""
+    def __init__(self, library_path, *, precision='float64'):
+        if precision not in ('float32', 'float64'):
+            raise ValueError('precision must be float32 or float64')
+        self.precision = precision
+        ctype = ctypes.c_float if precision == 'float32' else ctypes.c_double
+        path = Path(library_path)
+        if not path.is_absolute() or not path.is_file():
+            raise ValueError('an existing absolute library path is required')
+        self._library = ctypes.CDLL(str(path))
+        self._bq = getattr(
+            self._library,
+            'dexted_dsp_biquad_peak_f32' if precision == 'float32' else 'dexted_dsp_biquad_peak_f64',
+        )
+        self._bq.argtypes = [ctypes.POINTER(ctype), ctypes.c_uint, ctypes.POINTER(_PeakBounds)]
+        self._bq.restype = ctypes.c_int
+        self._cas = getattr(
+            self._library,
+            'dexted_dsp_cascade_peak_f32' if precision == 'float32' else 'dexted_dsp_cascade_peak_f64',
+        )
+        self._cas.argtypes = [
+            ctypes.POINTER(ctype), ctypes.c_size_t, ctypes.c_uint,
+            ctypes.c_uint, ctypes.c_size_t, ctypes.POINTER(_PeakBounds),
+        ]
+        self._cas.restype = ctypes.c_int
+
+    def bound_biquad(self, section: Biquad, *, precision_bits: int = 24) -> dict | None:
+        if not isinstance(section, Biquad):
+            raise TypeError('expected Biquad')
+        rep = Biquad.from_coefficients(section.coefficients, precision=self.precision)
+        if rep.hex_coefficients() != section.hex_coefficients():
+            raise ValueError('section coefficients are not rounded to ' + self.precision)
+        ctype = ctypes.c_float if self.precision == 'float32' else ctypes.c_double
+        arr = (ctype * 5)(*rep.coefficients)
+        out = _PeakBounds()
+        rc = self._bq(arr, precision_bits, ctypes.byref(out))
+        if rc in (0, -3):
+            return None
+        if rc not in (1, 2):
+            raise ValueError(f'native biquad peak failed with code {rc}')
+        return {
+            'lower_bound': out.lower_bound,
+            'upper_bound': out.upper_bound,
+            'refinements': int(out.refinements),
+            'status': 'bounded' if rc == 1 else 'budget_limited',
+        }
+
+    def bound_cascade(self, sections, *, precision_bits: int = 12, max_depth: int = 48, max_nodes: int = 20000) -> dict | None:
+        rows = validate_sections(sections)
+        packed = []
+        for s in rows:
+            rep = Biquad.from_coefficients(s.coefficients, precision=self.precision)
+            if rep.hex_coefficients() != s.hex_coefficients():
+                raise ValueError('every section must have deployed ' + self.precision + ' coefficients')
+            packed.extend(rep.coefficients)
+        ctype = ctypes.c_float if self.precision == 'float32' else ctypes.c_double
+        arr = (ctype * len(packed))(*packed)
+        out = _PeakBounds()
+        rc = self._cas(arr, len(rows), precision_bits, max_depth, max_nodes, ctypes.byref(out))
+        if rc in (0, -3):
+            return None
+        if rc not in (1, 2):
+            raise ValueError(f'native cascade peak failed with code {rc}')
+        return {
+            'lower_bound': out.lower_bound,
+            'upper_bound': out.upper_bound,
+            'refinements': int(out.refinements),
+            'status': 'bounded' if rc == 1 else 'budget_limited',
+        }

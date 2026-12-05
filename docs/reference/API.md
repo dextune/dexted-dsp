@@ -70,9 +70,22 @@ hex bindings retain its sign to detect serialization changes.
 The threshold stays binary64, even for binary32 coefficients.
 No automatic gain correction, normalization or double-to-float32 conversion is hidden.
 
-For PyTorch or FLAMO, export the final constant coefficients and construct Biquad
-objects yourself. No autograd/graph adapter is shipped. For SciPy, `from_sos` needs
-no SciPy import. JSON is the only input format supported by the CLI.
+For PyTorch or FLAMO, export the final constant coefficients and construct `Biquad`
+objects yourself. No autograd/graph adapter is shipped. For SciPy, `coerce_sos` and
+`from_sos` require no SciPy import. The CLI accepts canonical Dexted JSON, raw SciPy
+SOS JSON, AutoEq / Room EQ Wizard `.txt`, and CamillaDSP `.yml`/`.yaml` (`[camilladsp]`).
+
+### 0.3.0 high-level DSP verification, masks, scaling & fixed-point APIs
+
+- `check_filter(source, max_gain=1.0, *, precision='float64', sample_rate_hz=None, engine='auto') -> CheckResult`:
+  verifies 1–64 sections (`cascade/v1` up to 32, `cascade-partitioned/v1` up to 64) and populates
+  `CheckResult.diagnostic` (`DiagnosticWitness` with Hz and dB values) on gain rejections.
+- `BandSpec`, `certify_mask`, `check_mask`, `verify_mask_certificate` (`dexted-dsp/mask/v1`):
+  certify piecewise passband floors (`> min_gain`) and passband/stopband ceilings (`< max_gain`)
+  over `[low_hz, high_hz]` using certified outward rational Taylor cosine enclosures.
+- `pair_and_scale_sos`, `balance_cascade_gains`, `analyze_fixed_point`:
+  Jackson/Oppenheim pole-zero proximity pairing, inter-stage $L_\infty$ gain scaling, and exact
+  rational Åström/Jury Parseval $L_2$ Q15/Q31 quantization noise, guard-bit, and limit-cycle analysis.
 
 ## CLI
 
@@ -131,7 +144,7 @@ target_link_libraries(my_check PRIVATE DextedDSP::dexted_dsp)
 ```
 
 Pass `-DCMAKE_PREFIX_PATH=/path/to/local-install` when configuring the consumer.
-Boost headers must be available to the consuming build.
+Zero external headers or third-party C++ packages are required.
 
 ### Optional Python native loading
 

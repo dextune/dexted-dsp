@@ -9,6 +9,11 @@ Certificates bind the exact decoded input coefficients and the strict gain thres
 
 [Canonical schema and API specification](API.md) · [Mathematical derivation](../research/README.md)
 
+## Partitioned 1–64 section (`dexted-dsp/cascade-partitioned/v1`) and frequency-mask (`dexted-dsp/mask/v1`) schemas
+
+- `dexted-dsp/cascade-partitioned/v1` certifies 1–64 SOS sections over a shared dyadic cover of `[-1, 1]` using per-section degree-2 Bernstein upper/lower bounds (`verify_partitioned_cascade`, native `dexted_dsp_verify_partitioned_cover_*`).
+- `dexted-dsp/mask/v1` certifies piecewise frequency-response masks (`BandSpec`: strict `> min_gain` and `< max_gain` over `[low_hz, high_hz]`). Its independent consumer (`verify_mask_certificate`) recomputes outward rational Taylor cosine enclosures from `(low_hz, high_hz, sample_rate_hz)` so a certificate cannot narrow a band inward.
+
 ## Versioned inspection envelope
 
 `dexted-dsp/inspection/v1` wraps an existing `biquad/v1` or `cascade/v1` certificate and binds final hex coefficients, precision, threshold and optional sample rate via SHA-256. New gain bound rational strings are rechecked at verification, never promoted from unknown. SHA-256 is not a digital signature. [Detailed contract](../product/inspection.md).

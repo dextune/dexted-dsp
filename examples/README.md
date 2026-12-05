@@ -4,6 +4,7 @@ Run these workflows against an installed checkout. Each guide records the librar
 
 | Goal | Workflow |
 | :-- | :-- |
+| Certify piecewise passband ripple and stopband attenuation masks (`dexted-dsp/mask/v1`) | [Piecewise filter mask verification](filter-mask-verification/filter-mask-verification.md) |
 | Certify a 48-section room EQ and crossover cascade and export a 96-state DF2T header | [High-order 48-section room EQ](high-order-room-eq/high-order-room-eq.md) |
 | Catch off-grid resonance, 96 kHz Q15 pole crowding, and +18.5 dB internal stage clipping, or export DF2T headers | [DSP quantization and ordering failures](dsp-quantization-failures/dsp-quantization-failures.md) |
 | Check two distinct CamillaDSP channels and stage only the intended firmware header | [Verified deployment handoff](verified-deployment-handoff/verified-deployment-handoff.md) |

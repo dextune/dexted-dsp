@@ -1,0 +1,17 @@
+{
+  "bands": [
+    {
+      "label": "passband",
+      "low_hz": 0.0,
+      "high_hz": 4000.0,
+      "min_db": -0.5,
+      "max_db": 0.05
+    },
+    {
+      "label": "stopband",
+      "low_hz": 5200.0,
+      "high_hz": 24000.0,
+      "max_db": -52.0
+    }
+  ]
+}

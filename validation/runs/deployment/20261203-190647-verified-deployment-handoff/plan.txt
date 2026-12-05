@@ -1,1 +1,0 @@
-Pinned public presets and 0.06 code are the baseline. Verify final coefficients and exact header bytes against an independently retained policy and digest. Use a Linux VM, one CPU for performance, and report host kernels separately from target arithmetic. Preserve verdicts and certificate bytes on supported inputs. Keep proof budgets and research constants unchanged.

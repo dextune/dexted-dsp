@@ -48,6 +48,35 @@ def _write_deployment_file(path: Path, content: str) -> None:
             temporary.unlink(missing_ok=True)
 
 
+def _parse_band_cli_token(token: str):
+    from dexted_dsp.certification.mask import BandSpec
+    parts = token.split(':')
+    if len(parts) not in (4, 5):
+        raise ValueError("expected --band 'low_hz:high_hz:[min_db]:[max_db][:label]'")
+    low_hz = float(parts[0])
+    high_hz = float(parts[1])
+    min_db = None if parts[2] == '' else float(parts[2])
+    max_db = None if parts[3] == '' else float(parts[3])
+    label = parts[4] if len(parts) == 5 and parts[4] != '' else None
+    return BandSpec.from_db(low_hz, high_hz, min_db=min_db, max_db=max_db, label=label)
+
+
+def _load_cli_bands(mask_path: Path | None, band_tokens: list[str] | None):
+    from dexted_dsp.certification.mask import BandSpec
+    bands = []
+    if mask_path is not None:
+        doc = parse_json_object(read_bounded_file(mask_path, max_bytes=MAX_INPUT_BYTES), max_bytes=MAX_INPUT_BYTES)
+        raw_bands = doc.get('bands')
+        if not isinstance(raw_bands, list) or not raw_bands:
+            raise ValueError("mask JSON must contain a non-empty 'bands' list")
+        bands.extend(BandSpec.from_dict(item) for item in raw_bands)
+    if band_tokens:
+        bands.extend(_parse_band_cli_token(tok) for tok in band_tokens)
+    if not bands:
+        raise ValueError('supply --mask <mask.json> and/or one or more --band low_hz:high_hz:[min_db]:[max_db] specs')
+    return tuple(bands)
+
+
 def _add_filter_options(parser):
     parser.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto',
                         help='input format (auto detects .yml/.yaml, .txt, and JSON/SciPy SOS)')
@@ -119,15 +148,28 @@ def main(argv=None):
     headroom.add_argument('--apply-output', type=Path, help='write patched AutoEq/CamillaDSP file to a new path (implies --apply)')
     headroom.add_argument('--output', type=Path, help='write JSON headroom report to file')
 
-    opt_stages = subs.add_parser('optimize-stages', help='reorder SOS sections to minimize worst-case internal stage peak gain')
+    opt_stages = subs.add_parser('optimize-stages', help='reorder, pair poles/zeros, or L-infinity scale SOS stages')
     opt_stages.add_argument('input', type=Path)
     opt_stages.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
     opt_stages.add_argument('--sample-rate', type=float, help='sample rate in Hz (default 48000 for parametric formats)')
     opt_stages.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
     opt_stages.add_argument('--precision', choices=['float32', 'float64'], default='float64')
     opt_stages.add_argument('--peak-bits', type=int, default=10, help='bisection refinement bits (default 10)')
+    opt_stages.add_argument('--pair-poles-zeros', action='store_true', help='apply Jackson/Oppenheim pole-zero proximity pairing')
+    opt_stages.add_argument('--scale-gains', action='store_true', help='apply inter-stage L-infinity dynamic-range scaling')
+    opt_stages.add_argument('--target-internal-db', type=float, default=0.0, help='target internal stage peak in dB when scaling (default 0.0)')
     opt_stages.add_argument('--no-preamp', action='store_true', help='ignore preamp lines in AutoEq/CamillaDSP inputs')
     opt_stages.add_argument('--output', type=Path, help='write JSON optimization report to file')
+
+    fp_audit = subs.add_parser('fixed-point-audit', help='audit Q15/Q31 Parseval L2 quantization noise, guard bits, and limit cycles')
+    fp_audit.add_argument('input', type=Path)
+    fp_audit.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
+    fp_audit.add_argument('--sample-rate', type=float, help='sample rate in Hz (default 48000 for parametric formats)')
+    fp_audit.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
+    fp_audit.add_argument('--fmt', choices=['q15', 'q31'], default='q31', help='fixed-point format (default q31)')
+    fp_audit.add_argument('--post-shift', type=int, help='override automatic postShift (0..15)')
+    fp_audit.add_argument('--no-preamp', action='store_true', help='ignore preamp lines in AutoEq/CamillaDSP inputs')
+    fp_audit.add_argument('--output', type=Path, help='write JSON fixed-point audit report to file')
 
     exp_cmsis = subs.add_parser('export-cmsis', help='quantize, mathematically verify, and export a CMSIS-DSP C header (.h)')
     exp_cmsis.add_argument('input', type=Path)
@@ -144,6 +186,7 @@ def main(argv=None):
     exp_cmsis.add_argument('--post-shift', type=int, help='override automatic CMSIS-DSP postShift (for q15/q31)')
     exp_cmsis.add_argument('--max-gain', type=float, default=1.0, help='linear max gain cap for post-quantization verification')
     exp_cmsis.add_argument('--no-optimize-stages', action='store_true', help='keep original section ordering instead of minimizing internal peaks')
+    exp_cmsis.add_argument('--scale-gains', action='store_true', help='balance intermediate stage gains to 0 dB via L-infinity scaling')
     exp_cmsis.add_argument('--safe-preamp', action='store_true', help='fold certified preamp attenuation before quantization')
     exp_cmsis.add_argument('--engine', choices=['auto', 'legacy', 'partitioned'], default='auto',
                            help='post-quantization verifier (auto uses v1 up to 32 sections, partitioned up to 64)')
@@ -153,6 +196,20 @@ def main(argv=None):
     verify.add_argument('input', type=Path)
     verify.add_argument('certificate', type=Path)
     _add_filter_options(verify)
+    verify.add_argument('--mask', type=Path, help='JSON mask file when verifying a dexted-dsp/mask/v1 certificate')
+    verify.add_argument('--band', action='append', help="inline dB band 'low_hz:high_hz:[min_db]:[max_db][:label]'")
+
+    check_mask_p = subs.add_parser('check-mask', help='certify passband ripple and stopband attenuation across Hz bands')
+    check_mask_p.add_argument('input', type=Path)
+    check_mask_p.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
+    check_mask_p.add_argument('--sample-rate', type=float, help='processing sample rate in Hz')
+    check_mask_p.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
+    check_mask_p.add_argument('--precision', choices=['float32', 'float64'], default='float64')
+    check_mask_p.add_argument('--mask', type=Path, help='JSON mask file containing {"bands": [...]}')
+    check_mask_p.add_argument('--band', action='append', help="repeatable dB band 'low_hz:high_hz:[min_db]:[max_db][:label]'")
+    check_mask_p.add_argument('--max-depth', type=int, default=48)
+    check_mask_p.add_argument('--max-nodes', type=int, default=40000)
+    check_mask_p.add_argument('--output', type=Path, help='write mask certificate or rejection JSON to file')
 
     prepare = subs.add_parser('prepare', help='freeze normalized coefficients and policy as a portable JSON request')
     prepare.add_argument('input', type=Path)
@@ -272,6 +329,7 @@ def main(argv=None):
                 post_shift=args.post_shift,
                 max_gain=args.max_gain,
                 optimize_stages=not args.no_optimize_stages,
+                scale_stage_gains=args.scale_gains,
                 apply_safe_preamp=args.safe_preamp,
                 engine=args.engine,
             )
@@ -293,7 +351,6 @@ def main(argv=None):
 
         if args.command == 'optimize-stages':
             from dexted_dsp.io.formats import load_filter_file
-            from dexted_dsp.certification.headroom import optimize_stage_order
             if args.output is not None and _same_file(args.output, args.input):
                 raise ValueError('output must not overwrite input')
             parsed = load_filter_file(
@@ -303,8 +360,31 @@ def main(argv=None):
                 precision=args.precision,
                 apply_preamp=not args.no_preamp, channel=args.channel,
             )
-            opt = optimize_stage_order(parsed.sections, peak_bits=args.peak_bits)
-            payload = opt.as_dict()
+            if args.pair_poles_zeros or args.scale_gains:
+                from dexted_dsp.certification.scaling import balance_cascade_gains, pair_and_scale_sos
+                if args.pair_poles_zeros:
+                    res_s = pair_and_scale_sos(
+                        parsed.sections,
+                        target_internal_db=args.target_internal_db,
+                        precision=parsed.precision,
+                        peak_bits=args.peak_bits,
+                    )
+                else:
+                    from dexted_dsp.certification.headroom import optimize_stage_order
+                    ordered = optimize_stage_order(parsed.sections, peak_bits=args.peak_bits)
+                    res_s = balance_cascade_gains(
+                        ordered.optimized_sections,
+                        target_internal_db=args.target_internal_db,
+                        precision=parsed.precision,
+                        peak_bits=args.peak_bits,
+                    )
+                payload = res_s.as_dict()
+                ok_stage = res_s.scaled_max_internal_db is not None
+            else:
+                from dexted_dsp.certification.headroom import optimize_stage_order
+                opt = optimize_stage_order(parsed.sections, peak_bits=args.peak_bits)
+                payload = opt.as_dict()
+                ok_stage = opt.optimized_max_internal_db is not None
             payload['format'] = parsed.format
             payload['precision'] = parsed.precision
             payload['sample_rate_hz'] = parsed.sample_rate_hz
@@ -312,7 +392,30 @@ def main(argv=None):
             if args.output is not None:
                 args.output.write_text(text, encoding='utf-8')
             print(text, end='')
-            return 0 if opt.optimized_max_internal_db is not None else 3
+            return 0 if ok_stage else 3
+
+        if args.command == 'fixed-point-audit':
+            from dexted_dsp.certification.scaling import analyze_fixed_point
+            from dexted_dsp.io.formats import load_filter_file
+            if args.output is not None and _same_file(args.output, args.input):
+                raise ValueError('output must not overwrite input')
+            parsed = load_filter_file(
+                args.input,
+                fmt=args.format,
+                sample_rate_hz=args.sample_rate,
+                precision='float64',
+                apply_preamp=not args.no_preamp,
+                channel=args.channel,
+            )
+            rep_fp = analyze_fixed_point(parsed.sections, fmt=args.fmt, post_shift=args.post_shift)
+            payload = rep_fp.as_dict()
+            payload['input_format'] = parsed.format
+            payload['sample_rate_hz'] = parsed.sample_rate_hz
+            text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+            if args.output is not None:
+                args.output.write_text(text, encoding='utf-8')
+            print(text, end='')
+            return 0
 
         if args.command in ('artifact-check', 'artifact-verify'):
             from dexted_dsp.io.artifact import (ArtifactPolicy, MAX_POLICY_BYTES, MAX_ARTIFACT_PROOF_BYTES,
@@ -349,6 +452,43 @@ def main(argv=None):
             result = hidden_peak_demo(grid_size=args.grid)
             print(json.dumps(result, indent=2, allow_nan=False))
             return 0 if result['contradiction'] else 1
+
+        if args.command == 'check-mask':
+            from dexted_dsp.certification.mask import check_mask
+            from dexted_dsp.io.formats import load_filter_file
+            if args.output is not None and _same_file(args.output, args.input):
+                raise ValueError('output must not overwrite input')
+            bands = _load_cli_bands(args.mask, args.band)
+            parsed = load_filter_file(
+                args.input, fmt=args.format, sample_rate_hz=args.sample_rate,
+                precision=args.precision, channel=args.channel,
+            )
+            fs = args.sample_rate if args.sample_rate is not None else parsed.sample_rate_hz
+            if fs is None:
+                raise ValueError('--sample-rate is required when input does not specify sample_rate_hz')
+            res = check_mask(
+                parsed.sections, bands, sample_rate_hz=fs, precision=parsed.precision,
+                max_depth=args.max_depth, max_nodes=args.max_nodes,
+            )
+            if res.math_status == 'certified' and not res.verified:
+                report = {'status': 'verification_failed', 'math_status': res.math_status,
+                          'certified': False, 'proof_status': res.proof_status, 'reason': res.reason}
+            else:
+                report = dict(res.proof) if isinstance(res.proof, dict) else {
+                    'status': res.math_status, 'reason': res.reason,
+                    'certified': False, 'proof_status': res.proof_status,
+                }
+                if not res.verified and res.diagnostic is not None:
+                    report['diagnostic'] = res.diagnostic.as_dict()
+            text = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+            if args.output is not None:
+                args.output.write_text(text, encoding='utf-8')
+            print(text, end='')
+            if res.verified:
+                return 0
+            if res.math_status == 'unknown' or res.execution_status == 'resource_limited':
+                return 3
+            return 2 if res.math_status == 'certified' else 1
 
         if args.command == 'check' and args.isolated:
             if args.format not in ('auto', 'json') or any(
@@ -399,6 +539,12 @@ def main(argv=None):
             elif certificate.get('schema') == 'dexted-dsp/cascade-partitioned/v1':
                 from dexted_dsp.certification.verify_partitioned import verify_partitioned_cascade
                 ok = verify_partitioned_cascade(certificate, rows, gamma, precision=precision)
+            elif certificate.get('schema') == 'dexted-dsp/mask/v1':
+                from dexted_dsp.certification.verify_mask import verify_mask_certificate
+                if sample_rate is None:
+                    raise ValueError('--sample-rate is required to verify a mask certificate')
+                bands = _load_cli_bands(args.mask, args.band)
+                ok = verify_mask_certificate(certificate, rows, bands, sample_rate_hz=sample_rate, precision=precision)
             elif certificate.get('schema') in ('dexted-dsp/inspection/v1', 'dexted-dsp/inspection/v2'):
                 from dexted_dsp.certification.inspection import verify_inspection
                 ok = verify_inspection(certificate, rows[0] if kind == 'biquad' else rows,
@@ -437,21 +583,28 @@ def main(argv=None):
         if chosen_engine == 'hybrid':
             from dexted_dsp.certification.gate import check_hybrid_sos
             result = check_hybrid_sos(rows, gamma, precision=precision,
-                                      max_depth=args.max_depth, max_nodes=args.max_nodes)
+                                      max_depth=args.max_depth, max_nodes=args.max_nodes,
+                                      sample_rate_hz=sample_rate)
         elif chosen_engine == 'partitioned':
             from dexted_dsp.certification.gate import check_partitioned_sos
             result = check_partitioned_sos(rows, gamma, precision=precision,
-                                           max_depth=args.max_depth, max_nodes=args.max_nodes)
+                                           max_depth=args.max_depth, max_nodes=args.max_nodes,
+                                           sample_rate_hz=sample_rate)
         else:
             from dexted_dsp.certification.gate import check_biquad, check_sos
-            result = (check_biquad(rows[0], gamma) if kind == 'biquad' else
-                      check_sos(rows, gamma, max_depth=args.max_depth, max_nodes=args.max_nodes))
+            result = (check_biquad(rows[0], gamma, sample_rate_hz=sample_rate) if kind == 'biquad' else
+                      check_sos(rows, gamma, max_depth=args.max_depth, max_nodes=args.max_nodes,
+                                sample_rate_hz=sample_rate))
         if result.math_status == 'certified' and not result.verified:
             report = {'status': 'verification_failed', 'math_status': result.math_status,
                       'certified': False, 'proof_status': result.proof_status, 'reason': result.reason}
         else:
-            report = result.proof or {'status': result.math_status, 'reason': result.reason,
-                                      'certified': False, 'proof_status': result.proof_status}
+            report = dict(result.proof) if isinstance(result.proof, dict) else {
+                'status': result.math_status, 'reason': result.reason,
+                'certified': False, 'proof_status': result.proof_status,
+            }
+            if not result.verified and result.diagnostic is not None:
+                report['diagnostic'] = result.diagnostic.as_dict()
         text = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
         if args.output:
             args.output.write_text(text, encoding='utf-8')

@@ -83,6 +83,49 @@ DEXTED_DSP_API int dexted_dsp_verify_cascade_cover_f64(
     const double *rows, size_t count, double gamma,
     const dexted_dsp_dyadic_leaf *leaves, size_t leaf_count,
     unsigned degree, size_t max_operations);
+
+/* 1..64-section partitioned dyadic quadratic-Bernstein engine and independent
+   rational cover verifier (parity with Python dexted-dsp/cascade-partitioned/v1).
+   Returns 1=certified/valid, 0=failed/invalid, -1=invalid input, -2=error, -3=unknown. */
+DEXTED_DSP_API int dexted_dsp_partitioned_f32(
+    const float *rows, size_t count, double gamma, unsigned max_depth, size_t max_nodes);
+DEXTED_DSP_API int dexted_dsp_partitioned_f64(
+    const double *rows, size_t count, double gamma, unsigned max_depth, size_t max_nodes);
+DEXTED_DSP_API int dexted_dsp_partitioned_proof_f32(
+    const float *rows, size_t count, double gamma, unsigned max_depth,
+    size_t max_nodes, dexted_dsp_proof_info *info,
+    dexted_dsp_dyadic_leaf *leaves, size_t capacity);
+DEXTED_DSP_API int dexted_dsp_partitioned_proof_f64(
+    const double *rows, size_t count, double gamma, unsigned max_depth,
+    size_t max_nodes, dexted_dsp_proof_info *info,
+    dexted_dsp_dyadic_leaf *leaves, size_t capacity);
+DEXTED_DSP_API int dexted_dsp_verify_partitioned_cover_f32(
+    const float *rows, size_t count, double gamma,
+    const dexted_dsp_dyadic_leaf *leaves, size_t leaf_count, size_t max_operations);
+DEXTED_DSP_API int dexted_dsp_verify_partitioned_cover_f64(
+    const double *rows, size_t count, double gamma,
+    const dexted_dsp_dyadic_leaf *leaves, size_t leaf_count, size_t max_operations);
+
+/* Certified outward-rounded [lower_bound, upper_bound] peak-gain enclosures
+   for single biquads and 1..64-section cascades.
+   status: 1=bounded, 2=budget_limited (valid enclosure), 0=unstable, -1=invalid, -2=error, -3=unbracketed. */
+typedef struct dexted_dsp_peak_bounds {
+    double lower_bound;
+    double upper_bound;
+    uint32_t refinements;
+    int32_t status;
+} dexted_dsp_peak_bounds;
+
+DEXTED_DSP_API int dexted_dsp_biquad_peak_f32(
+    const float *coefficients, unsigned precision_bits, dexted_dsp_peak_bounds *out);
+DEXTED_DSP_API int dexted_dsp_biquad_peak_f64(
+    const double *coefficients, unsigned precision_bits, dexted_dsp_peak_bounds *out);
+DEXTED_DSP_API int dexted_dsp_cascade_peak_f32(
+    const float *rows, size_t count, unsigned precision_bits,
+    unsigned max_depth, size_t max_nodes, dexted_dsp_peak_bounds *out);
+DEXTED_DSP_API int dexted_dsp_cascade_peak_f64(
+    const double *rows, size_t count, unsigned precision_bits,
+    unsigned max_depth, size_t max_nodes, dexted_dsp_peak_bounds *out);
 #ifdef __cplusplus
 }
 #endif

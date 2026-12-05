@@ -197,6 +197,7 @@ def export_cmsis_c_header(
     post_shift: int | None = None,
     max_gain: float = 1.0,
     optimize_stages: bool = True,
+    scale_stage_gains: bool = False,
     apply_safe_preamp: bool = False,
     peak_bits: int = 10,
     engine: str = 'auto',
@@ -227,6 +228,11 @@ def export_cmsis_c_header(
         if pre_rep.required_preamp_db is not None and pre_rep.required_preamp_db < 0.0:
             applied_preamp_db = pre_rep.required_preamp_db
             working = _apply_preamp_to_first(working, applied_preamp_db, 'float64')
+
+    if scale_stage_gains and len(working) > 1:
+        from dexted_dsp.certification.scaling import balance_cascade_gains
+        scaled = balance_cascade_gains(working, target_internal_db=0.0, preserve_overall_gain=True, precision='float64', peak_bits=peak_bits)
+        working = scaled.scaled_sections
 
     if fmt in ('f32', 'df2t_f32', 'df2t_f64'):
         if post_shift is not None and (type(post_shift) is not int or post_shift != 0):

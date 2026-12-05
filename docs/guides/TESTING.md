@@ -89,7 +89,7 @@ A changed measured source hash is a useful failure. Restore the original source 
 ## 6. Re-run benchmarks and regenerate charts
 
 ```bash
-python -m pip install './src/python[bench]'
+python -m pip install '.[bench]'
 python dev/tools/benchmark/run_evidence.py --suite biquad --title smoke -- --n 32 --trials 3
 python dev/tools/benchmark/run_evidence.py --suite biquad --title reproduction --figures -- --n 1024 --trials 9 --seed 20261007
 ```
@@ -110,10 +110,10 @@ From the source root, create a separate environment and install a wheel built fr
 
 ```bash
 python -m pip install build
-python -m build --outdir dist src/python
+python -m build --outdir dist .
 python -m venv .wheel-test
 # POSIX:
-.wheel-test/bin/python -m pip install --no-deps dist/dexted_dsp-0.2.0-py3-none-any.whl
+.wheel-test/bin/python -m pip install --no-deps dist/dexted_dsp-0.3.0-py3-none-any.whl
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
 .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 # Windows: replace .wheel-test/bin/python with .wheel-test\Scripts\python.exe

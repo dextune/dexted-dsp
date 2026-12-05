@@ -14,6 +14,7 @@ import unittest
 import zipfile
 
 from dexted_dsp import (
+    __version__,
     Biquad,
     certify_partitioned_cascade,
     check_filter,
@@ -190,7 +191,7 @@ class PartitionedCascadeTests(unittest.TestCase):
             manifest = mod['stage_demo'](staged_dir, wheel_path=fake_whl)
             verified = mod['verify_staged_demo'](staged_dir)
             self.assertEqual(manifest, verified)
-            self.assertEqual(manifest['version'], '0.2.0')
+            self.assertEqual(manifest['version'], __version__)
 
             # Tampering with staged wheel bytes must fail verification
             (staged_dir / manifest['wheel']).write_bytes(b'corrupted')

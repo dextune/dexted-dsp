@@ -1,1 +1,0 @@
-Exit 1. In addition to the baseline layout warnings, the first check reported a missing tested-version marker for the new example. The exact required marker was added, and the repeated check reported only baseline warnings.

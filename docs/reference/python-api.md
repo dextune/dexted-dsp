@@ -1,12 +1,26 @@
 # Python interface
 
-Install with `python -m pip install ./src/python` at repository root. The public import is `dexted_dsp`.
+Install with `python -m pip install .` at the repository root. The public import is `dexted_dsp`.
 
 ```python
-from dexted_dsp import Biquad, certify, verify_biquad, from_sos, certify_cascade, verify_cascade
-b = Biquad.from_coefficients([0.25, 0., 0., -0.5, 0.], precision='float32')
+from dexted_dsp import (
+    BandSpec,
+    Biquad,
+    analyze_fixed_point,
+    certify,
+    check_filter,
+    check_mask,
+    export_cmsis_c_header,
+    pair_and_scale_sos,
+    verify_biquad,
+)
+
+b = Biquad.from_coefficients([0.25, 0.0, 0.0, -0.5, 0.0], precision='float32')
 r = certify(b, max_gain=1.0)
 assert r.certified and verify_biquad(r.as_dict(), b, max_gain=1.0)
+
+res = check_filter([[0.25, 0.0, 0.0, 1.0, -0.5, 0.0]], max_gain=1.0, sample_rate_hz=48000.0)
+assert res.verified
 ```
 
 - `Biquad` supports finite binary64 inputs. `from_coefficients(..., precision='float32')` rounds coefficients explicitly before analysis.

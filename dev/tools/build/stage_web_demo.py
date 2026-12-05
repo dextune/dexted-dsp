@@ -43,7 +43,7 @@ def stage_demo(out_dir: Path, *, wheel_path: Path | None = None) -> dict:
             shutil.copy2(wheel_path, staged_wheel)
     else:
         subprocess.run(
-            [sys.executable, "-m", "pip", "wheel", "--no-deps", "--wheel-dir", str(out_dir), str(ROOT / "src" / "python")],
+            [sys.executable, "-m", "pip", "wheel", "--no-deps", "--wheel-dir", str(out_dir), str(ROOT)],
             check=True,
         )
         wheels = sorted(out_dir.glob("dexted_dsp-*.whl"))

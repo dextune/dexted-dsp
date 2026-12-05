@@ -5,7 +5,7 @@
 
 ## 1. Decide whether the model fits
 
-Use the library for a **fixed, real, normalized biquad** or a serial chain of 1–32 such sections. A deployment check answers whether the supplied denominator is strictly stable and the ideal linear frequency response stays below a chosen limit. It does not automatically inspect FLAMO/PyTorch graphs, parse FAUST/VST/ONNX, or correct coefficients.
+Use the library for a **fixed, real, normalized biquad** or a serial chain of 1–64 such sections (`--engine auto` uses `cascade/v1` for 1–32 sections and `cascade-partitioned/v1` for 33–64 sections, and `check_mask` verifies piecewise Hz frequency masks). A deployment check answers whether the supplied denominator is strictly stable and the ideal linear frequency response stays within chosen limits. It does not automatically inspect FLAMO/PyTorch graphs, parse FAUST/VST/ONNX, or silently alter coefficients.
 
 Always export the **final deployed coefficients**, including normalization and float32 conversion choices. Test offline, before playback or deployment. No command in this guide plays sound or controls hardware.
 
@@ -18,7 +18,7 @@ Run every command from the extracted `dexted-dsp/` root, not from `docs/`.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install ./src/python
+python -m pip install .
 python -m dexted_dsp --version
 ```
 
@@ -27,20 +27,20 @@ python -m dexted_dsp --version
 ```powershell
 py -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install ./src/python
+python -m pip install .
 python -m dexted_dsp --version
 ```
 
-Expected version: `0.2.0`. Activation is optional: invoke `.venv/bin/python` on POSIX or `.venv\Scripts\python.exe` on Windows directly. This avoids modifying PowerShell execution policy. Core support is declared for Python >=3.10.
+Expected version: `0.3.0`. Activation is optional: invoke `.venv/bin/python` on POSIX or `.venv\Scripts\python.exe` on Windows directly. This avoids modifying PowerShell execution policy. Core support is declared for Python >=3.10.
 
 ### Offline wheel / editable development
 
 ```bash
 python -m pip install build
-python -m build --outdir dist src/python
-python -m pip install --no-deps dist/dexted_dsp-0.2.0-py3-none-any.whl
+python -m build --outdir dist .
+python -m pip install --no-deps dist/dexted_dsp-0.3.0-py3-none-any.whl
 # Alternative for source edits; build backend may need downloading:
-python -m pip install -e ./src/python
+python -m pip install -e .
 ```
 
 Choose **one** installation mode in an environment. Do not assume `pip install dexted-dsp` from an index refers to this unpublished project. The wheel contains the Python runtime, not a compiled native library. The self-contained Python source distribution includes the package, typing marker, build backend, metadata, license and notice. Use the full repository checkout or a Git source archive for the following examples, native build, tests and benchmark evidence. Packaging behavior follows the PyPA model [PYPA].
@@ -161,7 +161,7 @@ The last pair demonstrates why `unknown` is not a failure proof. Check status an
 
 ## 7. C++ and C integration
 
-Dependencies: C++20 compiler, CMake >=3.20, Boost >=1.74 headers. Debian/Ubuntu example: `sudo apt-get install g++ cmake libboost-dev`. On macOS, install a compiler/CMake/Boost using your normal package manager; on Windows use a compatible CMake toolchain and Boost installation. The Python core does not need these dependencies.
+Dependencies: standard C++20 compiler and CMake >=3.20 (zero external dependencies; no Boost required). Debian/Ubuntu example: `sudo apt-get install g++ cmake`. On macOS, install Xcode Command Line Tools and CMake; on Windows use MSVC 2022 and CMake. The Python core does not need these C++ build tools.
 
 ```bash
 cmake -S src/cpp -B build -DCMAKE_BUILD_TYPE=Release
@@ -181,7 +181,7 @@ int main() {
 
 Return codes: `1` certified, `0` not certified, `-1` invalid input. The C ABI additionally catches exceptions and returns/stores `-2`. **Never cast these integer codes directly to bool:** negative error codes would become true. The header API can throw allocation exceptions. Do not use fast-math.
 
-A CMake consumer uses `find_package(DextedDSP CONFIG REQUIRED)` and links `DextedDSP::dexted_dsp`; configure it with the installed prefix in `CMAKE_PREFIX_PATH`. The installed C API exposes binary32 and binary64 biquad and cascade entry points. Its v1 cascade entry points support 1–32 sections and use a binary64 threshold.
+A CMake consumer uses `find_package(DextedDSP CONFIG REQUIRED)` and links `DextedDSP::dexted_dsp`; configure it with the installed prefix in `CMAKE_PREFIX_PATH`. The installed C API exposes binary32 and binary64 biquad, v1 cascade (1–32 sections), partitioned cascade (1–64 sections), and peak-bound entry points.
 
 Optional Python native smoke check, Linux example:
 
@@ -211,7 +211,7 @@ Use your real exported coefficients in place of the example. Configure CI to sto
 | Unity-gain filter rejected | The limit is strict; choose an explicitly justified limit greater than the actual gain, not a hidden tolerance |
 | `unknown` | Inspect node/depth limits and condition margin; increase within public caps or reject deployment |
 | Saved proof no longer verifies | Check coefficient order, normalization, rounding, section order and identical threshold |
-| Boost not found | Install headers; pass an appropriate CMake prefix for nonstandard installations |
+| C++20 compiler flags | Ensure C++20 is enabled and `-ffast-math` / `/fp:fast` is disabled |
 | Native wrapper rejects coefficients | Explicitly convert the export to float32 before certification |
 | Headless plotting error | Use `MPLBACKEND=Agg`; set `MPLCONFIGDIR` to a writable directory |
 | Benchmark numbers differ | Confirm versions, fixtures, CPU load, flags and thread settings; never replace correctness evidence with faster timings |

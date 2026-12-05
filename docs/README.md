@@ -44,7 +44,7 @@ Reference command: run `python dev/tools/documentation/check_links.py`, `python 
 
 ## Industrial qualification plan
 
-[Adoption readiness plan](plan/ADOPTION_READINESS_PLAN.md), [DSP recognition roadmap](plan/DSP_RECOGNITION_ROADMAP.md), and [current research program](plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md).
+[Production 9.3+ engineering roadmap](plan/ROADMAP_TO_93_LIBRARY.md), [adoption readiness plan](plan/ADOPTION_READINESS_PLAN.md), [DSP recognition roadmap](plan/DSP_RECOGNITION_ROADMAP.md), and [current research program](plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md).
 
 24-case, 76-hour data plan (archived path `plan/04_DATASET_AND_LONGRUN.md`) · Runnable generation and validation runbook (archived path `plan/10_EXECUTION_RUNBOOK.md`) · Six 30-minute reference processor runs (archived path `plan/evidence/README.md`). Synthetic reference-processor checks do not replace industrial qualification or field-data validation.
 

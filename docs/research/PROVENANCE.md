@@ -66,7 +66,7 @@ Relative to the same argument using `1+sqrt(2)`, the sufficient perturbation rad
 
 ## 6. Attribution and reuse boundaries
 
-No upstream OpenAI/ADAC implementation, manuscript source, media, weights, or private credentials are vendored. References are links, not software endorsements. The MIT notice of the earlier generated implementation is preserved in [LICENSE](../../LICENSE) and [NOTICE](../legal/NOTICE.md). Boost is an external native-build dependency; NumPy/SciPy/Matplotlib are optional benchmark tools.
+No upstream OpenAI/ADAC implementation, manuscript source, media, weights, or private credentials are vendored. References are links, not software endorsements. The MIT notice of the earlier generated implementation is preserved in [LICENSE](../../LICENSE) and [NOTICE](../legal/NOTICE.md). Both Python and C++20 native builds have zero third-party dependencies; NumPy/SciPy/Matplotlib/SymPy are optional benchmark and audit tools.
 
 The full general Crouzeix proof, soundness of all compiler optimizations, and physical-device behavior have not been independently audited. Removing the conditional research note leaves the exact biquad/cascade runtime and its benchmark results mathematically unchanged.
 

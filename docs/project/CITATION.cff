@@ -4,8 +4,8 @@ title: "Dexted DSP: exact continuous-frequency filter verification"
 type: software
 authors:
   - name: "DEXTUNE and Dexted DSP contributors"
-version: "0.2.0"
+version: "0.3.0"
 license: MIT
 repository-code: "https://github.com/dextune/dexted-dsp"
 url: "https://github.com/dextune/dexted-dsp"
-abstract: "Zero-dependency Python and C++20 library for exact continuous-frequency IIR/SOS filter verification, headroom calculation, and proof-carrying firmware export."
+abstract: "Zero-dependency Python and C++20 library for exact continuous-frequency IIR/SOS filter and piecewise mask verification, stage gain scaling, fixed-point quantization noise auditing, and proof-carrying firmware export."
