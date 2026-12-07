@@ -5,11 +5,12 @@
   <br><br>
 
   <p>
-    <strong>Mathematical IIR / SOS Filter Verification, Stage-Gain Scaling &amp; Firmware Export</strong>
+    <strong>Stop shipping silent IIR clipping, Q15 noise, and unstable firmware.</strong><br>
+    Exact IIR / SOS Verification · <strong>+33 dB</strong> Q15 SNR Scaling · <strong>-98 dB</strong> Noise Audits · SHA-256 <strong>Arm CMSIS-DSP</strong> Export
   </p>
 
   <p>
-    Zero-dependency <strong>Python 3.10+</strong> &amp; <strong>C++20</strong> · Proof-carrying JSON certificates · SHA-256 bound <strong>Arm CMSIS-DSP</strong> headers
+    Zero-dependency <strong>Python 3.10+</strong> &amp; <strong>C++20</strong> · Dual-verified JSON proofs · <strong>48-section</strong> certification in <strong>0.3 s</strong>
   </p>
 
   <p>
@@ -22,6 +23,7 @@
   </p>
 
   <p>
+    <a href="#measurable-impact"><strong>Impact</strong></a> &nbsp;·&nbsp;
     <a href="#quickstart"><strong>Quickstart</strong></a> &nbsp;·&nbsp;
     <a href="#why-dexted-dsp"><strong>Why Dexted DSP</strong></a> &nbsp;·&nbsp;
     <a href="#end-to-end-architecture"><strong>Architecture</strong></a> &nbsp;·&nbsp;
@@ -48,37 +50,41 @@
 
 </div>
 
-<br>
-
 ---
 
-<br>
+## Measurable Impact
+
+Run all five zero-dependency Before/After demos locally in **under 1 second** ([full showcase](examples/performance-showcase/performance-showcase.md)):
+
+```bash
+python examples/performance-showcase/run_all.py
+```
+
+| Real-World DSP Failure | Before (Conventional) | After (Dexted DSP `0.3.0`) | Measured Gain |
+| :--- | :--- | :--- | :--- |
+| **Off-grid high-Q peak** | 1024-pt FFT false pass (`-3.3 dB`) -> **3,291 clips** | Exact `+1.94 dB` peak caught in `2.0 ms` -> **0 clips** | **100% clipping removed** |
+| **Q15 stage saturation** | Stage 1 `+18.5 dB` -> `340` clips, **`1.65 dB` SNR** | `pair_and_scale_sos` -> `0` clips, **`34.71 dB` SNR** | **`+33.1 dB` Q15 SNR** |
+| **Fixed-point noise floor** | Q15 `-40.9 dBFS` noise (`0.6 dB` from $L_2$ audit) | Audited Q31 `-139.0 dBFS` noise (`113.9 dB` SNR) | **`-98.1 dB` noise floor** |
+| **Stopband mask leak** | 6th-order leaks `+0.27 dB` at `5200 Hz` | Blocked with Hz witness; 8th-order proved (`-55.1 dB`) | **0 spec leaks shipped** |
+| **48-sec firmware export** | Unverified C array + silent 96 kHz Q15 instability | 48-sec proved in `0.30 s` + Q15 blocked + SHA-256 `.h` | **Fail-closed C export** |
+
+---
 
 ## Why Dexted DSP?
 
-Standard audio and embedded pipelines check exported biquads by sampling `scipy.signal.freqz_sos` on a 512- or 1,024-point grid in `float64` **before** target quantization.
-
-In real hardware and software deployments, **four failure modes** routinely slip past sampled grids:
-
-<br>
+Standard audio and embedded pipelines check exported biquads by sampling `scipy.signal.freqz_sos` on a 512- or 1,024-point grid in `float64` **before** target quantization. **Four production failure modes** routinely slip past sampled grids:
 
 | Production Failure Mode | Sampled FFT Grid (`freqz_sos`) | Dexted DSP (`0.3.0`) |
 | :--- | :--- | :--- |
-| **1. Sub-grid high-Q peaks** | Misses narrow resonances between adjacent FFT bins | Proves strict inequality over continuous `[0, π]` (`1..64` sections) with **Hz &amp; dB witnesses** |
-| **2. Passband / stopband leaks** | Single ceiling cannot check ripple or stopband floors | Certifies `[min_dB, max_dB]` masks via 19-digit rational cosine bounds (`mask/v1`) |
-| **3. `Q15` / `float32` pole crowding** | Evaluates idealized `float64` before quantization | Verifies the **exact quantized coefficients** (`F64`, `F32`, `Q31`, `Q15`) before C export |
-| **4. Internal stage clipping &amp; noise** | Checks end-to-end gain only; ignores `+18 dB` Stage 1 clip | **Pole-zero pairing**, **$L_\infty$ `0 dBFS` stage scaling**, and **Parseval $L_2$ noise &amp; limit-cycle** audits |
-
-<br>
+| **1. Sub-grid high-Q peaks** | Misses narrow resonances between FFT bins | Exact proof over continuous `[0, π]` (`1..64` sec) + **Hz/dB witness** |
+| **2. Passband / stopband leaks** | Single ceiling cannot check ripple or floors | Certifies `[min_dB, max_dB]` masks via rational bounds (`mask/v1`) |
+| **3. `Q15` / `float32` pole crowding** | Evaluates idealized `float64` before rounding | Verifies **exact quantized coefficients** (`F64`/`F32`/`Q31`/`Q15`) |
+| **4. Internal stage clipping &amp; noise** | Checks output gain only; misses `+18 dB` Stage 1 | **Pole-zero pairing**, **$L_\infty$ scaling**, and **Parseval $L_2$ noise** audits |
 
 > [!IMPORTANT]
-> **Dual-verifier guarantee:** Every approval (`verified == True`, CLI exit `0`) must pass **two separated implementations**—an exact producer and an independent rational serialized-proof consumer (`verify_*`). Resource limits never silently approve a filter; they return `unknown` (exit `3`, fail-closed).
-
-<br>
+> **Dual-verifier guarantee:** Every approval (`verified == True`, exit `0`) passes **two separated implementations**—an exact producer and an independent rational consumer (`verify_*`). Budget exhaustion returns `unknown` (exit `3`, fail-closed) and never approves deployment.
 
 ---
-
-<br>
 
 ## End-to-End Architecture
 
@@ -103,11 +109,7 @@ flowchart LR
     V -- "Tampered / Invalid" --> E["Exit 2: Block"]
 ```
 
-<br>
-
 ---
-
-<br>
 
 ## Quickstart
 
@@ -119,8 +121,6 @@ dexted-dsp demo hidden-peak
 ```
 
 For a local checkout, run `python -m pip install .` (append `".[camilladsp]"` for CamillaDSP YAML support, or `".[audit]"` for SymPy differential oracle scripts).
-
-<br>
 
 ### 2. Python API — Scale, Verify Mask, Audit Fixed-Point SNR &amp; Export C Header
 
@@ -164,8 +164,6 @@ When a filter violates a gain ceiling or band mask, `summary()` reports the exac
 CheckResult[BLOCKED (condition_failed/completed) at 5200.00 Hz: gain 0.00259108 (-51.73 dB) >= ceiling 0.00251189 (-52.00 dB), schema=dexted-dsp/mask/v1]
 ```
 
-<br>
-
 ### 3. Command-Line Interface (`dexted-dsp`)
 
 ```bash
@@ -197,8 +195,6 @@ dexted-dsp verify examples/high-order-room-eq/room_crossover_48_rew.txt proof48.
 | `optimize-stages` | Reordering, pole-zero pairing (`--pair-poles-zeros`) &amp; $L_\infty$ scaling (`--scale-gains`) | Bounded | — | Invalid input | Budget limited |
 | `fixed-point-audit` | Exact Parseval $L_2$ Q15/Q31 noise (dBFS), guard bits &amp; limit-cycle bound | Completed | — | Invalid input | — |
 | `export-cmsis` | Quantize (`q15`, `q31`, `f32`, `df2t_f32`, `df2t_f64`), re-prove &amp; emit `.h` | Verified `.h` | Post-quant fail | Invalid / tamper | Unknown (blocked) |
-
-<br>
 
 ### 4. Zero-Dependency C++20 Library &amp; GitHub Action
 
@@ -240,11 +236,7 @@ Gate filter pull requests in downstream repositories with the composite GitHub A
     max-gain: '1.0'
 ```
 
-<br>
-
 ---
-
-<br>
 
 ## Supported DSP Ecosystems
 
@@ -256,11 +248,7 @@ Gate filter pull requests in downstream repositories with the composite GitHub A
 | **Arm CMSIS-DSP** | DF1 (`q15`, `q31`, `f32`) &amp; DF2T (`df2t_f32`, `df2t_f64`) C headers, `postShift` &amp; $L_2$ SNR audit, SHA-256 bind | [DSP &amp; CI integration](docs/guides/DSP_INTEGRATION.md) · [miniDSP audit](examples/minidsp-precision-audit/minidsp-precision-audit.md) · [WebRTC bundle](examples/webrtc-proof-bundle/webrtc-proof-bundle.md) |
 | **WebAssembly** | Offline-capable Pyodide verifier pinned by WebCrypto SHA-256 (`stage_web_demo.py`) | [Web demo source](docs/web-demo/index.html) |
 
-<br>
-
 ---
-
-<br>
 
 ## Validation &amp; Scope
 
@@ -270,8 +258,6 @@ Gate filter pull requests in downstream repositories with the composite GitHub A
 | **64-case W3C EQ holdout vs SymPy oracle** | Grid-dependent | **`64 / 64` exact** (`25` pass, `39` reject, `0` unknown) |
 | **Compiled C-kernel replay (`Q15`, `Q31`, `F32`, `DF2T`)** | Unchecked | **4,096 samples, `0` saturations**, `Q15`/`Q31` noise within `< 1.5 dB` of analytical $L_2$ |
 | **60 AutoEq headphone presets + 6 narrow peaks** | **2 false passes** on off-grid peaks | **`66 / 66` exact** + re-verifiable proof (`65.5 ms` fresh CLI p95, `13.4 MiB` RSS) |
-
-<br>
 
 > [!NOTE]
 > **Scope boundary:** Certificates prove strict discrete-time pole stability and continuous-frequency magnitude bounds for the **exact represented coefficients**; `bibo_l1_bound` bounds worst-case zero-state time-domain peak gain in exact linear arithmetic, and `analyze_fixed_point` models Direct Form I white-quantizer Parseval $L_2$ noise and granular deadband bounds. Hardware-specific saturation, SIMD/MVE rounding modes, and nonlinear limit cycles on physical targets require target-kernel replay ([validation archive](validation/README.md)).

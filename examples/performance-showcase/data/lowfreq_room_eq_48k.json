@@ -1,0 +1,22 @@
+{
+  "description": "48 kHz 2-section low-frequency room-correction EQ (85 Hz Q=8.0 cut + 180 Hz Q=6.0 cut, -2.0 dB preamp) used to contrast Q15 vs Q31 fixed-point roundoff noise.",
+  "sample_rate_hz": 48000.0,
+  "sections": [
+    [
+      0.7905694150420949,
+      -1.5789167054861754,
+      0.7884452220581917,
+      1.0,
+      -1.9951547285513142,
+      0.9952786026074074
+    ],
+    [
+      0.9963506187785966,
+      -1.9906035052647493,
+      0.9948058632744171,
+      1.0,
+      -1.9906035052647493,
+      0.9911564820530137
+    ]
+  ]
+}

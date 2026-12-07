@@ -24,6 +24,7 @@ Reference command: run `python dev/tools/documentation/check_links.py`, `python 
 
 ## New hands-on entry points
 
+- [Runnable 5-example performance showcase](../examples/performance-showcase/performance-showcase.md) — sub-second Before vs After demos (clipping, `+33 dB` Q15 SNR, `-98 dB` noise floor, mask leak, 48-section export)
 - [Inspection API, exact gain bounds and proof schema](product/inspection.md)
 - [Implementation gates and what remains unverified](product/implementation-status.md)
 - [Reproducible hidden-peak demo](../dev/examples/hidden_peak/README.md)

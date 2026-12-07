@@ -4,6 +4,7 @@ Run these workflows against an installed checkout. Each guide records the librar
 
 | Goal | Workflow |
 | :-- | :-- |
+| Run 5 zero-dependency Before vs After demos (clipping, +33 dB Q15 SNR, -98 dB noise floor, mask leak, 48-section export) | [Runnable 5-example performance showcase](performance-showcase/performance-showcase.md) |
 | Certify piecewise passband ripple and stopband attenuation masks (`dexted-dsp/mask/v1`) | [Piecewise filter mask verification](filter-mask-verification/filter-mask-verification.md) |
 | Certify a 48-section room EQ and crossover cascade and export a 96-state DF2T header | [High-order 48-section room EQ](high-order-room-eq/high-order-room-eq.md) |
 | Catch off-grid resonance, 96 kHz Q15 pole crowding, and +18.5 dB internal stage clipping, or export DF2T headers | [DSP quantization and ordering failures](dsp-quantization-failures/dsp-quantization-failures.md) |
