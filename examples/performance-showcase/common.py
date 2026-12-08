@@ -122,61 +122,118 @@ def simulate_sos_fixed_point(
     *,
     frac_bits: int = 15,
     quantize_coeffs: bool = True,
+    quantization: str = "round",
 ) -> dict:
-    """Simulate Direct Form I fixed-point cascade with post-stage quantization & saturation.
+    """Simulate Direct Form I fixed-point cascade with exact integer MAC & shared postShift.
 
-    Models CMSIS-DSP arm_biquad_cascade_df1_q15 / q31 semantics: each stage
-    accumulates in wide precision, applies postShift scaling, then rounds and
-    saturates the stage output to [-1, 1 - 2^-frac_bits].
+    Uses a single cascade-wide ``post_shift`` (matching Arm CMSIS-DSP ``S->postShift``)
+    and exact arbitrary-precision integer accumulation before shifting and saturating to
+    ``[-2^frac_bits, 2^frac_bits - 1]``.
+
+    - ``quantization='truncate'`` matches official Arm ``arm_biquad_cascade_df1_q15/q31``
+      two's-complement arithmetic right-shift (``acc >> shift``), including its ``-0.5 LSB``
+      DC truncation bias.
+    - ``quantization='round'`` applies round-to-nearest (``(acc + half) >> shift``) to
+      isolate zero-mean quantization noise when comparing against white-noise Parseval L2.
+    For ground-truth hardware verification against upstream Arm C code, run
+    ``dev/tools/validation/verify_official_cmsis_dsp.py``.
     """
     if frac_bits not in (15, 31):
         raise ValueError("frac_bits must be 15 (Q15) or 31 (Q31)")
+    if quantization not in ("round", "truncate"):
+        raise ValueError("quantization must be 'round' or 'truncate'")
 
-    # Quantize input signal to target fixed-point grid
-    x = [_quantize_round_sat(s, frac_bits)[0] for s in signal]
+    scale = 1 << frac_bits
+    max_int = scale - 1
+    min_int = -scale
+
+    def _sat_q(val: int) -> tuple[int, bool]:
+        if val > max_int:
+            return max_int, True
+        if val < min_int:
+            return min_int, True
+        return val, False
+
+    def _quant_signal(v: float) -> int:
+        q = int(math.floor(v * scale + 0.5)) if quantization == "round" else int(math.floor(v * scale))
+        return _sat_q(q)[0]
+
+    # Single cascade-wide postShift shared across all stages (matches CMSIS-DSP S->postShift)
+    if quantize_coeffs:
+        max_c = max(
+            max(abs(b0), abs(b1), abs(b2), abs(a1), abs(a2))
+            for b0, b1, b2, _a0, a1, a2 in sos_rows
+        )
+        post_shift = 0
+        limit = 1.0 - (2.0 ** (-frac_bits))
+        while max_c / (1 << post_shift) > limit and post_shift < 15:
+            post_shift += 1
+        coeff_mult = 1 << (frac_bits - post_shift)
+        shift = frac_bits - post_shift
+        half = 1 << (shift - 1) if shift > 0 else 0
+        int_rows = [
+            (
+                _sat_q(round(b0 * coeff_mult))[0],
+                _sat_q(round(b1 * coeff_mult))[0],
+                _sat_q(round(b2 * coeff_mult))[0],
+                _sat_q(round(-a1 * coeff_mult))[0],
+                _sat_q(round(-a2 * coeff_mult))[0],
+            )
+            for b0, b1, b2, _a0, a1, a2 in sos_rows
+        ]
+    else:
+        post_shift = 0
+        shift = frac_bits
+        half = 1 << (shift - 1)
+        int_rows = None
+
+    x_int = [_quant_signal(s) for s in signal]
     stage_clips: list[int] = []
     stage_peaks: list[float] = []
 
-    for b0, b1, b2, _a0, a1, a2 in sos_rows:
-        if quantize_coeffs:
-            max_c = max(abs(b0), abs(b1), abs(b2), abs(a1), abs(a2))
-            post_shift = 0
-            limit = 1.0 - (2.0 ** (-frac_bits))
-            while max_c / (1 << post_shift) > limit and post_shift < 15:
-                post_shift += 1
-            gain = float(1 << post_shift)
-            qb0 = _quantize_round_sat(b0 / gain, frac_bits)[0] * gain
-            qb1 = _quantize_round_sat(b1 / gain, frac_bits)[0] * gain
-            qb2 = _quantize_round_sat(b2 / gain, frac_bits)[0] * gain
-            qa1 = _quantize_round_sat(a1 / gain, frac_bits)[0] * gain
-            qa2 = _quantize_round_sat(a2 / gain, frac_bits)[0] * gain
-        else:
-            qb0, qb1, qb2, qa1, qa2 = b0, b1, b2, a1, a2
-
-        y = [0.0] * len(x)
-        x1 = x2 = y1 = y2 = 0.0
+    for idx, (b0, b1, b2, _a0, a1, a2) in enumerate(sos_rows):
+        y_int = [0] * len(x_int)
+        x1 = x2 = y1 = y2 = 0
         clips = 0
-        peak = 0.0
-        for i, x0 in enumerate(x):
-            acc = qb0 * x0 + qb1 * x1 + qb2 * x2 - qa1 * y1 - qa2 * y2
-            yq, clipped = _quantize_round_sat(acc, frac_bits)
-            if clipped:
-                clips += 1
-            x2, x1 = x1, x0
-            y2, y1 = y1, yq
-            y[i] = yq
-            ay = abs(yq)
-            if ay > peak:
-                peak = ay
+        peak_int = 0
+        if int_rows is not None:
+            qb0, qb1, qb2, qa1_pos, qa2_pos = int_rows[idx]
+            for i, x0 in enumerate(x_int):
+                acc = qb0 * x0 + qb1 * x1 + qb2 * x2 + qa1_pos * y1 + qa2_pos * y2
+                shifted = (acc + half) >> shift if (quantization == "round" and shift > 0) else (acc >> shift)
+                yq, clipped = _sat_q(shifted)
+                if clipped:
+                    clips += 1
+                x2, x1 = x1, x0
+                y2, y1 = y1, yq
+                y_int[i] = yq
+                ay = -yq if yq < 0 else yq
+                if ay > peak_int:
+                    peak_int = ay
+        else:
+            for i, x0 in enumerate(x_int):
+                acc_f = (b0 * x0 + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2)
+                shifted = int(math.floor(acc_f + 0.5)) if quantization == "round" else int(math.floor(acc_f))
+                yq, clipped = _sat_q(shifted)
+                if clipped:
+                    clips += 1
+                x2, x1 = x1, x0
+                y2, y1 = y1, yq
+                y_int[i] = yq
+                ay = -yq if yq < 0 else yq
+                if ay > peak_int:
+                    peak_int = ay
         stage_clips.append(clips)
-        stage_peaks.append(peak)
-        x = y
+        stage_peaks.append(peak_int / scale)
+        x_int = y_int
 
     return {
-        "output": x,
+        "output": [v / scale for v in x_int],
         "stage_clips": stage_clips,
         "total_clips": sum(stage_clips),
         "stage_peaks": stage_peaks,
+        "post_shift": post_shift,
+        "quantization": quantization,
     }
 
 

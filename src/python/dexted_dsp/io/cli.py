@@ -244,10 +244,10 @@ def main(argv=None):
                            help='additionally require DF1 state-space WCPG register non-overflow proof (q15/q31 only)')
     exp_cmsis.add_argument('--wcpg-max-input', type=float, default=1.0,
                            help='input amplitude bound in (0, 1] when --verify-wcpg is enabled (default 1.0)')
-    exp_cmsis.add_argument('--wcpg-quantization', choices=['round', 'truncate'], default='round',
-                           help='quantizer model when --verify-wcpg is enabled (default round)')
+    exp_cmsis.add_argument('--wcpg-quantization', choices=['round', 'truncate'], default='truncate',
+                           help='quantizer model when --verify-wcpg is enabled (default truncate, matching Arm CMSIS-DSP)')
     exp_cmsis.add_argument('--wcpg-acc-guard-bits', type=int,
-                           help='optional accumulator guard-bit cap when --verify-wcpg is enabled')
+                           help='override Arm CMSIS-DSP accumulator guard-bit cap (defaults: 33 for Q15 34.30, 1 for Q31 2.62)')
     exp_cmsis.add_argument('--output', type=Path, help='write generated C header to file (JSON summary always printed to stdout)')
 
     verify = subs.add_parser('verify', help='recheck a PASS certificate against original input')

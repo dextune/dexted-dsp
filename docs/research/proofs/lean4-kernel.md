@@ -28,20 +28,23 @@ exact integers / rationals (`Rat`) without external Mathlib dependencies:
    $1 - a_1 + a_2 > 0$ imply strictly positive denominator magnitude
    $D(c) = (1 - a_2)^2 + a_1^2 + 2 a_1 (1 + a_2) c + 4 a_2 c^2 > 0$ for all
    $c \in [-1, 1]$.
-2. **Exact biquad quadratic positivity (`quadPositiveOnUnitInterval`):**
-   Proves that $A - B + C > 0$, $A + B + C > 0$, and
-   $(A > 0 \land -2A < B \land B < 2A \to 4AC - B^2 > 0)$ imply
-   $A c^2 + B c + C > 0$ for every $c \in [-1, 1]$.
-3. **Dyadic interval cover & Bernstein positivity (`verifyDyadicCover`):**
+2. **Exact biquad quadratic positivity (`quadPositiveCheck_eval_pos`):**
+   Proves end-to-end that `quadPositiveCheck A B C = true` implies pointwise
+   strict positivity $A c^2 + B c + C > 0$ (`Q.lt Q.zero (quadEval A B C c)`)
+   for EVERY rational $c \in [-1, 1]$.
+3. **Dyadic interval cover & Bernstein positivity (`verifyDyadicCover`, `bernstein_convex_pos`):**
    Verifies gap-free, non-overlapping coverage of $[0, 1]$ and strict positivity
-   of Bernstein control points on every leaf, implying pointwise positivity on
-   the union $[-1, 1]$.
-4. **Rational Sum-of-Squares soundness (`verifyRationalSos`):**
-   Proves directly from ordered-field squaring nonnegativity ($x^2 \ge 0$) and
-   $1 - c^2 \ge 0$ on $[-1, 1]$ that any exact identity
-   $Q(c) = \sum_i w_i p_i(c)^2 + (1 - c^2) \sum_j v_j q_j(c)^2$ with
-   $w_i > 0$, $v_j \ge 0$, and non-vanishing leading basis polynomial implies
-   $Q(c) > 0$ for all $c \in [-1, 1]$.
+   of Bernstein control points on every leaf, together with the convex-combination
+   positivity theorem. *(Honest scope: `verifyDyadicCover` checks cover tiling
+   and control-point positivity; re-deriving Bernstein control points from a
+   general high-degree filter polynomial inside Lean remains future work.)*
+4. **End-to-end Rational Sum-of-Squares soundness (`verifyRationalSos_sound`):**
+   Proves the complete end-to-end theorem
+   `verifyRationalSos target cert = true -> ∀ c ∈ [-1, 1], Q.lt Q.zero (polyEval target c)`
+   via exact `polyEval` ring homomorphisms (`polyAdd`, `polyScale`, `polyMul`,
+   `polyTrim`, `polyEq`), unit-lower-triangular non-vanishing from the maximal
+   nonzero Chebyshev index $k^*$, and Markov–Lukács squaring positivity, with
+   **zero** `sorry`, `axiom`, or `admit`.
 
 ## 3. Verification workflow and honest scope
 

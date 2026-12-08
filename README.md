@@ -174,8 +174,8 @@ ctest --test-dir build -C Release --output-on-failure   # 8/8 native suites (f32
     max-gain: '1.0'
 ```
 
-- **Lean 4 (`v4.14.0`) standalone Consumer kernel:** Machine-checked zero-Mathlib formalization with `0` `sorry`/`axiom`/`admit` under [dev/tools/validation/lean4_verifier/](dev/tools/validation/lean4_verifier/README.md).
-- **New `0.4.0` Proof Schemas:** `phase-delay/v1`, `wcpg/v1` (with bit-true `Q15`/`Q31` overflow witnesses), `fdn/v1` (Feedback Delay Networks), `tv-svf/v1` (Time-Varying TPT-SVF), and `rational-sos/v1` (Chebyshev Rational SOS).
+- **Lean 4 (`v4.14.0`) standalone Consumer kernel:** Machine-checked zero-Mathlib end-to-end proofs (`schurStable_den_pos`, `quadPositiveCheck_eval_pos`, and `verifyRationalSos_sound`: `verifyRationalSos target cert = true -> forall c in [-1, 1], target(c) > 0`) with `0` `sorry`/`axiom`/`admit` under [dev/tools/validation/lean4_verifier/](dev/tools/validation/lean4_verifier/README.md).
+- **New `0.4.0` Proof Schemas:** `phase-delay/v1`, `wcpg/v1` (with bit-true `Q15`/`Q31` overflow witnesses; `export_cmsis_c_header(..., verify_wcpg=True)` defaults to Arm `'truncate'` and enforces Q15 `34.30` / Q31 `2.62` sequential MAC partial-sum non-wraparound), `fdn/v1`, `tv-svf/v1`, and `rational-sos/v1`.
 
 </details>
 
@@ -190,10 +190,10 @@ ctest --test-dir build -C Release --output-on-failure   # 8/8 native suites (f32
 | **CamillaDSP** | Multi-channel `.yml` pipelines &amp; certified `Preamp` patching | [Verified headphone EQ](examples/verified-headphone-eq/verified-headphone-eq.md) · [Headroom](examples/camilladsp-headroom/camilladsp-headroom.md) |
 | **Arm CMSIS-DSP** | DF1 (`q15`/`q31`/`f32`) &amp; DF2T (`f32`/`f64`) `.h` + WCPG gate | [DSP &amp; CI integration](docs/guides/DSP_INTEGRATION.md) · [WebRTC bundle](examples/webrtc-proof-bundle/webrtc-proof-bundle.md) |
 
-- **Official upstream `ARM-software/CMSIS-DSP v1.16.2` C-kernel link verification (`verify_official_cmsis_dsp.py`):** All 5 exported header formats (`df1_q15`, `df1_q31`, `df1_f32`, `df2T_f32`, `df2T_f64`) compiled and linked directly against official Arm C kernels (`+91.7 dB` Q31 SNR boost, `0` clips on WCPG-certified Q15, `2.05e-12` max error on `df2T_f64`).
+- **Official upstream `ARM-software/CMSIS-DSP v1.16.2` C-kernel link verification (`verify_official_cmsis_dsp.py`):** All 5 exported header formats (`df1_q15`, `df1_q31`, `df1_f32`, `df2T_f32`, `df2T_f64`) compiled and linked directly against official Arm C kernels (`+91.7 dB` Q31 SNR boost, `48.2 dB` Q15 AC SNR with documented Arm `-0.5 LSB` truncation DC bias, `0` clips on WCPG-certified Q15, `2.05e-12` max error on `df2T_f64`).
 - **1,024-filter public-standard corpus** (W3C Audio EQ, Butterworth, Linkwitz-Riley, ITU-R BS.1770, IEC 60098 RIAA, AutoEq): **`0` false approvals**, **`0` Rational-SOS disagreements**.
 - **64-case SymPy holdout oracle &amp; 520-filter Sturm audit:** **`100%` exact agreement** (`0` false approvals).
-- **Scope boundary:** Certificates prove strict discrete-time mathematical properties for exact represented coefficients; physical SIMD/hardware saturation requires target-kernel replay ([validation archive](validation/README.md)).
+- **Honest scope boundary:** `check_filter` ($H_\infty$) certifies steady-state sinusoidal frequency-response ceilings, **not** arbitrary worst-case time-domain transient non-clipping (a filter with $\|H\|_\infty < 1$ can still have $\|h\|_1 > 1$). For worst-case time-domain non-overflow and Arm `2.62`/`34.30` accumulator non-wraparound on bounded inputs, enable `bibo_l1_bound` or `export_cmsis_c_header(..., verify_wcpg=True)`. Target-specific SIMD/MVE rounding modes still require hardware or upstream kernel replay ([validation archive](validation/README.md)).
 
 </details>
 

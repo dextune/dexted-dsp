@@ -81,7 +81,7 @@ theorem pos_iff_num_pos (a : Q) : lt zero a ↔ 0 < a.num := by
 theorem nonneg_iff_num_nonneg (a : Q) : le zero a ↔ 0 ≤ a.num := by
   simp [le, zero]
 
-private theorem int_mul_self_nonneg (x : Int) : 0 ≤ x * x := by
+theorem int_mul_self_nonneg (x : Int) : 0 ≤ x * x := by
   cases Int.le_total 0 x with
   | inl h => exact Int.mul_nonneg h h
   | inr h => exact Int.mul_nonneg_of_nonpos_of_nonpos h h
@@ -148,6 +148,159 @@ theorem pos_of_eqv_pos {a b : Q} (heq : eqv a b) (hb : lt zero b) : lt zero a :=
     have ha0 : a.num ≤ 0 := by omega
     have hneg : a.num * b.den ≤ 0 := Int.mul_nonpos_of_nonpos_of_nonneg ha0 (Int.le_of_lt hbd)
     omega
+
+theorem pos_of_mul_pos_left {a b : Q} (ha : lt zero a) (hab : lt zero (mul a b)) : lt zero b := by
+  rw [pos_iff_num_pos] at ha hab ⊢
+  simp only [mul] at hab
+  if hb : 0 < b.num then
+    exact hb
+  else
+    have hb0 : b.num ≤ 0 := by omega
+    have hneg : a.num * b.num ≤ 0 := Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt ha) hb0
+    omega
+
+theorem eqv_refl (a : Q) : eqv a a := rfl
+
+theorem eqv_symm {a b : Q} (h : eqv a b) : eqv b a := h.symm
+
+theorem eqv_trans {a b c : Q} (hab : eqv a b) (hbc : eqv b c) : eqv a c := by
+  unfold eqv at hab hbc ⊢
+  have h1 : a.num * c.den * b.den = c.num * a.den * b.den := by
+    calc a.num * c.den * b.den
+        = (a.num * b.den) * c.den := by rw [Int.mul_assoc, Int.mul_comm c.den b.den, ← Int.mul_assoc]
+      _ = (b.num * a.den) * c.den := by rw [hab]
+      _ = (b.num * c.den) * a.den := by rw [Int.mul_assoc, Int.mul_comm a.den c.den, ← Int.mul_assoc]
+      _ = (c.num * b.den) * a.den := by rw [hbc]
+      _ = c.num * a.den * b.den := by rw [Int.mul_assoc, Int.mul_comm b.den a.den, ← Int.mul_assoc]
+  have hbd : b.den ≠ 0 := by have := b.den_pos; omega
+  exact Int.eq_of_mul_eq_mul_right hbd h1
+
+theorem add_congr {a b c d : Q} (h1 : eqv a b) (h2 : eqv c d) : eqv (add a c) (add b d) := by
+  unfold eqv at h1 h2 ⊢
+  simp only [add]
+  rw [Int.add_mul, Int.add_mul]
+  have t1 : a.num * c.den * (b.den * d.den) = b.num * d.den * (a.den * c.den) := by
+    calc a.num * c.den * (b.den * d.den)
+        = (a.num * b.den) * (c.den * d.den) := by
+          rw [Int.mul_assoc, ← Int.mul_assoc c.den b.den d.den, Int.mul_comm c.den b.den,
+              Int.mul_assoc b.den c.den d.den, ← Int.mul_assoc]
+      _ = (b.num * a.den) * (c.den * d.den) := by rw [h1]
+      _ = b.num * d.den * (a.den * c.den) := by
+          rw [Int.mul_assoc, Int.mul_comm c.den d.den, ← Int.mul_assoc a.den d.den c.den,
+              Int.mul_comm a.den d.den, Int.mul_assoc d.den a.den c.den, ← Int.mul_assoc]
+  have t2 : c.num * a.den * (b.den * d.den) = d.num * b.den * (a.den * c.den) := by
+    calc c.num * a.den * (b.den * d.den)
+        = (c.num * d.den) * (a.den * b.den) := by
+          rw [Int.mul_assoc, Int.mul_comm b.den d.den, ← Int.mul_assoc a.den d.den b.den,
+              Int.mul_comm a.den d.den, Int.mul_assoc d.den a.den b.den, ← Int.mul_assoc]
+      _ = (d.num * c.den) * (a.den * b.den) := by rw [h2]
+      _ = d.num * b.den * (a.den * c.den) := by
+          rw [Int.mul_assoc, Int.mul_comm a.den b.den, ← Int.mul_assoc c.den b.den a.den,
+              Int.mul_comm c.den b.den, Int.mul_assoc b.den c.den a.den, Int.mul_comm c.den a.den,
+              ← Int.mul_assoc]
+  rw [t1, t2]
+
+theorem mul_congr {a b c d : Q} (h1 : eqv a b) (h2 : eqv c d) : eqv (mul a c) (mul b d) := by
+  unfold eqv at h1 h2 ⊢
+  simp only [mul]
+  calc a.num * c.num * (b.den * d.den)
+      = (a.num * b.den) * (c.num * d.den) := by
+        rw [Int.mul_assoc, ← Int.mul_assoc c.num b.den d.den, Int.mul_comm c.num b.den,
+            Int.mul_assoc b.den c.num d.den, ← Int.mul_assoc]
+    _ = (b.num * a.den) * (d.num * c.den) := by rw [h1, h2]
+    _ = b.num * d.num * (a.den * c.den) := by
+        rw [Int.mul_assoc, ← Int.mul_assoc a.den d.num c.den, Int.mul_comm a.den d.num,
+            Int.mul_assoc d.num a.den c.den, ← Int.mul_assoc]
+
+theorem add_comm (a b : Q) : eqv (add a b) (add b a) := by
+  unfold eqv; simp only [add]
+  rw [Int.add_comm (a.num * b.den), Int.mul_comm a.den b.den]
+
+theorem add_assoc (a b c : Q) : eqv (add (add a b) c) (add a (add b c)) := by
+  unfold eqv; simp only [add]
+  simp only [Int.add_mul]
+  have h1 : a.num * b.den * c.den * (a.den * (b.den * c.den)) =
+      a.num * (b.den * c.den) * (a.den * b.den * c.den) := by ac_rfl
+  have h2 : b.num * a.den * c.den * (a.den * (b.den * c.den)) =
+      b.num * c.den * a.den * (a.den * b.den * c.den) := by ac_rfl
+  have h3 : c.num * (a.den * b.den) * (a.den * (b.den * c.den)) =
+      c.num * b.den * a.den * (a.den * b.den * c.den) := by ac_rfl
+  rw [h1, h2, h3, Int.add_assoc]
+
+theorem add_zero (a : Q) : eqv (add a zero) a := by
+  unfold eqv; simp [add, zero]
+
+theorem zero_add (a : Q) : eqv (add zero a) a := by
+  unfold eqv; simp [add, zero]
+
+theorem mul_comm (a b : Q) : eqv (mul a b) (mul b a) := by
+  unfold eqv; simp only [mul]
+  rw [Int.mul_comm a.num b.num, Int.mul_comm a.den b.den]
+
+theorem mul_assoc (a b c : Q) : eqv (mul (mul a b) c) (mul a (mul b c)) := by
+  unfold eqv; simp only [mul]
+  rw [Int.mul_assoc a.num b.num c.num, Int.mul_assoc a.den b.den c.den]
+
+theorem mul_one (a : Q) : eqv (mul a one) a := by
+  unfold eqv; simp [mul, one]
+
+theorem one_mul (a : Q) : eqv (mul one a) a := by
+  unfold eqv; simp [mul, one]
+
+theorem mul_zero (a : Q) : eqv (mul a zero) zero := by
+  unfold eqv; simp [mul, zero]
+
+theorem zero_mul (a : Q) : eqv (mul zero a) zero := by
+  unfold eqv; simp [mul, zero]
+
+theorem mul_add (a b c : Q) : eqv (mul a (add b c)) (add (mul a b) (mul a c)) := by
+  unfold eqv; simp only [mul, add]
+  rw [Int.mul_add, Int.add_mul, Int.add_mul]
+  have h1 : a.num * (b.num * c.den) * (a.den * b.den * (a.den * c.den)) =
+      a.num * b.num * (a.den * c.den) * (a.den * (b.den * c.den)) := by
+    calc a.num * (b.num * c.den) * (a.den * b.den * (a.den * c.den))
+        = (a.num * b.num * c.den) * (a.den * b.den * (a.den * c.den)) := by rw [← Int.mul_assoc a.num b.num c.den]
+      _ = (a.num * b.num) * (c.den * (a.den * b.den * (a.den * c.den))) := by rw [Int.mul_assoc]
+      _ = (a.num * b.num) * ((a.den * c.den) * (a.den * (b.den * c.den))) := by
+          congr 1
+          calc c.den * (a.den * b.den * (a.den * c.den))
+              = (a.den * c.den) * (c.den * (a.den * b.den)) := by
+                rw [Int.mul_comm c.den (a.den * b.den * (a.den * c.den)), Int.mul_assoc,
+                    Int.mul_comm (a.den * b.den) ((a.den * c.den) * c.den),
+                    Int.mul_assoc (a.den * c.den) c.den (a.den * b.den)]
+            _ = (a.den * c.den) * (a.den * (b.den * c.den)) := by
+                congr 1
+                rw [Int.mul_comm c.den (a.den * b.den), Int.mul_assoc]
+      _ = a.num * b.num * (a.den * c.den) * (a.den * (b.den * c.den)) := by rw [← Int.mul_assoc]
+  have h2 : a.num * (c.num * b.den) * (a.den * b.den * (a.den * c.den)) =
+      a.num * c.num * (a.den * b.den) * (a.den * (b.den * c.den)) := by
+    calc a.num * (c.num * b.den) * (a.den * b.den * (a.den * c.den))
+        = (a.num * c.num * b.den) * (a.den * b.den * (a.den * c.den)) := by rw [← Int.mul_assoc a.num c.num b.den]
+      _ = (a.num * c.num) * (b.den * (a.den * b.den * (a.den * c.den))) := by rw [Int.mul_assoc]
+      _ = (a.num * c.num) * ((a.den * b.den) * (a.den * (b.den * c.den))) := by
+          congr 1
+          calc b.den * (a.den * b.den * (a.den * c.den))
+              = (a.den * b.den) * (b.den * (a.den * c.den)) := by
+                rw [← Int.mul_assoc b.den (a.den * b.den) (a.den * c.den),
+                    Int.mul_comm b.den (a.den * b.den), Int.mul_assoc]
+            _ = (a.den * b.den) * (a.den * (b.den * c.den)) := by
+                congr 1
+                rw [← Int.mul_assoc, Int.mul_comm b.den a.den, Int.mul_assoc]
+      _ = a.num * c.num * (a.den * b.den) * (a.den * (b.den * c.den)) := by rw [← Int.mul_assoc]
+  rw [h1, h2]
+
+theorem add_mul (a b c : Q) : eqv (mul (add a b) c) (add (mul a c) (mul b c)) := by
+  exact eqv_trans (mul_comm (add a b) c)
+    (eqv_trans (mul_add c a b) (add_congr (mul_comm c a) (mul_comm c b)))
+
+theorem sub_def_nonneg_of_le {a b : Q} (h : le a b) : le zero (sub b a) := by
+  rw [nonneg_iff_num_nonneg]; unfold le at h; simp only [sub]; omega
+
+theorem eqv_zero_of_eqv {a b : Q} (hab : eqv a b) (hb : eqv b zero) : eqv a zero :=
+  eqv_trans hab hb
+
+theorem ne_zero_of_eqv {a b : Q} (hab : eqv a b) (hb : ¬ eqv b zero) : ¬ eqv a zero := by
+  intro ha; exact hb (eqv_trans (eqv_symm hab) ha)
 
 theorem one_sub_sq_nonneg (c : Q) (hlo : le (neg one) c) (hhi : le c one) :
     le zero (sub one (sq c)) := by
@@ -324,6 +477,225 @@ theorem quadPositiveCheck_sound (A B C : Q) (h : quadPositiveCheck A B C = true)
   rw [if_pos hcond] at hv
   exact (Q.isPos_true_iff _).mp hv
 
+private theorem int_quad_pos (a b k x d : Int)
+    (hd : 0 < d) (hlo : -d ≤ x) (hhi : x ≤ d)
+    (hm : 0 < a - b + k) (hp : 0 < a + b + k)
+    (hv : 0 < a → -2 * a < b → b < 2 * a → 0 < 4 * a * k - b * b) :
+    0 < a * (x * x) + b * (x * d) + k * (d * d) := by
+  have hd_nn : 0 ≤ d := Int.le_of_lt hd
+  have hdx_lo : 0 ≤ d + x := by omega
+  have hdx_hi : 0 ≤ d - x := by omega
+  have hd2_pos : 0 < d * d := Int.mul_pos hd hd
+  if ha : 0 < a then
+    if hb1 : -2 * a < b then
+      if hb2 : b < 2 * a then
+        have hdisc : 0 < 4 * a * k - b * b := hv ha hb1 hb2
+        have hsq : 0 ≤ (2 * a * x + b * d) * (2 * a * x + b * d) :=
+          Q.int_mul_self_nonneg (2 * a * x + b * d)
+        have hd2_disc : 0 < d * d * (4 * a * k - b * b) := Int.mul_pos hd2_pos hdisc
+        have hid : 4 * a * (a * (x * x) + b * (x * d) + k * (d * d)) =
+            (2 * a * x + b * d) * (2 * a * x + b * d) + d * d * (4 * a * k - b * b) := by
+          rw [Int.mul_add, Int.mul_add, Int.add_mul, Int.mul_add, Int.mul_add, Int.mul_sub]
+          have h42 : (4 : Int) = 2 * 2 := rfl
+          have t1 : 4 * a * (a * (x * x)) = 2 * a * x * (2 * a * x) := by
+            rw [h42]; ac_rfl
+          have t2a : 2 * a * x * (b * d) = 2 * (a * b * x * d) := by ac_rfl
+          have t2b : b * d * (2 * a * x) = 2 * (a * b * x * d) := by ac_rfl
+          have t2c : 4 * a * (b * (x * d)) = 4 * (a * b * x * d) := by ac_rfl
+          have t3 : 4 * a * (k * (d * d)) = d * d * (4 * a * k) := by ac_rfl
+          have t4 : b * d * (b * d) = d * d * (b * b) := by ac_rfl
+          omega
+        have h4a : 0 < 4 * a := by omega
+        have hprod : 0 < 4 * a * (a * (x * x) + b * (x * d) + k * (d * d)) := by omega
+        if hres : 0 < a * (x * x) + b * (x * d) + k * (d * d) then
+          exact hres
+        else
+          have hle0 : a * (x * x) + b * (x * d) + k * (d * d) ≤ 0 := by omega
+          have hnp : 4 * a * (a * (x * x) + b * (x * d) + k * (d * d)) ≤ 0 :=
+            Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt h4a) hle0
+          omega
+      else
+        -- Case b >= 2a: a x^2 + b x d + k d^2 = d^2(a - b + k) + (d + x)(a(x - d) + b d)
+        have hbge : 2 * a ≤ b := by omega
+        have h1 : 0 < d * d * (a - b + k) := Int.mul_pos hd2_pos hm
+        have hterm : 0 ≤ a * (x - d) + b * d := by
+          have hax : a * (-2 * d) ≤ a * (x - d) := Int.mul_le_mul_of_nonneg_left (by omega) (Int.le_of_lt ha)
+          have hbd : (2 * a) * d ≤ b * d := Int.mul_le_mul_of_nonneg_right hbge hd_nn
+          have hmul : a * (-2 * d) = -((2 * a) * d) := by
+            have : a * (-2 * d) = -(a * (2 * d)) := by rw [Int.neg_mul, Int.mul_neg]
+            rw [this]; congr 1; ac_rfl
+          omega
+        have h2 : 0 ≤ (d + x) * (a * (x - d) + b * d) := Int.mul_nonneg hdx_lo hterm
+        have hid : a * (x * x) + b * (x * d) + k * (d * d) =
+            d * d * (a - b + k) + (d + x) * (a * (x - d) + b * d) := by
+          rw [Int.mul_add, Int.mul_sub, Int.add_mul, Int.mul_add, Int.mul_add,
+              Int.mul_sub, Int.mul_sub, Int.mul_sub]
+          have e1 : d * d * a = a * (d * d) := by ac_rfl
+          have e2 : d * d * b = d * (b * d) := by ac_rfl
+          have e3 : d * d * k = k * (d * d) := by ac_rfl
+          have e4 : d * (a * x) = x * (a * d) := by ac_rfl
+          have e5 : d * (a * d) = a * (d * d) := by ac_rfl
+          have e6 : x * (a * x) = a * (x * x) := by ac_rfl
+          have e7 : x * (b * d) = b * (x * d) := by ac_rfl
+          omega
+        omega
+    else
+      -- Case b <= -2a: a x^2 + b x d + k d^2 = d^2(a + b + k) + (d - x)(-a(x + d) - b d)
+      have hble : b ≤ -2 * a := by omega
+      have h1 : 0 < d * d * (a + b + k) := Int.mul_pos hd2_pos hp
+      have hterm : 0 ≤ (-a) * (x + d) - b * d := by
+        have hax : a * (x + d) ≤ a * (2 * d) := Int.mul_le_mul_of_nonneg_left (by omega) (Int.le_of_lt ha)
+        have hbd : b * d ≤ (-2 * a) * d := Int.mul_le_mul_of_nonneg_right hble hd_nn
+        have hmul1 : a * (2 * d) = (2 * a) * d := by ac_rfl
+        have hmul2 : (-2 * a) * d = -((2 * a) * d) := by
+          rw [Int.neg_mul, Int.neg_mul]
+        rw [Int.neg_mul]
+        omega
+      have h2 : 0 ≤ (d - x) * ((-a) * (x + d) - b * d) := Int.mul_nonneg hdx_hi hterm
+      have hid : a * (x * x) + b * (x * d) + k * (d * d) =
+          d * d * (a + b + k) + (d - x) * ((-a) * (x + d) - b * d) := by
+        rw [Int.mul_add, Int.mul_add, Int.sub_mul, Int.mul_sub, Int.mul_sub,
+            Int.neg_mul, Int.mul_add, Int.mul_neg, Int.mul_neg, Int.mul_add, Int.mul_add]
+        have e1 : d * d * a = a * (d * d) := by ac_rfl
+        have e2 : d * d * b = d * (b * d) := by ac_rfl
+        have e3 : d * d * k = k * (d * d) := by ac_rfl
+        have e4 : d * (a * x) = x * (a * d) := by ac_rfl
+        have e5 : d * (a * d) = a * (d * d) := by ac_rfl
+        have e6 : x * (a * x) = a * (x * x) := by ac_rfl
+        have e7 : x * (b * d) = b * (x * d) := by ac_rfl
+        omega
+      omega
+  else
+    -- Case a <= 0: 2(a x^2 + b x d + k d^2) = d(d - x)(a - b + k) + d(d + x)(a + b + k) + (-2a)(d^2 - x^2)
+    have ha0 : 0 ≤ -2 * a := by omega
+    have hdiff : 0 ≤ d * d - x * x := by
+      have hm0 : 0 ≤ (d + x) * (d - x) := Int.mul_nonneg hdx_lo hdx_hi
+      have hfac : (d + x) * (d - x) = d * d - x * x := by
+        rw [Int.add_mul, Int.mul_sub, Int.mul_sub, Int.mul_comm x d]; omega
+      omega
+    have h3 : 0 ≤ (-2 * a) * (d * d - x * x) := Int.mul_nonneg ha0 hdiff
+    have h12 : 0 < d * (d - x) * (a - b + k) + d * (d + x) * (a + b + k) := by
+      if hpos1 : 0 < d - x then
+        have p1 : 0 < d * (d - x) * (a - b + k) := Int.mul_pos (Int.mul_pos hd hpos1) hm
+        have p2 : 0 ≤ d * (d + x) * (a + b + k) :=
+          Int.mul_nonneg (Int.mul_nonneg hd_nn hdx_lo) (Int.le_of_lt hp)
+        omega
+      else
+        have hpos2 : 0 < d + x := by omega
+        have p1 : 0 ≤ d * (d - x) * (a - b + k) :=
+          Int.mul_nonneg (Int.mul_nonneg hd_nn hdx_hi) (Int.le_of_lt hm)
+        have p2 : 0 < d * (d + x) * (a + b + k) := Int.mul_pos (Int.mul_pos hd hpos2) hp
+        omega
+    have hid : 2 * (a * (x * x) + b * (x * d) + k * (d * d)) =
+        d * (d - x) * (a - b + k) + d * (d + x) * (a + b + k) + (-2 * a) * (d * d - x * x) := by
+      simp only [Int.mul_add, Int.mul_sub, Int.add_mul, Int.sub_mul, Int.neg_mul]
+      have e1 : d * d * a = a * (d * d) := by ac_rfl
+      have e2 : d * x * a = a * (x * d) := by ac_rfl
+      have e3 : d * d * b = b * (d * d) := by ac_rfl
+      have e4 : d * x * b = b * (x * d) := by ac_rfl
+      have e5 : d * d * k = k * (d * d) := by ac_rfl
+      have e6 : d * x * k = k * (x * d) := by ac_rfl
+      have e7 : 2 * a * (d * d) = 2 * (a * (d * d)) := by ac_rfl
+      have e8 : 2 * a * (x * x) = 2 * (a * (x * x)) := by ac_rfl
+      omega
+    omega
+
+/-- End-to-End Biquad Quadratic Soundness Theorem:
+    Whenever `quadPositiveCheck A B C = true`, the quadratic `A c^2 + B c + C` is
+    strictly positive at EVERY rational point `c ∈ [-1, 1]`. -/
+theorem quadPositiveCheck_eval_pos (A B C c : Q)
+    (h : quadPositiveCheck A B C = true)
+    (hlo : Q.le (Q.neg Q.one) c)
+    (hhi : Q.le c Q.one) :
+    Q.lt Q.zero (quadEval A B C c) := by
+  have ⟨hminus, hplus, hvert⟩ := quadPositiveCheck_sound A B C h
+  have hda : 0 < A.den := A.den_pos
+  have hdb : 0 < B.den := B.den_pos
+  have hdk : 0 < C.den := C.den_pos
+  have hdx : 0 < c.den := c.den_pos
+  have hlo' : -c.den ≤ c.num := by
+    simp only [Q.le, Q.neg, Q.one, Int.neg_mul, Int.one_mul, Int.mul_one] at hlo; omega
+  have hhi' : c.num ≤ c.den := by
+    simp only [Q.le, Q.one, Int.mul_one] at hhi; omega
+  let a := A.num * B.den * C.den
+  let b := B.num * A.den * C.den
+  let k := C.num * A.den * B.den
+  have hm : 0 < a - b + k := by
+    simp only [Q.lt, Q.zero, Q.add, Q.sub, Int.zero_mul, Int.mul_one] at hminus
+    show 0 < A.num * B.den * C.den - B.num * A.den * C.den + C.num * A.den * B.den
+    rw [Int.sub_mul] at hminus
+    have : C.num * (A.den * B.den) = C.num * A.den * B.den := (Int.mul_assoc C.num A.den B.den).symm
+    omega
+  have hp : 0 < a + b + k := by
+    simp only [Q.lt, Q.zero, Q.add, Int.zero_mul, Int.mul_one] at hplus
+    show 0 < A.num * B.den * C.den + B.num * A.den * C.den + C.num * A.den * B.den
+    rw [Int.add_mul] at hplus
+    have : C.num * (A.den * B.den) = C.num * A.den * B.den := (Int.mul_assoc C.num A.den B.den).symm
+    omega
+  have hv : 0 < a → -2 * a < b → b < 2 * a → 0 < 4 * a * k - b * b := by
+    intro ha hb1 hb2
+    have hA : Q.lt Q.zero A := by
+      rw [Q.pos_iff_num_pos]
+      have hbd : 0 < B.den * C.den := Int.mul_pos hdb hdk
+      if hpos : 0 < A.num then exact hpos
+      else
+        have hnp : A.num * (B.den * C.den) ≤ 0 :=
+          Int.mul_nonpos_of_nonpos_of_nonneg (by omega) (Int.le_of_lt hbd)
+        have ha_eq : a = A.num * (B.den * C.den) := Int.mul_assoc A.num B.den C.den
+        omega
+    have hB1 : Q.lt (Q.neg (Q.mul Q.two A)) B := by
+      simp only [Q.lt, Q.neg, Q.mul, Q.two, Int.one_mul, Int.neg_mul]
+      if hlt : -(2 * A.num * B.den) < B.num * A.den then
+        exact hlt
+      else
+        have hge : B.num * A.den * C.den ≤ -(2 * A.num * B.den) * C.den :=
+          Int.mul_le_mul_of_nonneg_right (by omega) (Int.le_of_lt hdk)
+        have he1 : -(2 * A.num * B.den) * C.den = -2 * a := by
+          rw [Int.neg_mul, Int.neg_mul]; congr 1; simp only [a]; ac_rfl
+        have he2 : B.num * A.den * C.den = b := rfl
+        omega
+    have hB2 : Q.lt B (Q.mul Q.two A) := by
+      simp only [Q.lt, Q.mul, Q.two, Int.one_mul]
+      if hlt : B.num * A.den < 2 * A.num * B.den then exact hlt
+      else
+        have hge : (2 * A.num * B.den) * C.den ≤ (B.num * A.den) * C.den :=
+          Int.mul_le_mul_of_nonneg_right (by omega) (Int.le_of_lt hdk)
+        have he : (2 * A.num * B.den) * C.den = 2 * a := by simp only [a]; ac_rfl
+        omega
+    have hd_q := hvert hA hB1 hB2
+    simp only [Q.lt, Q.zero, Q.sub, Q.mul, Q.four, Q.sq, Int.zero_mul, Int.one_mul, Int.mul_one] at hd_q
+    have hscale : 0 < (4 * (A.num * C.num) * (B.den * B.den) - B.num * B.num * (A.den * C.den)) * (A.den * C.den) :=
+      Int.mul_pos hd_q (Int.mul_pos hda hdk)
+    have hrew : (4 * (A.num * C.num) * (B.den * B.den) - B.num * B.num * (A.den * C.den)) * (A.den * C.den) =
+        4 * a * k - b * b := by
+      rw [Int.sub_mul]
+      have t1 : 4 * (A.num * C.num) * (B.den * B.den) * (A.den * C.den) = 4 * a * k := by
+        simp only [a, k]; ac_rfl
+      have t2 : B.num * B.num * (A.den * C.den) * (A.den * C.den) = b * b := by
+        simp only [b]; ac_rfl
+      rw [t1, t2]
+    omega
+  have hint : 0 < a * (c.num * c.num) + b * (c.num * c.den) + k * (c.den * c.den) :=
+    int_quad_pos a b k c.num c.den hdx hlo' hhi' hm hp hv
+  have hscaled : 0 < (a * (c.num * c.num) + b * (c.num * c.den) + k * (c.den * c.den)) * c.den :=
+    Int.mul_pos hint hdx
+  rw [Q.pos_iff_num_pos]
+  simp only [quadEval, Q.add, Q.mul, Q.sq]
+  have hnum_eq :
+      (A.num * (c.num * c.num) * (B.den * c.den) + B.num * c.num * (A.den * (c.den * c.den))) * C.den +
+        C.num * (A.den * (c.den * c.den) * (B.den * c.den)) =
+      (a * (c.num * c.num) + b * (c.num * c.den) + k * (c.den * c.den)) * c.den := by
+    rw [Int.add_mul, Int.add_mul, Int.add_mul]
+    simp only [a, b, k]
+    have t1 : A.num * (c.num * c.num) * (B.den * c.den) * C.den =
+        A.num * B.den * C.den * (c.num * c.num) * c.den := by ac_rfl
+    have t2 : B.num * c.num * (A.den * (c.den * c.den)) * C.den =
+        B.num * A.den * C.den * (c.num * c.den) * c.den := by ac_rfl
+    have t3 : C.num * (A.den * (c.den * c.den) * (B.den * c.den)) =
+        C.num * A.den * B.den * (c.den * c.den) * c.den := by ac_rfl
+    rw [t1, t2, t3]
+  omega
+
 /-! ## 3. Dyadic Cover Completeness and Bernstein Positivity -/
 
 structure DyadicLeaf where
@@ -480,28 +852,28 @@ structure RationalSosCert where
   D1 : List Q
   deriving Repr
 
+def checkUnitLowerCols (r : Nat) : List Q → Nat → Bool
+  | [], _ => true
+  | v :: cs, c =>
+    let ok :=
+      if c > r then Q.eqb v Q.zero
+      else if c == r then Q.eqb v Q.one
+      else true
+    ok && checkUnitLowerCols r cs (c + 1)
+
+def checkUnitLowerRows (n : Nat) : List (List Q) → Nat → Bool
+  | [], _ => true
+  | row :: rest, r =>
+    if row.length != n then
+      false
+    else
+      checkUnitLowerCols r row 0 && checkUnitLowerRows n rest (r + 1)
+
 def checkUnitLower (mat : List (List Q)) (n : Nat) : Bool :=
   if mat.length != n then
     false
   else
-    let rec checkRows (rows : List (List Q)) (r : Nat) : Bool :=
-      match rows with
-      | [] => true
-      | row :: rest =>
-        if row.length != n then
-          false
-        else
-          let rec checkCols (cols : List Q) (c : Nat) : Bool :=
-            match cols with
-            | [] => true
-            | v :: cs =>
-              let ok :=
-                if c > r then Q.eqb v Q.zero
-                else if c == r then Q.eqb v Q.one
-                else true
-              ok && checkCols cs (c + 1)
-          checkCols row 0 && checkRows rest (r + 1)
-    checkRows mat 0
+    checkUnitLowerRows n mat 0
 
 def getMatEntry (mat : List (List Q)) (r c : Nat) : Q :=
   match mat.get? r with
@@ -511,29 +883,31 @@ def getMatEntry (mat : List (List Q)) (r c : Nat) : Q :=
     | none => Q.zero
     | some v => v
 
+def buildColumnPolyGo (mat : List (List Q)) (n col k : Nat) (acc : Poly) : Poly :=
+  if k >= n then
+    acc
+  else
+    let coeff := getMatEntry mat k col
+    let acc' := polyAdd acc (polyScale coeff (chebyshevT k))
+    buildColumnPolyGo mat n col (k + 1) acc'
+termination_by n - k
+
 /-- Build column polynomial p_i(c) = Σ_{k=i}^{n-1} L[k][i] T_k(c) in monomial basis. -/
 def buildColumnPoly (mat : List (List Q)) (n col : Nat) : Poly :=
-  let rec go (k : Nat) (acc : Poly) : Poly :=
-    if k >= n then
-      acc
-    else
-      let coeff := getMatEntry mat k col
-      let acc' := polyAdd acc (polyScale coeff (chebyshevT k))
-      go (k + 1) acc'
-  termination_by n - k
-  go col [Q.zero]
+  buildColumnPolyGo mat n col col [Q.zero]
+
+def accumulateSosSquaresGo (mat : List (List Q)) (weights : List Q) (n i : Nat) (acc : Poly) : Poly :=
+  if i >= n then
+    acc
+  else
+    let w := weights.getD i Q.zero
+    let pi := buildColumnPoly mat n i
+    let term := polyScale w (polyMul pi pi)
+    accumulateSosSquaresGo mat weights n (i + 1) (polyAdd acc term)
+termination_by n - i
 
 def accumulateSosSquares (mat : List (List Q)) (weights : List Q) (n : Nat) : Poly :=
-  let rec go (i : Nat) (acc : Poly) : Poly :=
-    if i >= n then
-      acc
-    else
-      let w := weights.getD i Q.zero
-      let pi := buildColumnPoly mat n i
-      let term := polyScale w (polyMul pi pi)
-      go (i + 1) (polyAdd acc term)
-  termination_by n - i
-  go 0 [Q.zero]
+  accumulateSosSquaresGo mat weights n 0 [Q.zero]
 
 /-- Independent Rational Sum-of-Squares consumer checking L0, D0 > 0, L1, D1 >= 0,
     and exact monomial polynomial identity up to a strictly positive rational scale. -/
@@ -643,6 +1017,489 @@ theorem rational_sos_sound
   have h2 : Q.le Q.zero (Q.mul (Q.sub Q.one (Q.sq c)) (sosEval d1 qs c)) :=
     Q.mul_nonneg_nonneg (Q.one_sub_sq_nonneg c hlo hhi) (sosEval_nonneg d1 qs c hd1)
   exact Q.add_pos_nonneg h1 h2
+
+/-! ### 4b. End-to-End Bridge: `verifyRationalSos target cert = true → ∀ c ∈ [-1, 1], target(c) > 0` -/
+
+theorem polyEval_polyAdd : ∀ (p q : Poly) (c : Q),
+    Q.eqv (polyEval (polyAdd p q) c) (Q.add (polyEval p c) (polyEval q c))
+  | [], q, c => by
+    simp only [polyAdd, polyEval]
+    exact Q.eqv_symm (Q.zero_add (polyEval q c))
+  | a :: ps, [], c => by
+    simp only [polyAdd, polyEval]
+    exact Q.eqv_symm (Q.add_zero _)
+  | a :: ps, b :: qs, c => by
+    simp only [polyAdd, polyEval]
+    have ih := polyEval_polyAdd ps qs c
+    have hmul := Q.eqv_trans (Q.mul_congr (Q.eqv_refl c) ih) (Q.mul_add c (polyEval ps c) (polyEval qs c))
+    have h1 := Q.add_congr (Q.eqv_refl (Q.add a b)) hmul
+    -- (a + b) + (x + y) = (a + x) + (b + y)
+    have hrearr : ∀ (u v x y : Q),
+        Q.eqv (Q.add (Q.add u v) (Q.add x y)) (Q.add (Q.add u x) (Q.add v y)) := by
+      intro u v x y
+      exact Q.eqv_trans (Q.add_assoc u v (Q.add x y))
+        (Q.eqv_trans
+          (Q.add_congr (Q.eqv_refl u)
+            (Q.eqv_trans (Q.eqv_symm (Q.add_assoc v x y))
+              (Q.eqv_trans (Q.add_congr (Q.add_comm v x) (Q.eqv_refl y)) (Q.add_assoc x v y))))
+          (Q.eqv_symm (Q.add_assoc u x (Q.add v y))))
+    exact Q.eqv_trans h1 (hrearr a b (Q.mul c (polyEval ps c)) (Q.mul c (polyEval qs c)))
+
+theorem polyEval_polyScale (s : Q) : ∀ (p : Poly) (c : Q),
+    Q.eqv (polyEval (polyScale s p) c) (Q.mul s (polyEval p c))
+  | [], c => by
+    simp only [polyScale, List.map, polyEval]
+    exact Q.eqv_symm (Q.mul_zero s)
+  | a :: ps, c => by
+    simp only [polyScale, List.map, polyEval]
+    have ih := polyEval_polyScale s ps c
+    have hmul : Q.eqv (Q.mul c (polyEval (polyScale s ps) c)) (Q.mul s (Q.mul c (polyEval ps c))) :=
+      Q.eqv_trans (Q.mul_congr (Q.eqv_refl c) ih)
+        (Q.eqv_trans (Q.eqv_symm (Q.mul_assoc c s (polyEval ps c)))
+          (Q.eqv_trans (Q.mul_congr (Q.mul_comm c s) (Q.eqv_refl _)) (Q.mul_assoc s c (polyEval ps c))))
+    exact Q.eqv_trans (Q.add_congr (Q.eqv_refl (Q.mul s a)) hmul)
+      (Q.eqv_symm (Q.mul_add s a (Q.mul c (polyEval ps c))))
+
+theorem polyEval_polyMul : ∀ (p q : Poly) (c : Q),
+    Q.eqv (polyEval (polyMul p q) c) (Q.mul (polyEval p c) (polyEval q c))
+  | [], q, c => by
+    simp only [polyMul, polyEval]
+    exact Q.eqv_symm (Q.zero_mul (polyEval q c))
+  | a :: ps, q, c => by
+    simp only [polyMul]
+    have hadd := polyEval_polyAdd (polyScale a q) (Q.zero :: polyMul ps q) c
+    have hsc := polyEval_polyScale a q c
+    have ih := polyEval_polyMul ps q c
+    have htail : Q.eqv (polyEval (Q.zero :: polyMul ps q) c)
+        (Q.mul (Q.mul c (polyEval ps c)) (polyEval q c)) := by
+      simp only [polyEval]
+      exact Q.eqv_trans (Q.zero_add _)
+        (Q.eqv_trans (Q.mul_congr (Q.eqv_refl c) ih)
+          (Q.eqv_symm (Q.mul_assoc c (polyEval ps c) (polyEval q c))))
+    have hsum := Q.eqv_trans hadd (Q.add_congr hsc htail)
+    have hrhs := Q.add_mul a (Q.mul c (polyEval ps c)) (polyEval q c)
+    simp only [polyEval]
+    exact Q.eqv_trans hsum (Q.eqv_symm hrhs)
+
+theorem polyEval_append_zero (z c : Q) (hz : Q.eqv z Q.zero) :
+    ∀ (p : Poly), Q.eqv (polyEval (p ++ [z]) c) (polyEval p c)
+  | [] => by
+    simp only [List.nil_append, polyEval]
+    exact Q.eqv_trans (Q.add_congr hz (Q.mul_zero c)) (Q.zero_add Q.zero)
+  | a :: ps => by
+    simp only [List.cons_append, polyEval]
+    exact Q.add_congr (Q.eqv_refl a) (Q.mul_congr (Q.eqv_refl c) (polyEval_append_zero z c hz ps))
+
+theorem polyEval_polyTrimRev (c : Q) :
+    ∀ (p : Poly), Q.eqv (polyEval (polyTrimRev p).reverse c) (polyEval p.reverse c)
+  | [] => by
+    simp only [polyTrimRev, List.reverse_nil, List.reverse_cons, List.nil_append, polyEval]
+    exact Q.eqv_trans (Q.add_congr (Q.eqv_refl Q.zero) (Q.mul_zero c)) (Q.zero_add Q.zero)
+  | a :: rest => by
+    simp only [polyTrimRev]
+    by_cases hcond : (Q.eqb a Q.zero && !rest.isEmpty) = true
+    · rw [if_pos hcond]
+      simp only [Bool.and_eq_true] at hcond
+      have ha0 : Q.eqv a Q.zero := (Q.eqb_true_iff _ _).mp hcond.1
+      have ih := polyEval_polyTrimRev c rest
+      rw [List.reverse_cons]
+      exact Q.eqv_trans ih (Q.eqv_symm (polyEval_append_zero a c ha0 rest.reverse))
+    · have hfalse : (Q.eqb a Q.zero && !rest.isEmpty) = false := by
+        cases h : (Q.eqb a Q.zero && !rest.isEmpty) with
+        | true => exact absurd h hcond
+        | false => rfl
+      rw [if_neg (by simp [hfalse])]
+      exact Q.eqv_refl _
+
+theorem polyEval_polyTrim (p : Poly) (c : Q) : Q.eqv (polyEval (polyTrim p) c) (polyEval p c) := by
+  unfold polyTrim
+  have h := polyEval_polyTrimRev c p.reverse
+  rw [List.reverse_reverse] at h
+  exact h
+
+theorem polyEval_of_zip_eqb (c : Q) :
+    ∀ (p q : Poly), p.length = q.length →
+      ((p.zip q).all (fun (a, b) => Q.eqb a b) = true) →
+      Q.eqv (polyEval p c) (polyEval q c)
+  | [], [], _, _ => Q.eqv_refl Q.zero
+  | _ :: _, [], hlen, _ => by simp at hlen
+  | [], _ :: _, hlen, _ => by simp at hlen
+  | a :: ps, b :: qs, hlen, hall => by
+    simp only [List.zip_cons_cons, List.all_cons, Bool.and_eq_true] at hall
+    simp only [polyEval]
+    have hab : Q.eqv a b := (Q.eqb_true_iff a b).mp hall.1
+    have ih := polyEval_of_zip_eqb c ps qs (by simp at hlen; exact hlen) hall.2
+    exact Q.add_congr hab (Q.mul_congr (Q.eqv_refl c) ih)
+
+theorem polyEval_of_polyEq (p q : Poly) (c : Q) (h : polyEq p q = true) :
+    Q.eqv (polyEval p c) (polyEval q c) := by
+  unfold polyEq at h
+  simp only [Bool.and_eq_true, beq_iff_eq] at h
+  have htrim := polyEval_of_zip_eqb c (polyTrim p) (polyTrim q) h.1 h.2
+  exact Q.eqv_trans (Q.eqv_symm (polyEval_polyTrim p c))
+    (Q.eqv_trans htrim (polyEval_polyTrim q c))
+
+theorem polyEval_oneMinusC2 (c : Q) :
+    Q.eqv (polyEval [Q.one, Q.zero, Q.neg Q.one] c) (Q.sub Q.one (Q.sq c)) := by
+  unfold Q.eqv
+  simp only [polyEval, Q.add, Q.mul, Q.sub, Q.sq, Q.neg, Q.one, Q.zero,
+             Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
+             Int.add_zero, Int.zero_add, Int.neg_mul, Int.mul_neg,
+             Int.add_mul, Int.sub_mul]
+  have t1 : c.den * (c.den * c.den) * (c.den * c.den) = c.den * c.den * (c.den * (c.den * c.den)) := by ac_rfl
+  have t2 : c.num * (c.num * c.den) * (c.den * c.den) = c.num * c.num * (c.den * (c.den * c.den)) := by ac_rfl
+  omega
+
+theorem checkUnitLowerCols_diag (r : Nat) :
+    ∀ (row : List Q) (c : Nat),
+      checkUnitLowerCols r row c = true →
+      c ≤ r →
+      r - c < row.length →
+      ∃ v, row.get? (r - c) = some v ∧ Q.eqv v Q.one
+  | [], _, _, _, hlt => by simp at hlt
+  | v :: cs, c, hok, hle, hlt => by
+    simp only [checkUnitLowerCols, Bool.and_eq_true] at hok
+    by_cases heq : c = r
+    · subst heq
+      have hsub : c - c = 0 := Nat.sub_self c
+      rw [hsub]
+      refine ⟨v, rfl, ?_⟩
+      have hgt : ¬ (c > c) := Nat.lt_irrefl c
+      have hcond := hok.1
+      rw [if_neg hgt, if_pos (by simp)] at hcond
+      exact (Q.eqb_true_iff v Q.one).mp hcond
+    · have hlt_cr : c < r := Nat.lt_of_le_of_ne hle heq
+      have hsub_pos : r - c = (r - (c + 1)) + 1 := by omega
+      rw [hsub_pos]
+      have hlt' : r - (c + 1) < cs.length := by simp at hlt; omega
+      exact checkUnitLowerCols_diag r cs (c + 1) hok.2 (by omega) hlt'
+
+theorem checkUnitLowerRows_diag (n : Nat) :
+    ∀ (rows : List (List Q)) (r k : Nat),
+      checkUnitLowerRows n rows r = true →
+      r ≤ k →
+      k - r < rows.length →
+      k < n →
+      ∃ row, rows.get? (k - r) = some row ∧ ∃ v, row.get? k = some v ∧ Q.eqv v Q.one
+  | [], _, _, _, _, hlt, _ => by simp at hlt
+  | row :: rest, r, k, hok, hle, hlt, hkn => by
+    simp only [checkUnitLowerRows] at hok
+    by_cases hlen : (row.length != n) = true
+    · rw [if_pos hlen] at hok; cases hok
+    · have hlen_eq : row.length = n := by
+        cases h : (row.length == n) with
+        | true => exact beq_iff_eq.mp h
+        | false =>
+          have : (row.length != n) = true := by simp [bne, h]
+          exact absurd this hlen
+      rw [if_neg hlen] at hok
+      simp only [Bool.and_eq_true] at hok
+      by_cases heq : r = k
+      · subst heq
+        have hsub : r - r = 0 := Nat.sub_self r
+        rw [hsub]
+        have hdiag := checkUnitLowerCols_diag r row 0 hok.1 (Nat.zero_le r) (by omega)
+        simp only [Nat.sub_zero] at hdiag
+        exact ⟨row, rfl, hdiag⟩
+      · have hsub_pos : k - r = (k - (r + 1)) + 1 := by omega
+        rw [hsub_pos]
+        have hlt' : k - (r + 1) < rest.length := by simp at hlt; omega
+        exact checkUnitLowerRows_diag n rest (r + 1) k hok.2 (by omega) hlt' hkn
+
+theorem checkUnitLower_diag_one (mat : List (List Q)) (n k : Nat)
+    (h : checkUnitLower mat n = true) (hk : k < n) :
+    Q.eqv (getMatEntry mat k k) Q.one := by
+  unfold checkUnitLower at h
+  by_cases hlen : (mat.length != n) = true
+  · rw [if_pos hlen] at h; cases h
+  · have hlen_eq : mat.length = n := by
+      cases he : (mat.length == n) with
+      | true => exact beq_iff_eq.mp he
+      | false =>
+        have : (mat.length != n) = true := by simp [bne, he]
+        exact absurd this hlen
+    rw [if_neg hlen] at h
+    have ⟨row, hrow, v, hv, hv1⟩ :=
+      checkUnitLowerRows_diag n mat 0 k h (Nat.zero_le k) (by omega) hk
+    simp only [Nat.sub_zero] at hrow
+    unfold getMatEntry
+    rw [hrow]
+    simp only []
+    rw [hv]
+    exact hv1
+
+theorem exists_max_nonzero_cheb (c : Q) :
+    ∀ (n : Nat), 0 < n →
+      ∃ k, k < n ∧ ¬ Q.eqv (polyEval (chebyshevT k) c) Q.zero ∧
+        ∀ j, k < j → j < n → Q.eqv (polyEval (chebyshevT j) c) Q.zero
+  | 0, h0 => by omega
+  | 1, _ => by
+    refine ⟨0, by omega, ?_, fun j hj1 hj2 => by omega⟩
+    intro h0
+    simp only [chebyshevT, polyEval, Q.eqv, Q.add, Q.mul, Q.one, Q.zero] at h0
+    have hcd := c.den_pos
+    omega
+  | n + 2, _ => by
+    by_cases htop : Q.eqv (polyEval (chebyshevT (n + 1)) c) Q.zero
+    · have ⟨k, hk, hknz, hmax⟩ := exists_max_nonzero_cheb c (n + 1) (by omega)
+      refine ⟨k, by omega, hknz, ?_⟩
+      intro j hkj hjn
+      by_cases hjeq : j = n + 1
+      · subst hjeq; exact htop
+      · exact hmax j hkj (by omega)
+    · exact ⟨n + 1, by omega, htop, fun j hj1 hj2 => by omega⟩
+
+theorem buildColumnPolyGo_eval_of_zero_tail (mat : List (List Q)) (n col : Nat) (c : Q)
+    (hzero : ∀ j, col < j → j < n → Q.eqv (polyEval (chebyshevT j) c) Q.zero) :
+    ∀ (k : Nat) (acc : Poly), col < k →
+      Q.eqv (polyEval (buildColumnPolyGo mat n col k acc) c) (polyEval acc c) := by
+  intro k
+  generalize hm : n - k = m
+  induction m generalizing k with
+  | zero =>
+    intro acc _
+    unfold buildColumnPolyGo
+    rw [if_pos (by omega)]
+    exact Q.eqv_refl _
+  | succ m ih =>
+    intro acc hlt
+    unfold buildColumnPolyGo
+    have hkn : ¬ (k ≥ n) := by omega
+    rw [if_neg hkn]
+    have hstep := ih (k + 1) (by omega) (polyAdd acc (polyScale (getMatEntry mat k col) (chebyshevT k))) (by omega)
+    have htk : Q.eqv (polyEval (chebyshevT k) c) Q.zero := hzero k hlt (by omega)
+    have hsc : Q.eqv (polyEval (polyScale (getMatEntry mat k col) (chebyshevT k)) c) Q.zero :=
+      Q.eqv_trans (polyEval_polyScale _ _ c)
+        (Q.eqv_trans (Q.mul_congr (Q.eqv_refl _) htk) (Q.mul_zero _))
+    have hadd : Q.eqv (polyEval (polyAdd acc (polyScale (getMatEntry mat k col) (chebyshevT k))) c) (polyEval acc c) :=
+      Q.eqv_trans (polyEval_polyAdd _ _ c)
+        (Q.eqv_trans (Q.add_congr (Q.eqv_refl _) hsc) (Q.add_zero _))
+    exact Q.eqv_trans hstep hadd
+
+theorem buildColumnPoly_eval_at_max_nonzero (mat : List (List Q)) (n k : Nat) (c : Q)
+    (hk : k < n)
+    (hdiag : Q.eqv (getMatEntry mat k k) Q.one)
+    (hzero : ∀ j, k < j → j < n → Q.eqv (polyEval (chebyshevT j) c) Q.zero) :
+    Q.eqv (polyEval (buildColumnPoly mat n k) c) (polyEval (chebyshevT k) c) := by
+  unfold buildColumnPoly
+  unfold buildColumnPolyGo
+  have hkn : ¬ (k ≥ n) := by omega
+  rw [if_neg hkn]
+  have htail := buildColumnPolyGo_eval_of_zero_tail mat n k c hzero (k + 1)
+    (polyAdd [Q.zero] (polyScale (getMatEntry mat k k) (chebyshevT k))) (by omega)
+  have h0 : Q.eqv (polyEval [Q.zero] c) Q.zero := by
+    simp only [polyEval]; exact Q.eqv_trans (Q.add_congr (Q.eqv_refl Q.zero) (Q.mul_zero c)) (Q.zero_add Q.zero)
+  have hsc : Q.eqv (polyEval (polyScale (getMatEntry mat k k) (chebyshevT k)) c) (polyEval (chebyshevT k) c) :=
+    Q.eqv_trans (polyEval_polyScale _ _ c)
+      (Q.eqv_trans (Q.mul_congr hdiag (Q.eqv_refl _)) (Q.one_mul _))
+  have hadd : Q.eqv (polyEval (polyAdd [Q.zero] (polyScale (getMatEntry mat k k) (chebyshevT k))) c)
+      (polyEval (chebyshevT k) c) :=
+    Q.eqv_trans (polyEval_polyAdd _ _ c)
+      (Q.eqv_trans (Q.add_congr h0 hsc) (Q.zero_add _))
+  exact Q.eqv_trans htail hadd
+
+/-- Tail-slice column polynomials starting at index `i` up to `n - 1`. -/
+def colPolysFrom (mat : List (List Q)) (n i : Nat) : List Poly :=
+  if i >= n then [] else buildColumnPoly mat n i :: colPolysFrom mat n (i + 1)
+termination_by n - i
+
+theorem colPolysFrom_length (mat : List (List Q)) (n : Nat) :
+    ∀ (i : Nat), (colPolysFrom mat n i).length = n - i := by
+  intro i
+  generalize hm : n - i = m
+  induction m generalizing i with
+  | zero =>
+    unfold colPolysFrom; rw [if_pos (by omega)]; rfl
+  | succ m ih =>
+    unfold colPolysFrom; rw [if_neg (by omega)]
+    simp only [List.length_cons]
+    rw [ih (i + 1) (by omega)]
+
+theorem mem_colPolysFrom (mat : List (List Q)) (n k : Nat) (hk : k < n) :
+    ∀ (i : Nat), i ≤ k → buildColumnPoly mat n k ∈ colPolysFrom mat n i := by
+  intro i
+  generalize hm : n - i = m
+  induction m generalizing i with
+  | zero => intro hle; omega
+  | succ m ih =>
+    intro hle
+    unfold colPolysFrom
+    rw [if_neg (by omega)]
+    by_cases heq : i = k
+    · subst heq; exact List.Mem.head _
+    · exact List.Mem.tail _ (ih (i + 1) (by omega) (by omega))
+
+theorem list_drop_cons_of_lt {α : Type} (xs : List α) (i : Nat) (d : α) (hi : i < xs.length) :
+    xs.drop i = xs.getD i d :: xs.drop (i + 1) := by
+  induction xs generalizing i with
+  | nil => simp at hi
+  | cons x rest ih =>
+    cases i with
+    | zero => rfl
+    | succ j =>
+      simp only [List.drop_succ_cons, List.getD, List.get?_cons_succ]
+      exact ih j (by simp at hi; omega)
+
+theorem polyEval_accumulateSosSquaresGo (mat : List (List Q)) (weights : List Q) (n : Nat) (c : Q)
+    (hlen : weights.length = n) :
+    ∀ (i : Nat) (acc : Poly),
+      Q.eqv (polyEval (accumulateSosSquaresGo mat weights n i acc) c)
+        (Q.add (polyEval acc c) (sosEval (weights.drop i) (colPolysFrom mat n i) c)) := by
+  intro i
+  generalize hm : n - i = m
+  induction m generalizing i with
+  | zero =>
+    intro acc
+    unfold accumulateSosSquaresGo colPolysFrom
+    rw [if_pos (by omega), if_pos (by omega)]
+    cases weights.drop i <;> exact Q.eqv_symm (Q.add_zero _)
+  | succ m ih =>
+    intro acc
+    unfold accumulateSosSquaresGo colPolysFrom
+    rw [if_neg (by omega), if_neg (by omega)]
+    have hdrop : weights.drop i = weights.getD i Q.zero :: weights.drop (i + 1) :=
+      list_drop_cons_of_lt weights i Q.zero (by omega)
+    rw [hdrop]
+    simp only [sosEval]
+    let term := polyScale (weights.getD i Q.zero) (polyMul (buildColumnPoly mat n i) (buildColumnPoly mat n i))
+    have hstep := ih (i + 1) (by omega) (polyAdd acc term)
+    have hterm : Q.eqv (polyEval term c)
+        (Q.mul (weights.getD i Q.zero) (Q.sq (polyEval (buildColumnPoly mat n i) c))) :=
+      Q.eqv_trans (polyEval_polyScale _ _ c)
+        (Q.mul_congr (Q.eqv_refl _) (polyEval_polyMul _ _ c))
+    have hacc : Q.eqv (polyEval (polyAdd acc term) c)
+        (Q.add (polyEval acc c) (Q.mul (weights.getD i Q.zero) (Q.sq (polyEval (buildColumnPoly mat n i) c)))) :=
+      Q.eqv_trans (polyEval_polyAdd acc term c) (Q.add_congr (Q.eqv_refl _) hterm)
+    exact Q.eqv_trans hstep
+      (Q.eqv_trans (Q.add_congr hacc (Q.eqv_refl _)) (Q.add_assoc _ _ _))
+
+theorem polyEval_accumulateSosSquares (mat : List (List Q)) (weights : List Q) (n : Nat) (c : Q)
+    (hlen : weights.length = n) :
+    Q.eqv (polyEval (accumulateSosSquares mat weights n) c)
+      (sosEval weights (colPolysFrom mat n 0) c) := by
+  unfold accumulateSosSquares
+  have h := polyEval_accumulateSosSquaresGo mat weights n c hlen 0 [Q.zero]
+  simp only [List.drop_zero] at h
+  have h0 : Q.eqv (polyEval [Q.zero] c) Q.zero := by
+    simp only [polyEval]; exact Q.eqv_trans (Q.add_congr (Q.eqv_refl Q.zero) (Q.mul_zero c)) (Q.zero_add Q.zero)
+  exact Q.eqv_trans h (Q.eqv_trans (Q.add_congr h0 (Q.eqv_refl _)) (Q.zero_add _))
+
+/-- End-to-End Machine-Checked Rational SOS Soundness Theorem:
+    Whenever the executable consumer `verifyRationalSos target cert` returns `true`,
+    the target polynomial `target` is STRICTLY positive at EVERY rational `c ∈ [-1, 1]`. -/
+theorem verifyRationalSos_sound (target : Poly) (cert : RationalSosCert) (c : Q)
+    (hver : verifyRationalSos target cert = true)
+    (hlo : Q.le (Q.neg Q.one) c)
+    (hhi : Q.le c Q.one) :
+    Q.lt Q.zero (polyEval target c) := by
+  unfold verifyRationalSos at hver
+  dsimp only at hver
+  split at hver
+  · cases hver
+  split at hver
+  · cases hver
+  split at hver
+  · cases hver
+  · rename_i h_ul
+    split at hver
+    · cases hver
+    · rename_i h_len
+      split at hver
+      · cases hver
+      · rename_i h_signs
+        -- Extract checkUnitLower, lengths, and sign conditions from negated guard branches
+        have hL0 : checkUnitLower cert.L0 (cert.halfDegree + 1) = true := by
+          cases h : checkUnitLower cert.L0 (cert.halfDegree + 1) with
+          | true => rfl
+          | false => exfalso; exact h_ul (by simp [h])
+        have hD0_len : cert.D0.length = cert.halfDegree + 1 := by
+          cases h : (cert.D0.length == cert.halfDegree + 1) with
+          | true => exact beq_iff_eq.mp h
+          | false => exfalso; exact h_len (by simp [bne, h])
+        have hD1_len : cert.D1.length = cert.halfDegree := by
+          cases h : (cert.D1.length == cert.halfDegree) with
+          | true => exact beq_iff_eq.mp h
+          | false => exfalso; exact h_len (by simp [bne, h])
+        have hD0_all : cert.D0.all Q.isPos = true := by
+          cases h : cert.D0.all Q.isPos with
+          | true => rfl
+          | false => exfalso; exact h_signs (by simp [h])
+        have hD1_all : cert.D1.all Q.isNonneg = true := by
+          cases h : cert.D1.all Q.isNonneg with
+          | true => rfl
+          | false => exfalso; exact h_signs (by simp [h])
+        have hD0_pos : ∀ w ∈ cert.D0, Q.lt Q.zero w := fun w hw =>
+          (Q.isPos_true_iff w).mp (List.all_eq_true.mp hD0_all w hw)
+        have hD1_nn : ∀ v ∈ cert.D1, Q.le Q.zero v := fun v hv =>
+          (Q.isNonneg_true_iff v).mp (List.all_eq_true.mp hD1_all v hv)
+        -- Construct non-vanishing basis polynomial from maximal nonzero Chebyshev index
+        have ⟨k, hk, hknz, hmax⟩ := exists_max_nonzero_cheb c (cert.halfDegree + 1) (Nat.succ_pos _)
+        have hdiag := checkUnitLower_diag_one cert.L0 (cert.halfDegree + 1) k hL0 hk
+        have hcol_eq := buildColumnPoly_eval_at_max_nonzero cert.L0 (cert.halfDegree + 1) k c hk hdiag hmax
+        have hnonvanish : ∃ p ∈ colPolysFrom cert.L0 (cert.halfDegree + 1) 0, ¬ Q.eqv (polyEval p c) Q.zero :=
+          ⟨buildColumnPoly cert.L0 (cert.halfDegree + 1) k,
+           mem_colPolysFrom cert.L0 (cert.halfDegree + 1) k hk 0 (Nat.zero_le k),
+           Q.ne_zero_of_eqv hcol_eq hknz⟩
+        have hlen0 : cert.D0.length = (colPolysFrom cert.L0 (cert.halfDegree + 1) 0).length := by
+          rw [hD0_len, colPolysFrom_length, Nat.sub_zero]
+        have hsos_pos := rational_sos_sound cert.D0 (colPolysFrom cert.L0 (cert.halfDegree + 1) 0)
+          cert.D1 (colPolysFrom cert.L1 cert.halfDegree 0) c hlo hhi hlen0 hD0_pos hD1_nn hnonvanish
+        -- Relate polyEval of `total` to the strictly positive SOS evaluation
+        let s0 := accumulateSosSquares cert.L0 cert.D0 (cert.halfDegree + 1)
+        let s1 := accumulateSosSquares cert.L1 cert.D1 cert.halfDegree
+        let oneMinusC2 : Poly := [Q.one, Q.zero, Q.neg Q.one]
+        let total := polyTrim (polyAdd s0 (polyMul oneMinusC2 s1))
+        have htotal_eqv : Q.eqv (polyEval total c)
+            (Q.add (sosEval cert.D0 (colPolysFrom cert.L0 (cert.halfDegree + 1) 0) c)
+              (Q.mul (Q.sub Q.one (Q.sq c)) (sosEval cert.D1 (colPolysFrom cert.L1 cert.halfDegree 0) c))) := by
+          have hs0 := polyEval_accumulateSosSquares cert.L0 cert.D0 (cert.halfDegree + 1) c hD0_len
+          have hs1 := polyEval_accumulateSosSquares cert.L1 cert.D1 cert.halfDegree c hD1_len
+          have hmul := Q.eqv_trans (polyEval_polyMul oneMinusC2 s1 c)
+            (Q.mul_congr (polyEval_oneMinusC2 c) hs1)
+          exact Q.eqv_trans (polyEval_polyTrim _ c)
+            (Q.eqv_trans (polyEval_polyAdd s0 (polyMul oneMinusC2 s1) c) (Q.add_congr hs0 hmul))
+        have htotal_pos : Q.lt Q.zero (polyEval total c) := Q.pos_of_eqv_pos htotal_eqv hsos_pos
+        -- Unpack the final scale-equality check in `verifyRationalSos`
+        split at hver
+        · cases hver
+        · split at hver
+          · rename_i leadSos leadTgt _ _
+            split at hver
+            · cases hver
+            · rename_i hnz_leads
+              simp only [Bool.and_eq_true] at hver
+              have hprod_pos : Q.lt Q.zero (Q.mul leadSos leadTgt) :=
+                (Q.isPos_true_iff _).mp hver.1
+              have hpeq := polyEval_of_polyEq (polyScale leadTgt total)
+                (polyScale leadSos (polyTrim target)) c hver.2
+              -- leadTgt * total(c) == leadSos * target(c)
+              have hscaled_eq : Q.eqv (Q.mul leadTgt (polyEval total c)) (Q.mul leadSos (polyEval target c)) :=
+                Q.eqv_trans (Q.eqv_symm (polyEval_polyScale leadTgt total c))
+                  (Q.eqv_trans hpeq
+                    (Q.eqv_trans (polyEval_polyScale leadSos (polyTrim target) c)
+                      (Q.mul_congr (Q.eqv_refl leadSos) (polyEval_polyTrim target c))))
+              -- Multiply both sides by leadSos: (leadSos * leadTgt) * total(c) == leadSos^2 * target(c)
+              have hboth : Q.eqv (Q.mul (Q.sq leadSos) (polyEval target c))
+                  (Q.mul (Q.mul leadSos leadTgt) (polyEval total c)) := by
+                have h1 := Q.mul_congr (Q.eqv_refl leadSos) (Q.eqv_symm hscaled_eq)
+                have hl : Q.eqv (Q.mul (Q.sq leadSos) (polyEval target c))
+                    (Q.mul leadSos (Q.mul leadSos (polyEval target c))) :=
+                  Q.mul_assoc leadSos leadSos (polyEval target c)
+                have hr : Q.eqv (Q.mul leadSos (Q.mul leadTgt (polyEval total c)))
+                    (Q.mul (Q.mul leadSos leadTgt) (polyEval total c)) :=
+                  Q.eqv_symm (Q.mul_assoc leadSos leadTgt (polyEval total c))
+                exact Q.eqv_trans hl (Q.eqv_trans h1 hr)
+              have hlead_ne : ¬ Q.eqv leadSos Q.zero := by
+                intro h0
+                have heqb : Q.eqb leadSos Q.zero = true := (Q.eqb_true_iff _ _).mpr h0
+                exact hnz_leads (by simp [heqb])
+              have hsq_pos : Q.lt Q.zero (Q.sq leadSos) := Q.sq_pos_of_ne_zero leadSos hlead_ne
+              have hrhs_pos : Q.lt Q.zero (Q.mul (Q.mul leadSos leadTgt) (polyEval total c)) :=
+                Q.mul_pos_pos hprod_pos htotal_pos
+              have hlhs_pos : Q.lt Q.zero (Q.mul (Q.sq leadSos) (polyEval target c)) :=
+                Q.pos_of_eqv_pos hboth hrhs_pos
+              exact Q.pos_of_mul_pos_left hsq_pos hlhs_pos
+          · cases hver
 
 /-! ## 5. Golden Verification Vectors and Executable Entry Point -/
 

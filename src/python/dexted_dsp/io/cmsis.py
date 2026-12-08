@@ -27,6 +27,10 @@ from dexted_dsp.io.formats import from_cmsis_float, from_cmsis_q
 
 _C_IDENT_RE = re.compile(r'[A-Za-z][A-Za-z0-9_]*', re.ASCII)
 _SUPPORTED_CMSIS_FORMATS = ('q15', 'q31', 'f32', 'df2t_f32', 'df2t_f64')
+# Official Arm CMSIS-DSP DF1 64-bit accumulator integer guard bits above 1.frac_bits:
+# - arm_biquad_cascade_df1_q15: 34.30 signed accumulator -> 33 guard bits
+# - arm_biquad_cascade_df1_q31:  2.62 signed accumulator ->  1 guard bit (wraparound at |acc| >= 2.0)
+_CMSIS_HARDWARE_ACC_GUARD_BITS = {'q15': 33, 'q31': 1}
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,6 +131,8 @@ def _format_c_header(
     wcpg_verified: bool | None = None,
     wcpg_max_register_peak: float | None = None,
     wcpg_output_error_lsb: float | None = None,
+    wcpg_quantization: str | None = None,
+    wcpg_accumulator_guard_bits: int | None = None,
 ) -> str:
     guard = f'DEXTED_DSP_{symbol.upper()}_H'
     sym_upper = symbol.upper()
@@ -160,8 +166,11 @@ def _format_c_header(
     if wcpg_verified is True:
         peak_w = 'N/A' if wcpg_max_register_peak is None else f'{wcpg_max_register_peak:.6g}'
         err_w = 'N/A' if wcpg_output_error_lsb is None else f'{wcpg_output_error_lsb:.4g}'
+        q_mode = wcpg_quantization or 'truncate'
+        gb_str = 'unchecked' if wcpg_accumulator_guard_bits is None else f'{wcpg_accumulator_guard_bits}b'
         lines.append(
-            f' * WCPG Non-Overflow:  CERTIFIED_PASS (DF1, max reg peak {peak_w}, output err {err_w} LSB)'
+            f' * WCPG Non-Overflow:  CERTIFIED_PASS (DF1, {q_mode}, acc_guard={gb_str}, '
+            f'max reg peak {peak_w}, output err {err_w} LSB)'
         )
     scope_line = (
         ' * Scope: exact-arithmetic transfer + inductive DF1 fixed-point WCPG non-overflow.'
@@ -189,6 +198,8 @@ def _format_c_header(
     ])
     if wcpg_verified is True:
         lines.append(f'#define {sym_upper}_WCPG_VERIFIED (1)')
+        if wcpg_accumulator_guard_bits is not None:
+            lines.append(f'#define {sym_upper}_WCPG_ACC_GUARD_BITS ({wcpg_accumulator_guard_bits}U)')
     lines.extend([
         f'#define {sym_upper}_COEFFS_SHA256 "{digest}"',
         '',
@@ -231,7 +242,7 @@ def export_cmsis_c_header(
     engine: str = 'auto',
     verify_wcpg: bool = False,
     wcpg_max_input: float = 1.0,
-    wcpg_quantization: str = 'round',
+    wcpg_quantization: str = 'truncate',
     wcpg_accumulator_guard_bits: int | None = None,
 ) -> CmsisExportResult:
     """Quantize SOS sections for CMSIS-DSP, mathematically re-verify, and generate a C header."""
@@ -309,9 +320,17 @@ def export_cmsis_c_header(
     wcpg_max_register_peak: float | None = None
     wcpg_output_error_lsb: float | None = None
     wcpg_status = 'not_run'
+    resolved_acc_guard_bits: int | None = None
     if verify_wcpg and verified:
         from dexted_dsp.certification.wcpg import check_wcpg
 
+        # Enforce actual Arm CMSIS-DSP 64-bit accumulator limits by default
+        # (Q15: 34.30 -> 33 guard bits; Q31: 2.62 -> 1 guard bit to prevent silent wraparound).
+        resolved_acc_guard_bits = (
+            _CMSIS_HARDWARE_ACC_GUARD_BITS[fmt]
+            if wcpg_accumulator_guard_bits is None
+            else wcpg_accumulator_guard_bits
+        )
         wcpg_res = check_wcpg(
             q_tuple,
             fmt=fmt,
@@ -319,18 +338,42 @@ def export_cmsis_c_header(
             quantization=wcpg_quantization,
             post_shift=chosen_shift,
             max_input=wcpg_max_input,
-            accumulator_guard_bits=wcpg_accumulator_guard_bits,
+            accumulator_guard_bits=resolved_acc_guard_bits,
         )
         wcpg_cert = wcpg_res.proof or {}
         wcpg_max_register_peak = wcpg_cert.get('max_register_peak_upper')
         wcpg_output_error_lsb = wcpg_cert.get('output_error_peak_lsb')
-        if wcpg_res.verified:
+        partial_sum_ok = True
+        if wcpg_res.verified and resolved_acc_guard_bits is not None:
+            # Also prove zero intermediate MAC partial-sum wraparound inside Arm's
+            # sequential 64-bit accumulator (critical for Q31 2.62, where wraparound
+            # occurs at |partial_sum| >= 2.0 even if the final post-MAC output < 1.0).
+            ps_scale = Fraction(1, 1 << chosen_shift)
+            acc_hard_limit = Fraction(1 << resolved_acc_guard_bits, 1)
+            stage_out_peaks: dict[int, Fraction] = {}
+            for node_entry in wcpg_cert.get('nodes', ()):
+                if node_entry.get('node') == 'output':
+                    stage_out_peaks[int(node_entry['stage'])] = Fraction(node_entry['total_peak_rational'])
+            prev_peak = Fraction(*wcpg_max_input.as_integer_ratio())
+            for s_idx, sec in enumerate(q_tuple):
+                out_peak = stage_out_peaks.get(s_idx + 1, Fraction(1, 1))
+                b_l1 = sum(abs(Fraction(*c.as_integer_ratio())) for c in sec.b)
+                a_l1 = abs(Fraction(*sec.a[1].as_integer_ratio())) + abs(Fraction(*sec.a[2].as_integer_ratio()))
+                partial_bound = ps_scale * (b_l1 * prev_peak + a_l1 * out_peak)
+                if partial_bound >= acc_hard_limit:
+                    partial_sum_ok = False
+                    break
+                prev_peak = out_peak
+        if wcpg_res.verified and partial_sum_ok:
             wcpg_verified = True
             wcpg_status = 'certified'
         else:
             verified = False
             wcpg_verified = False
-            if wcpg_res.execution_status == 'resource_limited':
+            if not partial_sum_ok:
+                verification_status = 'wcpg_accumulator_wraparound_risk'
+                wcpg_status = 'condition_failed'
+            elif wcpg_res.execution_status == 'resource_limited':
                 verification_status = 'unknown'
                 wcpg_status = 'resource_limited'
             else:
@@ -364,6 +407,8 @@ def export_cmsis_c_header(
         wcpg_verified=wcpg_verified,
         wcpg_max_register_peak=wcpg_max_register_peak,
         wcpg_output_error_lsb=wcpg_output_error_lsb,
+        wcpg_quantization=wcpg_quantization if wcpg_verified else None,
+        wcpg_accumulator_guard_bits=resolved_acc_guard_bits if wcpg_verified else None,
     ) if verified else ''
     return CmsisExportResult(
         fmt=fmt,
