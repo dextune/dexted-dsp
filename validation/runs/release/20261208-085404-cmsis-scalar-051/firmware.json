@@ -1,0 +1,143 @@
+[
+  {
+    "block_sizes": [
+      1,
+      3,
+      7,
+      31,
+      64,
+      127
+    ],
+    "board": "mps2-an386",
+    "cmsis_core": "b0bbb0423b278ca632cfe1474eb227961d835fd2",
+    "cmsis_dsp": "d5717e454fec0337bef114a21f1d2d01d74f2701",
+    "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+    "cpu": "cortex-m4",
+    "elf_sha256": "8c9e54e848c76542a2caaa36d5d30e54982114e15b20af8af3c3bd2897b3afaa",
+    "emulator": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "fixture_count": 10,
+    "linker_sha256": "ce4e441e1e96ac8988f2c98d073d14c17274582249c58194d4277fd7303401ee",
+    "map_sha256": "9fd81abf65243471ff53f068d1e401124d0ac1d83027d804a4030bed54fd2313",
+    "object_sha256": {
+      "mps2-an386-arm_biquad_cascade_df1_q15.o": "ad03d9be9653f558cfa5f2720b1ba848b2fda3588d041d62ae77db9ab494d53f",
+      "mps2-an386-arm_biquad_cascade_df1_q31.o": "3403970872ef00e59c3cd6a8c614276f884f0af364d4a4f15294750426e01a38",
+      "mps2-an386-harness.o": "c7530b3b372b78d2d6abf057a5846bb69e5442c51c8d08c0c3a30c8efcb20792"
+    },
+    "release_fixture": {
+      "bundle_sha256": "16b9f32755e75b364c8781ca1719fa70457be6839b3439752281bda02b9c5719",
+      "coefficients_sha256": "7acdc9092b6080169fa84a99af67449e417c02287a0834a46a2b3fb98777be37",
+      "header_sha256": "bbe19b82744c389016dd20322f30415c683a9cf7dca37fb787b76b09270da0be"
+    },
+    "replay_output": "PASS sample and per-block state parity",
+    "samples_per_fixture": 127,
+    "scalar_flags": [
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-O2",
+      "-U__ARM_FEATURE_DSP",
+      "-U__ARM_FEATURE_MVE"
+    ],
+    "schema": "dexted-dsp/cortex-m-reference-build/v1",
+    "scope": "reference QEMU replay; not physical hardware",
+    "source_sha256": {
+      "arm_biquad_cascade_df1_q15.c": "d757b83a705463faed63e1d7f06e960e1c414ab27fd80413d7cb26046d287f75",
+      "arm_biquad_cascade_df1_q31.c": "99830b5c6dfb9fad28b64e406ceca26a5cc2e475691902b5ee9860bf0388dc9b",
+      "harness.c": "3560eb5a1ec976dc01a55c73cc2ec78c149bae6af27246e09efe9d3eef741fdd"
+    },
+    "status": "passed"
+  },
+  {
+    "block_sizes": [
+      1,
+      3,
+      7,
+      31,
+      64,
+      127
+    ],
+    "board": "mps2-an500",
+    "cmsis_core": "b0bbb0423b278ca632cfe1474eb227961d835fd2",
+    "cmsis_dsp": "d5717e454fec0337bef114a21f1d2d01d74f2701",
+    "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+    "cpu": "cortex-m7",
+    "elf_sha256": "c40193e1c9d27c014c5ce561a70e986283508957bac1c36333ff4afccef25463",
+    "emulator": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "fixture_count": 10,
+    "linker_sha256": "ce4e441e1e96ac8988f2c98d073d14c17274582249c58194d4277fd7303401ee",
+    "map_sha256": "dde1c46616f82b1d813a8d975d33fa98798e5181cbc4cdcec8e7a918381dcc2b",
+    "object_sha256": {
+      "mps2-an500-arm_biquad_cascade_df1_q15.o": "13a8ee4c6c792818772c5fe527bb7147b98d6836369804d5c07306c55cf40a41",
+      "mps2-an500-arm_biquad_cascade_df1_q31.o": "0e1e9147ccb4a266f4a9c09f9c3d3690502ea4856671a95d49995a1d7077aac6",
+      "mps2-an500-harness.o": "6f5c83fcdba176d568eb3c3d496a4b89ff6f80bc27812bf6b2459262a72c5234"
+    },
+    "release_fixture": {
+      "bundle_sha256": "16b9f32755e75b364c8781ca1719fa70457be6839b3439752281bda02b9c5719",
+      "coefficients_sha256": "7acdc9092b6080169fa84a99af67449e417c02287a0834a46a2b3fb98777be37",
+      "header_sha256": "bbe19b82744c389016dd20322f30415c683a9cf7dca37fb787b76b09270da0be"
+    },
+    "replay_output": "PASS sample and per-block state parity",
+    "samples_per_fixture": 127,
+    "scalar_flags": [
+      "-mcpu=cortex-m7",
+      "-mthumb",
+      "-O2",
+      "-U__ARM_FEATURE_DSP",
+      "-U__ARM_FEATURE_MVE"
+    ],
+    "schema": "dexted-dsp/cortex-m-reference-build/v1",
+    "scope": "reference QEMU replay; not physical hardware",
+    "source_sha256": {
+      "arm_biquad_cascade_df1_q15.c": "d757b83a705463faed63e1d7f06e960e1c414ab27fd80413d7cb26046d287f75",
+      "arm_biquad_cascade_df1_q31.c": "99830b5c6dfb9fad28b64e406ceca26a5cc2e475691902b5ee9860bf0388dc9b",
+      "harness.c": "3560eb5a1ec976dc01a55c73cc2ec78c149bae6af27246e09efe9d3eef741fdd"
+    },
+    "status": "passed"
+  },
+  {
+    "block_sizes": [
+      1,
+      3,
+      7,
+      31,
+      64,
+      127
+    ],
+    "board": "mps3-an547",
+    "cmsis_core": "b0bbb0423b278ca632cfe1474eb227961d835fd2",
+    "cmsis_dsp": "d5717e454fec0337bef114a21f1d2d01d74f2701",
+    "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+    "cpu": "cortex-m55",
+    "elf_sha256": "168298733c01bced8c1437f2239c21e18f3a5e7d5e9c2f0570d1743d806a9a0d",
+    "emulator": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "fixture_count": 10,
+    "linker_sha256": "ce4e441e1e96ac8988f2c98d073d14c17274582249c58194d4277fd7303401ee",
+    "map_sha256": "5b95f54cd4ccf621248b70d8d831e87801a46aed7e462f3dfde7d0e3c7615d5e",
+    "object_sha256": {
+      "mps3-an547-arm_biquad_cascade_df1_q15.o": "e03293f6317842014f632c7dfbb8c8126fe05b341a68b7fb8c3dc8f0663fc8cc",
+      "mps3-an547-arm_biquad_cascade_df1_q31.o": "b9168cb41282d3c84af3b348d6b48a7b787876c3a69d37f215149ac8c9817a67",
+      "mps3-an547-harness.o": "1dbe2394a810031fa76eda95787aa47d18d12872c1b479f6b3ac098c6a33aaba"
+    },
+    "release_fixture": {
+      "bundle_sha256": "16b9f32755e75b364c8781ca1719fa70457be6839b3439752281bda02b9c5719",
+      "coefficients_sha256": "7acdc9092b6080169fa84a99af67449e417c02287a0834a46a2b3fb98777be37",
+      "header_sha256": "bbe19b82744c389016dd20322f30415c683a9cf7dca37fb787b76b09270da0be"
+    },
+    "replay_output": "PASS sample and per-block state parity",
+    "samples_per_fixture": 127,
+    "scalar_flags": [
+      "-mcpu=cortex-m55",
+      "-mthumb",
+      "-O2",
+      "-U__ARM_FEATURE_DSP",
+      "-U__ARM_FEATURE_MVE"
+    ],
+    "schema": "dexted-dsp/cortex-m-reference-build/v1",
+    "scope": "reference QEMU replay; not physical hardware",
+    "source_sha256": {
+      "arm_biquad_cascade_df1_q15.c": "d757b83a705463faed63e1d7f06e960e1c414ab27fd80413d7cb26046d287f75",
+      "arm_biquad_cascade_df1_q31.c": "99830b5c6dfb9fad28b64e406ceca26a5cc2e475691902b5ee9860bf0388dc9b",
+      "harness.c": "3560eb5a1ec976dc01a55c73cc2ec78c149bae6af27246e09efe9d3eef741fdd"
+    },
+    "status": "passed"
+  }
+]

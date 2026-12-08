@@ -49,6 +49,10 @@ git push -u origin HEAD
 
 Run the release checks above before committing. Push a topic branch, review the GitHub diff and recorded VM validation results, then merge through your normal review process. Do not force-push the main branch. Build outputs in `dist/` are local artifacts, not source files to commit.
 
+## 0.5.1 scalar release evidence
+
+The [verified Linux checkpoint](../../validation/runs/release/20261208-085404-cmsis-scalar-051/README.md) records the exact source SHA, tested package SHA-256 values, and the complete scalar release run. The build and package validation apply to the source commit identified in that checkpoint.
+
 ## 4. Build and check the real distribution
 
 The current project and CLI version is `0.5.1` (standard Semantic Versioning, so `dexted_dsp.__version__` and installed wheel metadata both report `0.5.1`). Follow the [versioning rules](../../AGENTS.md#versioning-and-releases) when preparing a release.

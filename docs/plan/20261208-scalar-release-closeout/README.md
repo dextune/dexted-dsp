@@ -12,3 +12,7 @@ Baseline: `c24756fb264469e5de5a12110b460ed0b5391d4d`. The release scope is the p
 | Documentation | Ship a runnable policy-to-firmware example, semver alignment, upgrade notes and linked evidence. Scope all firmware and Lean claims to checked obligations. |
 
 The release run evaluates stock named presets with fixed ordering and their declared input envelope. Independent oracles can label an input unresolved. A production approval on an unresolved reference is published as such and cannot count as a reference-confirmed approval. Historical Dexted releases retain their own evidence.
+
+## Executed checkpoint
+
+The [release record](../../../validation/runs/release/20261208-085404-cmsis-scalar-051/README.md) pins the tested source commit, package checksums, 35 Linux validation steps, fixture outcomes, timing trials and the linked Cortex-M receipts. The scalar candidate met the declared safety and timing gates. The stock 48-section REW profile remains resource-limited under its tested envelope. The application table retains all unresolved and undecided cases.

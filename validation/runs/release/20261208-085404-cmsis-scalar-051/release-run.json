@@ -1,0 +1,200 @@
+{
+  "distribution_sha256": {
+    "dexted_dsp-0.5.1-py3-none-any.whl": "4183ca59c39c4540dc436030e3c807bb396b5baae2088dcf5f50da427a554dac",
+    "dexted_dsp-0.5.1.tar.gz": "644b05b7dc2c49afd8d19f8351d2cc3941c53b4da238d18b4e8aa70a56da89f6"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "qualification_sha256": {
+    "deployment.h": "bbe19b82744c389016dd20322f30415c683a9cf7dca37fb787b76b09270da0be",
+    "deployment.json": "16b9f32755e75b364c8781ca1719fa70457be6839b3439752281bda02b9c5719",
+    "scalar-holdout.json": "c575eac6d1bee1d173b651422ed35489224192192fc1213536e4e52feb01d81c"
+  },
+  "schema": "dexted-dsp/scalar-release-run/v1",
+  "source_commit": "561c424e78644b3e73edafe45b430d75162165e9",
+  "source_tree": "f0124703c4fff40ccac77791de458ba367452076",
+  "started_utc": "2026-12-08T08:54:04Z",
+  "status": "completed",
+  "steps": {
+    "check_documentation": {
+      "exit_code": 0,
+      "log_sha256": "4b388bf4bec32985d5c4c733d79d7d430bb94083d5c7a64311d201ac63fad3d4",
+      "seconds": 0.032
+    },
+    "check_links": {
+      "exit_code": 0,
+      "log_sha256": "fe4b71733845ede77d4150858a041a90c8687bfbf8f786c5e4df4c1658eff128",
+      "seconds": 0.064
+    },
+    "check_repository_layout": {
+      "exit_code": 0,
+      "log_sha256": "89769c6e799d7b780b060992660dcc3c6b0bdbc123d8b7f4262ca7c104f66698",
+      "seconds": 0.032
+    },
+    "cpp-build": {
+      "exit_code": 0,
+      "log_sha256": "2227ca558589ff2e7e7d1a0674216a9f0e0ea947ff9824ea02ad26c7856ab5b1",
+      "seconds": 26.904
+    },
+    "cpp-configure": {
+      "exit_code": 0,
+      "log_sha256": "d41398a7297696b305fea571da23cdb76ef9dc311ba97a921594323f204d353e",
+      "seconds": 0.315
+    },
+    "cpp-consumer-build": {
+      "exit_code": 0,
+      "log_sha256": "f7fdd8680741048873b6c11775746744428ddfbdd3b63b741597c09668eb0feb",
+      "seconds": 0.164
+    },
+    "cpp-consumer-configure": {
+      "exit_code": 0,
+      "log_sha256": "30db228b7be926a6d96654120d917f4602305bde0087eab327a693c2e8cd0e1b",
+      "seconds": 0.216
+    },
+    "cpp-consumer-test": {
+      "exit_code": 0,
+      "log_sha256": "47d293dce1b2b054feda758d7a90e0eb5dedb0611e3ca4ab2e8547cbb549d26c",
+      "seconds": 0.114
+    },
+    "cpp-install": {
+      "exit_code": 0,
+      "log_sha256": "27244e6e9142dfc8e72c3de99c2a0aebcabbc4997e583a14fd5b95c1f7e2dcae",
+      "seconds": 0.114
+    },
+    "cpp-tests": {
+      "exit_code": 0,
+      "log_sha256": "32b251c69a8091200df0c0128cc534f7398314710d3f861898aad785214bb971",
+      "seconds": 0.164
+    },
+    "firmware-export": {
+      "exit_code": 0,
+      "log_sha256": "73ce73833738ed72dd26f0278c731019c9ba26c2fac3bb901eeea65e2d9888eb",
+      "seconds": 0.065
+    },
+    "firmware-verify": {
+      "exit_code": 0,
+      "log_sha256": "d3d17135ed9b630b430604425bd4b1063ab0f6cfbf34f2d888e5f394b5fd9b1b",
+      "seconds": 0.064
+    },
+    "install-sdist": {
+      "exit_code": 0,
+      "log_sha256": "ec38f0154267fa5816a8f67a16b4a3f49f18615c2e5396069adc113997717f50",
+      "seconds": 9.792
+    },
+    "install-wheel": {
+      "exit_code": 0,
+      "log_sha256": "90d5089c80a6301080d827c339132b12588637e6accd184b759a9ea3efe8c6cb",
+      "seconds": 5.38
+    },
+    "installed-documentation": {
+      "exit_code": 0,
+      "log_sha256": "e5eb0071d531bd6f8fe1db47135b46a1badf1cab9e3fa42ccd96adcc3a46e726",
+      "seconds": 0.368
+    },
+    "installed-tests-sdist": {
+      "exit_code": 0,
+      "log_sha256": "79897d011a1aaa76145e639592b1207fa563cb1187e00ac85c3ee31c86a0b15f",
+      "seconds": 0.114
+    },
+    "installed-tests-wheel": {
+      "exit_code": 0,
+      "log_sha256": "98800759b13a22531fa06ec8930cf93cc9988685fc18b9f51f986a3477f8d7e8",
+      "seconds": 0.114
+    },
+    "lean-axiom-audit": {
+      "exit_code": 0,
+      "log_sha256": "ee182dbdc1a5c4b216515327fd1ea9cdb6fd9f238124674cede7b678c71ebff4",
+      "seconds": 0.315
+    },
+    "lean-build": {
+      "exit_code": 0,
+      "log_sha256": "15c2d386888b561c82f6846b9d4da078bbc70963fe6034877c6f21e9a6797fdd",
+      "seconds": 21.427
+    },
+    "lean-kernel": {
+      "exit_code": 0,
+      "log_sha256": "0052c995dbead1fcc363b0c8a35e8c5443f20117f419f78b8cd9d8329cb606de",
+      "seconds": 1.118
+    },
+    "lean-live-vectors": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.265
+    },
+    "lean-vectors": {
+      "exit_code": 0,
+      "log_sha256": "1d4117fe44e6ce1ad01e86cdfeb225ef1db4d414048d1aa1b7cebcdeae316cf1",
+      "seconds": 0.064
+    },
+    "legacy-scalar-corpus": {
+      "exit_code": 0,
+      "log_sha256": "2218c1c74e00df0a6db18e3d0079486533719867d7465716dcba42bbfcb83c9e",
+      "seconds": 1.868
+    },
+    "official-cmsis-host": {
+      "exit_code": 0,
+      "log_sha256": "d121754e09c2197234f605acb39a91911d6d6f706baa37c1c2702120a2b83d27",
+      "seconds": 1.172
+    },
+    "python-build": {
+      "exit_code": 0,
+      "log_sha256": "8b72aea21ae87337ff9b3cc30783fcc32e3718ed5411da4670c320bc608c1558",
+      "seconds": 0.816
+    },
+    "python-tests": {
+      "exit_code": 0,
+      "log_sha256": "f37078acf694678d36c0e9ce2a13a57e058faaf6c43fe00771eff1c40f8a97d5",
+      "seconds": 58.767
+    },
+    "qemu-linked-firmware": {
+      "exit_code": 0,
+      "log_sha256": "95a7241dc67d251333761d87109d56bfb7c938a9b0172f0287f48762741c20a1",
+      "seconds": 11.747
+    },
+    "render_hidden_peak_svg": {
+      "exit_code": 0,
+      "log_sha256": "3ac200de5613eccc9a27469a8a82d78cbb815dd4a18b25693ae619d77527de19",
+      "seconds": 0.064
+    },
+    "render_readme_diagrams": {
+      "exit_code": 0,
+      "log_sha256": "c8574cadd733b06240594926aa19c2379e1bfe116cefe279e059361f9502d5b1",
+      "seconds": 0.766
+    },
+    "scalar-holdout": {
+      "exit_code": 0,
+      "log_sha256": "6dac374e1aeb8a69d7cb92535ccc5bb75afe389f7588eb7075efaab8b79d2c4b",
+      "seconds": 29.168
+    },
+    "sympy-holdout": {
+      "exit_code": 0,
+      "log_sha256": "2436835c4f4ea7e41dc43082507597d28d46d498cc90e12cc42decce33840f1c",
+      "seconds": 0.365
+    },
+    "sympy-multidomain": {
+      "exit_code": 0,
+      "log_sha256": "dd82871369a028fb027da5516a78986a941b88d6696d1c2f7a8fe99345251256",
+      "seconds": 13.254
+    },
+    "twine": {
+      "exit_code": 0,
+      "log_sha256": "51ce3311bff203236191a27cd6f524389919744a3f76fafe6cf6adc8cc677541",
+      "seconds": 0.164
+    },
+    "venv-sdist": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.318
+    },
+    "venv-wheel": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.418
+    }
+  },
+  "unittest_disposition": [
+    "test_kernel_oom_blocks_and_recovers (runtime.test_cgroup_worker.CgroupKernelTests.test_kernel_oom_blocks_and_recovers) ... skipped 'requires explicit delegated Linux cgroup-v2 parent'",
+    "test_residual_descendant_is_killed_before_approval (runtime.test_cgroup_worker.CgroupKernelTests.test_residual_descendant_is_killed_before_approval) ... skipped 'requires explicit delegated Linux cgroup-v2 parent'",
+    "test_valid_both_workers_and_policy_receipt (runtime.test_cgroup_worker.CgroupKernelTests.test_valid_both_workers_and_policy_receipt) ... skipped 'requires explicit delegated Linux cgroup-v2 parent'"
+  ]
+}

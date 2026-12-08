@@ -1,0 +1,15 @@
+{
+  "artifact_sha256": {
+    "README.md": "b7eced39e27d2214a01d5b73ae0cbfb4a78aae816e6131ec18aca0e1e349283f",
+    "firmware.json": "c245bac221088f56a2400ae36f97a0fefbc9b67b3d3a4bf8f2887e2f1f1d9df6",
+    "qualification.json": "c575eac6d1bee1d173b651422ed35489224192192fc1213536e4e52feb01d81c",
+    "release-run.json": "bbeef61f858b152ea9570be84bde4575100db5ba2b59c81c27c801f4aba00137",
+    "room-eq-diagnostics.json": "72e429f03ffbf95906089241ce1748d7b18cbe8b7dd2868faa133c852ad6ca9d"
+  },
+  "schema": "dexted-dsp/scalar-release-checkpoint/v1",
+  "source_commit": "561c424e78644b3e73edafe45b430d75162165e9",
+  "source_tree": "f0124703c4fff40ccac77791de458ba367452076",
+  "started_utc": "2026-12-08T08:54:04Z",
+  "status": "completed",
+  "tested_version": "0.5.1"
+}
