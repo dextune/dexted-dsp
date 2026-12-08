@@ -80,3 +80,21 @@ jobs:
           export LD_LIBRARY_PATH="${{ runner.temp }}/dexted-install/lib:${{ runner.temp }}/dexted-install/lib64:${LD_LIBRARY_PATH:-}"
           export DYLD_LIBRARY_PATH="${{ runner.temp }}/dexted-install/lib:${DYLD_LIBRARY_PATH:-}"
           ctest --test-dir build-consumer -C Release --output-on-failure
+
+  official-cmsis-dsp:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Dexted DSP from repository root
+        shell: bash
+        run: python -m pip install --upgrade pip && python -m pip install .
+      - name: Compile, link, and execute exported headers against official ARM-software/CMSIS-DSP v1.16.2
+        shell: bash
+        run: python dev/tools/validation/verify_official_cmsis_dsp.py --cmsis-dir "${{ runner.temp }}/cmsis-dsp-v1.16.2"

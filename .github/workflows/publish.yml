@@ -1,27 +1,94 @@
-name: Publish to PyPI
+name: Publish to PyPI and GitHub Releases
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 permissions:
-  id-token: write
   contents: read
 
 jobs:
-  build-and-publish:
+  build:
+    name: Build, audit, and smoke-test sdist & wheel
     runs-on: ubuntu-latest
-    environment: pypi
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build sdist and wheel
+      - name: Install build and twine
+        run: python -m pip install --upgrade pip build twine
+      - name: Build sdist and wheel from repository root
+        run: python -m build --outdir dist .
+      - name: Strict package metadata and README check
+        run: python -m twine check --strict dist/*
+      - name: Verify clean isolated wheel install and tag/version match
         run: |
-          python -m pip install --upgrade pip build twine
-          python -m build . --outdir dist
-          python -m twine check dist/*
-      - name: Publish to PyPI (OIDC Trusted Publishing)
+          python -m venv .wheel-test
+          .wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-*.whl
+          .wheel-test/bin/python -c "
+          import importlib.metadata, dexted_dsp
+          from dexted_dsp import advanced
+          ver = dexted_dsp.__version__
+          assert ver == importlib.metadata.version('dexted-dsp'), (ver, importlib.metadata.version('dexted-dsp'))
+          assert hasattr(advanced, 'check_rational_sos')
+          ref = '${{ github.ref_name }}'
+          if '${{ github.ref_type }}' == 'tag':
+              assert ref == f'v{ver}', f'Tag {ref} does not match package version v{ver}'
+          print('Verified wheel version:', ver)
+          "
+          .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
+          .wheel-test/bin/python examples/phase-wcpg-and-fdn/run_demo.py
+      - name: Upload distribution artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-dists
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+
+  publish-pypi:
+    name: Publish to PyPI (OIDC Trusted Publishing)
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/dexted-dsp
+    permissions:
+      id-token: write
+    steps:
+      - name: Download distribution artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-dists
+          path: dist/
+      - name: Publish distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+
+  github-release:
+    name: Create GitHub Release
+    needs: publish-pypi
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download distribution artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-dists
+          path: dist/
+      - name: Generate SHA256SUMS.txt
+        run: (cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS.txt)
+      - name: Create GitHub Release with attached wheel, sdist, and checksums
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS.txt

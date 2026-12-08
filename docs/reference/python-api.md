@@ -1,6 +1,23 @@
 # Python interface
 
-Install with `python -m pip install .` at the repository root. The public import is `dexted_dsp`.
+Install with `python -m pip install dexted-dsp` (or `python -m pip install .` from a source checkout).
+
+## Core front-door API (`dexted_dsp`)
+
+Start here for everyday embedded fixed-point, audio EQ, and CI gate workflows:
+
+| Function | Responsibility |
+| --- | --- |
+| `pair_and_scale_sos` | Pole-zero proximity pairing + inter-stage $L_\infty$ scaling (eliminates internal Q15 clipping) |
+| `check_filter` | Whole-band exact $H_\infty$ gate (1–64 sections) with Hz/dB `DiagnosticWitness` |
+| `check_mask` | Piecewise passband/stopband Hz mask verification (`BandSpec`, with Sturm fallback) |
+| `compute_headroom` | Certified `[lower, upper]` peak gain, per-stage peaks, BIBO $\ell_1$ bound, and safe `Preamp` |
+| `analyze_fixed_point` | Exact rational Parseval $L_2$ Q15/Q31 rounding noise floor (dBFS) and guard-bit audit |
+| `export_cmsis_c_header` | Fail-closed Arm CMSIS-DSP `.h` export (`q15`, `q31`, `f32`, `df2t_f32`, `df2t_f64`) with optional `verify_wcpg=True` |
+
+## Advanced & research verifiers (`dexted_dsp.advanced`)
+
+Specialized verifiers (`check_phase_delay`, `check_wcpg`, `synthesize_fixed_point_witness`, `check_fdn`, `check_tv_svf_box`, `check_tv_svf_trajectory`, `check_rational_sos`, `cos_to_hz_enclosure`, `prepare_cascade`, `inspect_cascade`) are cleanly grouped under `dexted_dsp.advanced` and remain lazily importable from top-level `dexted_dsp` for full backwards compatibility.
 
 ```python
 from dexted_dsp import (
@@ -14,6 +31,7 @@ from dexted_dsp import (
     pair_and_scale_sos,
     verify_biquad,
 )
+from dexted_dsp import advanced
 
 b = Biquad.from_coefficients([0.25, 0.0, 0.0, -0.5, 0.0], precision='float32')
 r = certify(b, max_gain=1.0)
@@ -21,6 +39,7 @@ assert r.certified and verify_biquad(r.as_dict(), b, max_gain=1.0)
 
 res = check_filter([[0.25, 0.0, 0.0, 1.0, -0.5, 0.0]], max_gain=1.0, sample_rate_hz=48000.0)
 assert res.verified
+assert advanced.check_rational_sos([b], max_gain=1.0).verified
 ```
 
 - `Biquad` supports finite binary64 inputs. `from_coefficients(..., precision='float32')` rounds coefficients explicitly before analysis.

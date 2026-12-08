@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dexted-dsp"
 version = "0.4.0"
-description = "Zero-dependency exact H-infinity verifier, frequency-mask checker, headroom calculator, and proof-carrying CI gate for IIR/SOS filters"
+description = "Zero-dependency fixed-point Q15/Q31 scaling, fail-closed Arm CMSIS-DSP export, and exact CI safety gate for IIR/SOS filters"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE", "docs/legal/NOTICE.md"]
 authors = [{name = "DEXTUNE and Dexted DSP contributors"}]
-keywords = ["dsp", "biquad", "iir-filter", "verification", "audio-dsp", "exact-arithmetic", "cmsis-dsp", "scipy"]
+keywords = ["dsp", "biquad", "iir-filter", "cmsis-dsp", "fixed-point", "q15", "q31", "audio-dsp", "verification", "scipy"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",

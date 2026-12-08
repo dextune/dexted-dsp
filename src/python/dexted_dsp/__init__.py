@@ -1,4 +1,4 @@
-"""Dexted DSP: zero-dependency exact H-infinity verifier, headroom calculator, and proof-carrying CI gate for IIR/SOS filters."""
+"""Dexted DSP: zero-dependency fixed-point Q15/Q31 scaling, fail-closed Arm CMSIS-DSP firmware export, and exact CI safety gate for IIR/SOS filters."""
 from importlib import import_module
 from typing import TYPE_CHECKING
 
@@ -187,23 +187,17 @@ _LAZY_EXPORTS = {
 }
 
 __version__ = '0.4.0'
+# Core production front-door API (everyday embedded & CI DSP safety workflows).
+# Specialized/research verifiers (phase_delay, wcpg, fdn, tv_svf, rational_sos, hybrid)
+# are grouped under `dexted_dsp.advanced` and remain lazily importable at top level
+# for full backwards compatibility.
 __all__ = [
+    'advanced',
     'Biquad', 'coerce_sos', 'from_sos',
     'CheckResult', 'DiagnosticWitness',
-    'check_filter', 'check_biquad', 'check_sos', 'check_partitioned_sos', 'check_hybrid_sos',
-    'BandSpec', 'check_mask', 'verify_mask_certificate',
-    'PhaseDelayBandSpec', 'MinimumPhaseReport', 'check_minimum_phase',
-    'certify_phase_delay', 'check_phase_delay', 'verify_phase_delay_certificate',
-    'WcpgNodeBound', 'FixedPointOverflowWitness', 'LimitCycleWitness', 'FixedPointWitnessReport',
-    'certify_wcpg', 'check_wcpg', 'verify_wcpg_certificate', 'synthesize_fixed_point_witness',
-    'cos_to_hz_enclosure',
-    'certify_fdn', 'check_fdn', 'verify_fdn_certificate',
-    'svf_state_matrix', 'certify_tv_svf_trajectory', 'check_tv_svf_trajectory',
-    'certify_tv_svf_box', 'check_tv_svf_box', 'verify_tv_svf_certificate',
-    'certify_rational_sos', 'check_rational_sos', 'verify_rational_sos_certificate',
-    'GainBounds', 'bound_peak_gain', 'bound_sos_peak_gain',
+    'check_filter', 'check_mask', 'BandSpec',
     'HeadroomReport', 'compute_headroom', 'bibo_l1_bound',
-    'optimize_stage_order', 'balance_cascade_gains', 'pair_and_scale_sos',
+    'pair_and_scale_sos', 'balance_cascade_gains', 'optimize_stage_order',
     'FixedPointReport', 'analyze_fixed_point',
     'CmsisExportResult', 'export_cmsis_c_header',
     'from_cmsis_float', 'from_cmsis_q', 'load_filter_file',
@@ -213,6 +207,10 @@ __all__ = [
 
 
 def __getattr__(name):
+    if name == 'advanced':
+        value = import_module('.advanced', __name__)
+        globals()[name] = value
+        return value
     module = _LAZY_EXPORTS.get(name)
     if module is None:
         return _compat.module_attribute(__name__, name)

@@ -281,6 +281,36 @@ class TestEnvelopeAndCliRoundtrips(unittest.TestCase):
             self.assertTrue(hdr_pass.is_file())
             self.assertIn('#define AP_CLI_WCPG_VERIFIED (1)', hdr_pass.read_text(encoding='utf-8'))
 
+    def test_advanced_namespace_and_backwards_compat(self) -> None:
+        import dexted_dsp
+        from dexted_dsp import advanced
+
+        self.assertIs(dexted_dsp.advanced, advanced)
+        for sym in (
+            'check_phase_delay',
+            'check_minimum_phase',
+            'check_wcpg',
+            'synthesize_fixed_point_witness',
+            'check_fdn',
+            'check_tv_svf_box',
+            'check_tv_svf_trajectory',
+            'check_rational_sos',
+            'cos_to_hz_enclosure',
+            'localize_peak',
+        ):
+            self.assertIs(getattr(advanced, sym), getattr(dexted_dsp, sym))
+            self.assertIn(sym, advanced.__all__)
+        for core_sym in (
+            'check_filter',
+            'check_mask',
+            'pair_and_scale_sos',
+            'analyze_fixed_point',
+            'export_cmsis_c_header',
+            'compute_headroom',
+            'advanced',
+        ):
+            self.assertIn(core_sym, dexted_dsp.__all__)
+
 
 class TestNativePhaseDelayAndHzParity(unittest.TestCase):
     def test_native_hz_and_delay_proof_roundtrip(self) -> None:
