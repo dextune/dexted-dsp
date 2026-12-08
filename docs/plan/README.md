@@ -18,6 +18,8 @@ Every plan stored under `docs/plan/` **must** live inside its own dated subdirec
 | --- | --- | --- | --- | --- |
 | `20261208-production-dsp-roadmap/` | 2026-12-08 | Multi-document `0.4.0` -> `1.0.0` production DSP engineering plan (Day-0 fixes, CMSIS-DSP hardware safety, staged Lean 4 formal verification, WCPG/native performance, tiered validation, release gates). | **Active (proposed, not executed)** | [README.md](20261208-production-dsp-roadmap/README.md) |
 
+| `20261208-scalar-release-closeout/` | 2026-12-08 | `0.5.1` scalar release readiness and verified firmware identity | Active release closeout | [README.md](20261208-scalar-release-closeout/README.md) |
+
 ## Historical Plans Archive
 
 | Folder | Date | Scope | Status | Entrypoint |

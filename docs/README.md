@@ -43,6 +43,8 @@ Reference command: run `python dev/tools/documentation/check_links.py`, `python 
 - [Reproducible 1,200-case **synthetic** W3C EQ catalog and exact oracle](../benchmarks/suites/EQ_CATALOG_PROTOCOL.md)
 - [Mathematics reviewer request and proof obligations](research/review/INDEPENDENT_REVIEW_PACKET.md)
 
+- [0.5.1 scalar release closeout](plan/20261208-scalar-release-closeout/README.md)
+
 ## Industrial qualification plan
 
 [Master plan index](plan/README.md) · **[Active 2026-12-08 production DSP engineering plan set](plan/20261208-production-dsp-roadmap/README.md)** (split multi-document specification covering Day-0 fixes, hardware safety, staged Lean 4 verification, WCPG/native performance, tiered validation, and binary release gates). Historical plans: [2026-12-06 9.3+ roadmap](plan/20261206-roadmap-to-93-library/README.md), [2026-12-06 DSP recognition roadmap](plan/20261206-dsp-recognition-roadmap/README.md), [2026-12-03 adoption readiness plan](plan/20261203-adoption-readiness-plan/README.md), and [2026-12-03 mathematics-first research program](plan/20261203-mathematics-first-research-program/README.md).

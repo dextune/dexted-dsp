@@ -1,0 +1,1 @@
+{"accumulator_guard_bits":null,"allow_int_min":true,"initial_state":"zero","max_gain_hex":"0x1.0000000000000p+0","max_input":"1/2","post_shift":0,"profile":"cmsis-v1.16.2-df1-q31-scalar","sample_rate_hex":"0x1.7700000000000p+15","schema":"dexted-dsp/cmsis-policy/v1","symbol":"release_eq","upstream_commit":"d5717e454fec0337bef114a21f1d2d01d74f2701"}

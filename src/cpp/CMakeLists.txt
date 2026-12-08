@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(DextedDSP VERSION 0.5.0 LANGUAGES CXX)
+project(DextedDSP VERSION 0.5.1 LANGUAGES CXX)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 add_library(dexted_dsp SHARED src/c_api.cpp)

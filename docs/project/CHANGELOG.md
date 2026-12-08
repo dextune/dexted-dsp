@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1 · 2026-12-08
+
+- Tightened exact scalar DF1 impulse and tail bounds for repeated and nearby poles. Kept the existing enclosing fallback and bundle format.
+- Added optional external coefficient SHA-256 checking to `verify_cmsis_deployment` and `verify-deployment --expected-coefficients-sha256`.
+- Added a separate decision field for resource limits, insufficient bounds, and exact violations. Scalar refusals include a concrete integer witness when the zero-state probe identifies the first fault.
+- Made descriptive CLI headroom scans opt-in via `export-cmsis --diagnostics`. Python callers can use `diagnostics=False` to skip descriptive scans.
+- Added pinned application and synthetic qualification cases, detached proof timings, linked Cortex-M firmware receipts, and the [runnable scalar deployment workflow](../../examples/cmsis-scalar-release/cmsis-scalar-release.md).
+
 ## 0.5.0 · 2026-12-08
 
 - Fixed the CMSIS feedback endpoint sign check and integer witness quantization for Q15/Q31. Lean now connects the rational cosine denominator polynomial to its Schur proof, and live cascade vectors check dyadic tiling without placeholder Bernstein values.

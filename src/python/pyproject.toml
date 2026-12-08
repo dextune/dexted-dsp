@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dexted-dsp"
-version = "0.5.0"
+version = "0.5.1"
 description = "Zero-dependency fixed-point Q15/Q31 scaling, fail-closed Arm CMSIS-DSP export, and exact CI safety gate for IIR/SOS filters"
 readme = "README.md"
 requires-python = ">=3.10"

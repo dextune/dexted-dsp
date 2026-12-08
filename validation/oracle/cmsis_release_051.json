@@ -1,0 +1,141 @@
+{
+  "autoeq_commit": "7ae0f56d53074872b028649617a22bbb4232feb7",
+  "schema": "dexted-dsp/cmsis-release-holdout/v1",
+  "sources": [
+    {
+      "family": "autoeq-apple",
+      "id": "Apple AirPods Max",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/Apple AirPods Max/Apple AirPods Max ParametricEQ.txt",
+      "sha256": "4705aa1ce22c5ad6f19af2101fd5771a9cd13bfd57b1cc4770da7ff8f570a24a",
+      "split": "holdout",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Apple%20AirPods%20Max/Apple%20AirPods%20Max%20ParametricEQ.txt"
+    },
+    {
+      "family": "autoeq-audeze",
+      "id": "Audeze MM-100",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/Audeze MM-100/Audeze MM-100 ParametricEQ.txt",
+      "sha256": "87ee488ca5be1b4cf64ebd74421dc0c291e6598a6828bb21008c609fe6d05335",
+      "split": "holdout",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Audeze%20MM-100/Audeze%20MM-100%20ParametricEQ.txt"
+    },
+    {
+      "family": "autoeq-bose",
+      "id": "Bose QuietComfort 45",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/Bose QuietComfort 45/Bose QuietComfort 45 ParametricEQ.txt",
+      "sha256": "7b4eabdb515695e184e9185dc9d2f73d598bc63846a294e9ab044ef4c9e21ed2",
+      "split": "holdout",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Bose%20QuietComfort%2045/Bose%20QuietComfort%2045%20ParametricEQ.txt"
+    },
+    {
+      "family": "autoeq-focal",
+      "id": "Focal Clear",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/Focal Clear/Focal Clear ParametricEQ.txt",
+      "sha256": "d22e635a689e1f6a7a25e4e01940e87c981aa3b66235c3275e9726c457afb1a1",
+      "split": "calibration",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Focal%20Clear/Focal%20Clear%20ParametricEQ.txt"
+    },
+    {
+      "family": "autoeq-hifiman",
+      "id": "HIFIMAN Arya Organic",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/HIFIMAN Arya Organic/HIFIMAN Arya Organic ParametricEQ.txt",
+      "sha256": "72310524fb8530860da03cc77e71efafe8a00da48b14cf8af8a20cafbccdcd8e",
+      "split": "holdout",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/HIFIMAN%20Arya%20Organic/HIFIMAN%20Arya%20Organic%20ParametricEQ.txt"
+    },
+    {
+      "family": "autoeq-fiio",
+      "id": "FiiO FT1",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/FiiO FT1/FiiO FT1 ParametricEQ.txt",
+      "sha256": "2f4685a43c655545798b8c82ea7a5c78787413379b6318a9c2874ff9b5ec9034",
+      "split": "calibration",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/FiiO%20FT1/FiiO%20FT1%20ParametricEQ.txt"
+    },
+    {
+      "family": "autoeq-focal",
+      "id": "Focal Bathys",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/Focal Bathys/Focal Bathys ParametricEQ.txt",
+      "sha256": "082cee53f36458348990d2e15979f1be116d342e372d36af56a3d647d34c0dd3",
+      "split": "calibration",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Focal%20Bathys/Focal%20Bathys%20ParametricEQ.txt"
+    },
+    {
+      "family": "autoeq-truthear",
+      "id": "Truthear Hexa",
+      "kind": "autoeq",
+      "path": "results/oratory1990/in-ear/Truthear Hexa/Truthear Hexa ParametricEQ.txt",
+      "sha256": "309c0906945dae70b1d3f5f065acb77f2a916427d5883650b15ea0810868c8aa",
+      "split": "holdout",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Truthear%20Hexa/Truthear%20Hexa%20ParametricEQ.txt"
+    },
+    {
+      "family": "autoeq-sony",
+      "id": "Sony IER-M7",
+      "kind": "autoeq",
+      "path": "results/oratory1990/in-ear/Sony IER-M7/Sony IER-M7 ParametricEQ.txt",
+      "sha256": "6c2af737d9ef0e0c5ae3edc0159385b7300e1cce69b31590c5a1e7c2337ff545",
+      "split": "holdout",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Sony%20IER-M7/Sony%20IER-M7%20ParametricEQ.txt"
+    },
+    {
+      "family": "autoeq-simgot",
+      "id": "Simgot Audio EW100P",
+      "kind": "autoeq",
+      "path": "results/oratory1990/in-ear/Simgot Audio EW100P/Simgot Audio EW100P ParametricEQ.txt",
+      "sha256": "650167d39550fe5e6e6f573a5b691097c8119619c7e057b6f216f919f0c59228",
+      "split": "holdout",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Simgot%20Audio%20EW100P/Simgot%20Audio%20EW100P%20ParametricEQ.txt"
+    },
+    {
+      "family": "autoeq-fiio",
+      "id": "FiiO FH5",
+      "kind": "autoeq",
+      "path": "results/oratory1990/in-ear/FiiO FH5/FiiO FH5 ParametricEQ.txt",
+      "sha256": "945f94efec742e18321cdedb9b5b15c2863a545391632aee95754772a6d916cd",
+      "split": "calibration",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/FiiO%20FH5/FiiO%20FH5%20ParametricEQ.txt"
+    },
+    {
+      "family": "autoeq-bose",
+      "id": "Bose QuietComfort 20",
+      "kind": "autoeq",
+      "path": "results/oratory1990/in-ear/Bose QuietComfort 20/Bose QuietComfort 20 ParametricEQ.txt",
+      "sha256": "6e31230e239004d95436170c0c0504588fae80b68430ac620cfbb8f9251edf80",
+      "split": "holdout",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Bose%20QuietComfort%2020/Bose%20QuietComfort%2020%20ParametricEQ.txt"
+    },
+    {
+      "family": "repo-room-eq",
+      "id": "48-section REW room EQ",
+      "kind": "repo-preset",
+      "path": "examples/high-order-room-eq/room_crossover_48_rew.txt",
+      "sample_rate_hz": 48000,
+      "sha256": "0529645585ba5af8ebdc3856d02d83770a5d213a3745dc756b7aaefc65eba5e6",
+      "split": "holdout"
+    },
+    {
+      "family": "repo-room-eq",
+      "id": "96 kHz sub-bass REW",
+      "kind": "repo-preset",
+      "path": "examples/dsp-quantization-failures/subbass_96k_rew.txt",
+      "sample_rate_hz": 96000,
+      "sha256": "a3127165b4f003835d4fe36469b63bcf7013aaa82721427a221127d03b5d2be8",
+      "split": "holdout"
+    },
+    {
+      "family": "repo-room-eq",
+      "id": "48 kHz low-frequency room EQ",
+      "kind": "repo-preset",
+      "path": "examples/performance-showcase/data/lowfreq_room_eq_48k.json",
+      "sample_rate_hz": 48000,
+      "sha256": "6b63472d3cb2899a77ec556e7af6b92e280bdaf7d60a24e30ed66faef69354fa",
+      "split": "holdout"
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import json
 import os
 from pathlib import Path
 import random
+import re
+import shutil
 import subprocess
 import tempfile
 
@@ -74,7 +76,7 @@ def _run(*cmd, timeout=60):
 
 def _verify_source(path, pin):
     head = _run('git', '-C', str(path), 'rev-parse', 'HEAD').strip()
-    changes = _run('git', '-C', str(path), 'status', '--porcelain', '--untracked-files=no').strip()
+    changes = _run('git', '-C', str(path), 'status', '--porcelain').strip()
     if head != pin or changes:
         raise ValueError(f'expected a clean checkout of {pin} at {path}')
 
@@ -87,26 +89,36 @@ def _values(sequence):
     return ', '.join(map(_literal, sequence))
 
 
-def _fixture_c(folder, fmt, case, section_rows, cap, shift):
+def _fixture_c(folder, fmt, case, section_rows, cap, shift, *, external=None):
     name = f'{fmt}_{case}'
     if shift == 'max':
         shift = 15 if fmt == 'q15' else 30
-    policy = CmsisDeploymentPolicy(f'cmsis-v1.16.2-df1-{fmt}-scalar', max_input=cap,
-                                   symbol=name, post_shift=shift)
-    result = export_cmsis_c_header(section_rows, fmt=fmt, deployment_policy=policy, optimize_stages=False)
-    if not result.deployment_approved or (case == 'escalation' and len(result.post_shift_attempts) < 2):
-        raise RuntimeError(f'{name}: {result.verification_status} / {result.post_shift_attempts}')
-    checked = verify_cmsis_deployment(result.deployment_bundle, policy)
+    if external is None:
+        policy = CmsisDeploymentPolicy(f'cmsis-v1.16.2-df1-{fmt}-scalar', max_input=cap,
+                                       symbol=name, post_shift=shift)
+        result = export_cmsis_c_header(section_rows, fmt=fmt, deployment_policy=policy, optimize_stages=False)
+        if not result.deployment_approved or (case == 'escalation' and len(result.post_shift_attempts) < 2):
+            raise RuntimeError(f'{name}: {result.verification_status} / {result.post_shift_attempts}')
+        bundle = result.deployment_bundle
+        document = json.loads(bundle)
+        digest = document['digests']['coefficients']
+    else:
+        policy, bundle, digest = external
+        document = json.loads(bundle)
+        name = policy.symbol
+    checked = verify_cmsis_deployment(bundle, policy, expected_coefficients_sha256=digest)
     if checked.header is None:
         raise RuntimeError(f'{name}: detached verification failed')
+    rows, post_shift = document['coefficients'], document['post_shift']
     (folder / f'{name}.h').write_bytes(checked.header)
+    (folder / f'{name}.json').write_bytes(bundle)
 
     low, high = policy.input_limits
     seed = random.Random(2683)
     sequence = (low, high, 0, high, low, 0, -1, 1) + tuple(
         seed.randint(low, high) for _ in range(119)
     )
-    expected = replay_scalar_df1(result.raw_coefficients, result.post_shift, sequence, policy)
+    expected = replay_scalar_df1(rows, post_shift, sequence, policy)
     if expected.fault:
         raise RuntimeError(f'{name}: generated an invalid replay: {expected.fault}')
     stem = name.upper()
@@ -123,7 +135,7 @@ def _fixture_c(folder, fmt, case, section_rows, cap, shift):
         lines.append(f'    {name}_reset(&filter);')
         for offset in range(0, len(sequence), size):
             block = sequence[offset:offset + size]
-            trace = replay_scalar_df1(result.raw_coefficients, result.post_shift, block, policy, state=states)
+            trace = replay_scalar_df1(rows, post_shift, block, policy, state=states)
             if trace.fault or trace.samples != expected.samples[offset:offset + len(block)]:
                 raise RuntimeError(f'{name}: reference block splitting changed the verdict')
             states = trace.states
@@ -144,7 +156,9 @@ def _fixture_c(folder, fmt, case, section_rows, cap, shift):
             f'    for (uint32_t j = 0; j < {stem}_STATE_LEN; ++j) if (filter.state[j] != previous[j]) return 0;',
         ])
     lines.extend(['    return 1;', '}', ''])
-    return name, '\n'.join(lines)
+    return name, '\n'.join(lines), {'coefficients_sha256': digest,
+                                    'header_sha256': hashlib.sha256(checked.header).hexdigest(),
+                                    'bundle_sha256': hashlib.sha256(bundle).hexdigest()}
 
 
 def main(argv=None):
@@ -156,7 +170,14 @@ def main(argv=None):
     cli.add_argument('--newlib-include', type=Path)
     cli.add_argument('--binutils-prefix-dir', type=Path)
     cli.add_argument('--board', choices=tuple(BOARDS), action='append')
+    cli.add_argument('--deployment-bundle', type=Path)
+    cli.add_argument('--deployment-policy', type=Path)
+    cli.add_argument('--expected-coefficients-sha256')
+    cli.add_argument('--receipt-dir', type=Path, help='retain build inputs, objects, ELF, map, and JSON receipts')
     args = cli.parse_args(argv)
+    external_args = (args.deployment_bundle, args.deployment_policy, args.expected_coefficients_sha256)
+    if any(value is not None for value in external_args) and not all(value is not None for value in external_args):
+        cli.error('--deployment-bundle, --deployment-policy and --expected-coefficients-sha256 are required together')
     cmsis_dir, core_dir = args.cmsis_dir.resolve(), args.core_dir.resolve()
     _verify_source(cmsis_dir, UPSTREAM_CMSIS)
     _verify_source(core_dir, CORE_COMMIT)
@@ -169,12 +190,24 @@ def main(argv=None):
         folder = Path(temporary)
         fixture_code = [STARTUP]
         names = []
+        fixture_receipts = {}
         for fmt in ('q15', 'q31'):
             cases = FIXTURES if fmt == 'q15' else (*FIXTURES, Q31_ESCALATION)
             for fixture in cases:
-                name, source = _fixture_c(folder, fmt, *fixture)
+                name, source, fixture_receipt = _fixture_c(folder, fmt, *fixture)
                 names.append(name)
+                fixture_receipts[name] = fixture_receipt
                 fixture_code.append(source)
+        if args.deployment_bundle:
+            policy = CmsisDeploymentPolicy.from_bytes(args.deployment_policy.read_bytes())
+            if policy.symbol in names:
+                raise ValueError('deployment policy symbol conflicts with built-in fixtures')
+            external = (policy, args.deployment_bundle.read_bytes(), args.expected_coefficients_sha256)
+            name, fixture_source, fixture_receipt = _fixture_c(folder, policy.profile.fmt, 'external',
+                                                               None, None, None, external=external)
+            names.append(name)
+            fixture_code.append(fixture_source)
+            fixture_receipts[name] = fixture_receipt
         fixture_code.extend(['void reset_handler(void) {', '    uint32_t status = 0;'])
         for index, name in enumerate(names, 1):
             fixture_code.append(f'    if (!status && !test_{name}()) {{ semihost(4, "FAIL {name}\\n"); status = {index}; }}')
@@ -195,20 +228,63 @@ def main(argv=None):
                 extra.extend(['-isystem', str(args.newlib_include.resolve())])
             if args.binutils_prefix_dir:
                 extra.append('-B' + str(args.binutils_prefix_dir.resolve()) + os.sep)
-            command = [args.cc, *extra, f'-mcpu={cpu}', '-mthumb', '-O2', '-U__ARM_FEATURE_DSP',
-                       '-U__ARM_FEATURE_MVE', '-ffunction-sections', '-fdata-sections', '-nostdlib',
-                       '-I', str(cmsis_dir / 'Include'), '-I', str(core_dir / 'CMSIS' / 'Core' / 'Include'),
-                       '-T', str(linker), f'-Wl,--gc-sections,--defsym,stack_top={stack}',
-                       str(source), str(kernels / 'arm_biquad_cascade_df1_q15.c'),
-                       str(kernels / 'arm_biquad_cascade_df1_q31.c'), '-o', str(elf)]
+            flags = [*extra, f'-mcpu={cpu}', '-mthumb', '-O2', '-U__ARM_FEATURE_DSP',
+                     '-U__ARM_FEATURE_MVE', '-ffunction-sections', '-fdata-sections', '-nostdlib',
+                     '-I', str(cmsis_dir / 'Include'), '-I', str(core_dir / 'CMSIS' / 'Core' / 'Include')]
+            objects = []
+            sources = [source, *(kernels / f'arm_biquad_cascade_df1_{fmt}.c' for fmt in ('q15', 'q31'))]
+            commands = []
+            for input_file in sources:
+                obj = folder / f'{board}-{input_file.stem}.o'
+                command = [args.cc, *flags, '-c', str(input_file), '-o', str(obj)]
+                _run(*command, timeout=120)
+                commands.append(command)
+                objects.append(obj)
+            map_file = folder / f'{board}.map'
+            command = [args.cc, *flags, '-T', str(linker),
+                       f'-Wl,--gc-sections,--defsym,stack_top={stack},-Map={map_file}',
+                       *(str(obj) for obj in objects), '-o', str(elf)]
             _run(*command, timeout=120)
-            output = _run(args.qemu, '-M', board, '-nographic', '-monitor', 'none', '-serial', 'none',
-                          '-semihosting-config', 'enable=on,target=native', '-kernel', str(elf), timeout=15)
+            commands.append(command)
+            # The harness must reference each kernel, its dedicated object must define
+            # it, and the final ELF and link map must retain that object and symbol.
+            nm = str(args.binutils_prefix_dir / 'nm') if args.binutils_prefix_dir else 'arm-none-eabi-nm'
+            harness_symbols = _run(nm, '-u', str(objects[0]))
+            elf_symbols = _run(nm, '--defined-only', str(elf))
+            link_map = map_file.read_text(encoding='utf-8')
+            for fmt, obj in zip(('q15', 'q31'), objects[1:]):
+                symbol = f'arm_biquad_cascade_df1_{fmt}'
+                defined = _run(nm, '--defined-only', str(obj))
+                if not (re.search(r'\bU\s+' + symbol + r'$', harness_symbols, re.MULTILINE)
+                        and re.search(r'\bT\s+' + symbol + r'$', defined, re.MULTILINE)
+                        and re.search(r'\bT\s+' + symbol + r'$', elf_symbols, re.MULTILINE)
+                        and re.search(r'\.text\.' + symbol + r'\s+0x[0-9a-f]+\s+0x[0-9a-f]+\s+' + re.escape(str(obj)), link_map)):
+                    raise RuntimeError(f'{board}: linked kernel evidence missing for {symbol}')
+            replay_command = [args.qemu, '-M', board, '-nographic', '-monitor', 'none', '-serial', 'none',
+                              '-semihosting-config', 'enable=on,target=native', '-kernel', str(elf)]
+            output = _run(*replay_command, timeout=15)
             if 'PASS sample and per-block state parity' not in output:
                 raise RuntimeError(f'{board}: did not produce the required parity verdict')
-            print(json.dumps({'board': board, 'cpu': cpu, 'status': 'passed', 'fixtures': len(names),
-                              'samples_per_fixture': 127, 'block_sizes': BLOCK_SIZES,
-                              'elf_sha256': hashlib.sha256(elf.read_bytes()).hexdigest()}, sort_keys=True), flush=True)
+            sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+            destination = args.receipt_dir.resolve() / board if args.receipt_dir else None
+            def retained_command(command):
+                return [part.replace(str(folder), str(destination)) for part in command] if destination else command
+            receipt = {'schema': 'dexted-dsp/cortex-m-reference-build/v1',
+                       'board': board, 'cpu': cpu, 'status': 'passed', 'fixtures': fixture_receipts,
+                       'samples_per_fixture': 127, 'block_sizes': BLOCK_SIZES,
+                       'compiler': compiler, 'emulator': qemu, 'cmsis_dsp': UPSTREAM_CMSIS,
+                       'cmsis_core': CORE_COMMIT, 'commands': [retained_command(cmd) for cmd in commands], 'replay_command': retained_command(replay_command),
+                       'source_sha256': {str(path): sha(path) for path in sources},
+                       'linker_sha256': sha(linker), 'object_sha256': {path.name: sha(path) for path in objects},
+                       'map_sha256': sha(map_file), 'elf_sha256': sha(elf),
+                       'replay_output': output.strip(), 'scope': 'reference QEMU replay; not physical hardware'}
+            print(json.dumps(receipt, sort_keys=True), flush=True)
+            if args.receipt_dir:
+                destination.mkdir(parents=True, exist_ok=True)
+                for item in [source, linker, elf, map_file, *objects,
+                             *(folder / f'{name}{suffix}' for name in names for suffix in ('.h', '.json'))]:
+                    shutil.copy2(item, destination / item.name)
+                (destination / 'receipt.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     return 0
 
 

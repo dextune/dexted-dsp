@@ -64,6 +64,26 @@ class CmsisExportResult:
     deployment_bundle: bytes | None = None
     deployment_policy: CmsisDeploymentPolicy | None = None
     post_shift_attempts: tuple[int, ...] = ()
+    hardware_witness: dict | None = None
+
+    @property
+    def decision(self) -> str:
+        """Distinguish proof exhaustion and insufficient bounds from a witnessed violation."""
+        if self.deployment_approved:
+            return 'deployment_approved'
+        if self.verified:
+            return 'transfer_verified'
+        if self.verification_status in ('unknown', 'resource_limited'):
+            return 'resource_limited'
+        if self.hardware_witness is not None:
+            return 'constraint_violated'
+        if self.verification_status in ('wcpg_overflow_risk', 'wcpg_accumulator_wraparound_risk'):
+            return 'bound_inconclusive'
+        if self.verification_status == 'denominator_not_schur':
+            return 'constraint_violated'
+        if self.verification_status == 'verification_failed':
+            return 'verification_failed'
+        return 'transfer_not_proved'
 
     def as_dict(self) -> dict:
         return {
@@ -79,6 +99,8 @@ class CmsisExportResult:
             'hardware_profile': self.deployment_policy.profile_id if self.deployment_policy else None,
             'post_shift_attempts': list(self.post_shift_attempts),
             'verification_status': self.verification_status,
+            'decision': self.decision,
+            'hardware_witness': self.hardware_witness,
             'wcpg_verified': self.wcpg_verified,
             'wcpg_max_register_peak': self.wcpg_max_register_peak,
             'wcpg_output_error_lsb': self.wcpg_output_error_lsb,
@@ -162,7 +184,7 @@ def _format_c_header(
         else f'arm_biquad_cascade_df1_init_{fmt}'
     )
 
-    peak_str = 'UNSTABLE' if peak_upper_db is None else f'{peak_upper_db:.4f} dB'
+    peak_str = 'N/A' if peak_upper_db is None else f'{peak_upper_db:.4f} dB'
     stage_str = 'N/A' if max_internal_stage_db is None else f'{max_internal_stage_db:.4f} dB'
 
     lines = [
@@ -238,8 +260,11 @@ def export_cmsis_c_header(
     hardware_profile: str | None = None,
     sample_rate_hz: float = 48000.0,
     deployment_policy: CmsisDeploymentPolicy | None = None,
+    diagnostics: bool = True,
 ) -> CmsisExportResult:
-    """Quantize SOS sections for CMSIS-DSP, mathematically re-verify, and generate a C header."""
+    """Quantize and verify SOS. Skip descriptive peak scans with diagnostics=False."""
+    if type(diagnostics) is not bool:
+        raise ValueError('diagnostics must be a boolean')
     if fmt not in _SUPPORTED_CMSIS_FORMATS:
         raise ValueError("fmt must be 'q15', 'q31', 'f32', 'df2t_f32', or 'df2t_f64'")
     level = _resolve_verification_level(fmt, verification_level, verify_wcpg)
@@ -319,6 +344,7 @@ def export_cmsis_c_header(
     wcpg_max_register_peak = wcpg_output_error_lsb = None
     bundle = None
     approved_header = None
+    hardware_witness = None
     if policy is not None and transfer_verified:
         from dexted_dsp.certification.cmsis_bounds import prove_cmsis_bounds
         from dexted_dsp.io.cmsis_manifest import assemble_cmsis_bundle, verify_cmsis_deployment
@@ -357,10 +383,12 @@ def export_cmsis_c_header(
             'invalid_transfer_proof': 'verification_failed',
         }.get(status, status)
         verified = bundle is not None
+        if status in ('accumulator_bound_exceeded', 'register_bound_exceeded'):
+            hardware_witness = _find_scalar_fault(raw_rows, chosen_shift, policy)
 
     peak_upper_db: float | None = None
     max_internal_db: float | None = None
-    if stable:
+    if stable and diagnostics:
         rep = compute_headroom(q_tuple, target_db=20.0 * math.log10(gamma), peak_bits=peak_bits, check_stages=True)
         peak_upper_db = rep.peak_upper_db
         stage_dbs = [st.peak_upper_db for st in rep.stages if st.peak_upper_db is not None]
@@ -411,8 +439,23 @@ def export_cmsis_c_header(
         deployment_bundle=bundle,
         deployment_policy=policy,
         post_shift_attempts=tuple(attempts),
+        hardware_witness=hardware_witness,
     )
 
+
+
+def _find_scalar_fault(rows, shift, policy):
+    """Probe simple zero-state streams; a certified bound remains the approval rule."""
+    from dataclasses import asdict
+    from dexted_dsp.runtime.fixed_point import replay_scalar_df1
+
+    low, high = policy.input_limits
+    candidates = ((high,) * 24 + (low,), (low,) * 24 + (high,), (high, low) * 16)
+    for stream in candidates:
+        replay = replay_scalar_df1(rows, shift, stream, policy)
+        if replay.fault is not None:
+            return {**asdict(replay.fault), 'input_prefix': stream[:replay.fault.sample + 1]}
+    return None
 
 def _resolve_verification_level(fmt, level, legacy):
     if legacy is not None and type(legacy) is not bool:

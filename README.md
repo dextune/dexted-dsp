@@ -15,7 +15,7 @@
 
   <p>
     <a href="https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml"><img src="https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-    <a href="https://github.com/dextune/dexted-dsp/blob/main/pyproject.toml"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/version.svg" alt="Version 0.5.0"></a>
+    <a href="https://github.com/dextune/dexted-dsp/blob/main/pyproject.toml"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/version.svg" alt="Version 0.5.1"></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/pyproject.toml"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/python.svg" alt="Python 3.10+ (0 deps)"></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/src/cpp/CMakeLists.txt"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/cpp.svg" alt="C++20 (0 deps)"></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/dev/tools/validation/lean4_verifier/README.md"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/lean4.svg" alt="Lean 4 rational proofs"></a>
@@ -73,7 +73,7 @@ Reproduce all five Before/After DSP benchmarks locally in **under 1 second** (`p
 | **Embedded firmware gate** | Unverified C array + silent Q15 instability | WCPG-gated `export-cmsis` + SHA-256 `.h` | **Upstream kernel replay** |
 
 > [!IMPORTANT]
-> **Dual-verifier guarantee:** Every approval (`verified == True`, exit `0`) passes **two separated implementations**—an exact producer and an independent rational consumer (`verify_*`). Budget exhaustion returns `unknown` (exit `3`, fail-closed) and never approves deployment.
+> **Proof replay:** Transfer certificates have a separate consumer. The scalar DF1 producer selects a witness and the canonical bundle consumer recomputes the same exact bound obligations against trusted policy. A budget-limited check withholds approval.
 
 ---
 
@@ -88,7 +88,7 @@ dexted-dsp demo hidden-peak
 
 ### Python — 6-Function Core API (`dexted_dsp`)
 
-**0.5.0 fixed-point deployments** use a single verified bundle containing the C header and exact proofs. The firmware consumer checks it against a separately controlled policy. Cortex-M4, M7, and M55 scalar QEMU regression covers output samples, state across block boundaries, input refusals, and shifted Q31 exports. [Policy and migration guide](docs/reference/cmsis-deployment.md).
+**0.5.1 fixed-point deployments** bind the approved represented coefficients to a trusted policy and optional external coefficient SHA-256. The reference build records pinned linked kernels and the Cortex-M4/M7/M55 QEMU firmware replay. [Runnable export-to-firmware workflow](examples/cmsis-scalar-release/cmsis-scalar-release.md).
 
 Start with the core embedded &amp; CI front door (`pair_and_scale_sos`, `check_filter`, `check_mask`, `compute_headroom`, `analyze_fixed_point`, `export_cmsis_c_header`). Specialized verifiers (`check_phase_delay`, `check_wcpg`, `check_fdn`, `check_tv_svf_box`, `check_rational_sos`) live cleanly under `dexted_dsp.advanced`:
 
@@ -128,7 +128,7 @@ dexted-dsp check examples/high-order-room-eq/room_crossover_48_rew.txt --sample-
 # 2. Compute exact worst-case peak, BIBO l1 bound, and patch a safe Preamp:
 dexted-dsp headroom preset.txt --sample-rate 48000 --target-db -0.5 --check-stages --bibo-l1 --apply-output preset_safe.txt
 
-# 3. Quantize, verify WCPG non-overflow, and emit a SHA-256 bound Arm CMSIS-DSP header:
+# 3. Prepare and verify a scalar Q15 deployment bundle:
 dexted-dsp export-cmsis preset_safe.txt --sample-rate 48000 --fmt q15 --wcpg-max-input 0.5 --manifest main_eq.deployment.json
 ```
 
@@ -178,7 +178,7 @@ ctest --test-dir build -C Release --output-on-failure   # 8/8 native suites (f32
     max-gain: '1.0'
 ```
 
-- **Lean 4 (`v4.14.0`) standalone Consumer kernel:** Machine-checked zero-Mathlib end-to-end proofs (`schurStable_den_pos`, `quadPositiveCheck_eval_pos`, and `verifyRationalSos_sound`: `verifyRationalSos target cert = true -> forall c in [-1, 1], target(c) > 0`) with `0` `sorry`/`axiom`/`admit` under [dev/tools/validation/lean4_verifier/](dev/tools/validation/lean4_verifier/README.md).
+- **Lean 4 (`v4.14.0`) standalone Consumer kernel:** Machine-checked zero-Mathlib rational-domain theorems (`schurStable_den_pos`, `quadPositiveCheck_eval_pos`, and `verifyRationalSos_sound`: `verifyRationalSos target cert = true -> forall c in [-1, 1], target(c) > 0`) with `0` `sorry`/`axiom`/`admit` under [dev/tools/validation/lean4_verifier/](dev/tools/validation/lean4_verifier/README.md).
 - **Proof schemas:** `phase-delay/v1`, `wcpg/v1`, `fdn/v1`, `tv-svf/v1`, and `rational-sos/v1` remain available. Q15/Q31 firmware now uses the detached `deployment/v1` bundle and scalar arithmetic witness.
 
 </details>
@@ -194,10 +194,10 @@ ctest --test-dir build -C Release --output-on-failure   # 8/8 native suites (f32
 | **CamillaDSP** | Multi-channel `.yml` pipelines &amp; certified `Preamp` patching | [Verified headphone EQ](examples/verified-headphone-eq/verified-headphone-eq.md) · [Headroom](examples/camilladsp-headroom/camilladsp-headroom.md) |
 | **Arm CMSIS-DSP** | DF1 (`q15`/`q31`/`f32`) &amp; DF2T (`f32`/`f64`) `.h` + WCPG gate | [DSP &amp; CI integration](docs/guides/DSP_INTEGRATION.md) · [WebRTC bundle](examples/webrtc-proof-bundle/webrtc-proof-bundle.md) |
 
-- **Official upstream `ARM-software/CMSIS-DSP v1.16.2` C-kernel link verification (`verify_official_cmsis_dsp.py`):** All 5 exported header formats (`df1_q15`, `df1_q31`, `df1_f32`, `df2T_f32`, `df2T_f64`) compiled and linked directly against official Arm C kernels (`+91.7 dB` Q31 SNR boost, `48.2 dB` Q15 AC SNR with documented Arm `-0.5 LSB` truncation DC bias, `0` clips on WCPG-certified Q15, `2.05e-12` max error on `df2T_f64`).
+- **Historical upstream `ARM-software/CMSIS-DSP v1.16.2` C-kernel comparison (transfer-only noise fixtures):** All 5 exported header formats (`df1_q15`, `df1_q31`, `df1_f32`, `df2T_f32`, `df2T_f64`) compiled and linked directly against official Arm C kernels (`+91.7 dB` Q31 SNR boost, `48.2 dB` Q15 AC SNR with documented Arm `-0.5 LSB` truncation DC bias, `0` clips on WCPG-certified Q15, `2.05e-12` max error on `df2T_f64`).
 - **1,024-filter public-standard corpus** (W3C Audio EQ, Butterworth, Linkwitz-Riley, ITU-R BS.1770, IEC 60098 RIAA, AutoEq): **`0` false approvals**, **`0` Rational-SOS disagreements**.
 - **64-case SymPy holdout oracle &amp; 520-filter Sturm audit:** **`100%` exact agreement** (`0` false approvals).
-- **Scalar deployment scope:** Fixed-point export defaults to independently checked Q15/Q31 DF1 deployment. The bundle binds the represented coefficients and chosen shift to the caller's input cap, zero-state requirement, and pinned scalar CMSIS-DSP profile. Transfer bounds and QEMU functional replay have separate evidence.
+- **Scalar deployment scope:** Q15/Q31 fixed-point export defaults to the pinned scalar DF1 contract for bounded input and zero initial state. The [release closeout](docs/plan/20261208-scalar-release-closeout/README.md) records preset coverage, inconclusive results, and measured latency. QEMU measures functional parity for the reference build.
 
 </details>
 

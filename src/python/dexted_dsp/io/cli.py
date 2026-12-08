@@ -84,6 +84,7 @@ def _export_cmsis_command(args):
         wcpg_quantization=args.wcpg_quantization, wcpg_accumulator_guard_bits=args.wcpg_acc_guard_bits,
         verification_level=args.verification_level, hardware_profile=args.hardware_profile,
         sample_rate_hz=48000.0 if policy else (parsed.sample_rate_hz or 48000.0), deployment_policy=policy,
+        diagnostics=args.diagnostics,
     )
     payload = result.as_dict()
     payload.update(input_format=parsed.format, sample_rate_hz=parsed.sample_rate_hz)
@@ -122,7 +123,8 @@ def _verify_cmsis_command(args):
     policy = CmsisDeploymentPolicy.from_bytes(read_bounded_file(args.policy))
     snapshot = read_bounded_file(args.manifest, max_bytes=MAX_DEPLOYMENT_BYTES)
     header = read_bounded_file(args.header, max_bytes=MAX_HEADER_BYTES) if args.header else None
-    result = verify_cmsis_deployment(snapshot, policy, header=header)
+    result = verify_cmsis_deployment(snapshot, policy, header=header,
+                                     expected_coefficients_sha256=args.expected_coefficients_sha256)
     if result.deployment_approved and args.output is not None:
         _write_deployment_file(args.output, result.header.decode('ascii'))
     print(json.dumps({'status': result.status, 'deployment_approved': result.deployment_approved}))
@@ -320,6 +322,8 @@ def main(argv=None):
     exp_cmsis.add_argument('--post-shift', type=int, help='override automatic CMSIS-DSP postShift (for q15/q31)')
     exp_cmsis.add_argument('--max-gain', type=float, default=1.0, help='linear max gain cap for post-quantization verification')
     exp_cmsis.add_argument('--no-optimize-stages', action='store_true', help='keep original section ordering instead of minimizing internal peaks')
+    exp_cmsis.add_argument('--diagnostics', action='store_true',
+                           help='also compute descriptive exact peak and per-stage headroom estimates')
     exp_cmsis.add_argument('--scale-gains', action='store_true', help='balance intermediate stage gains to 0 dB via L-infinity scaling')
     exp_cmsis.add_argument('--safe-preamp', action='store_true', help='fold certified preamp attenuation before quantization')
     exp_cmsis.add_argument('--engine', choices=['auto', 'legacy', 'partitioned'], default='auto',
@@ -342,6 +346,8 @@ def main(argv=None):
     verify_deployment.add_argument('manifest', type=Path)
     verify_deployment.add_argument('--policy', type=Path, required=True)
     verify_deployment.add_argument('--header', type=Path, help='compare every byte of a detached header')
+    verify_deployment.add_argument('--expected-coefficients-sha256',
+                                   help='require the independently approved represented-coefficient SHA-256')
     verify_deployment.add_argument('--output', type=Path, help='extract the independently verified header')
 
     verify = subs.add_parser('verify', help='recheck a PASS certificate against original input')

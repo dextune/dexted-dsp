@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import hashlib
+import re
 
 from dexted_dsp.certification.verify_cmsis_bounds import CmsisBoundsBudgetError, check_cmsis_bounds
 from dexted_dsp.io._wire import canonical_json_bytes
@@ -139,8 +140,13 @@ class CmsisDeploymentVerification:
 
 
 def verify_cmsis_deployment(payload: bytes, expected_policy: CmsisDeploymentPolicy, *,
-                            header: bytes | None = None) -> CmsisDeploymentVerification:
-    """Recheck a complete generation against external policy and optional detached header."""
+                            header: bytes | None = None,
+                            expected_coefficients_sha256: str | None = None) -> CmsisDeploymentVerification:
+    """Recheck against external policy, optional header and independently selected coefficients.
+
+    The expected digest must come from a trusted release selection, not from the
+    bundle being checked. Omitting it preserves policy-only verification.
+    """
     try:
         if type(expected_policy) is not CmsisDeploymentPolicy or (header is not None and type(header) is not bytes):
             raise ValueError('a trusted CMSIS policy and optional header bytes are required')
@@ -169,6 +175,12 @@ def verify_cmsis_deployment(payload: bytes, expected_policy: CmsisDeploymentPoli
         ):
             raise ValueError('unsupported deployment transfer certificate')
         receipts = _receipts(expected_policy, rows, shift, transfer, witness)
+        if expected_coefficients_sha256 is not None and (
+            type(expected_coefficients_sha256) is not str
+            or re.fullmatch(r'[0-9a-f]{64}', expected_coefficients_sha256, re.ASCII) is None
+            or receipts['coefficients'] != expected_coefficients_sha256
+        ):
+            raise ValueError('external coefficient digest mismatch')
         expected_header = _header(expected_policy, rows, shift, receipts).encode('ascii')
         if (document['digests'] != {**receipts, 'header': _digest('header', expected_header)}
                 or type(document['header']) is not str or document['header'].encode('ascii') != expected_header

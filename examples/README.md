@@ -4,6 +4,7 @@ Run these workflows against an installed checkout. Each guide records the librar
 
 | Goal | Workflow |
 | :-- | :-- |
+| Verify an expected Q31 header and replay the linked scalar firmware | [Scalar CMSIS-DSP release](cmsis-scalar-release/cmsis-scalar-release.md) |
 | Run 5 zero-dependency Before vs After demos (clipping, +33 dB Q15 SNR, -98 dB noise floor, mask leak, 48-section export) | [Runnable 5-example performance showcase](performance-showcase/performance-showcase.md) |
 | Certify minimum-phase, group-delay ripple, Sturm tight masks, DF1 vs DF2 Q15 overflow witnesses & WCPG-gated CMSIS export | [Phase-delay, WCPG overflow & CMSIS gate](phase-wcpg-and-fdn/phase-wcpg-and-fdn.md) |
 | Certify piecewise passband ripple and stopband attenuation masks (`dexted-dsp/mask/v1`) | [Piecewise filter mask verification](filter-mask-verification/filter-mask-verification.md) |

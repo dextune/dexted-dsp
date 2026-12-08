@@ -136,6 +136,19 @@ python dev/tools/validation/qualify_cmsis_scalar.py
 
 The harness checks all output samples and four state registers per stage at every block boundary. It also checks rejected input leaves preexisting output and state untouched. The [0.5.0 checkpoint](../../validation/runs/deployment/20261208-073000-cmsis-scalar-release/README.md) records local scope and exact tool versions.
 
+### Complete Linux scalar release check
+
+From a clean committed checkout, install the Python `dev`, `audit`, and `camilladsp` extras, set `lake` from the pinned Lean toolchain on `PATH`, and install CMake, a C/C++ compiler, the Arm bare-metal compiler, and QEMU. Run:
+
+```bash
+python dev/tools/validation/run_scalar_release_checks.py \
+  --output /path/to/fresh-release-receipt \
+  --cmsis-dir /path/to/cmsis-dsp --core-dir /path/to/cmsis-core \
+  --autoeq-dir /path/to/autoeq-inputs --fetch
+```
+
+The command checks native and installed Python packages, exact oracles, Lean vectors, host and linked Cortex-M firmware, the predeclared holdout, and the release timings. It emits the tested commit, exact package and artifact digests, step exits, and skips. Select `--performance-cpu` to pin the timed subprocess on Linux. See the [release protocol](../plan/20261208-scalar-release-closeout/README.md) for the timing scope. Hosted platform results use separate evidence.
+
 ## 9. Documentation and release checks
 
 ```bash

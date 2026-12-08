@@ -23,11 +23,17 @@ Path("policy.json").write_bytes(policy.to_bytes())
 
 ```bash
 dexted-dsp export-cmsis preset.json --policy policy.json --manifest main_eq.deployment.json
-dexted-dsp verify-deployment main_eq.deployment.json --policy policy.json --output main_eq.h
-dexted-dsp verify-deployment main_eq.deployment.json --policy policy.json --header main_eq.h
+dexted-dsp verify-deployment main_eq.deployment.json --policy policy.json \
+  --expected-coefficients-sha256 "$EXPECTED_COEFFICIENTS_SHA256" --output main_eq.h
+dexted-dsp verify-deployment main_eq.deployment.json --policy policy.json \
+  --expected-coefficients-sha256 "$EXPECTED_COEFFICIENTS_SHA256" --header main_eq.h
 ```
 
 Supply `--policy` to fix the format, symbol, gain, sample rate, input cap, optional pinned shift, and optional tighter accumulator limit for the export. With individual arguments instead, `--wcpg-max-input` accepts exact decimal or rational text. The Python API accepts a `CmsisDeploymentPolicy` via `deployment_policy` and returns its serialized candidate in `deployment_bundle`. Pass those bytes and a trusted policy to `verify_cmsis_deployment`, and use the header bytes returned by that consumer.
+
+Supply the expected represented-coefficient SHA-256 from the independently reviewed firmware configuration. An otherwise valid candidate with different coefficients is refused. Python callers can pass `expected_coefficients_sha256` to `verify_cmsis_deployment`. The format and existing transport stay compatible with 0.5.0. The [firmware workflow](../../examples/cmsis-scalar-release/cmsis-scalar-release.md) illustrates the digest and linked ELF receipt.
+
+`export-cmsis` skips descriptive peak scans unless `--diagnostics` is selected. Python callers can pass `diagnostics=False`. Given the same represented coefficients, this option leaves the strict bundle and verdict invariant. Preparation options such as stage reordering and preamp calculation have their own costs and can change the represented coefficients.
 
 The accepted integer input interval comes directly from the independent cap. If `F` is the profile's fractional width, the magnitude limit is `floor(max_input * 2**F)`, intersected with the signed format interval. `allow_int_min=False` excludes the negative endpoint at full scale. A producer cannot substitute a smaller certified input interval. A lower cap becomes effective when the downstream caller changes its policy and checks the new generation.
 
@@ -44,7 +50,7 @@ The canonical C header exposes a `<symbol>_deployment` object and allocation-fre
 | Exit | Outcome |
 | --- | --- |
 | 0 | Requested verification passed. For deployment, require `deployment_approved=true`. |
-| 1 | Transfer violation or sufficient accumulator/register condition failed. A sufficient-condition refusal alone does not prove an overflow occurred. |
+| 1 | Transfer or hardware condition refused. The `decision` field distinguishes a witnessed or exact violation from `bound_inconclusive` and `transfer_not_proved`. A hardware witness includes the first fault and its input prefix when an exact probe finds one. |
 | 2 | Invalid input, profile, invocation, proof, or bound artifact. |
 | 3 | Insufficient proof resources. Preserve the last approved generation. |
 

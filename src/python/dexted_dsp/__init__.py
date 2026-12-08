@@ -192,7 +192,7 @@ _LAZY_EXPORTS = {
     'publish_artifact_bundle': '.io.artifact',
 }
 
-__version__ = '0.5.0'
+__version__ = '0.5.1'
 # Core production front-door API (everyday embedded & CI DSP safety workflows).
 # Specialized/research verifiers (phase_delay, wcpg, fdn, tv_svf, rational_sos, hybrid)
 # are grouped under `dexted_dsp.advanced` and remain lazily importable at top level
