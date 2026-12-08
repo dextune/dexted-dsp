@@ -1,6 +1,6 @@
 # Dexted DSP — architecture and capabilities overview
 
-**Version 0.4.0** · Zero-dependency Python 3.10+ & C++20 · [MIT License](../../LICENSE)
+**Version 0.5.0** · Zero-dependency Python 3.10+ & C++20 · [MIT License](../../LICENSE)
 
 [Get started](../../README.md#quickstart) · [User guide](../guides/USER_GUIDE.md) · [DSP & CI integration](../guides/DSP_INTEGRATION.md) · [Benchmarks](../benchmarks/BENCHMARKS.md) · [Mathematics](../research/MATHEMATICS.md)
 

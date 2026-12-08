@@ -98,3 +98,48 @@ jobs:
       - name: Compile, link, and execute exported headers against official ARM-software/CMSIS-DSP v1.16.2
         shell: bash
         run: python dev/tools/validation/verify_official_cmsis_dsp.py --cmsis-dir "${{ runner.temp }}/cmsis-dsp-v1.16.2"
+
+  cortex-m-scalar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install cross toolchain and QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-arm gcc-arm-none-eabi libnewlib-dev
+          python -m pip install .
+      - name: Check out pinned Arm sources
+        run: |
+          git clone --depth 1 --branch v1.16.2 https://github.com/ARM-software/CMSIS-DSP.git "${RUNNER_TEMP}/cmsis-dsp"
+          git clone --depth 1 --branch v6.1.0 https://github.com/ARM-software/CMSIS_6.git "${RUNNER_TEMP}/cmsis-core"
+      - name: Replay certified Q15 and Q31 firmware on M4, M7, and M55
+        run: |
+          python dev/tools/validation/verify_cortex_m_cmsis.py --cmsis-dir "${RUNNER_TEMP}/cmsis-dsp" --core-dir "${RUNNER_TEMP}/cmsis-core" --newlib-include /usr/include/newlib
+          python dev/tools/validation/qualify_cmsis_scalar.py
+
+  lean4-rational:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the Lean toolchain pinned in the verifier
+        run: |
+          TOOLCHAIN=$(cat dev/tools/validation/lean4_verifier/lean-toolchain)
+          VERSION=${TOOLCHAIN#leanprover/lean4:v}
+          curl --fail --location --retry 2 "https://github.com/leanprover/lean4/releases/download/v${VERSION}/lean-${VERSION}-linux.tar.zst" --output "${RUNNER_TEMP}/lean.tar.zst"
+          tar --zstd -xf "${RUNNER_TEMP}/lean.tar.zst" -C "${RUNNER_TEMP}"
+          echo "${RUNNER_TEMP}/lean-${VERSION}-linux/bin" >> "$GITHUB_PATH"
+          python -m pip install .
+      - name: Compile Lean proofs and live rational vectors
+        run: |
+          python dev/tools/validation/lean4_verifier/export_lean_vectors.py --check
+          python dev/tools/validation/lean4_verifier/export_lean_vectors.py --output "${RUNNER_TEMP}/ExportedVectors.lean"
+          cd dev/tools/validation/lean4_verifier
+          lake build
+          lake exe dexted_verifier
+          lake env lean "${RUNNER_TEMP}/ExportedVectors.lean"

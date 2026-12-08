@@ -164,23 +164,25 @@ def _auto_post_shift(rows: tuple[Biquad, ...], frac_bits: int, post_shift: int |
         if type(post_shift) is not int or not 0 <= post_shift <= max_shift:
             raise ValueError(f'post_shift must be an integer in [0, {max_shift}]')
         return post_shift
-    max_coeff = max(
-        abs(Fraction(*c.as_integer_ratio()))
-        for r in rows
-        for c in r.coefficients
-    )
-    limit = Fraction((1 << frac_bits) - 1, 1 << frac_bits)
+    coefficients = tuple(Fraction(c) for row in rows for c in _cmsis_taps(row))
+    lower = min(coefficients)
+    upper = max(coefficients)
     for ps in range(max_shift + 1):
-        if max_coeff <= limit * (1 << ps):
+        ulp = Fraction(1 << ps, 1 << frac_bits)
+        if -(1 << frac_bits) * ulp <= lower and upper <= ((1 << frac_bits) - 1) * ulp:
             return ps
     raise ValueError('coefficients exceed representable fixed-point post_shift range')
+
+
+def _cmsis_taps(row: Biquad) -> tuple[float, float, float, float, float]:
+    return (*row.b, -row.a[1], -row.a[2])
 
 
 def _is_grid_aligned(rows: tuple[Biquad, ...], frac_bits: int, post_shift: int) -> bool:
     scale = Fraction(1 << frac_bits, 1 << post_shift)
     limit = 1 << frac_bits
     for r in rows:
-        for c in r.coefficients:
+        for c in _cmsis_taps(r):
             scaled = Fraction(*c.as_integer_ratio()) * scale
             if scaled.denominator != 1 or not (-limit <= scaled.numerator < limit):
                 return False
@@ -581,11 +583,11 @@ def _quantize_coeff_rows(rows: tuple[Biquad, ...], frac_bits: int, post_shift: i
     out: list[tuple[int, int, int, int, int]] = []
     for r in rows:
         q_vals = []
-        for c in r.coefficients:
+        for c in _cmsis_taps(r):
             v = round(Fraction(*c.as_integer_ratio()) * mult)
             v = max(min_int, min(max_int, v))
             q_vals.append(int(v))
-        out.append((q_vals[0], q_vals[1], q_vals[2], q_vals[3], q_vals[4]))
+        out.append((q_vals[0], q_vals[1], q_vals[2], -q_vals[3], -q_vals[4]))
     return out
 
 

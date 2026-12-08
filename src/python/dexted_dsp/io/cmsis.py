@@ -10,6 +10,7 @@ End-to-end embedded firmware pipeline:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from enum import Enum
 from fractions import Fraction
 import hashlib
 import math
@@ -23,14 +24,14 @@ from dexted_dsp.certification.headroom import compute_headroom, optimize_stage_o
 from dexted_dsp.filters.cascade import validate_sections
 from dexted_dsp.filters.model import Biquad, positive_gamma
 from dexted_dsp.io._eq import _apply_preamp_to_first
+from dexted_dsp.io.cmsis_profiles import CmsisDeploymentPolicy, PROFILE_FOR_FORMAT
 from dexted_dsp.io.formats import from_cmsis_float, from_cmsis_q
 
 _C_IDENT_RE = re.compile(r'[A-Za-z][A-Za-z0-9_]*', re.ASCII)
 _SUPPORTED_CMSIS_FORMATS = ('q15', 'q31', 'f32', 'df2t_f32', 'df2t_f64')
-# Official Arm CMSIS-DSP DF1 64-bit accumulator integer guard bits above 1.frac_bits:
-# - arm_biquad_cascade_df1_q15: 34.30 signed accumulator -> 33 guard bits
-# - arm_biquad_cascade_df1_q31:  2.62 signed accumulator ->  1 guard bit (wraparound at |acc| >= 2.0)
-_CMSIS_HARDWARE_ACC_GUARD_BITS = {'q15': 33, 'q31': 1}
+class VerificationLevel(str, Enum):
+    TRANSFER_ONLY = 'transfer_only'
+    HARDWARE_SAFE = 'hardware_safe'
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,6 +58,12 @@ class CmsisExportResult:
     wcpg_max_register_peak: float | None = None
     wcpg_output_error_lsb: float | None = None
     wcpg_status: str = 'not_run'
+    transfer_verified: bool = False
+    verification_level: VerificationLevel = VerificationLevel.TRANSFER_ONLY
+    deployment_approved: bool = False
+    deployment_bundle: bytes | None = None
+    deployment_policy: CmsisDeploymentPolicy | None = None
+    post_shift_attempts: tuple[int, ...] = ()
 
     def as_dict(self) -> dict:
         return {
@@ -66,6 +73,11 @@ class CmsisExportResult:
             'post_shift': self.post_shift,
             'max_gain': self.max_gain,
             'verified': self.verified,
+            'transfer_verified': self.transfer_verified,
+            'verification_level': self.verification_level.value,
+            'deployment_approved': self.deployment_approved,
+            'hardware_profile': self.deployment_policy.profile_id if self.deployment_policy else None,
+            'post_shift_attempts': list(self.post_shift_attempts),
             'verification_status': self.verification_status,
             'wcpg_verified': self.wcpg_verified,
             'wcpg_max_register_peak': self.wcpg_max_register_peak,
@@ -128,11 +140,6 @@ def _format_c_header(
     stage_order: Sequence[int],
     digest: str,
     raw_rows: Sequence[Sequence[int | float]],
-    wcpg_verified: bool | None = None,
-    wcpg_max_register_peak: float | None = None,
-    wcpg_output_error_lsb: float | None = None,
-    wcpg_quantization: str | None = None,
-    wcpg_accumulator_guard_bits: int | None = None,
 ) -> str:
     guard = f'DEXTED_DSP_{symbol.upper()}_H'
     sym_upper = symbol.upper()
@@ -163,23 +170,9 @@ def _format_c_header(
         f' * Format:             CMSIS-DSP {fmt.upper()} ({cmsis_type}, {init_fn})',
         f' * Verification:       CERTIFIED_PASS (cap: {max_gain:g} linear)',
     ]
-    if wcpg_verified is True:
-        peak_w = 'N/A' if wcpg_max_register_peak is None else f'{wcpg_max_register_peak:.6g}'
-        err_w = 'N/A' if wcpg_output_error_lsb is None else f'{wcpg_output_error_lsb:.4g}'
-        q_mode = wcpg_quantization or 'truncate'
-        gb_str = 'unchecked' if wcpg_accumulator_guard_bits is None else f'{wcpg_accumulator_guard_bits}b'
-        lines.append(
-            f' * WCPG Non-Overflow:  CERTIFIED_PASS (DF1, {q_mode}, acc_guard={gb_str}, '
-            f'max reg peak {peak_w}, output err {err_w} LSB)'
-        )
-    scope_line = (
-        ' * Scope: exact-arithmetic transfer + inductive DF1 fixed-point WCPG non-overflow.'
-        if wcpg_verified is True
-        else ' * Scope: exact-arithmetic transfer; DSP roundoff and overflow are outside this proof.'
-    )
     lines.extend([
         f' * Model Peak Upper:   {peak_str}',
-        scope_line,
+        ' * Scope: TRANSFER_ONLY; no fixed-point deployment approval.',
         f' * Max Internal Stage: {stage_str}',
         f' * Applied Preamp:     {applied_preamp_db:.2f} dB',
         f' * Stage Order:        {list(stage_order)}',
@@ -195,11 +188,8 @@ def _format_c_header(
         f'#define {sym_upper}_STATE_LEN ({n_stages * state_per_stage}U)',
         f'#define {sym_upper}_POST_SHIFT ({post_shift})',
         f'#define {sym_upper}_VERIFIED (1)',
+        f'#define {sym_upper}_TRANSFER_VERIFIED (1)',
     ])
-    if wcpg_verified is True:
-        lines.append(f'#define {sym_upper}_WCPG_VERIFIED (1)')
-        if wcpg_accumulator_guard_bits is not None:
-            lines.append(f'#define {sym_upper}_WCPG_ACC_GUARD_BITS ({wcpg_accumulator_guard_bits}U)')
     lines.extend([
         f'#define {sym_upper}_COEFFS_SHA256 "{digest}"',
         '',
@@ -240,18 +230,43 @@ def export_cmsis_c_header(
     apply_safe_preamp: bool = False,
     peak_bits: int = 10,
     engine: str = 'auto',
-    verify_wcpg: bool = False,
-    wcpg_max_input: float = 1.0,
+    verify_wcpg: bool | None = None,
+    wcpg_max_input: float | Fraction = 1.0,
     wcpg_quantization: str = 'truncate',
     wcpg_accumulator_guard_bits: int | None = None,
+    verification_level: VerificationLevel | str | None = None,
+    hardware_profile: str | None = None,
+    sample_rate_hz: float = 48000.0,
+    deployment_policy: CmsisDeploymentPolicy | None = None,
 ) -> CmsisExportResult:
     """Quantize SOS sections for CMSIS-DSP, mathematically re-verify, and generate a C header."""
     if fmt not in _SUPPORTED_CMSIS_FORMATS:
         raise ValueError("fmt must be 'q15', 'q31', 'f32', 'df2t_f32', or 'df2t_f64'")
-    if type(verify_wcpg) is not bool:
-        raise TypeError('verify_wcpg must be a bool')
-    if verify_wcpg and fmt not in ('q15', 'q31'):
-        raise ValueError("verify_wcpg=True is only supported for fixed-point formats 'q15' and 'q31'")
+    level = _resolve_verification_level(fmt, verification_level, verify_wcpg)
+    policy = None
+    if level is VerificationLevel.HARDWARE_SAFE:
+        profile = PROFILE_FOR_FORMAT[fmt]
+        if deployment_policy is not None and type(deployment_policy) is not CmsisDeploymentPolicy:
+            raise ValueError('expected a CmsisDeploymentPolicy')
+        if wcpg_quantization != 'truncate':
+            raise ValueError('the scalar CMSIS-DSP profile requires truncation')
+        if hardware_profile is not None and hardware_profile != profile.profile_id:
+            raise ValueError('profile does not match the scalar format')
+        if deployment_policy is not None:
+            if deployment_policy.profile != profile:
+                raise ValueError('external policy profile does not match fmt')
+            if (post_shift is not None or max_gain != 1.0 or symbol != 'dexted_eq'
+                    or wcpg_max_input != 1.0 or wcpg_accumulator_guard_bits is not None
+                    or sample_rate_hz != 48000.0):
+                raise ValueError('external policy and individual policy arguments cannot be combined')
+            policy = deployment_policy
+        else:
+            policy = CmsisDeploymentPolicy(profile.profile_id, sample_rate_hz, max_gain, wcpg_max_input,
+                                           True, symbol, post_shift, wcpg_accumulator_guard_bits)
+        symbol, max_gain, post_shift = policy.symbol, policy.max_gain, policy.post_shift
+    elif (deployment_policy is not None or hardware_profile is not None or wcpg_quantization != 'truncate'
+          or wcpg_accumulator_guard_bits is not None):
+        raise ValueError('hardware options require hardware_safe verification')
     if engine not in ('auto', 'legacy', 'partitioned'):
         raise ValueError("engine must be 'auto', 'legacy', or 'partitioned'")
     if not isinstance(symbol, str) or not _C_IDENT_RE.fullmatch(symbol):
@@ -295,94 +310,53 @@ def export_cmsis_c_header(
         chosen_shift, raw_rows = _quantize_fixed(working, fmt, post_shift)
         q_tuple = from_cmsis_q(raw_rows, fmt=fmt, post_shift=chosen_shift)
 
-    # The verifier reads the exact values encoded by the generated literals/layout.
-    # Headroom diagnostics do not determine the deployment coefficient verdict.
-    chosen_engine = ('legacy' if len(q_tuple) <= 32 else 'partitioned') if engine == 'auto' else engine
-    stable = all(certify(section).denominator_stable for section in q_tuple)
-    if not stable:
-        gate = None
-    elif chosen_engine == 'partitioned':
-        prec_check = 'float32' if fmt in ('f32', 'df2t_f32') else 'float64'
-        gate = check_partitioned_sos(q_tuple, max_gain=gamma, precision=prec_check)
-    else:
-        gate = check_sos(q_tuple, max_gain=gamma)
-    verified = gate is not None and gate.verified
-    if gate is None:
-        verification_status = 'denominator_not_schur'
-    elif gate.execution_status == 'resource_limited':
-        verification_status = 'resource_limited'
-    elif gate.math_status == 'certified' and not verified:
-        verification_status = 'verification_failed'
-    else:
-        verification_status = gate.math_status
-
-    wcpg_verified: bool | None = None
-    wcpg_max_register_peak: float | None = None
-    wcpg_output_error_lsb: float | None = None
+    attempts = [chosen_shift]
+    stable, gate, verification_status = _check_transfer(q_tuple, gamma, fmt, engine)
+    transfer_verified = gate is not None and gate.verified
+    verified = transfer_verified
+    wcpg_verified = None
     wcpg_status = 'not_run'
-    resolved_acc_guard_bits: int | None = None
-    if verify_wcpg and verified:
-        from dexted_dsp.certification.wcpg import check_wcpg
+    wcpg_max_register_peak = wcpg_output_error_lsb = None
+    bundle = None
+    approved_header = None
+    if policy is not None and transfer_verified:
+        from dexted_dsp.certification.cmsis_bounds import prove_cmsis_bounds
+        from dexted_dsp.io.cmsis_manifest import assemble_cmsis_bundle, verify_cmsis_deployment
 
-        # Enforce actual Arm CMSIS-DSP 64-bit accumulator limits by default
-        # (Q15: 34.30 -> 33 guard bits; Q31: 2.62 -> 1 guard bit to prevent silent wraparound).
-        resolved_acc_guard_bits = (
-            _CMSIS_HARDWARE_ACC_GUARD_BITS[fmt]
-            if wcpg_accumulator_guard_bits is None
-            else wcpg_accumulator_guard_bits
-        )
-        wcpg_res = check_wcpg(
-            q_tuple,
-            fmt=fmt,
-            topology='df1',
-            quantization=wcpg_quantization,
-            post_shift=chosen_shift,
-            max_input=wcpg_max_input,
-            accumulator_guard_bits=resolved_acc_guard_bits,
-        )
-        wcpg_cert = wcpg_res.proof or {}
-        wcpg_max_register_peak = wcpg_cert.get('max_register_peak_upper')
-        wcpg_output_error_lsb = wcpg_cert.get('output_error_peak_lsb')
-        partial_sum_ok = True
-        if wcpg_res.verified and resolved_acc_guard_bits is not None:
-            # Also prove zero intermediate MAC partial-sum wraparound inside Arm's
-            # sequential 64-bit accumulator (critical for Q31 2.62, where wraparound
-            # occurs at |partial_sum| >= 2.0 even if the final post-MAC output < 1.0).
-            ps_scale = Fraction(1, 1 << chosen_shift)
-            acc_hard_limit = Fraction(1 << resolved_acc_guard_bits, 1)
-            stage_out_peaks: dict[int, Fraction] = {}
-            for node_entry in wcpg_cert.get('nodes', ()):
-                if node_entry.get('node') == 'output':
-                    stage_out_peaks[int(node_entry['stage'])] = Fraction(node_entry['total_peak_rational'])
-            prev_peak = Fraction(*wcpg_max_input.as_integer_ratio())
-            for s_idx, sec in enumerate(q_tuple):
-                out_peak = stage_out_peaks.get(s_idx + 1, Fraction(1, 1))
-                b_l1 = sum(abs(Fraction(*c.as_integer_ratio())) for c in sec.b)
-                a_l1 = abs(Fraction(*sec.a[1].as_integer_ratio())) + abs(Fraction(*sec.a[2].as_integer_ratio()))
-                partial_bound = ps_scale * (b_l1 * prev_peak + a_l1 * out_peak)
-                if partial_bound >= acc_hard_limit:
-                    partial_sum_ok = False
-                    break
-                prev_peak = out_peak
-        if wcpg_res.verified and partial_sum_ok:
-            wcpg_verified = True
-            wcpg_status = 'certified'
-        else:
-            verified = False
-            wcpg_verified = False
-            if not partial_sum_ok:
-                verification_status = 'wcpg_accumulator_wraparound_risk'
-                wcpg_status = 'condition_failed'
-            elif wcpg_res.execution_status == 'resource_limited':
-                verification_status = 'unknown'
-                wcpg_status = 'resource_limited'
-            else:
-                verification_status = 'wcpg_overflow_risk'
-                wcpg_status = (
-                    'verification_failed'
-                    if wcpg_res.proof_status == 'invalid'
-                    else wcpg_res.math_status
-                )
+        ceiling = min(chosen_shift + 4, policy.profile.max_post_shift)
+        while True:
+            status, bounds_proof, bounds = prove_cmsis_bounds(raw_rows, chosen_shift, policy)
+            if status != 'accumulator_bound_exceeded' or fmt != 'q31' or post_shift is not None or chosen_shift == ceiling:
+                break
+            chosen_shift, raw_rows = _quantize_fixed(working, fmt, chosen_shift + 1)
+            attempts.append(chosen_shift)
+            q_tuple = from_cmsis_q(raw_rows, fmt=fmt, post_shift=chosen_shift)
+            stable, gate, verification_status = _check_transfer(q_tuple, gamma, fmt, engine)
+            transfer_verified = gate is not None and gate.verified
+            if not transfer_verified:
+                status, bounds_proof, bounds = verification_status, None, ()
+                break
+        if bounds_proof is not None:
+            candidate = assemble_cmsis_bundle(policy, raw_rows, chosen_shift, gate.proof, bounds_proof)
+            reviewed = verify_cmsis_deployment(candidate, policy)
+            status = reviewed.status
+            if reviewed.deployment_approved:
+                bundle = candidate
+                approved_header = reviewed.header.decode('ascii')
+        wcpg_verified = bundle is not None
+        wcpg_status = status if status in ('certified', 'resource_limited') else 'condition_failed'
+        if bounds:
+            peak = max(stage[5] for stage in bounds)
+            wcpg_max_register_peak = peak / policy.profile.full_scale if peak.bit_length() < 1024 else None
+            error = bounds[-1][6]
+            wcpg_output_error_lsb = float(error) if error.bit_length() < 1024 else None
+        verification_status = {
+            'accumulator_bound_exceeded': 'wcpg_accumulator_wraparound_risk',
+            'register_bound_exceeded': 'wcpg_overflow_risk',
+            'invalid_bundle': 'verification_failed',
+            'invalid_transfer_proof': 'verification_failed',
+        }.get(status, status)
+        verified = bundle is not None
 
     peak_upper_db: float | None = None
     max_internal_db: float | None = None
@@ -392,8 +366,12 @@ def export_cmsis_c_header(
         stage_dbs = [st.peak_upper_db for st in rep.stages if st.peak_upper_db is not None]
         max_internal_db = max(stage_dbs) if stage_dbs else None
 
-    digest = _coefficients_digest(fmt, chosen_shift, raw_rows)
-    header = _format_c_header(
+    if policy is None:
+        digest = _coefficients_digest(fmt, chosen_shift, raw_rows)
+    else:
+        from dexted_dsp.io.cmsis_manifest import deployment_coefficients_sha256
+        digest = deployment_coefficients_sha256(policy, raw_rows, chosen_shift)
+    header = approved_header or (_format_c_header(
         fmt=fmt,
         symbol=symbol,
         post_shift=chosen_shift,
@@ -404,12 +382,7 @@ def export_cmsis_c_header(
         stage_order=stage_order,
         digest=digest,
         raw_rows=raw_rows,
-        wcpg_verified=wcpg_verified,
-        wcpg_max_register_peak=wcpg_max_register_peak,
-        wcpg_output_error_lsb=wcpg_output_error_lsb,
-        wcpg_quantization=wcpg_quantization if wcpg_verified else None,
-        wcpg_accumulator_guard_bits=resolved_acc_guard_bits if wcpg_verified else None,
-    ) if verified else ''
+    ) if verified else '')
     return CmsisExportResult(
         fmt=fmt,
         symbol=symbol,
@@ -432,4 +405,40 @@ def export_cmsis_c_header(
         wcpg_max_register_peak=wcpg_max_register_peak,
         wcpg_output_error_lsb=wcpg_output_error_lsb,
         wcpg_status=wcpg_status,
+        transfer_verified=transfer_verified,
+        verification_level=level,
+        deployment_approved=bundle is not None,
+        deployment_bundle=bundle,
+        deployment_policy=policy,
+        post_shift_attempts=tuple(attempts),
     )
+
+
+def _resolve_verification_level(fmt, level, legacy):
+    if legacy is not None and type(legacy) is not bool:
+        raise TypeError('verify_wcpg must be a bool')
+    if level is not None and legacy is not None:
+        raise ValueError('use verification_level or verify_wcpg, not both')
+    if level is None:
+        level = (VerificationLevel.HARDWARE_SAFE if (legacy is True or
+                 (legacy is None and fmt in PROFILE_FOR_FORMAT)) else VerificationLevel.TRANSFER_ONLY)
+    level = VerificationLevel(level)
+    if level is VerificationLevel.HARDWARE_SAFE and fmt not in PROFILE_FOR_FORMAT:
+        raise ValueError('hardware_safe requires q15 or q31')
+    return level
+
+
+def _check_transfer(sections, gamma, fmt, engine):
+    stable = all(certify(section).denominator_stable for section in sections)
+    if not stable:
+        return False, None, 'denominator_not_schur'
+    if engine == 'partitioned' or (engine == 'auto' and len(sections) > 32):
+        precision = 'float32' if fmt in ('f32', 'df2t_f32') else 'float64'
+        gate = check_partitioned_sos(sections, max_gain=gamma, precision=precision)
+    else:
+        gate = check_sos(sections, max_gain=gamma)
+    if gate.execution_status == 'resource_limited':
+        return True, gate, 'resource_limited'
+    if gate.math_status == 'certified' and not gate.verified:
+        return True, gate, 'verification_failed'
+    return True, gate, gate.math_status

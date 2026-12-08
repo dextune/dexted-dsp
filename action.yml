@@ -33,9 +33,20 @@ inputs:
     required: false
     default: 'df2t_f32'
   cmsis-verify-wcpg:
-    description: 'Require DF1 WCPG register non-overflow proof during q15/q31 export-cmsis (true or false)'
+    description: 'Deprecated opt-in. true selects hardware_safe. Fixed-point exports already default to hardware_safe.'
     required: false
-    default: 'false'
+  verification-level:
+    description: 'CMSIS verification level (hardware_safe or transfer_only). Default depends on format.'
+    required: false
+  hardware-profile:
+    description: 'Pinned scalar CMSIS-DSP hardware profile ID for fixed-point export'
+    required: false
+  wcpg-max-input:
+    description: 'Exact deployment input-amplitude cap, such as 0.5 or 1/2'
+    required: false
+  manifest-output:
+    description: 'Write the verified CMSIS deployment bundle to this path'
+    required: false
   wcpg-topology:
     description: 'Realization topology when mode=check-wcpg (df1, df2, df2t)'
     required: false
@@ -61,6 +72,10 @@ runs:
         DEXTED_ENGINE: ${{ inputs.engine }}
         DEXTED_CMSIS_FMT: ${{ inputs.cmsis-format }}
         DEXTED_CMSIS_WCPG: ${{ inputs.cmsis-verify-wcpg }}
+        DEXTED_CMSIS_LEVEL: ${{ inputs.verification-level }}
+        DEXTED_CMSIS_PROFILE: ${{ inputs.hardware-profile }}
+        DEXTED_INPUT_CAP: ${{ inputs.wcpg-max-input }}
+        DEXTED_MANIFEST: ${{ inputs.manifest-output }}
         DEXTED_WCPG_TOPO: ${{ inputs.wcpg-topology }}
       run: |
         set +e
@@ -79,16 +94,23 @@ runs:
             --precision "$DEXTED_PREC" > "$OUT_FILE"
           RC=$?
         elif [ "$DEXTED_MODE" = "export-cmsis" ]; then
-          EXTRA_WCPG=""
-          if [ "$DEXTED_CMSIS_WCPG" = "true" ]; then
-            EXTRA_WCPG="--verify-wcpg"
-          fi
+          EXTRA_CMSIS=()
+          case "$DEXTED_CMSIS_WCPG" in
+            '') ;;
+            true) EXTRA_CMSIS+=(--verify-wcpg) ;;
+            false) ;;
+            *) rm -f "$OUT_FILE"; exit 2 ;;
+          esac
+          if [ -n "$DEXTED_CMSIS_LEVEL" ]; then EXTRA_CMSIS+=(--verification-level "$DEXTED_CMSIS_LEVEL"); fi
+          if [ -n "$DEXTED_CMSIS_PROFILE" ]; then EXTRA_CMSIS+=(--hardware-profile "$DEXTED_CMSIS_PROFILE"); fi
+          if [ -n "$DEXTED_INPUT_CAP" ]; then EXTRA_CMSIS+=(--wcpg-max-input "$DEXTED_INPUT_CAP"); fi
+          if [ -n "$DEXTED_MANIFEST" ]; then EXTRA_CMSIS+=(--manifest "$DEXTED_MANIFEST"); fi
           dexted-dsp export-cmsis "$DEXTED_FILE" \
             --format "$DEXTED_FORMAT" \
             --sample-rate "$DEXTED_SR" \
             --fmt "$DEXTED_CMSIS_FMT" \
             --engine "$DEXTED_ENGINE" \
-            --max-gain "$DEXTED_MAX_GAIN" $EXTRA_WCPG > "$OUT_FILE"
+            --max-gain "$DEXTED_MAX_GAIN" "${EXTRA_CMSIS[@]}" > "$OUT_FILE"
           RC=$?
         elif [ "$DEXTED_MODE" = "check-rational-sos" ]; then
           dexted-dsp check-rational-sos "$DEXTED_FILE" \
@@ -144,7 +166,9 @@ runs:
         elif mode == "optimize-stages" and "optimized_order" in data:
             print(f"- **Section order:** `{data.get('original_order')}` → `{data.get('optimized_order')}` (`{data.get('improvement_db'):.2f} dB` internal peak reduction)")
         elif mode == "export-cmsis":
-            print(f"- **CMSIS Format:** `{data.get('format')}` · **Verified:** `{data.get('verified')}` · **SHA-256:** `{data.get('coefficients_sha256', '')[:16]}...`")
+            print(f"- **CMSIS format:** `{data.get('format')}` · **Level:** `{data.get('verification_level')}`")
+            print(f"- **Transfer:** `{data.get('transfer_verified')}` · **WCPG/accumulator:** `{data.get('wcpg_status')}`")
+            print(f"- **Deployment approved:** `{data.get('deployment_approved')}`")
         else:
             status = data.get("status", "certified" if rc == 0 else "failed")
             print(f"- **Status:** `{status}` · **Max Gain Cap:** `{os.environ['DEXTED_MAX_GAIN']}`")

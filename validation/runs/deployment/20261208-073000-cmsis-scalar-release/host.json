@@ -1,0 +1,49 @@
+{
+  "schema": "dexted-dsp/official-cmsis-dsp-audit/v1",
+  "status": "passed",
+  "upstream_repo": "https://github.com/ARM-software/CMSIS-DSP.git",
+  "upstream_tag": "v1.16.2",
+  "upstream_commit": "d5717e454fec0337bef114a21f1d2d01d74f2701",
+  "upstream_license": "Apache-2.0",
+  "kernels_linked": [
+    "Source/FilteringFunctions/arm_biquad_cascade_df1_init_q15.c",
+    "Source/FilteringFunctions/arm_biquad_cascade_df1_q15.c",
+    "Source/FilteringFunctions/arm_biquad_cascade_df1_init_q31.c",
+    "Source/FilteringFunctions/arm_biquad_cascade_df1_q31.c",
+    "Source/FilteringFunctions/arm_biquad_cascade_df1_init_f32.c",
+    "Source/FilteringFunctions/arm_biquad_cascade_df1_f32.c",
+    "Source/FilteringFunctions/arm_biquad_cascade_df2T_init_f32.c",
+    "Source/FilteringFunctions/arm_biquad_cascade_df2T_f32.c",
+    "Source/FilteringFunctions/arm_biquad_cascade_df2T_init_f64.c",
+    "Source/FilteringFunctions/arm_biquad_cascade_df2T_f64.c"
+  ],
+  "measured": {
+    "eq_q31_unscaled_snr_db": 15.6604,
+    "eq_q31_scaled_snr_db": 107.4044,
+    "eq_q31_snr_gain_db": 91.744,
+    "eq_q31_scaled_clips": 0,
+    "eq_q15_unscaled_snr_db": 1.0335,
+    "eq_q15_scaled_raw_snr_db": 10.4867,
+    "eq_q15_scaled_ac_snr_db": 48.1619,
+    "eq_q15_scaled_dc_bias": -0.063427,
+    "eq_q15_scaled_clips": 0,
+    "room_q15_ac_noise_dbfs": -37.9057,
+    "room_q15_raw_noise_dbfs": -16.4068,
+    "room_q31_ac_noise_dbfs": -135.547,
+    "room_q31_raw_noise_dbfs": -112.7966,
+    "room_q15_clips": 0,
+    "room_q31_clips": 0,
+    "wcpg_q15_clips": 0,
+    "wcpg_q15_peak_linear": 0.769897,
+    "sub_df1_f32_max_err": 0.0003783120530075,
+    "sub_df2t_f32_max_err": 0.0003925241440538,
+    "sub_df2t_f64_max_err": 1.465050303295e-12
+  },
+  "parseval_l2_predictions": {
+    "room_q15_predicted_dbfs": -41.4578,
+    "room_q15_ac_diff_db": 3.5521,
+    "room_q31_predicted_dbfs": -137.8657,
+    "room_q31_ac_diff_db": 2.3187
+  },
+  "wcpg_bound_linear": 0.794495
+}

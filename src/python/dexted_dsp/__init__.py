@@ -90,7 +90,9 @@ if TYPE_CHECKING:
         PreparedFactorVerifier,
         prepare_factor_verifier,
     )
-    from dexted_dsp.io.cmsis import CmsisExportResult, export_cmsis_c_header
+    from dexted_dsp.io.cmsis import CmsisExportResult, VerificationLevel, export_cmsis_c_header
+    from dexted_dsp.io.cmsis_manifest import CmsisDeploymentVerification, verify_cmsis_deployment
+    from dexted_dsp.io.cmsis_profiles import CmsisDeploymentPolicy
     from dexted_dsp.runtime.worker import WorkerLimits, IsolatedResult, run_isolated
     from dexted_dsp.runtime.worker_cgroup import CgroupMemoryPolicy, CgroupReceipt
     from dexted_dsp.io.artifact import (
@@ -170,6 +172,10 @@ _LAZY_EXPORTS = {
     'prepare_factor_verifier': '.certification.verify_hybrid',
     'CmsisExportResult': '.io.cmsis',
     'export_cmsis_c_header': '.io.cmsis',
+    'VerificationLevel': '.io.cmsis',
+    'CmsisDeploymentPolicy': '.io.cmsis_profiles',
+    'CmsisDeploymentVerification': '.io.cmsis_manifest',
+    'verify_cmsis_deployment': '.io.cmsis_manifest',
     'WorkerLimits': '.runtime.worker',
     'IsolatedResult': '.runtime.worker',
     'run_isolated': '.runtime.worker',
@@ -186,7 +192,7 @@ _LAZY_EXPORTS = {
     'publish_artifact_bundle': '.io.artifact',
 }
 
-__version__ = '0.4.0'
+__version__ = '0.5.0'
 # Core production front-door API (everyday embedded & CI DSP safety workflows).
 # Specialized/research verifiers (phase_delay, wcpg, fdn, tv_svf, rational_sos, hybrid)
 # are grouped under `dexted_dsp.advanced` and remain lazily importable at top level
@@ -199,7 +205,8 @@ __all__ = [
     'HeadroomReport', 'compute_headroom', 'bibo_l1_bound',
     'pair_and_scale_sos', 'balance_cascade_gains', 'optimize_stage_order',
     'FixedPointReport', 'analyze_fixed_point',
-    'CmsisExportResult', 'export_cmsis_c_header',
+    'CmsisExportResult', 'export_cmsis_c_header', 'VerificationLevel',
+    'CmsisDeploymentPolicy', 'CmsisDeploymentVerification', 'verify_cmsis_deployment',
     'from_cmsis_float', 'from_cmsis_q', 'load_filter_file',
     'parse_autoeq_txt', 'parse_camilladsp_yaml',
     'verify_serialized_certificate',

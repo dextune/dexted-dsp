@@ -1,0 +1,27 @@
+{
+  "artifact_sha256": {
+    "corpus.json": "2218c1c74e00df0a6db18e3d0079486533719867d7465716dcba42bbfcb83c9e",
+    "host.json": "1a98054280d0252bd82e2f3ae019c6cdb0deaff8d9f5fa4f08090e88e12c0e9d",
+    "regression.json": "0e0e30c25650174e6b82ab6116c3a677e3808b60fb5deb116e9fa23f63f22aa8"
+  },
+  "baseline_commit": "2bddd6f3164a226994d5a6229536b5e4e2550e97",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "process_exits": {
+    "cortex_m_qemu": 0,
+    "official_cmsis_host": 0,
+    "scalar_corpus": 0
+  },
+  "python": "3.12.16",
+  "schema": "dexted-dsp/cmsis-scalar-qualification/v1",
+  "source_sha256": {
+    "dev/tools/validation/qualify_cmsis_scalar.py": "67484e829145b61447ad8dbbf66f92dad1c705ee1e009cffd74921b67b9c83a2",
+    "dev/tools/validation/verify_cortex_m_cmsis.py": "e111b6ea9049c2076ed3fa57b1c2d417452fa1a6d4cb35a109de4bd258d48fc8",
+    "dev/tools/validation/verify_official_cmsis_dsp.py": "734d987b175973a28281effeedcc69268b75cf4d27b1e5b4a16a7f1002974be3",
+    "src/python/dexted_dsp/certification/verify_cmsis_bounds.py": "4fd1dd0f5a4f172b3a46cb2dd66f8caa959f3997e7e099511a2dccfa36191cbc",
+    "src/python/dexted_dsp/io/cmsis.py": "5c08e604cd0ac965fcd14b6c4b7414a04949577ddab750e3687bbdc8f07d4200",
+    "src/python/dexted_dsp/io/cmsis_manifest.py": "e64df3abc1a5a45167c89495847126000f2632dea53f05914c75fb49816f29cc"
+  },
+  "started_utc": "2026-12-08T07:30:00+00:00",
+  "status": "completed",
+  "tested_version": "0.5.0"
+}

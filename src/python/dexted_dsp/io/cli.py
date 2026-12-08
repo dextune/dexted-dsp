@@ -32,7 +32,7 @@ def _same_file(left: Path, right: Path) -> bool:
         return False
 
 
-def _write_deployment_file(path: Path, content: str) -> None:
+def _write_deployment_file(path: Path, content: str, *, recheck=None) -> None:
     """Publish complete verified text with a same-directory atomic replacement."""
     temporary = None
     try:
@@ -42,10 +42,95 @@ def _write_deployment_file(path: Path, content: str) -> None:
             stream.write(content)
             stream.flush()
             os.fsync(stream.fileno())
+        if recheck is not None and not recheck(temporary):
+            raise ValueError('staged deployment bytes failed independent verification')
         os.replace(temporary, path)
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
+
+
+def _export_cmsis_command(args):
+    from fractions import Fraction
+    import re
+    from dexted_dsp.io.cmsis import export_cmsis_c_header
+    from dexted_dsp.io.cmsis_manifest import MAX_DEPLOYMENT_BYTES, verify_cmsis_deployment
+    from dexted_dsp.io.cmsis_profiles import CmsisDeploymentPolicy
+    from dexted_dsp.io.formats import load_filter_file
+
+    output = args.manifest or args.output
+    if output is not None and any(_same_file(output, source) for source in (args.input, args.policy) if source):
+        raise ValueError('output must not overwrite input or trusted policy')
+    policy = CmsisDeploymentPolicy.from_bytes(read_bounded_file(args.policy)) if args.policy else None
+    if policy is not None and (args.sample_rate is not None or args.wcpg_max_input is not None):
+        raise ValueError('sample rate and input cap must come from the supplied policy')
+    input_cap = args.wcpg_max_input
+    if input_cap is not None and (len(input_cap) > 160 or not re.fullmatch(
+        r'(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]{1,3})?)', input_cap
+    )):
+        raise ValueError('invalid exact input amplitude cap')
+
+    parsed = load_filter_file(
+        args.input, fmt=args.format, sample_rate_hz=policy.sample_rate_hz if policy else args.sample_rate,
+        precision='float64', apply_preamp=True, channel=args.channel,
+    )
+    if policy is not None and parsed.sample_rate_hz is not None and parsed.sample_rate_hz != policy.sample_rate_hz:
+        raise ValueError('filter sample rate differs from the supplied policy')
+    result = export_cmsis_c_header(
+        parsed.sections, fmt=args.fmt or (policy.profile.fmt if policy else 'q31'), symbol=args.symbol,
+        post_shift=args.post_shift, max_gain=args.max_gain, optimize_stages=not args.no_optimize_stages,
+        scale_stage_gains=args.scale_gains, apply_safe_preamp=args.safe_preamp, engine=args.engine,
+        verify_wcpg=args.verify_wcpg, wcpg_max_input=Fraction(input_cap) if input_cap is not None else 1,
+        wcpg_quantization=args.wcpg_quantization, wcpg_accumulator_guard_bits=args.wcpg_acc_guard_bits,
+        verification_level=args.verification_level, hardware_profile=args.hardware_profile,
+        sample_rate_hz=48000.0 if policy else (parsed.sample_rate_hz or 48000.0), deployment_policy=policy,
+    )
+    payload = result.as_dict()
+    payload.update(input_format=parsed.format, sample_rate_hz=parsed.sample_rate_hz)
+    if args.manifest is not None and result.verification_level.value != 'hardware_safe':
+        raise ValueError('a deployment manifest requires hardware_safe export')
+    if result.verified:
+        if args.manifest is not None:
+            def recheck(path):
+                snapshot = read_bounded_file(path, max_bytes=MAX_DEPLOYMENT_BYTES)
+                return verify_cmsis_deployment(snapshot, result.deployment_policy).deployment_approved
+            _write_deployment_file(args.manifest, result.deployment_bundle.decode('ascii'), recheck=recheck)
+            payload['manifest_path'] = str(args.manifest)
+        elif args.output is not None:
+            _write_deployment_file(args.output, result.header_text)
+            payload['header_path'] = str(args.output)
+        else:
+            payload['header_text'] = result.header_text
+            if result.deployment_bundle is not None:
+                payload['deployment_bundle'] = json.loads(result.deployment_bundle)
+    print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
+    if result.verified:
+        return 0
+    if result.verification_status in ('unknown', 'resource_limited'):
+        return 3
+    return 2 if result.verification_status == 'verification_failed' else 1
+
+
+def _verify_cmsis_command(args):
+    from dexted_dsp.io.cmsis_manifest import MAX_DEPLOYMENT_BYTES, MAX_HEADER_BYTES, verify_cmsis_deployment
+    from dexted_dsp.io.cmsis_profiles import CmsisDeploymentPolicy
+
+    if args.output is not None and any(
+        _same_file(args.output, source) for source in (args.manifest, args.policy, args.header) if source
+    ):
+        raise ValueError('output must not overwrite the bundle, policy, or checked header')
+    policy = CmsisDeploymentPolicy.from_bytes(read_bounded_file(args.policy))
+    snapshot = read_bounded_file(args.manifest, max_bytes=MAX_DEPLOYMENT_BYTES)
+    header = read_bounded_file(args.header, max_bytes=MAX_HEADER_BYTES) if args.header else None
+    result = verify_cmsis_deployment(snapshot, policy, header=header)
+    if result.deployment_approved and args.output is not None:
+        _write_deployment_file(args.output, result.header.decode('ascii'))
+    print(json.dumps({'status': result.status, 'deployment_approved': result.deployment_approved}))
+    if result.deployment_approved:
+        return 0
+    if result.status == 'resource_limited':
+        return 3
+    return 1 if result.status in ('register_bound_exceeded', 'accumulator_bound_exceeded') else 2
 
 
 def _parse_band_cli_token(token: str):
@@ -229,8 +314,7 @@ def main(argv=None):
     exp_cmsis.add_argument(
         '--fmt',
         choices=['q15', 'q31', 'f32', 'df2t_f32', 'df2t_f64'],
-        default='q31',
-        help='target CMSIS-DSP numeric and topology format (default q31)',
+        help='target CMSIS-DSP format (default q31 or the trusted policy format)',
     )
     exp_cmsis.add_argument('--symbol', default='dexted_eq', help='C identifier prefix for generated arrays and macros')
     exp_cmsis.add_argument('--post-shift', type=int, help='override automatic CMSIS-DSP postShift (for q15/q31)')
@@ -240,15 +324,25 @@ def main(argv=None):
     exp_cmsis.add_argument('--safe-preamp', action='store_true', help='fold certified preamp attenuation before quantization')
     exp_cmsis.add_argument('--engine', choices=['auto', 'legacy', 'partitioned'], default='auto',
                            help='post-quantization verifier (auto uses v1 up to 32 sections, partitioned up to 64)')
-    exp_cmsis.add_argument('--verify-wcpg', action='store_true',
-                           help='additionally require DF1 state-space WCPG register non-overflow proof (q15/q31 only)')
-    exp_cmsis.add_argument('--wcpg-max-input', type=float, default=1.0,
-                           help='input amplitude bound in (0, 1] when --verify-wcpg is enabled (default 1.0)')
-    exp_cmsis.add_argument('--wcpg-quantization', choices=['round', 'truncate'], default='truncate',
-                           help='quantizer model when --verify-wcpg is enabled (default truncate, matching Arm CMSIS-DSP)')
-    exp_cmsis.add_argument('--wcpg-acc-guard-bits', type=int,
-                           help='override Arm CMSIS-DSP accumulator guard-bit cap (defaults: 33 for Q15 34.30, 1 for Q31 2.62)')
-    exp_cmsis.add_argument('--output', type=Path, help='write generated C header to file (JSON summary always printed to stdout)')
+    exp_cmsis.add_argument('--verify-wcpg', action='store_true', default=None,
+                           help='compatibility alias for --verification-level hardware_safe')
+    exp_cmsis.add_argument('--verification-level', choices=['hardware_safe', 'transfer_only'])
+    exp_cmsis.add_argument('--hardware-profile', help='pinned scalar CMSIS-DSP profile ID')
+    exp_cmsis.add_argument('--policy', type=Path, help='trusted CMSIS deployment policy JSON')
+    exp_cmsis.add_argument('--wcpg-max-input',
+                           help='exact input amplitude cap in (0, 1], such as 0.5 or 1/2 (default 1)')
+    exp_cmsis.add_argument('--wcpg-quantization', choices=['truncate'], default='truncate')
+    exp_cmsis.add_argument('--wcpg-acc-guard-bits', type=int, help='optionally tighten the hardware accumulator cap')
+    destination = exp_cmsis.add_mutually_exclusive_group()
+    destination.add_argument('--output', type=Path, help='write the generated header')
+    destination.add_argument('--manifest', type=Path,
+                             help='atomically publish one deployment bundle containing proofs and header')
+
+    verify_deployment = subs.add_parser('verify-deployment', help='recheck a CMSIS bundle under trusted policy')
+    verify_deployment.add_argument('manifest', type=Path)
+    verify_deployment.add_argument('--policy', type=Path, required=True)
+    verify_deployment.add_argument('--header', type=Path, help='compare every byte of a detached header')
+    verify_deployment.add_argument('--output', type=Path, help='extract the independently verified header')
 
     verify = subs.add_parser('verify', help='recheck a PASS certificate against original input')
     verify.add_argument('input', type=Path)
@@ -443,48 +537,11 @@ def main(argv=None):
             print(text, end='')
             return 0 if rep.peak_bounds.status == 'bounded' else 3
 
+        if args.command == 'verify-deployment':
+            return _verify_cmsis_command(args)
+
         if args.command == 'export-cmsis':
-            from dexted_dsp.io.cmsis import export_cmsis_c_header
-            from dexted_dsp.io.formats import load_filter_file
-            if args.output is not None and _same_file(args.output, args.input):
-                raise ValueError('output must not overwrite input')
-            parsed = load_filter_file(
-                args.input,
-                fmt=args.format,
-                sample_rate_hz=args.sample_rate,
-                precision='float64',
-                apply_preamp=True, channel=args.channel,
-            )
-            exp = export_cmsis_c_header(
-                parsed.sections,
-                fmt=args.fmt,
-                symbol=args.symbol,
-                post_shift=args.post_shift,
-                max_gain=args.max_gain,
-                optimize_stages=not args.no_optimize_stages,
-                scale_stage_gains=args.scale_gains,
-                apply_safe_preamp=args.safe_preamp,
-                engine=args.engine,
-                verify_wcpg=args.verify_wcpg,
-                wcpg_max_input=args.wcpg_max_input,
-                wcpg_quantization=args.wcpg_quantization,
-                wcpg_accumulator_guard_bits=args.wcpg_acc_guard_bits,
-            )
-            payload = exp.as_dict()
-            payload['input_format'] = parsed.format
-            payload['sample_rate_hz'] = parsed.sample_rate_hz
-            if exp.verified:
-                if args.output is not None:
-                    _write_deployment_file(args.output, exp.header_text)
-                    payload['header_path'] = str(args.output)
-                else:
-                    payload['header_text'] = exp.header_text
-            print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
-            if exp.verified:
-                return 0
-            if exp.verification_status in ('unknown', 'resource_limited'):
-                return 3
-            return 2 if exp.verification_status == 'verification_failed' else 1
+            return _export_cmsis_command(args)
 
         if args.command == 'optimize-stages':
             from dexted_dsp.io.formats import load_filter_file

@@ -61,3 +61,5 @@ The deadline covers the whole child request. Linux address-space enforcement
 defaults to 256 MiB; this is not a hard RSS quota. See the
 [worker contract](worker.md) for supported platforms, explicit wall-only mode,
 failure states, and the remaining industrial resource gates.
+
+For Q15/Q31 firmware use [scalar deployment](cmsis-deployment.md) and `verify-deployment` with trusted policy.

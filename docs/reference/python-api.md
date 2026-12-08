@@ -13,7 +13,8 @@ Start here for everyday embedded fixed-point, audio EQ, and CI gate workflows:
 | `check_mask` | Piecewise passband/stopband Hz mask verification (`BandSpec`, with Sturm fallback) |
 | `compute_headroom` | Certified `[lower, upper]` peak gain, per-stage peaks, BIBO $\ell_1$ bound, and safe `Preamp` |
 | `analyze_fixed_point` | Exact rational Parseval $L_2$ Q15/Q31 rounding noise floor (dBFS) and guard-bit audit |
-| `export_cmsis_c_header` | Fail-closed Arm CMSIS-DSP `.h` export (`q15`, `q31`, `f32`, `df2t_f32`, `df2t_f64`) with optional `verify_wcpg=True` |
+| `CmsisDeploymentPolicy`, `verify_cmsis_deployment` | Trusted scalar profile policy and detached bundle replay. See [scalar deployment](cmsis-deployment.md). |
+| `export_cmsis_c_header` | Fail-closed Arm CMSIS-DSP `.h` export (`q15`, `q31`, `f32`, `df2t_f32`, `df2t_f64`) with hardware-safe Q15/Q31 defaults |
 
 ## Advanced & research verifiers (`dexted_dsp.advanced`)
 

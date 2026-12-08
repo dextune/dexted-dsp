@@ -206,11 +206,12 @@ class FormatAndHeadroomTests(unittest.TestCase):
 
     def test_export_cmsis_c_header_q31_and_f32_and_cli(self):
         parsed = parse_autoeq_txt(AUTOEQ_SAMPLE, sample_rate_hz=48000.0, apply_preamp=True)
-        # With apply_safe_preamp=True and optimize_stages=True, Q31 export must certify under 1.0
+        # This test covers the transfer-only preparation and output format.
         exp_q31 = export_cmsis_c_header(
             parsed.sections,
             fmt='q31',
             symbol='my_headphone_eq',
+            verification_level='transfer_only',
             max_gain=1.0,
             optimize_stages=True,
             apply_safe_preamp=True,

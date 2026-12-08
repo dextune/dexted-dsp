@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 · 2026-12-08
+
+- Fixed the CMSIS feedback endpoint sign check and integer witness quantization for Q15/Q31. Lean now connects the rational cosine denominator polynomial to its Schur proof, and live cascade vectors check dyadic tiling without placeholder Bernstein values.
+- Fixed-point exports default to the pinned scalar DF1 profiles with independently replayed transfer and exact partial-MAC/register proofs. Q31 retries a bounded set of larger automatic shifts, verifying every new coefficient image. An explicitly pinned shift is preserved.
+- Added `CmsisDeploymentPolicy`, `verify_cmsis_deployment`, and `verify-deployment`. Publish one verified `deployment/v1` bundle with `export-cmsis --manifest` and recheck it against trusted policy to extract its canonical header.
+- Existing mathematical and noise-comparison workflows can explicitly use `transfer_only`. Floating-point headers retain their transfer-only scope. See the [deployment and migration guide](../reference/cmsis-deployment.md).
+- Added the three-board Cortex-M QEMU scalar regression and a frozen 1,000-case synthetic scalar qualification corpus. They report model-specific outcomes and compiler/upstream identities.
+
 ## 0.4.0 · 2026-12-08
 
 - **Minimum-phase & additive group-delay verifier (`dexted-dsp/phase-delay/v1`):** Add `check_minimum_phase` (`strict` and `weak` numerator root classification), `PhaseDelayBandSpec`, `certify_phase_delay`, `check_phase_delay`, independent consumer `verify_phase_delay_certificate`, and CLI `check-phase-delay` / `verify --delay-band` using the exact affine-over-quadratic reduction across 1–64 sections with outward $2^{-96}$/$2^{-128}$ dyadic enclosures.

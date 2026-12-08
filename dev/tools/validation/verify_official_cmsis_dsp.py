@@ -112,7 +112,7 @@ def _format_c_double_array(name: str, values: list[float]) -> str:
 
 
 def run_verification(cmsis_dir: Path) -> dict:
-    cmsis_root = _ensure_official_cmsis_dsp(cmsis_dir)
+    cmsis_root = _ensure_official_cmsis_dsp(cmsis_dir.resolve())
 
     # 1. Load real repository filters
     inter_path = ROOT / 'examples' / 'dsp-quantization-failures' / 'interstage_clip_sos.json'
@@ -133,27 +133,27 @@ def run_verification(cmsis_dir: Path) -> dict:
 
     # 2. Export real CMSIS-DSP headers using Dexted DSP
     hdr_q31_unscaled = export_cmsis_c_header(
-        inter_orig_sections, fmt='q31', symbol='eq_unscaled_q31',
+        inter_orig_sections, fmt='q31', symbol='eq_unscaled_q31', verification_level='transfer_only',
         max_gain=100.0, optimize_stages=False,
     )
     hdr_q31_scaled = export_cmsis_c_header(
-        inter_scaled_sections, fmt='q31', symbol='eq_scaled_q31',
+        inter_scaled_sections, fmt='q31', symbol='eq_scaled_q31', verification_level='transfer_only',
         max_gain=1.0, optimize_stages=False,
     )
     hdr_q15_unscaled = export_cmsis_c_header(
-        inter_orig_sections, fmt='q15', symbol='eq_unscaled_q15',
+        inter_orig_sections, fmt='q15', symbol='eq_unscaled_q15', verification_level='transfer_only',
         max_gain=100.0, optimize_stages=False,
     )
     hdr_q15_scaled = export_cmsis_c_header(
-        inter_scaled_sections, fmt='q15', symbol='eq_scaled_q15',
+        inter_scaled_sections, fmt='q15', symbol='eq_scaled_q15', verification_level='transfer_only',
         max_gain=1.0, optimize_stages=False,
     )
     hdr_room_q15 = export_cmsis_c_header(
-        room_sections, fmt='q15', symbol='room_q15',
+        room_sections, fmt='q15', symbol='room_q15', verification_level='transfer_only',
         max_gain=2.5, optimize_stages=False,
     )
     hdr_room_q31 = export_cmsis_c_header(
-        room_sections, fmt='q31', symbol='room_q31',
+        room_sections, fmt='q31', symbol='room_q31', verification_level='transfer_only',
         max_gain=2.5, optimize_stages=False,
     )
     hdr_wcpg_q15 = export_cmsis_c_header(
@@ -529,6 +529,10 @@ add_executable(verify_cmsis
     main.c
     {cmsis_srcs}
 )
+# CMSIS-DSP's upstream portable host intrinsics are selected explicitly.
+if(NOT MSVC)
+    target_compile_definitions(verify_cmsis PRIVATE __GNUC_PYTHON__)
+endif()
 target_include_directories(verify_cmsis PRIVATE
     "{gen_inc.as_posix()}"
     "{(cmsis_root / "Include").as_posix()}"

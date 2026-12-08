@@ -11,7 +11,7 @@
 
 Scale corpus qualification in three disciplined stages so validation stays computationally tractable, legally clean, and auditable rather than stalling on an unachievable upfront target:
 
-- **Stage A — Stratified Pilot (`1,000` unique cases):** Required at `0.6.x` to qualify `PERF-01` and `HW-01`..`HW-07`.
+- **Stage A — Scalar Pilot (`1,000` unique cases):** Required before `0.5.0` to qualify Q15/Q31. Require zero false approvals/rejections and unresolved references on the pilot, at least 99% decisions and at most 1% `UNKNOWN` in each format/cohort. Performance tuning uses a separately pinned same-contract benchmark.
 - **Stage B — Core Release Corpus (`10,000` unique cases):** **Mandatory for `1.0.0` (Tier-1 Gate G2).**
 - **Stage C — Extended Industrial Corpus (`100,000` unique cases):** Stretch / nightly qualification tier as compute budgets and licensed public preset sources permit.
 
@@ -46,7 +46,7 @@ Decouple **core library release readiness (Tier 1)** from **physical MCU board p
 | --- | --- | --- |
 | **x86-64 Linux, Windows, macOS** | Full Python 3.10/3.12/3.13 test suite, C++20 `ctest` + installed CMake consumer, pinned `CMSIS-DSP v1.16.2` scalar Q15/Q31/F32/DF2T_F32/DF2T_F64 differential replay, and bit-exact integer-oracle parity across all replayed fixtures. Explicitly labeled **host-scalar evidence**. | Run ASan + UBSan + strict warnings (`-Wall -Wextra -Werror`, MSVC `/W4 /WX`) on **Dexted C++20 code** (`src/cpp/`). For **unmodified upstream Arm C kernels** (which contain legacy signed bit-shifts such as `acc_h << uShift` in `arm_biquad_cascade_df1_q31.c`), compile unmodified with `-O2`/`-O0` for differential bit-exact replay and document any upstream-C UBSan diagnostics separately rather than silently patching vendor source. |
 | **Arm64 (Linux/macOS host)** | Native C++20 build, `ctest`, Python suite, and scalar CMSIS-DSP differential replay. Separate SIMD/NEON profiles require independent qualification. | Same compiler/sanitizer separation as x86-64. |
-| **QEMU Cortex-M (Optional Intermediate CI Smoke)** | Cross-compiled `arm-none-eabi-gcc` scalar Q15/Q31 ELF executed under QEMU for instruction-set & ABI sanity checks. | Explicitly labeled **emulated smoke check — not physical silicon evidence**. |
+| **QEMU Cortex-M (Required Scalar Regression)** | Cross-compiled Q15/Q31 ELF on Cortex-M4, M7, and M55 with sample and per-block state parity and no-mutation rejection checks. | Record as emulated scalar functional evidence. |
 
 ### 2.2 Tier 2 — Physical Target Hardware Qualification (Additive Per-Target Receipts)
 

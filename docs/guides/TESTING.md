@@ -125,6 +125,17 @@ Do not set `PYTHONPATH=src/python` for this test; that would hide an incomplete 
 
 See the [integration guide](DSP_INTEGRATION.md) and the [validation evidence index](../../validation/README.md) for the pinned upstream versions, replay commands, raw results and platform scope. Run the CMSIS-DSP host kernels, CamillaDSP binary and public AutoEq input replay with `dev/tools/validation/production_integrations.py`. The independent Fraction time-domain reference and the small Crouzeix and DFT comparisons are in `dev/tools/validation/production_math.py`.
 
+### Scalar CMSIS-DSP qualification
+
+Install the Arm bare-metal GCC toolchain, newlib headers and `qemu-system-arm`. Use pinned CMSIS-DSP and CMSIS Core checkouts from the [Cortex-M harness](../../dev/tools/validation/verify_cortex_m_cmsis.py).
+
+```bash
+python dev/tools/validation/verify_cortex_m_cmsis.py --cmsis-dir /path/to/cmsis-dsp --core-dir /path/to/cmsis-core
+python dev/tools/validation/qualify_cmsis_scalar.py
+```
+
+The harness checks all output samples and four state registers per stage at every block boundary. It also checks rejected input leaves preexisting output and state untouched. The [0.5.0 checkpoint](../../validation/runs/deployment/20261208-073000-cmsis-scalar-release/README.md) records local scope and exact tool versions.
+
 ## 9. Documentation and release checks
 
 ```bash

@@ -1,7 +1,7 @@
 # Production DSP Library Engineering Plan (`0.4.0` -> `1.0.0`)
 
 - **Date:** 2026-12-08
-- **Status:** Proposed, not executed. This document set is an engineering specification and acceptance contract, **not** a certification result, benchmark report, or claim that target implementations already exist.
+- **Status:** Day-0 and 0.5.0 scalar deployment implemented. The execution ledger records verified scope; later milestones remain prospective.
 - **Reviewed Baseline:** Commit [`50f4ed4aff7e125f7b60758d0f3cf967e4685f99`](https://github.com/dextune/dexted-dsp/commit/50f4ed4aff7e125f7b60758d0f3cf967e4685f99) (`dexted-dsp 0.4.0`).
 - **Pinned External Kernel Baseline:** `ARM-software/CMSIS-DSP v1.16.2` at commit `d5717e454fec0337bef114a21f1d2d01d74f2701`.
 - **Target Releases:** `Day-0 (0.4.x hotfix)` -> `0.5.0` -> `0.5.x` -> `0.6.0` -> `0.6.x` -> `0.9.0` -> `1.0.0`.
@@ -43,7 +43,7 @@ Milestones are strictly dependency-ordered, not calendar commitments. Commit sma
 | Phase | Target Milestone | Primary Deliverables | Exit Summary |
 | --- | --- | --- | --- |
 | **Day-0** | `0.4.x` (pre-0.5) | Fix `wcpg.py` `INT_MIN` feedback sign bug (`D0-01`), add Lean `biquadDenEval` equivalence & theorem naming (`D0-02`), remove dummy `[Q.one]` cascade vector stub (`D0-03`), align `README.md` with unpublished PyPI & verified scope (`D0-04`). | Zero known silent correctness bugs or false public claims on `main`. |
-| **P0 / Phase 1** | `0.5.0` | Immutable scalar Q15/Q31 profiles, strict deployment API/CLI/Action with explicit migration, Q31 `postShift` auto-escalation, unified `artifact.py` deployment manifest (`dexted-dsp/deployment/v1`), profile-exact integer simulator & witness replay, independent partial-MAC/non-narrowing verification. | `HW-01` through `HW-07` closed for pinned scalar Q15/Q31 kernels; zero false approvals; sample- and state-exact parity against official Arm CMSIS-DSP `v1.16.2`. |
+| **P0 / Phase 1** | `0.5.0` | Immutable scalar Q15/Q31 profiles, strict deployment API/CLI/Action with explicit migration, Q31 `postShift` auto-escalation, canonical deployment bundle (`dexted-dsp/deployment/v1`), profile-exact integer simulator & witness replay, independent partial-MAC/non-narrowing verification. | `HW-01` through `HW-07` closed for pinned scalar Q15/Q31 kernels; zero official scalar pilot false approvals; sample- and state-exact parity against pinned Arm CMSIS-DSP on host and the three QEMU Cortex-M models. |
 | **P1 / Phase 2A** | `0.5.x` | Modular Lean 4 core (`Rational`, `Polynomial`, `Schur`, `Bernstein`, `DyadicCover`, `RationalSOS`), real-domain strict positivity, complete Bernstein reconstruction, mandatory Lean CI + `#print axioms` gate. | Core transfer-function consumer soundness formally verified over `ℝ` in CI with zero unapproved axioms. |
 | **P1 / Phase 3A & 4** | `0.6.0` -> `0.6.x` | Eliminate `wcpg.py` `O(M^2)` `Fraction.gcd` bottleneck, port WCPG & fixed-point oracle to C++20, evaluate outward-rounded Adaptive Block WCPG against the accelerated baseline, run equal-contract benchmarks vs DSP peers (`WCPG`, Slycot, Gappa/FPTaylor) + FLINT factored-SOS lane. | >= 10x WCPG speedup on multi-stage cascades via engineering cleanup + native parity; honest multi-peer benchmark receipts with all competitor losses published. |
 | **P1 / Phase 2B & 5** | `0.7.x` -> `0.9.0` | Lean 4 scalar DF1 WCPG & finite-word induction (`BIBO`, `FixedPoint`, `WCPG`, `Deployment`), frozen `1,000` -> `10,000`-case multi-oracle corpus, Tier-1 host/QEMU differential & sanitizer suite, 8 isolated-wheel workflows, optional Tier-2 physical Cortex-M board receipts. | Scalar deployment safety theorem linked in Lean CI; zero false approvals on locked 10k corpus; every advertised target backed by immutable receipts. |
@@ -56,8 +56,8 @@ Milestones are strictly dependency-ordered, not calendar commitments. Commit sma
 | Checkpoint | Baseline Commit | Implementation Commit | Verified Evidence Path | Status |
 | --- | --- | --- | --- | --- |
 | Plan Set Initialized | `50f4ed4` (`0.4.0`) | *pending* | *pending* | `proposed` |
-| Day-0 Hotfixes (`Order 00`) | *pending* | *pending* | *pending* | `pending` |
-| Phase 1 (`0.5.0` Hardware Safety) | *pending* | *pending* | *pending* | `pending` |
+| Day-0 Hotfixes (`Order 00`) | `50f4ed4` | 0.5.0 source | [Scalar checkpoint](../../../validation/runs/deployment/20261208-073000-cmsis-scalar-release/README.md) | `verified locally` |
+| Phase 1 (`0.5.0` Hardware Safety) | `50f4ed4` | 0.5.0 source | [Scalar checkpoint](../../../validation/runs/deployment/20261208-073000-cmsis-scalar-release/README.md) | `verified locally` |
 | Phase 2A (`0.5.x` Lean Core + CI) | *pending* | *pending* | *pending* | `pending` |
 | Phase 3/4 (`0.6.0`–`0.6.x` WCPG & Perf) | *pending* | *pending* | *pending* | `pending` |
 | Phase 2B & 5 (`0.7.x`–`0.9.0` Validation) | *pending* | *pending* | *pending* | `pending` |

@@ -56,7 +56,7 @@ def run() -> dict:
     t2 = time.perf_counter()
     exp_q15 = export_cmsis_c_header(
         parsed_sub.sections,
-        fmt="q15",
+        fmt="q15", verification_level="transfer_only",
         symbol="subbass_96k",
         max_gain=1.0,
         optimize_stages=False,

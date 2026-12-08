@@ -7,6 +7,16 @@
 
 ---
 
+## 0. Implementation decisions for 0.5.0
+
+- The authoritative input limits come from the external policy, including the asymmetric integer endpoint. A weaker candidate bound is rejected. The detached consumer compares the entire canonical header byte-for-byte.
+- Publish a single complete file containing the header and separate transfer and scalar DF1 witness objects. Header extraction is a second verified operation. This replaces the proposed dual-file publication and optional generation pointer below.
+- Apply Arm C bit/state parity to inputs within checked scalar ranges. Outside the defined C domain, use the independent integer reference to identify the first violating MAC or narrowing. Signed Q31 overflow has no portable C parity target.
+- The witness checks all partial MACs and the final post-shift register with an exact impulse-prefix and pole-disk tail checker. The released contract covers the strict whole-band cap. Dedicated mask and phase constraints keep their existing proof workflows.
+- The scalar synthetic pilot and the three-target QEMU suite are mandatory for this milestone. Physical board and optimized DSP/MVE evidence remain separate.
+
+See the [implemented schema and CLI](../../reference/cmsis-deployment.md) and the [execution ledger](README.md#4-execution-status-ledger).
+
 ## 1. Day-0 Immediate Hotfixes (`Order 00`, Pre-`0.5.0`)
 
 Before introducing new schemas or breaking defaults, close four concrete correctness and credibility defects already present at commit `50f4ed4`:
@@ -126,13 +136,8 @@ When `post_shift is None` and `verification_level == VerificationLevel.HARDWARE_
 Proposed CLI commands (new `0.5.0` interface, not current commands):
 
 ```bash
-dexted-dsp export-cmsis preset.json --fmt q31 \
-  --hardware-profile cmsis-v1.16.2-df1-q31-scalar \
-  --wcpg-max-input 0.5 --sample-rate 48000 \
-  --output main_eq.h --manifest main_eq.deployment.json
-
-dexted-dsp verify-deployment main_eq.deployment.json \
-  --policy expected_policy.json --header main_eq.h
+dexted-dsp export-cmsis preset.json --policy expected_policy.json --manifest main_eq.deployment.json
+dexted-dsp verify-deployment main_eq.deployment.json --policy expected_policy.json --output main_eq.h
 ```
 
 | Outcome | CLI Exit | Output Contract |
@@ -186,7 +191,7 @@ Illustrative canonical manifest structure:
 
 **Canonical encoding & exact input-bound contract:**
 - Deterministic UTF-8 canonical JSON via `_wire.canonical_json_bytes`, explicit key ordering, exact rational strings or bounded integers, domain-separated SHA-256 prefixes, no `NaN`/`Infinity`, no duplicate keys, no silent float-string coercion.
-- Represent `max_gain` and `max_input` exactly. Enforce `max_input_integer <= floor(max_input_rational * 2^F)` with an explicit boolean policy for asymmetric two's-complement `INT_MIN` (`-2^F` vs `-(2^F - 1)`).
+- Represent `max_gain` and `max_input` exactly. Derive the exact signed interval by intersecting the cap `floor(max_input_rational * 2^F)` with the format range with an explicit boolean policy for asymmetric two's-complement `INT_MIN` (`-2^F` vs `-(2^F - 1)`).
 - Include stage order, raw coefficient bytes (including Q15 zero padding), shared `post_shift`, sample rate, and any frequency-mask or phase/delay constraints.
 
 **Strict 6-step independent verification order (`verify_cmsis.py`):**
@@ -194,8 +199,8 @@ Illustrative canonical manifest structure:
 2. Resolve the immutable `HardwareProfile` and upstream commit; validate `post_shift`, raw coefficient integer bounds, and Q15 padding; independently decode raw coefficients into exact `Biquad` / `Fraction` rows.
 3. Recompute domain-separated SHA-256 digests for policy, coefficients, and every proof; confirm every proof binds the identical final represented coefficients, gain cap, input integer bound, profile, initial state, and sample rate.
 4. Independently verify transfer, WCPG, and accumulator/pre-narrowing certificates without invoking any producer routine; recompute every required bound and reject missing/reordered/truncated node lists.
-5. Parse and compare C header macro/array literals against decoded coefficients and policy; verify `header_sha256` against the raw header file bytes. Only then return `deployment_approved=True`.
-6. Publish staged artifacts into a content-addressed generation directory, re-read and independently verify, then atomically update the pointer/manifest last (preserving the last approved generation on any failure; never claim two separate file renames are one atomic transaction).
+5. Reconstruct the canonical C header and compare every byte against the supplied header and its digest. Only then return `deployment_approved=True`.
+6. Stage one bundle containing both proofs and header, re-read and independently verify, then atomically replace that one file.
 
 **Hash-cycle & authenticity rules:** The manifest hashes the final header bytes; the header embeds `POLICY_SHA256` and `PROOF_SHA256`, never its own hash or the manifest hash. Document clearly that SHA-256 hashes provide integrity and binding, **not** publisher authenticity (which requires detached signatures or a separately trusted digest).
 
@@ -236,7 +241,7 @@ def wrap_signed(value: int, bits: int) -> int:
     return ((value + sign) & mask) - sign
 ```
 
-Every execution trace must optionally record per-step exact products, unbounded partial sums, finite-width accumulator values, post-shift raw values, pre-narrowing wrap events, saturation events, and updated states. Every overflow witness must carry stage, sample index, MAC step, exact raw value, allowed interval, input integer sequence, initial state, and `profile_id`, and must be **independently replayed** against both the raw coefficient image and unmodified upstream CMSIS-DSP C kernels across multiple block splits (including `blockSize = 1`).
+Every execution trace must optionally record per-step exact products, unbounded partial sums, finite-width accumulator values, post-shift raw values, pre-narrowing wrap events, saturation events, and updated states. Every overflow witness must carry stage, sample index, MAC step, exact raw value, allowed interval, input integer sequence, initial state, and `profile_id`, and must be independently checked in the exact integer model. Replay against unmodified upstream CMSIS-DSP C kernels across block splits (including `blockSize = 1`) requires that the arithmetic stays within the defined C domain.
 
 ---
 
@@ -277,8 +282,8 @@ Add independent test suites under `dev/tests/integration/`: update `test_cmsis_w
 | `INT_MIN` sign asymmetry (`D0-01`) | Valid CMSIS Q15/Q31 with `-a1 = INT_MIN` passes grid alignment and bit-exact witness replay; unrepresentable `-a1 = +2^F` (`a1 = -1.0`, `ps=0`) rejected. |
 | Transfer vs. BIBO | Scaled all-pass $H(z) = 0.9(-0.6 + z^{-1})/(1 - 0.6 z^{-1})$: $H_\infty$ passes; full-scale WCPG fails; `max_input=0.4` passes only under explicitly bound policy; C wrapper rejects out-of-policy block before mutating state. |
 | Profile immutability (`HW-02`) | Q31 guard bits `> 1`, Q15 `> 33`, `quantization='round'` on scalar profile, unknown profile ID, boolean inputs, `postShift=31` on Q31: all rejected with exit `2` before solver execution. |
-| Partial MAC & Q31 escalation (`HW-05`, `HW-06`) | Cancellation fixture `(0.9, 0.855, 0.81, 0.95, 0.9)`: fails full-scale Q31 `ps=0`, passes at reduced input or escalated `postShift`; `eq_scaled` Q31 at `u=0.5` resolves cleanly via `postShift` escalation or per-partial-MAC WCPG; concrete intermediate-wrap sequence replayed and confirmed against integer oracle + official Arm C kernel. |
-| Q15 `__SSAT` 32-bit boundary (`HW-07`) | Q15 `postShift=15` (`shift=0`) overflow fixture reaching `acc >= 2^31`: finite-word simulator matches official Arm C `__SSAT((int32_t)(acc >> 0), 16)` bit-for-bit. |
+| Partial MAC & Q31 escalation (`HW-05`, `HW-06`) | Cancellation fixture `(0.9, 0.855, 0.81, 0.95, 0.9)`: fails full-scale Q31 `ps=0`, passes at reduced input or escalated `postShift`; `eq_scaled` Q31 at `u=0.5` resolves cleanly via `postShift` escalation or per-partial-MAC WCPG; concrete intermediate-MAC range violation confirmed by the integer reference. |
+| Q15 `__SSAT` 32-bit boundary (`HW-07`) | Q15 `postShift=15` (`shift=0`) overflow fixture reaching `acc >= 2^31`: reference identifies the first out-of-range narrowing before saturation. |
 | Fixed-point endpoints | `INT_MIN`, `INT_MAX`, `postShift=0`, max `postShift`, negative products, intermediate cancellation, nonzero Q15 padding rejection, off-grid rejection. |
 | State & block continuity | Zero initial state, nonzero initial state rejected unless separately certified, reset, block sizes `1, 3, 7, 64, 4096` identical to single-pass execution, coefficient mutation rejected without recertification. |
 | Manifest & tamper resistance (`HW-03`) | Mutate 1 coefficient bit, stage order, `post_shift`, format, `max_input_integer`, `allow_int_min_input`, profile ID, sample rate, proof node, header byte, or digest; inject duplicate JSON keys or unknown schema version; all rejected; failed publish leaves previous approved generation untouched. |

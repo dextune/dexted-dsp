@@ -17,6 +17,7 @@ Certificates bind the exact decoded input coefficients and the strict gain thres
 ## Phase-delay (`dexted-dsp/phase-delay/v1`) and state-space WCPG (`dexted-dsp/wcpg/v1`) schemas
 
 - `dexted-dsp/phase-delay/v1` certifies strict (`|z_i| < 1`, $b_0 \neq 0$) or weak (`|z_i| <= 1`, $b_0 \neq 0$) minimum-phase numerators together with piecewise group-delay bounds (`min_group_delay_samples`, `max_group_delay_samples`, and `max_group_delay_ripple_samples`) for 1–64 sections via the exact affine-over-quadratic reduction ([phase-delay.md](../research/proofs/phase-delay.md)), rechecked by `verify_phase_delay_certificate`.
+- `dexted-dsp/deployment/v1` binds canonical header bytes and independently replayed transfer and scalar DF1 bounds witnesses to [trusted deployment policy](cmsis-deployment.md).
 - `dexted-dsp/wcpg/v1` certifies multi-topology (`df1`, `df2`, `df2t`) fixed-point (`q15`, `q31`) Worst-Case Peak Gain bounds across all internal states, pre-shift accumulators, and stage outputs under coupled quantization-error feedback ([wcpg.md](../research/proofs/wcpg.md)), rechecked independently via explicit state-space difference equations by `verify_wcpg_certificate`.
 
 ## FDN (`dexted-dsp/fdn/v1`), time-varying SVF (`dexted-dsp/tv-svf/v1`), and Rational SOS (`dexted-dsp/rational-sos/v1`) schemas

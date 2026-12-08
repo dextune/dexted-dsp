@@ -1,5 +1,7 @@
 # Validation evidence
 
+[0.5.0 scalar CMSIS-DSP qualification](runs/deployment/20261208-073000-cmsis-scalar-release/README.md) records the 1,000-case synthetic pilot, host kernel replay, and Cortex-M4/M7/M55 QEMU sample and state checks.
+
 [0.07 verified deployment handoff](runs/deployment/20261203-190647-verified-deployment-handoff/README.md) includes distinct-channel execution, header identity checks, expanded exact comparison, and paired process timing.
 
 [0.06 verified headphone EQ rollout](runs/deployment/20261203-081937-verified-headphone-eq/README.md) records the CamillaDSP correction, public Q31/F32/Q15 replays, independent exact comparison, and paired proof-generation performance.

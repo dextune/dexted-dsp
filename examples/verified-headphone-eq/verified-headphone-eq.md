@@ -36,9 +36,11 @@ The replay used the public AutoEq ATH-M50x preset at 48 kHz and a strict modeled
 
 For stock Q15, an exact witness showed a ceiling violation near 337.65 Hz. SciPy evaluated the represented filter at that same frequency and estimated 1.04654 against the ceiling of 1.0. The headroom-adjusted Q15 export also had an exact violation witness, near 84.41 Hz. Check the representation you intend to ship. For this measured ATH-M50x input, Q31 is a supported fixed-point option when the target and performance budget permit it. On a target restricted to Q15, the failed gate gives a concrete reason to redesign the preset or change the deployment policy. Check any change before publishing its header.
 
+The historical header replay uses transfer-only export. For scalar firmware deployments, follow the [0.5.0 policy and proof-bundle workflow](../../docs/reference/cmsis-deployment.md).
+
 ```bash
 dexted-dsp export-cmsis preset.txt --sample-rate 48000 --fmt q31 \
-  --no-optimize-stages --safe-preamp --max-gain 1.0 --output filters-q31.h
+  --verification-level transfer_only --no-optimize-stages --safe-preamp --max-gain 1.0 --output filters-q31.h
 ```
 
 All runtime comparisons used low-level generated signals and the pinned host kernels. They demonstrate the export and execution path and do not establish hardware clipping, accumulator, roundoff, real-time or audio-quality guarantees.

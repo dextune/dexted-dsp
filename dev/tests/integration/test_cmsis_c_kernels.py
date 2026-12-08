@@ -264,8 +264,8 @@ class CmsisCompiledKernelTests(unittest.TestCase):
         )['sections']
         rows = coerce_sos(ellip8)
 
-        exp_q15 = export_cmsis_c_header(rows, fmt='q15', symbol='flt_q15', max_gain=1.05, scale_stage_gains=True)
-        exp_q31 = export_cmsis_c_header(rows, fmt='q31', symbol='flt_q31', max_gain=1.05, scale_stage_gains=True)
+        exp_q15 = export_cmsis_c_header(rows, fmt='q15', symbol='flt_q15', verification_level='transfer_only', max_gain=1.05, scale_stage_gains=True)
+        exp_q31 = export_cmsis_c_header(rows, fmt='q31', symbol='flt_q31', verification_level='transfer_only', max_gain=1.05, scale_stage_gains=True)
         exp_f32 = export_cmsis_c_header(rows, fmt='f32', symbol='flt_f32', max_gain=1.05, scale_stage_gains=True)
         exp_df2t32 = export_cmsis_c_header(rows, fmt='df2t_f32', symbol='flt_df2t_f32', max_gain=1.05, scale_stage_gains=True)
         exp_df2t64 = export_cmsis_c_header(rows, fmt='df2t_f64', symbol='flt_df2t_f64', max_gain=1.05, scale_stage_gains=True)

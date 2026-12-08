@@ -112,46 +112,27 @@ class CmsisWcpgGateTests(unittest.TestCase):
         self.assertIn('#define SAFE_TRUNC_WCPG_VERIFIED (1)', res_trunc.header_text)
 
     def test_q31_2_62_partial_sum_accumulator_wraparound_is_caught_fail_closed(self):
-        # Construct a Q31 section with postShift=0 (all |coeff| < 1) whose output stays < 0.96,
-        # yet whose sequential 5-MAC partial sum |b0|+|b1|+|b2|+|a1|*|y|+|a2|*|y| exceeds 2.0
-        # in Arm's 2.62 64-bit Q31 accumulator!
-        # H(z) = (0.31 + 0.31 z^-1 + 0.31 z^-2) / (1 + 0.9 z^-1 + 0.5 z^-2)? Let's use an
-        # exact low-output FIR/IIR where |y| <= 0.9 and |b0|+|b1|+|b2|+|a1|*y+|a2|*y >= 2.0:
-        # b = (0.7, 0.7, 0.7), a = (1, 0, 0) at max_input=1.0 -> partial sum = 2.1 >= 2.0
-        # Wait: make output < 0.95 via b=(0.6, 0.0, 0.0), a=(1, 0, 0) is safe;
-        # For wraparound with output < 1.0:
-        # H(z) = (0.3, 0.3, 0.3) / (1 - 0.6 z^-1 + 0.5 z^-2) -> let's pick exact:
-        # b=(0.45, 0.0, 0.45), a=(1, 0.0, 0.75) -> postShift=0, |H|<=0.9/0.25? No:
-        # Take b=(0.35, -0.35, 0.35), a=(1, -0.95, 0.6): check partial sum!
-        # Even simpler: override acc_guard_bits=0 (limit 1.0) on a filter with output < 0.9
-        # and partial sum > 1.0, PLUS test real Q31 2.62 limit (2.0) with a 2-tap + feedback filter:
-        # H(z) = (0.3, 0.3, 0.3) / (1 + 0.8 z^-1 + 0.8 z^-2) -> wait: ||h||_1 > 1.
-        # Exact H(z) with ||h||_1 < 0.95 and (|b0|+|b1|+|b2|)*1 + (|a1|+|a2|)*||h||_1 > 2.0:
-        # Take a1=0.95, a2=0.9 (Schur: |0.9|<1, 1+0.95+0.9>0, 1-0.95+0.9=0.95>0),
-        # and b = (0.2, 0.2*0.95, 0.2*0.9) = (0.2, 0.19, 0.18) -> H(z) == 0.2 identically!
-        # Then output peak == 0.2 < 1.0, postShift == 0, AND partial MAC sum is:
-        # (0.2 + 0.19 + 0.18)*1.0 + (0.95 + 0.9)*0.2 = 0.57 + 0.37 = 0.94.
-        # Scale b by 4.5 -> H(z) == 0.9 identically!
-        # b = (0.9, 0.855, 0.81), a = (1, 0.95, 0.9) -> postShift == 0 (all |c| < 1),
-        # exact output == 0.9 < 1.0, yet MAC partial sum = (0.9+0.855+0.81)*1.0 + (0.95+0.9)*0.9 = 4.23 > 2.0!
+        # The transfer gain is 0.9, but the first three MACs can exceed 2.0 at shift 0.
         wrap_risk = [Biquad.from_coefficients((0.9, 0.855, 0.81, 0.95, 0.9))]
         blocked = export_cmsis_c_header(
-            wrap_risk,
-            fmt='q31',
-            symbol='q31_wrap',
-            max_gain=1.0,
-            verify_wcpg=True,
-            wcpg_max_input=1.0,
+            wrap_risk, fmt='q31', symbol='q31_wrap', max_gain=1.0,
+            post_shift=0, wcpg_max_input=1.0,
         )
         self.assertFalse(blocked.verified)
         self.assertEqual(blocked.header_text, '')
         self.assertEqual(blocked.verification_status, 'wcpg_accumulator_wraparound_risk')
 
-        # Reducing input headroom to 0.4 keeps partial sum = 4.23 * 0.4 = 1.692 < 2.0 -> PASS!
+        # An unpinned shift is retried on newly represented coefficients.
+        auto = export_cmsis_c_header(wrap_risk, fmt='q31')
+        self.assertTrue(auto.deployment_approved)
+        self.assertEqual(auto.post_shift_attempts, (0, 1))
+
+        # The original shift is also provable at reduced input.
         safe_headroom = export_cmsis_c_header(
             wrap_risk,
             fmt='q31',
             symbol='q31_wrap_safe',
+            post_shift=0,
             max_gain=1.0,
             verify_wcpg=True,
             wcpg_max_input=0.4,

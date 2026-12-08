@@ -131,10 +131,7 @@ def generate_lean_vectors() -> tuple[str, dict]:
 
     # Extract dyadic leaves from cascade/v1 certificate
     cover_leaves = cascade_res.proof['cover']
-    leaf_lines = []
-    for idx, depth in cover_leaves:
-        # Include positive witness stub matching leaf coordinates for cover completeness check
-        leaf_lines.append(f'  ⟨{idx}, {depth}, [Q.one]⟩')
+    leaf_lines = [f'  ({idx}, {depth})' for idx, depth in cover_leaves]
 
     def _emit_sos_def(name: str, target_poly: list[Fraction], cert: dict) -> list[str]:
         return [
@@ -168,12 +165,12 @@ def generate_lean_vectors() -> tuple[str, dict]:
         'def biquadLpQuadVerified : Bool :=',
         f'  quadPositiveCheck ({_lean_q(a_quad)}) ({_lean_q(b_lin)}) ({_lean_q(c0)})',
         '',
-        'def cascadeCompCoverLeaves : List DyadicLeaf := [',
+        'def cascadeCompCoverLeaves : List (Nat × Nat) := [',
         ',\n'.join(leaf_lines),
         ']',
         '',
-        'def cascadeCompCoverComplete : Bool :=',
-        '  verifyDyadicCover cascadeCompCoverLeaves',
+        'def cascadeCompCoverTilingOnly : Bool :=',
+        '  verifyDyadicTiling cascadeCompCoverLeaves',
         '',
     ]
     lines.extend(_emit_sos_def('rationalSos1Sec', q_sos1, sos1_res.proof))
@@ -182,7 +179,7 @@ def generate_lean_vectors() -> tuple[str, dict]:
         'def allExportedVectorsPass : Bool :=',
         '  biquadLpSchurVerified &&',
         '  biquadLpQuadVerified &&',
-        '  cascadeCompCoverComplete &&',
+        '  cascadeCompCoverTilingOnly &&',
         '  rationalSos1SecVerified &&',
         '  rationalSos2SecVerified',
         '',

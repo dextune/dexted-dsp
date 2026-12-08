@@ -59,8 +59,8 @@ def render_workflow_svg() -> str:
     ).read_text(encoding="utf-8")
     rew_sections = parse_autoeq_txt(rew_text, sample_rate_hz=96000.0).sections
     cmsis_cases = [
-        ("Q15 (DF1)", export_cmsis_c_header(rew_sections, fmt="q15", symbol="eq", max_gain=1.0)),
-        ("Q31 (DF1)", export_cmsis_c_header(rew_sections, fmt="q31", symbol="eq", max_gain=1.0)),
+        ("Q15 (DF1)", export_cmsis_c_header(rew_sections, fmt="q15", symbol="eq", verification_level="transfer_only", max_gain=1.0)),
+        ("Q31 (DF1)", export_cmsis_c_header(rew_sections, fmt="q31", symbol="eq", verification_level="transfer_only", max_gain=1.0)),
         ("DF2T F32", export_cmsis_c_header(rew_sections, fmt="df2t_f32", symbol="eq", max_gain=1.0)),
         ("DF2T F64", export_cmsis_c_header(rew_sections, fmt="df2t_f64", symbol="eq", max_gain=1.0)),
     ]

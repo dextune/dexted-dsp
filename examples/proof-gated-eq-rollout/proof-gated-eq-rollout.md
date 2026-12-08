@@ -27,9 +27,11 @@ The replay builds a local stereo pipeline from the public Sennheiser HD 650 pres
 
 Use the same sample rate as the deployed firmware and build from a verified header in a fresh output path. Compile only after a successful export so a prior header cannot substitute for the current build.
 
+The historical header replay uses transfer-only export. For scalar firmware deployments, follow the [0.5.0 policy and proof-bundle workflow](../../docs/reference/cmsis-deployment.md).
+
 ```bash
 dexted-dsp export-cmsis preset.txt --sample-rate 44100 --fmt q15 \
-  --no-optimize-stages --safe-preamp --max-gain 1.0 --output filters.h
+  --verification-level transfer_only --no-optimize-stages --safe-preamp --max-gain 1.0 --output filters.h
 ```
 
 The replay compiled and ran the AKG K371 Q15 header at 44.1 kHz and the Audio-Technica ATH-M50x F32 header at 48 kHz using the upstream scalar functions. The Q15 case matched an integer MAC reference on 4,096 samples. The ATH-M50x Q15 header remained blocked after a −1 dB pre-quantization correction. That configuration remained stable, while the strict modeled gain gate remained unverified.

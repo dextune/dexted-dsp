@@ -3,13 +3,13 @@
   Toolchain: leanprover/lean4:v4.14.0 (zero Mathlib / external dependencies)
 
   Formalizes the four rational consumer verification obligations for Dexted DSP:
-    1. Exact Schur denominator stability (`schurStable`, `schur_denominator_pos`),
+    1. Exact Schur denominator stability (`schurStable`, `schurStable_den_pos`),
     2. Exact biquad quadratic positivity on [-1, 1] (`quadPositiveOnUnitInterval`,
-       `quad_pos_on_unit_interval`),
+       `quadPositiveCheck_eval_pos`),
     3. Dyadic cover completeness and Bernstein positivity (`verifyDyadicCover`,
-       `dyadic_cover_complete`, `bernstein_convex_pos`),
+       `verifyDyadicTiling`, `bernstein_convex_pos`),
     4. Chebyshev-basis Rational Sum-of-Squares positivity (`verifyRationalSos`,
-       `rational_sos_sound`).
+       `verifyRationalSos_sound`).
 -/
 
 namespace DextedVerifier
@@ -368,6 +368,17 @@ def biquadDenSosForm (a1 a2 c : Q) : Q :=
     (Q.mul (Q.sq (Q.sub Q.one a2)) (Q.sub Q.one (Q.sq c)))
     (Q.sq (Q.add a1 (Q.mul (Q.add Q.one a2) c)))
 
+set_option maxHeartbeats 3000000 in
+/-- The frequency polynomial and the sum-of-squares form represent the same rational. -/
+theorem biquadDenEval_eq_sosForm (a1 a2 c : Q) :
+    Q.eqv (biquadDenEval a1 a2 c) (biquadDenSosForm a1 a2 c) := by
+  simp only [biquadDenEval, biquadDenSosForm, Q.eqv, Q.add, Q.sub, Q.mul, Q.sq,
+    Q.one, Q.two, Q.four, Int.sub_eq_add_neg, Int.add_mul, Int.mul_add, Int.neg_mul,
+    Int.mul_neg, Int.neg_neg, Int.one_mul, Int.mul_one]
+  simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.mul_neg]
+  simp only [show (4 : Int) = 2 + 2 by decide, show (2 : Int) = 1 + 1 by decide, Int.mul_add, Int.mul_one]
+  omega
+
 /-- Strictly positive Schur denominators satisfy D(c) > 0 everywhere on c ∈ [-1, 1]. -/
 theorem schur_denominator_sos_pos (a1 a2 c : Q)
     (hs : schurStable a1 a2)
@@ -442,6 +453,12 @@ theorem schur_denominator_sos_pos (a1 a2 c : Q)
       exact Q.add_pos_nonneg hfirst (Q.sq_nonneg _)
 
 /-! ## 2. Exact Biquad Quadratic Positivity on [-1, 1] -/
+
+/-- Strict positivity for the actual cosine frequency polynomial. -/
+theorem schurStable_den_pos (a1 a2 c : Q)
+    (hs : schurStable a1 a2) (hlo : Q.le (Q.neg Q.one) c) (hhi : Q.le c Q.one) :
+    Q.lt Q.zero (biquadDenEval a1 a2 c) :=
+  Q.pos_of_eqv_pos (biquadDenEval_eq_sosForm a1 a2 c) (schur_denominator_sos_pos a1 a2 c hs hlo hhi)
 
 def quadEval (A B C c : Q) : Q :=
   Q.add (Q.add (Q.mul A (Q.sq c)) (Q.mul B c)) C
@@ -735,6 +752,17 @@ def verifyDyadicCover (leaves : List DyadicLeaf) : Bool :=
   match leaves with
   | [] => false
   | _ => verifyDyadicChain Q.zero leaves
+
+/-- A live cascade vector can check the cover coordinates without any witness values. -/
+def verifyDyadicTilingFrom (cursor : Q) : List (Nat × Nat) → Bool
+  | [] => Q.eqb cursor Q.one
+  | (index, depth) :: rest =>
+    let denominator := pow2Int depth
+    Q.eqb ⟨Int.ofNat index, denominator, pow2Int_pos depth⟩ cursor &&
+    verifyDyadicTilingFrom ⟨Int.ofNat (index + 1), denominator, pow2Int_pos depth⟩ rest
+
+def verifyDyadicTiling (coordinates : List (Nat × Nat)) : Bool :=
+  !coordinates.isEmpty && verifyDyadicTilingFrom Q.zero coordinates
 
 /-- Weighted sum Σ w_i b_i for Bernstein convex-combination positivity. -/
 def weightedSum : List Q → List Q → Q

@@ -1,0 +1,74 @@
+{
+  "cohorts": {
+    "q15/bounded_fir": {
+      "fail_count": 0,
+      "false_approvals": 0,
+      "false_rejections": 0,
+      "oracle_unresolved": 0,
+      "pass_count": 125,
+      "unknown": 0
+    },
+    "q15/bounded_recursive": {
+      "fail_count": 0,
+      "false_approvals": 0,
+      "false_rejections": 0,
+      "oracle_unresolved": 0,
+      "pass_count": 125,
+      "unknown": 0
+    },
+    "q15/register_witness": {
+      "fail_count": 125,
+      "false_approvals": 0,
+      "false_rejections": 0,
+      "oracle_unresolved": 0,
+      "pass_count": 0,
+      "unknown": 0
+    },
+    "q15/transfer_rejected": {
+      "fail_count": 125,
+      "false_approvals": 0,
+      "false_rejections": 0,
+      "oracle_unresolved": 0,
+      "pass_count": 0,
+      "unknown": 0
+    },
+    "q31/bounded_fir": {
+      "fail_count": 0,
+      "false_approvals": 0,
+      "false_rejections": 0,
+      "oracle_unresolved": 0,
+      "pass_count": 125,
+      "unknown": 0
+    },
+    "q31/bounded_recursive": {
+      "fail_count": 0,
+      "false_approvals": 0,
+      "false_rejections": 0,
+      "oracle_unresolved": 0,
+      "pass_count": 125,
+      "unknown": 0
+    },
+    "q31/register_witness": {
+      "fail_count": 125,
+      "false_approvals": 0,
+      "false_rejections": 0,
+      "oracle_unresolved": 0,
+      "pass_count": 0,
+      "unknown": 0
+    },
+    "q31/transfer_rejected": {
+      "fail_count": 125,
+      "false_approvals": 0,
+      "false_rejections": 0,
+      "oracle_unresolved": 0,
+      "pass_count": 0,
+      "unknown": 0
+    }
+  },
+  "fixture_sha256": "369f7ebdf2c1c70bec5194282e02d61e12de2dce07cf3d079104ed0e6935f4bf",
+  "fixtures": 1000,
+  "maximum_unknown_rate": "1/100",
+  "minimum_decision_rate": "99/100",
+  "per_cohort": 125,
+  "status": "passed"
+}

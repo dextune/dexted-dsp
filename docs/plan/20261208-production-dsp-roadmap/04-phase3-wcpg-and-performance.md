@@ -25,7 +25,7 @@ Execute in order and measure each step on a frozen baseline WCPG cohort:
 3. **One-sided truncation bound option:** For `quantization='truncate'`, support decomposing impulse responses into $h^+[m] = \max(h[m], 0)$ and $h^-[m] = \max(-h[m], 0)$ to exploit $e_p[n] \in (-2^{-F}, 0]$ soundly, reducing error-bound conservatism by up to 2x on low-frequency cascades.
 4. **Native C++20 parity (`0.6.0` / `0.6.x`):** Once `wcpg/v2` / accumulator schemas freeze, implement `src/cpp/include/dexted_dsp/wcpg.hpp` and `fixed_point.hpp` with separate C++ producer and independent C++ consumer tests, versioned C ABI additions in `c_api.h` (strictly additive, preserving ABI v1 compatibility), and cross-language Python <-> C++ certificate interchange tests.
 
-**Acceptance target for `PERF-01`:** >= 10x median end-to-end WCPG speedup on 3–32 section cascades relative to `0.4.0` baseline (`50f4ed4`) with zero false approvals and zero regression in resolved decisions.
+**Acceptance target for `PERF-01`:** >= 10x median end-to-end WCPG speedup on 3–32 section cascades relative to a pinned, unoptimized implementation of the same scalar deployment proof contract. Also report absolute end-to-end bundle verification p95 and compare legacy `0.4.0` WCPG on its own contract. Require zero observed false approvals and no unexplained loss of resolved decisions.
 
 ---
 
@@ -112,7 +112,7 @@ Keep historical archives in [benchmarks/competitive/README.md](../../../benchmar
 - Collect >= 30 untrimmed repetitions per fixture in deterministic randomized paired order (both cold and warm runs).
 - Report outcome-stratified (`PASS`, `FAIL`, `UNKNOWN`, `TIMEOUT`) `p50 / p95 / p99`, paired bootstrap confidence intervals, peak RSS, proof bytes, and solver operation counts. Never pool unknowns or report best-of-N.
 - **Realistic acceptance targets:**
-  - **L1 (WCPG):** >= 10x speedup over `0.4.0`; competitive bound tightness and runtime vs Volkova/Hilaire `WCPG` on 1–32 section audio cascades (publishing all losses).
+  - **L1 (WCPG):** >= 10x speedup on identical proof obligations; competitive bound tightness and runtime vs Volkova/Hilaire `WCPG` on 1–32 section audio cascades (publishing all losses).
   - **L2/L3 (SOS Gate):** Meet [adoption plan](../20261203-adoption-readiness-plan/ADOPTION_READINESS_PLAN.md) targets on comparable x86-64: verified 10-section approval `p95 <= 10 ms`, starter CLI `p95 <= 0.5 s`, parity (`>= 1x`) or advantage on factored high-order SOS cascades; disclose FLINT Sturm wins honestly where generic Sturm dominates.
   - Any > 5% regression in a protected, statistically stable lane requires root-cause justification or revert; correctness regressions are never accepted.
 

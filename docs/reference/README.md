@@ -7,6 +7,7 @@ The complete source-of-truth interface and input semantics are in [API.md](API.m
 | Python: biquad, cascades, verifier | [Python API](python-api.md) |
 | C++20/C ABI and CMake integration | [C++ API](cpp-api.md) |
 | Command-line tool, exit codes | [CLI](cli.md) |
+| CMSIS Q15/Q31 policy, proof bundle, and migration | [Scalar deployment](cmsis-deployment.md) |
 | Certificate fields and trust boundary | [Certificate format](certificate-format.md) |
 
 Examples can be run from the repository root. API parameters and status strings are identical throughout the guides.
