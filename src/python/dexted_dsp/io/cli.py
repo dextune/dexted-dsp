@@ -77,6 +77,56 @@ def _load_cli_bands(mask_path: Path | None, band_tokens: list[str] | None):
     return tuple(bands)
 
 
+def _parse_delay_band_cli_token(token: str):
+    from dexted_dsp.certification.phase_delay import PhaseDelayBandSpec
+    parts = token.split(':')
+    if len(parts) not in (5, 6):
+        raise ValueError(
+            "expected --delay-band 'low_hz:high_hz:[min_samples]:[max_samples]:[max_ripple_samples][:label]'"
+        )
+    low_hz = float(parts[0])
+    high_hz = float(parts[1])
+    min_gd = None if parts[2] == '' else float(parts[2])
+    max_gd = None if parts[3] == '' else float(parts[3])
+    max_rip = None if parts[4] == '' else float(parts[4])
+    label = parts[5] if len(parts) == 6 and parts[5] != '' else None
+    return PhaseDelayBandSpec(
+        low_hz=low_hz,
+        high_hz=high_hz,
+        min_group_delay_samples=min_gd,
+        max_group_delay_samples=max_gd,
+        max_group_delay_ripple_samples=max_rip,
+        label=label,
+    )
+
+
+def _load_cli_phase_delay_specs(
+    mask_path: Path | None,
+    delay_band_tokens: list[str] | None,
+    cli_min_phase: str | None,
+):
+    from dexted_dsp.certification.phase_delay import PhaseDelayBandSpec
+    bands = []
+    min_phase = cli_min_phase
+    if mask_path is not None:
+        doc = parse_json_object(read_bounded_file(mask_path, max_bytes=MAX_INPUT_BYTES), max_bytes=MAX_INPUT_BYTES)
+        raw_bands = doc.get('bands')
+        if raw_bands is not None:
+            if not isinstance(raw_bands, list):
+                raise ValueError("phase-delay JSON 'bands' must be a list")
+            bands.extend(PhaseDelayBandSpec.from_dict(item) for item in raw_bands)
+        if min_phase is None and isinstance(doc.get('minimum_phase'), str):
+            min_phase = doc['minimum_phase']
+    if delay_band_tokens:
+        bands.extend(_parse_delay_band_cli_token(tok) for tok in delay_band_tokens)
+    effective_mp = 'none' if min_phase is None else min_phase
+    if not bands and effective_mp == 'none':
+        raise ValueError(
+            'supply --minimum-phase {weak,strict}, --mask <phase_delay.json>, and/or one or more --delay-band specs'
+        )
+    return tuple(bands), effective_mp
+
+
 def _add_filter_options(parser):
     parser.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto',
                         help='input format (auto detects .yml/.yaml, .txt, and JSON/SciPy SOS)')
@@ -190,14 +240,34 @@ def main(argv=None):
     exp_cmsis.add_argument('--safe-preamp', action='store_true', help='fold certified preamp attenuation before quantization')
     exp_cmsis.add_argument('--engine', choices=['auto', 'legacy', 'partitioned'], default='auto',
                            help='post-quantization verifier (auto uses v1 up to 32 sections, partitioned up to 64)')
+    exp_cmsis.add_argument('--verify-wcpg', action='store_true',
+                           help='additionally require DF1 state-space WCPG register non-overflow proof (q15/q31 only)')
+    exp_cmsis.add_argument('--wcpg-max-input', type=float, default=1.0,
+                           help='input amplitude bound in (0, 1] when --verify-wcpg is enabled (default 1.0)')
+    exp_cmsis.add_argument('--wcpg-quantization', choices=['round', 'truncate'], default='round',
+                           help='quantizer model when --verify-wcpg is enabled (default round)')
+    exp_cmsis.add_argument('--wcpg-acc-guard-bits', type=int,
+                           help='optional accumulator guard-bit cap when --verify-wcpg is enabled')
     exp_cmsis.add_argument('--output', type=Path, help='write generated C header to file (JSON summary always printed to stdout)')
 
     verify = subs.add_parser('verify', help='recheck a PASS certificate against original input')
     verify.add_argument('input', type=Path)
     verify.add_argument('certificate', type=Path)
     _add_filter_options(verify)
-    verify.add_argument('--mask', type=Path, help='JSON mask file when verifying a dexted-dsp/mask/v1 certificate')
+    verify.add_argument('--mask', type=Path, help='JSON mask file when verifying mask/v1 or phase-delay/v1')
     verify.add_argument('--band', action='append', help="inline dB band 'low_hz:high_hz:[min_db]:[max_db][:label]'")
+    verify.add_argument(
+        '--delay-band',
+        action='append',
+        help="inline group-delay band 'low_hz:high_hz:[min_samples]:[max_samples]:[max_ripple_samples][:label]'",
+    )
+    verify.add_argument('--minimum-phase', choices=['none', 'weak', 'strict'], help='minimum-phase mode for phase-delay/v1')
+    verify.add_argument('--fmt', choices=['q15', 'q31'], default='q31', help='fixed-point format for wcpg/v1')
+    verify.add_argument('--topology', choices=['df1', 'df2', 'df2t'], default='df1', help='realization topology for wcpg/v1')
+    verify.add_argument('--quantization', choices=['round', 'truncate'], default='round', help='quantizer mode for wcpg/v1')
+    verify.add_argument('--post-shift', type=int, help='explicit postShift for wcpg/v1')
+    verify.add_argument('--max-input', type=float, default=1.0, help='input amplitude bound for wcpg/v1 (default 1.0)')
+    verify.add_argument('--acc-guard-bits', type=int, help='accumulator guard-bit cap for wcpg/v1')
 
     check_mask_p = subs.add_parser('check-mask', help='certify passband ripple and stopband attenuation across Hz bands')
     check_mask_p.add_argument('input', type=Path)
@@ -209,7 +279,70 @@ def main(argv=None):
     check_mask_p.add_argument('--band', action='append', help="repeatable dB band 'low_hz:high_hz:[min_db]:[max_db][:label]'")
     check_mask_p.add_argument('--max-depth', type=int, default=48)
     check_mask_p.add_argument('--max-nodes', type=int, default=40000)
+    check_mask_p.add_argument('--max-sturm-steps', type=int, default=100000)
     check_mask_p.add_argument('--output', type=Path, help='write mask certificate or rejection JSON to file')
+
+    check_pd = subs.add_parser('check-phase-delay', help='certify minimum-phase and/or piecewise group-delay bounds')
+    check_pd.add_argument('input', type=Path)
+    check_pd.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
+    check_pd.add_argument('--sample-rate', type=float, help='processing sample rate in Hz')
+    check_pd.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
+    check_pd.add_argument('--precision', choices=['float32', 'float64'], default='float64')
+    check_pd.add_argument('--minimum-phase', choices=['none', 'weak', 'strict'], help='minimum-phase numerator requirement')
+    check_pd.add_argument('--mask', type=Path, help='JSON phase-delay specification file')
+    check_pd.add_argument(
+        '--delay-band',
+        action='append',
+        help="repeatable group-delay band 'low_hz:high_hz:[min_samples]:[max_samples]:[max_ripple_samples][:label]'",
+    )
+    check_pd.add_argument('--max-depth', type=int, default=48)
+    check_pd.add_argument('--max-nodes', type=int, default=40000)
+    check_pd.add_argument('--output', type=Path, help='write phase-delay certificate or rejection JSON to file')
+
+    check_wcpg_p = subs.add_parser(
+        'check-wcpg',
+        help='certify multi-topology fixed-point WCPG non-overflow & error bounds (with optional overflow witness)',
+    )
+    check_wcpg_p.add_argument('input', type=Path)
+    check_wcpg_p.add_argument('--format', choices=['auto', 'json', 'autoeq', 'camilladsp'], default='auto')
+    check_wcpg_p.add_argument('--sample-rate', type=float, help='processing sample rate in Hz')
+    check_wcpg_p.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
+    check_wcpg_p.add_argument('--precision', choices=['float32', 'float64'], default='float64')
+    check_wcpg_p.add_argument('--fmt', choices=['q15', 'q31'], default='q31', help='fixed-point format (default q31)')
+    check_wcpg_p.add_argument('--topology', choices=['df1', 'df2', 'df2t'], default='df1', help='biquad realization topology')
+    check_wcpg_p.add_argument('--quantization', choices=['round', 'truncate'], default='round', help='post-MAC quantizer mode')
+    check_wcpg_p.add_argument('--post-shift', type=int, help='override automatic postShift')
+    check_wcpg_p.add_argument('--max-input', type=float, default=1.0, help='input peak bound in (0, 1] (default 1.0)')
+    check_wcpg_p.add_argument('--acc-guard-bits', type=int, help='optional accumulator guard-bit limit')
+    check_wcpg_p.add_argument('--prefix-samples', type=int, default=256, help='exact impulse prefix samples (default 256)')
+    check_wcpg_p.add_argument('--witness', action='store_true', help='synthesize bit-true overflow and limit-cycle witnesses')
+    check_wcpg_p.add_argument('--overflow-mode', choices=['saturate', 'wrap'], default='saturate')
+    check_wcpg_p.add_argument('--output', type=Path, help='write WCPG certificate or rejection JSON to file')
+
+    check_rsos = subs.add_parser(
+        'check-rational-sos',
+        help='certify whole-band gain cap via a compact Chebyshev LDL* Rational Sum-of-Squares identity (1..16 sections)',
+    )
+    check_rsos.add_argument('input', type=Path)
+    _add_filter_options(check_rsos)
+    check_rsos.add_argument('--output', type=Path, help='write rational-sos/v1 certificate or rejection JSON to file')
+
+    check_fdn_p = subs.add_parser(
+        'check-fdn',
+        help='certify delay-independent BIBO stability of an N-channel Feedback Delay Network JSON spec',
+    )
+    check_fdn_p.add_argument('input', type=Path, help='JSON file containing {"mixing_matrix": [[...]], "absorption_channels": [...]}')
+    check_fdn_p.add_argument('--precision', choices=['float32', 'float64'], default='float64')
+    check_fdn_p.add_argument('--max-depth', type=int, default=48)
+    check_fdn_p.add_argument('--max-nodes', type=int, default=20000)
+    check_fdn_p.add_argument('--output', type=Path, help='write fdn/v1 certificate or rejection JSON to file')
+
+    check_svf = subs.add_parser(
+        'check-tv-svf',
+        help='certify time-varying TPT-SVF stability over a modulation trajectory or continuous (g, k) parameter box',
+    )
+    check_svf.add_argument('input', type=Path, help='JSON file specifying mode="trajectory" or mode="parameter_box"')
+    check_svf.add_argument('--output', type=Path, help='write tv-svf/v1 certificate or rejection JSON to file')
 
     prepare = subs.add_parser('prepare', help='freeze normalized coefficients and policy as a portable JSON request')
     prepare.add_argument('input', type=Path)
@@ -332,6 +465,10 @@ def main(argv=None):
                 scale_stage_gains=args.scale_gains,
                 apply_safe_preamp=args.safe_preamp,
                 engine=args.engine,
+                verify_wcpg=args.verify_wcpg,
+                wcpg_max_input=args.wcpg_max_input,
+                wcpg_quantization=args.wcpg_quantization,
+                wcpg_accumulator_guard_bits=args.wcpg_acc_guard_bits,
             )
             payload = exp.as_dict()
             payload['input_format'] = parsed.format
@@ -469,6 +606,7 @@ def main(argv=None):
             res = check_mask(
                 parsed.sections, bands, sample_rate_hz=fs, precision=parsed.precision,
                 max_depth=args.max_depth, max_nodes=args.max_nodes,
+                max_sturm_steps=args.max_sturm_steps,
             )
             if res.math_status == 'certified' and not res.verified:
                 report = {'status': 'verification_failed', 'math_status': res.math_status,
@@ -489,6 +627,199 @@ def main(argv=None):
             if res.math_status == 'unknown' or res.execution_status == 'resource_limited':
                 return 3
             return 2 if res.math_status == 'certified' else 1
+
+        if args.command == 'check-phase-delay':
+            from dexted_dsp.certification.phase_delay import check_phase_delay
+            from dexted_dsp.io.formats import load_filter_file
+            if args.output is not None and _same_file(args.output, args.input):
+                raise ValueError('output must not overwrite input')
+            pd_bands, min_phase = _load_cli_phase_delay_specs(args.mask, args.delay_band, args.minimum_phase)
+            parsed = load_filter_file(
+                args.input, fmt=args.format, sample_rate_hz=args.sample_rate,
+                precision=args.precision, channel=args.channel,
+            )
+            fs = args.sample_rate if args.sample_rate is not None else parsed.sample_rate_hz
+            if pd_bands and fs is None:
+                raise ValueError('--sample-rate is required when certifying group-delay frequency bands')
+            res_pd = check_phase_delay(
+                parsed.sections,
+                pd_bands,
+                sample_rate_hz=fs,
+                minimum_phase=min_phase,
+                precision=parsed.precision,
+                max_depth=args.max_depth,
+                max_nodes=args.max_nodes,
+            )
+            if res_pd.math_status == 'certified' and not res_pd.verified:
+                report = {'status': 'verification_failed', 'math_status': res_pd.math_status,
+                          'certified': False, 'proof_status': res_pd.proof_status, 'reason': res_pd.reason}
+            else:
+                report = dict(res_pd.proof) if isinstance(res_pd.proof, dict) else {
+                    'status': res_pd.math_status, 'reason': res_pd.reason,
+                    'certified': False, 'proof_status': res_pd.proof_status,
+                }
+                if not res_pd.verified and res_pd.diagnostic is not None:
+                    report['diagnostic'] = res_pd.diagnostic.as_dict()
+            text = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+            if args.output is not None:
+                args.output.write_text(text, encoding='utf-8')
+            print(text, end='')
+            if res_pd.verified:
+                return 0
+            if res_pd.math_status == 'unknown' or res_pd.execution_status == 'resource_limited':
+                return 3
+            return 2 if res_pd.math_status == 'certified' else 1
+
+        if args.command == 'check-wcpg':
+            from dexted_dsp.certification.wcpg import check_wcpg, synthesize_fixed_point_witness
+            from dexted_dsp.io.formats import load_filter_file
+            if args.output is not None and _same_file(args.output, args.input):
+                raise ValueError('output must not overwrite input')
+            parsed = load_filter_file(
+                args.input, fmt=args.format, sample_rate_hz=args.sample_rate,
+                precision=args.precision, channel=args.channel,
+            )
+            res_w = check_wcpg(
+                parsed.sections,
+                fmt=args.fmt,
+                topology=args.topology,
+                quantization=args.quantization,
+                post_shift=args.post_shift,
+                max_input=args.max_input,
+                accumulator_guard_bits=args.acc_guard_bits,
+                precision=parsed.precision,
+                prefix_samples=args.prefix_samples,
+            )
+            if res_w.math_status == 'certified' and not res_w.verified:
+                report = {'status': 'verification_failed', 'math_status': res_w.math_status,
+                          'certified': False, 'proof_status': res_w.proof_status, 'reason': res_w.reason}
+            else:
+                report = dict(res_w.proof) if isinstance(res_w.proof, dict) else {
+                    'status': res_w.math_status, 'reason': res_w.reason,
+                    'certified': False, 'proof_status': res_w.proof_status,
+                }
+                if (args.witness or not res_w.verified) and res_w.math_status != 'denominator_not_schur':
+                    wit = synthesize_fixed_point_witness(
+                        parsed.sections,
+                        fmt=args.fmt,
+                        topology=args.topology,
+                        quantization=args.quantization,
+                        overflow_mode=args.overflow_mode,
+                        post_shift=args.post_shift,
+                        max_input=args.max_input,
+                        precision=parsed.precision,
+                    )
+                    if args.witness or wit.overflow_witness is not None or wit.limit_cycle_witness is not None:
+                        report['witness_report'] = wit.as_dict()
+            text = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+            if args.output is not None:
+                args.output.write_text(text, encoding='utf-8')
+            print(text, end='')
+            if res_w.verified:
+                return 0
+            if res_w.math_status == 'unknown' or res_w.execution_status == 'resource_limited':
+                return 3
+            return 2 if res_w.math_status == 'certified' else 1
+
+        if args.command == 'check-rational-sos':
+            from dexted_dsp.certification.rational_sos import check_rational_sos
+            if args.output is not None and _same_file(args.output, args.input):
+                raise ValueError('output must not overwrite input')
+            parsed, gamma = _load_cli_input(args)
+            res_rs = check_rational_sos(parsed.sections, gamma, precision=parsed.precision)
+            if res_rs.math_status == 'certified' and not res_rs.verified:
+                report = {'status': 'verification_failed', 'math_status': res_rs.math_status,
+                          'certified': False, 'proof_status': res_rs.proof_status, 'reason': res_rs.reason}
+            else:
+                report = dict(res_rs.proof) if isinstance(res_rs.proof, dict) else {
+                    'status': res_rs.math_status, 'reason': res_rs.reason,
+                    'certified': False, 'proof_status': res_rs.proof_status,
+                }
+            text = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+            if args.output is not None:
+                args.output.write_text(text, encoding='utf-8')
+            print(text, end='')
+            if res_rs.verified:
+                return 0
+            if res_rs.math_status == 'unknown' or res_rs.execution_status == 'resource_limited':
+                return 3
+            return 2 if res_rs.math_status == 'certified' else 1
+
+        if args.command == 'check-fdn':
+            from dexted_dsp.certification.fdn import check_fdn
+            if args.output is not None and _same_file(args.output, args.input):
+                raise ValueError('output must not overwrite input')
+            doc = parse_json_object(read_bounded_file(args.input, max_bytes=MAX_INPUT_BYTES), max_bytes=MAX_INPUT_BYTES)
+            if 'mixing_matrix' not in doc or 'absorption_channels' not in doc:
+                raise ValueError("FDN JSON requires 'mixing_matrix' and 'absorption_channels'")
+            prec = doc.get('precision', args.precision)
+            res_fdn = check_fdn(
+                doc['mixing_matrix'],
+                doc['absorption_channels'],
+                precision=prec,
+                max_depth=args.max_depth,
+                max_nodes=args.max_nodes,
+            )
+            if res_fdn.math_status == 'certified' and not res_fdn.verified:
+                report = {'status': 'verification_failed', 'math_status': res_fdn.math_status,
+                          'certified': False, 'proof_status': res_fdn.proof_status, 'reason': res_fdn.reason}
+            else:
+                report = dict(res_fdn.proof) if isinstance(res_fdn.proof, dict) else {
+                    'status': res_fdn.math_status, 'reason': res_fdn.reason,
+                    'certified': False, 'proof_status': res_fdn.proof_status,
+                }
+            text = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+            if args.output is not None:
+                args.output.write_text(text, encoding='utf-8')
+            print(text, end='')
+            if res_fdn.verified:
+                return 0
+            if res_fdn.math_status == 'unknown' or res_fdn.execution_status == 'resource_limited':
+                return 3
+            return 2 if res_fdn.math_status == 'certified' else 1
+
+        if args.command == 'check-tv-svf':
+            from dexted_dsp.certification.tv_svf import check_tv_svf_box, check_tv_svf_trajectory
+            if args.output is not None and _same_file(args.output, args.input):
+                raise ValueError('output must not overwrite input')
+            doc = parse_json_object(read_bounded_file(args.input, max_bytes=MAX_INPUT_BYTES), max_bytes=MAX_INPUT_BYTES)
+            mode = doc.get('mode')
+            if mode == 'trajectory':
+                res_svf = check_tv_svf_trajectory(
+                    doc['trajectory'],
+                    horizon=doc.get('horizon', 2),
+                    max_contraction=doc.get('max_contraction', 0.999999),
+                    input_kind=doc.get('input_kind', 'auto'),
+                )
+            elif mode == 'parameter_box':
+                res_svf = check_tv_svf_box(
+                    doc['g_min'],
+                    doc['g_max'],
+                    doc['k_min'],
+                    doc['k_max'],
+                    contraction=doc.get('contraction', 0.9999),
+                    max_depth=doc.get('max_depth', 10),
+                    max_nodes=doc.get('max_nodes', 4096),
+                )
+            else:
+                raise ValueError("TV-SVF JSON requires mode='trajectory' or mode='parameter_box'")
+            if res_svf.math_status == 'certified' and not res_svf.verified:
+                report = {'status': 'verification_failed', 'math_status': res_svf.math_status,
+                          'certified': False, 'proof_status': res_svf.proof_status, 'reason': res_svf.reason}
+            else:
+                report = dict(res_svf.proof) if isinstance(res_svf.proof, dict) else {
+                    'status': res_svf.math_status, 'reason': res_svf.reason,
+                    'certified': False, 'proof_status': res_svf.proof_status,
+                }
+            text = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+            if args.output is not None:
+                args.output.write_text(text, encoding='utf-8')
+            print(text, end='')
+            if res_svf.verified:
+                return 0
+            if res_svf.math_status == 'unknown' or res_svf.execution_status == 'resource_limited':
+                return 3
+            return 2 if res_svf.math_status == 'certified' else 1
 
         if args.command == 'check' and args.isolated:
             if args.format not in ('auto', 'json') or any(
@@ -525,6 +856,47 @@ def main(argv=None):
             request = parse_filter_request(read_bounded_file(args.input))
             kind, rows, gamma = request.kind, request.sections, request.max_gain
             precision, sample_rate = request.precision, request.sample_rate_hz
+        elif args.command == 'verify':
+            certificate = parse_certificate_json(read_bounded_file(args.certificate, max_bytes=MAX_PROOF_BYTES))
+            schema = certificate.get('schema')
+            if schema == 'dexted-dsp/fdn/v1':
+                from dexted_dsp.certification.verify_fdn import verify_fdn_certificate
+                doc = parse_json_object(read_bounded_file(args.input, max_bytes=MAX_INPUT_BYTES), max_bytes=MAX_INPUT_BYTES)
+                ok = verify_fdn_certificate(
+                    certificate,
+                    doc['mixing_matrix'],
+                    doc['absorption_channels'],
+                    precision=args.precision or doc.get('precision', 'float64'),
+                )
+                print(json.dumps({'verified': ok}))
+                return 0 if ok else 1
+            if schema == 'dexted-dsp/tv-svf/v1':
+                from dexted_dsp.certification.verify_tv_svf import verify_tv_svf_certificate
+                doc = parse_json_object(read_bounded_file(args.input, max_bytes=MAX_INPUT_BYTES), max_bytes=MAX_INPUT_BYTES)
+                if doc.get('mode') == 'trajectory':
+                    ok = verify_tv_svf_certificate(
+                        certificate,
+                        trajectory=doc['trajectory'],
+                        horizon=doc.get('horizon', 2),
+                        max_contraction=doc.get('max_contraction', 0.999999),
+                        input_kind=doc.get('input_kind', 'auto'),
+                    )
+                elif doc.get('mode') == 'parameter_box':
+                    ok = verify_tv_svf_certificate(
+                        certificate,
+                        g_min=doc['g_min'],
+                        g_max=doc['g_max'],
+                        k_min=doc['k_min'],
+                        k_max=doc['k_max'],
+                        contraction=doc.get('contraction', 0.9999),
+                    )
+                else:
+                    ok = False
+                print(json.dumps({'verified': ok}))
+                return 0 if ok else 1
+            parsed, gamma = _load_cli_input(args)
+            kind = parsed.kind if args.format == 'auto' or args.command == 'verify' else 'cascade'
+            rows, precision, sample_rate = parsed.sections, parsed.precision, parsed.sample_rate_hz
         else:
             parsed, gamma = _load_cli_input(args)
             # Explicit JSON selection previously produced a cascade certificate for a biquad object.
@@ -532,19 +904,47 @@ def main(argv=None):
             rows, precision, sample_rate = parsed.sections, parsed.precision, parsed.sample_rate_hz
 
         if args.command == 'verify':
-            certificate = parse_certificate_json(read_bounded_file(args.certificate, max_bytes=MAX_PROOF_BYTES))
             if certificate.get('schema') == 'dexted-dsp/cascade/v2':
                 from dexted_dsp.certification.verify_hybrid import verify_hybrid_cascade
                 ok = verify_hybrid_cascade(certificate, rows, gamma, precision=precision)
             elif certificate.get('schema') == 'dexted-dsp/cascade-partitioned/v1':
                 from dexted_dsp.certification.verify_partitioned import verify_partitioned_cascade
                 ok = verify_partitioned_cascade(certificate, rows, gamma, precision=precision)
+            elif certificate.get('schema') == 'dexted-dsp/rational-sos/v1':
+                from dexted_dsp.certification.verify_rational_sos import verify_rational_sos_certificate
+                ok = verify_rational_sos_certificate(certificate, rows, gamma, precision=precision)
             elif certificate.get('schema') == 'dexted-dsp/mask/v1':
                 from dexted_dsp.certification.verify_mask import verify_mask_certificate
                 if sample_rate is None:
                     raise ValueError('--sample-rate is required to verify a mask certificate')
                 bands = _load_cli_bands(args.mask, args.band)
                 ok = verify_mask_certificate(certificate, rows, bands, sample_rate_hz=sample_rate, precision=precision)
+            elif certificate.get('schema') == 'dexted-dsp/phase-delay/v1':
+                from dexted_dsp.certification.verify_phase_delay import verify_phase_delay_certificate
+                pd_bands, min_phase = _load_cli_phase_delay_specs(args.mask, args.delay_band, args.minimum_phase)
+                if pd_bands and sample_rate is None:
+                    raise ValueError('--sample-rate is required to verify group-delay bands')
+                ok = verify_phase_delay_certificate(
+                    certificate,
+                    rows,
+                    pd_bands,
+                    sample_rate_hz=sample_rate,
+                    minimum_phase=min_phase,
+                    precision=precision,
+                )
+            elif certificate.get('schema') == 'dexted-dsp/wcpg/v1':
+                from dexted_dsp.certification.verify_wcpg import verify_wcpg_certificate
+                ok = verify_wcpg_certificate(
+                    certificate,
+                    rows,
+                    fmt=args.fmt,
+                    topology=args.topology,
+                    quantization=args.quantization,
+                    post_shift=args.post_shift,
+                    max_input=args.max_input,
+                    accumulator_guard_bits=args.acc_guard_bits,
+                    precision=precision,
+                )
             elif certificate.get('schema') in ('dexted-dsp/inspection/v1', 'dexted-dsp/inspection/v2'):
                 from dexted_dsp.certification.inspection import verify_inspection
                 ok = verify_inspection(certificate, rows[0] if kind == 'biquad' else rows,

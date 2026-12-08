@@ -17,8 +17,10 @@ from dexted_dsp.filters.model import Biquad, coerce_sos
 
 _EXPECTED_SCHEMA = 'dexted-dsp/mask/v1'
 _MAX_SECTIONS = 64
+_MAX_STURM_SECTIONS = 32
 _MAX_DEPTH = 128
 _MAX_COVER_LEAVES = 200_000
+_MAX_FRACTION_BITS = 262_144
 _RATIONAL_RE = re.compile(r'^-?[0-9]{1,80}/[1-9][0-9]{0,80}$')
 
 # Independent high-precision rational bounds on pi (50 fractional decimal digits):
@@ -92,6 +94,165 @@ def _reconstruct_quadratics(rows: tuple[Biquad, ...]) -> list[tuple[int, int, in
         d2 = 4 * scale * a2
         quads.append((n0, n1, n2, d0, d1, d2))
     return quads
+
+
+def _check_frac_bits(value: Fraction) -> Fraction:
+    if (
+        abs(value.numerator).bit_length() > _MAX_FRACTION_BITS
+        or value.denominator.bit_length() > _MAX_FRACTION_BITS
+    ):
+        raise OverflowError('rational Sturm verification exceeded bit cap')
+    return value
+
+
+def _trim_frac_poly(poly: list[Fraction]) -> list[Fraction]:
+    if not poly:
+        return [Fraction(0)]
+    end = len(poly)
+    while end > 1 and poly[end - 1] == 0:
+        end -= 1
+    return poly[:end]
+
+
+def _mul_frac_poly(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+    out = [Fraction(0)] * (len(a) + len(b) - 1)
+    for i, va in enumerate(a):
+        if va == 0:
+            continue
+        for j, vb in enumerate(b):
+            if vb == 0:
+                continue
+            out[i + j] = _check_frac_bits(out[i + j] + _check_frac_bits(va * vb))
+    return _trim_frac_poly(out)
+
+
+def _eval_frac_poly_sign(poly: list[Fraction], x: Fraction) -> int:
+    acc = Fraction(0)
+    for coeff in reversed(poly):
+        acc = _check_frac_bits(_check_frac_bits(acc * x) + coeff)
+    return 1 if acc > 0 else (-1 if acc < 0 else 0)
+
+
+def _neg_rem_frac_poly(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+    rem = list(a)
+    deg_b = len(b) - 1
+    lead_b = b[-1]
+    while len(rem) - 1 >= deg_b and not (len(rem) == 1 and rem[0] == 0):
+        shift = (len(rem) - 1) - deg_b
+        factor = _check_frac_bits(rem[-1] / lead_b)
+        rem.pop()
+        for j in range(deg_b):
+            rem[shift + j] = _check_frac_bits(rem[shift + j] - _check_frac_bits(factor * b[j]))
+        rem = _trim_frac_poly(rem)
+    if len(rem) == 1 and rem[0] == 0:
+        return [Fraction(0)]
+    scale = abs(rem[-1])
+    return [_check_frac_bits(-c / scale) for c in rem]
+
+
+def _count_variations(signs: list[int]) -> int:
+    nz = [s for s in signs if s != 0]
+    return sum(1 for s0, s1 in zip(nz, nz[1:]) if s0 != s1)
+
+
+def _verify_frac_sturm_positivity(poly: list[Fraction], c_lo: Fraction, c_hi: Fraction, claim: dict) -> bool:
+    if not isinstance(claim, dict):
+        return False
+    for k in ('variations_lo', 'variations_hi', 'roots_open_interval', 'sign_lo', 'sign_hi'):
+        if type(claim.get(k)) is not int:
+            return False
+    poly = _trim_frac_poly(poly)
+    if len(poly) == 1 and poly[0] == 0:
+        return False
+    s_lo = _eval_frac_poly_sign(poly, c_lo)
+    s_hi = _eval_frac_poly_sign(poly, c_hi)
+    if s_lo != 1 or s_hi != 1:
+        return False
+    signs_lo = [s_lo]
+    signs_hi = [s_hi]
+    if len(poly) > 1:
+        deriv = _trim_frac_poly([_check_frac_bits(Fraction(i) * poly[i]) for i in range(1, len(poly))])
+        scale_d = abs(deriv[-1])
+        if scale_d > 0:
+            deriv = [_check_frac_bits(c / scale_d) for c in deriv]
+        cur_a = poly
+        cur_b = deriv
+        while not (len(cur_b) == 1 and cur_b[0] == 0):
+            signs_lo.append(_eval_frac_poly_sign(cur_b, c_lo))
+            signs_hi.append(_eval_frac_poly_sign(cur_b, c_hi))
+            cur_a, cur_b = cur_b, _neg_rem_frac_poly(cur_a, cur_b)
+    v_lo = _count_variations(signs_lo)
+    v_hi = _count_variations(signs_hi)
+    if v_lo != v_hi:
+        return False
+    return (
+        claim['variations_lo'] == v_lo
+        and claim['variations_hi'] == v_hi
+        and claim['roots_open_interval'] == 0
+        and claim['sign_lo'] == 1
+        and claim['sign_hi'] == 1
+    )
+
+
+def _verify_band_sturm(
+    quads: list[tuple[int, int, int, int, int, int]],
+    c_lo: Fraction,
+    c_hi: Fraction,
+    min_gain: float | None,
+    max_gain: float | None,
+    c_band: dict,
+) -> bool:
+    if len(quads) > _MAX_STURM_SECTIONS or c_lo >= c_hi or 'cover' in c_band:
+        return False
+    sturm_claims = c_band.get('sturm')
+    if not isinstance(sturm_claims, dict):
+        return False
+    expected_keys = set()
+    if max_gain is not None:
+        expected_keys.add('max_gain')
+    if min_gain is not None:
+        expected_keys.add('min_gain')
+    if set(sturm_claims.keys()) != expected_keys:
+        return False
+
+    num_poly = [Fraction(1)]
+    den_poly = [Fraction(1)]
+    for n0, n1, n2, d0, d1, d2 in quads:
+        num_poly = _mul_frac_poly(num_poly, [Fraction(n0), Fraction(n1), Fraction(n2)])
+        den_poly = _mul_frac_poly(den_poly, [Fraction(d0), Fraction(d1), Fraction(d2)])
+
+    if max_gain is not None:
+        g_max = Fraction(*max_gain.as_integer_ratio())
+        g_max2 = g_max * g_max
+        sz = max(len(num_poly), len(den_poly))
+        p_max = _trim_frac_poly([
+            _check_frac_bits(
+                _check_frac_bits(g_max2 * (den_poly[i] if i < len(den_poly) else Fraction(0)))
+                - (num_poly[i] if i < len(num_poly) else Fraction(0))
+            )
+            for i in range(sz)
+        ])
+        if not _verify_frac_sturm_positivity(p_max, c_lo, c_hi, sturm_claims['max_gain']):
+            return False
+
+    if min_gain is not None:
+        g_min = Fraction(*min_gain.as_integer_ratio())
+        if g_min == 0:
+            p_min = num_poly
+        else:
+            g_min2 = g_min * g_min
+            sz = max(len(num_poly), len(den_poly))
+            p_min = _trim_frac_poly([
+                _check_frac_bits(
+                    (num_poly[i] if i < len(num_poly) else Fraction(0))
+                    - _check_frac_bits(g_min2 * (den_poly[i] if i < len(den_poly) else Fraction(0)))
+                )
+                for i in range(sz)
+            ])
+        if not _verify_frac_sturm_positivity(p_min, c_lo, c_hi, sturm_claims['min_gain']):
+            return False
+
+    return True
 
 
 def _verify_band_cover(
@@ -323,7 +484,14 @@ def verify_mask_certificate(
             if cert_lo > v_lo or cert_hi < v_hi:
                 return False
 
-            if not _verify_band_cover(quads, cert_lo, cert_hi, spec.min_gain, spec.max_gain, c_band.get('cover')):
+            proof_kind = c_band.get('proof_kind', 'bernstein')
+            if proof_kind == 'sturm':
+                if not _verify_band_sturm(quads, cert_lo, cert_hi, spec.min_gain, spec.max_gain, c_band):
+                    return False
+            elif proof_kind == 'bernstein':
+                if not _verify_band_cover(quads, cert_lo, cert_hi, spec.min_gain, spec.max_gain, c_band.get('cover')):
+                    return False
+            else:
                 return False
 
         return True

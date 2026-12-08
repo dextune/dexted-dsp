@@ -18,6 +18,8 @@ dist/
 .wheel-test/
 local-install/
 certificate.json
+.lake/
+dev/tools/validation/lean4_verifier/lake-manifest.json
 
 # Generated figures/fixtures: SVGs and byte-checked restoration recipes are tracked.
 benchmarks/figures/*.png

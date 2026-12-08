@@ -12,7 +12,18 @@ Certificates bind the exact decoded input coefficients and the strict gain thres
 ## Partitioned 1–64 section (`dexted-dsp/cascade-partitioned/v1`) and frequency-mask (`dexted-dsp/mask/v1`) schemas
 
 - `dexted-dsp/cascade-partitioned/v1` certifies 1–64 SOS sections over a shared dyadic cover of `[-1, 1]` using per-section degree-2 Bernstein upper/lower bounds (`verify_partitioned_cascade`, native `dexted_dsp_verify_partitioned_cover_*`).
-- `dexted-dsp/mask/v1` certifies piecewise frequency-response masks (`BandSpec`: strict `> min_gain` and `< max_gain` over `[low_hz, high_hz]`). Its independent consumer (`verify_mask_certificate`) recomputes outward rational Taylor cosine enclosures from `(low_hz, high_hz, sample_rate_hz)` so a certificate cannot narrow a band inward.
+- `dexted-dsp/mask/v1` certifies piecewise frequency-response masks (`BandSpec`: strict `> min_gain` and `< max_gain` over `[low_hz, high_hz]`), using dyadic quadratic-Bernstein covers with an exact interval Sturm fallback for tight 1–32 section bands. Its independent consumer (`verify_mask_certificate`) recomputes outward rational Taylor cosine enclosures from `(low_hz, high_hz, sample_rate_hz)` so a certificate cannot narrow a band inward.
+
+## Phase-delay (`dexted-dsp/phase-delay/v1`) and state-space WCPG (`dexted-dsp/wcpg/v1`) schemas
+
+- `dexted-dsp/phase-delay/v1` certifies strict (`|z_i| < 1`, $b_0 \neq 0$) or weak (`|z_i| <= 1`, $b_0 \neq 0$) minimum-phase numerators together with piecewise group-delay bounds (`min_group_delay_samples`, `max_group_delay_samples`, and `max_group_delay_ripple_samples`) for 1–64 sections via the exact affine-over-quadratic reduction ([phase-delay.md](../research/proofs/phase-delay.md)), rechecked by `verify_phase_delay_certificate`.
+- `dexted-dsp/wcpg/v1` certifies multi-topology (`df1`, `df2`, `df2t`) fixed-point (`q15`, `q31`) Worst-Case Peak Gain bounds across all internal states, pre-shift accumulators, and stage outputs under coupled quantization-error feedback ([wcpg.md](../research/proofs/wcpg.md)), rechecked independently via explicit state-space difference equations by `verify_wcpg_certificate`.
+
+## FDN (`dexted-dsp/fdn/v1`), time-varying SVF (`dexted-dsp/tv-svf/v1`), and Rational SOS (`dexted-dsp/rational-sos/v1`) schemas
+
+- `dexted-dsp/fdn/v1` certifies delay-independent BIBO stability of $N$-channel Feedback Delay Networks ($1 \le N \le 16$) via an exact rational `LDL*` Euclidean norm bound on the feedback matrix $U$ combined with independently verified per-channel absorption SOS proofs ([fdn-svf.md](../research/proofs/fdn-svf.md)), rechecked by `verify_fdn_certificate`.
+- `dexted-dsp/tv-svf/v1` certifies time-varying stability of Cytomic/Zavalishin TPT State-Variable Filters via either exact $\mu$-step state-matrix product contraction (`mode="trajectory"`) or a 2D bivariate Bernstein common quadratic Lyapunov certificate over a continuous $(g, k)$ modulation rectangle (`mode="parameter_box"`), rechecked by `verify_tv_svf_certificate`.
+- `dexted-dsp/rational-sos/v1` certifies whole-band positivity on $[-1, 1]$ via a single exact Markov–Lukács Chebyshev `LDL*` weighted Sum-of-Squares polynomial identity ([rational-sos.md](../research/proofs/rational-sos.md)), rechecked in monomial `Fraction` arithmetic by `verify_rational_sos_certificate`.
 
 ## Versioned inspection envelope
 

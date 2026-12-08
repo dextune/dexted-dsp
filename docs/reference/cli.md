@@ -6,6 +6,11 @@ The CLI processes Dexted JSON, raw SciPy SOS JSON, AutoEq / Room EQ Wizard `.txt
 dexted-dsp check dev/examples/safe.json --output certificate.json
 dexted-dsp verify dev/examples/safe.json certificate.json
 dexted-dsp check-mask examples/filter-mask-verification/elliptic8_48k_sos.json --sample-rate 48000 --mask examples/filter-mask-verification/mask_spec.json
+dexted-dsp check-phase-delay examples/filter-mask-verification/elliptic8_48k_sos.json --sample-rate 48000 --minimum-phase weak --delay-band 0:3000:0:25:18:passband --output phase_proof.json
+dexted-dsp check-wcpg examples/filter-mask-verification/elliptic8_48k_sos.json --fmt q31 --topology df1 --output wcpg_proof.json
+dexted-dsp check-rational-sos dev/examples/safe.json --output rsos_proof.json
+dexted-dsp check-fdn fdn_spec.json --output fdn_proof.json
+dexted-dsp check-tv-svf svf_box.json --output svf_proof.json
 dexted-dsp headroom examples/dsp-quantization-failures/subbass_96k_rew.txt --sample-rate 96000 --check-stages --bibo-l1
 dexted-dsp optimize-stages examples/dsp-quantization-failures/bad_stage_order_sos.json --pair-poles-zeros --scale-gains
 dexted-dsp fixed-point-audit examples/filter-mask-verification/elliptic8_48k_sos.json --fmt q31

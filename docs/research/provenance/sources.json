@@ -53,6 +53,15 @@
       "title": "Packaging Python Projects",
       "url": "https://packaging.python.org/en/latest/tutorials/packaging-projects/",
       "used_for": "Source layout, wheel/sdist and local installation instructions."
+    },
+    {
+      "id": "STD-FILTER-CORPUS-1024",
+      "title": "Deterministic public-standard DSP filter audit corpus (ITU-R BS.1770-4, IEC 60098 RIAA, W3C Audio EQ Cookbook, Linkwitz-Riley, Butterworth, MIT examples)",
+      "license": "MIT / Public Standards",
+      "generator": "dev/tools/validation/build_standard_filter_corpus.py",
+      "corpus_count": 1024,
+      "corpus_sha256": "4e3c0c976739dfb15746a7e3720492ef68655faacd2853e85532552d0b2133b4",
+      "used_for": "Multi-domain validation across magnitude, phase-delay, WCPG, and Rational SOS verifiers with zero proprietary or unattributed commercial presets."
     }
   ],
   "lineage": [

@@ -15,7 +15,7 @@
 
   <p>
     <a href="https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml"><img src="https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-    <a href="pyproject.toml"><img src="https://img.shields.io/badge/version-0.3.0-1d4ed8.svg" alt="Version 0.3.0"></a>
+    <a href="pyproject.toml"><img src="https://img.shields.io/badge/version-0.4.0-1d4ed8.svg" alt="Version 0.4.0"></a>
     <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B%20(0%20deps)-0f766e.svg" alt="Python 3.10+"></a>
     <a href="src/cpp/CMakeLists.txt"><img src="https://img.shields.io/badge/C%2B%2B-20%20(0%20deps)-0f766e.svg" alt="C++20"></a>
     <a href="docs/reference/certificate-format.md"><img src="https://img.shields.io/badge/proofs-v1%20%7C%2064--sec%20%7C%20mask-7c3aed.svg" alt="Proof Schemas"></a>
@@ -60,7 +60,7 @@ Run all five zero-dependency Before/After demos locally in **under 1 second** ([
 python examples/performance-showcase/run_all.py
 ```
 
-| Real-World DSP Failure | Before (Conventional) | After (Dexted DSP `0.3.0`) | Measured Gain |
+| Real-World DSP Failure | Before (Conventional) | After (Dexted DSP `0.4.0`) | Measured Gain |
 | :--- | :--- | :--- | :--- |
 | **Off-grid high-Q peak** | 1024-pt FFT false pass (`-3.3 dB`) -> **3,291 clips** | Exact `+1.94 dB` peak caught in `2.0 ms` -> **0 clips** | **100% clipping removed** |
 | **Q15 stage saturation** | Stage 1 `+18.5 dB` -> `340` clips, **`1.65 dB` SNR** | `pair_and_scale_sos` -> `0` clips, **`34.71 dB` SNR** | **`+33.1 dB` Q15 SNR** |
@@ -74,7 +74,7 @@ python examples/performance-showcase/run_all.py
 
 Standard audio and embedded pipelines check exported biquads by sampling `scipy.signal.freqz_sos` on a 512- or 1,024-point grid in `float64` **before** target quantization. **Four production failure modes** routinely slip past sampled grids:
 
-| Production Failure Mode | Sampled FFT Grid (`freqz_sos`) | Dexted DSP (`0.3.0`) |
+| Production Failure Mode | Sampled FFT Grid (`freqz_sos`) | Dexted DSP (`0.4.0`) |
 | :--- | :--- | :--- |
 | **1. Sub-grid high-Q peaks** | Misses narrow resonances between FFT bins | Exact proof over continuous `[0, π]` (`1..64` sec) + **Hz/dB witness** |
 | **2. Passband / stopband leaks** | Single ceiling cannot check ripple or floors | Certifies `[min_dB, max_dB]` masks via rational bounds (`mask/v1`) |
@@ -252,7 +252,7 @@ Gate filter pull requests in downstream repositories with the composite GitHub A
 
 ## Validation &amp; Scope
 
-| Validation / Benchmark Cohort | Sampled Grids (`512` / `16,384` pts) | Dexted DSP (`0.3.0`) |
+| Validation / Benchmark Cohort | Sampled Grids (`512` / `16,384` pts) | Dexted DSP (`0.4.0`) |
 | :--- | :--- | :--- |
 | **520-filter multi-domain SymPy Sturm audit** | Misses off-grid &amp; transition leaks | **`520 / 520` exact (`0` false approvals)** across masks, LR4/8, 96 kHz EQ &amp; 64-sec |
 | **64-case W3C EQ holdout vs SymPy oracle** | Grid-dependent | **`64 / 64` exact** (`25` pass, `39` reject, `0` unknown) |

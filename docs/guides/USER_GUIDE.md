@@ -31,14 +31,14 @@ python -m pip install .
 python -m dexted_dsp --version
 ```
 
-Expected version: `0.3.0`. Activation is optional: invoke `.venv/bin/python` on POSIX or `.venv\Scripts\python.exe` on Windows directly. This avoids modifying PowerShell execution policy. Core support is declared for Python >=3.10.
+Expected version: `0.4.0`. Activation is optional: invoke `.venv/bin/python` on POSIX or `.venv\Scripts\python.exe` on Windows directly. This avoids modifying PowerShell execution policy. Core support is declared for Python >=3.10.
 
 ### Offline wheel / editable development
 
 ```bash
 python -m pip install build
 python -m build --outdir dist .
-python -m pip install --no-deps dist/dexted_dsp-0.3.0-py3-none-any.whl
+python -m pip install --no-deps dist/dexted_dsp-0.4.0-py3-none-any.whl
 # Alternative for source edits; build backend may need downloading:
 python -m pip install -e .
 ```

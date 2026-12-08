@@ -11,7 +11,7 @@ from dexted_dsp.filters.biquad import BiquadCertificate, certify
 from dexted_dsp.filters.cascade import certify_cascade
 from dexted_dsp.certification.verify import verify_biquad, verify_cascade
 from dexted_dsp.filters.peak import GainBounds, bound_peak_gain, bound_sos_peak_gain
-from dexted_dsp.filters.peak_region import PeakRegion, localize_peak
+from dexted_dsp.filters.peak_region import PeakRegion, cos_to_hz_enclosure, localize_peak
 from dexted_dsp.certification.gate import CheckResult, DiagnosticWitness, check_filter, check_sos, check_biquad, check_hybrid_sos, check_partitioned_sos
 from dexted_dsp.io.envelope import parse_certificate_json, verify_serialized_certificate
 from dexted_dsp.io.request import FilterRequest, parse_filter_request
@@ -41,8 +41,40 @@ if TYPE_CHECKING:
     from dexted_dsp.certification.hybrid import certify_hybrid_cascade
     from dexted_dsp.certification.partitioned import certify_partitioned_cascade
     from dexted_dsp.certification.verify_partitioned import verify_partitioned_cascade
-    from dexted_dsp.certification.mask import BandSpec, certify_mask, check_mask, hz_to_cos_enclosure
+    from dexted_dsp.certification.mask import BandSpec, certify_mask, check_mask, hz_to_cos_enclosure, hz_to_cos_inward_enclosure
     from dexted_dsp.certification.verify_mask import verify_mask_certificate
+    from dexted_dsp.certification.phase_delay import (
+        MinimumPhaseReport,
+        PhaseDelayBandSpec,
+        SectionMinimumPhaseStatus,
+        certify_phase_delay,
+        check_minimum_phase,
+        check_phase_delay,
+        exact_cascade_group_delay,
+    )
+    from dexted_dsp.certification.verify_phase_delay import verify_phase_delay_certificate
+    from dexted_dsp.certification.wcpg import (
+        FixedPointOverflowWitness,
+        FixedPointWitnessReport,
+        LimitCycleWitness,
+        WcpgNodeBound,
+        certify_wcpg,
+        check_wcpg,
+        synthesize_fixed_point_witness,
+    )
+    from dexted_dsp.certification.verify_wcpg import verify_wcpg_certificate
+    from dexted_dsp.certification.fdn import certify_fdn, check_fdn
+    from dexted_dsp.certification.verify_fdn import verify_fdn_certificate
+    from dexted_dsp.certification.tv_svf import (
+        certify_tv_svf_box,
+        certify_tv_svf_trajectory,
+        check_tv_svf_box,
+        check_tv_svf_trajectory,
+        svf_state_matrix,
+    )
+    from dexted_dsp.certification.verify_tv_svf import verify_tv_svf_certificate
+    from dexted_dsp.certification.rational_sos import certify_rational_sos, check_rational_sos
+    from dexted_dsp.certification.verify_rational_sos import verify_rational_sos_certificate
     from dexted_dsp.certification.scaling import (
         CascadeScalingResult,
         FixedPointReport,
@@ -95,7 +127,36 @@ _LAZY_EXPORTS = {
     'certify_mask': '.certification.mask',
     'check_mask': '.certification.mask',
     'hz_to_cos_enclosure': '.certification.mask',
+    'hz_to_cos_inward_enclosure': '.certification.mask',
     'verify_mask_certificate': '.certification.verify_mask',
+    'MinimumPhaseReport': '.certification.phase_delay',
+    'PhaseDelayBandSpec': '.certification.phase_delay',
+    'SectionMinimumPhaseStatus': '.certification.phase_delay',
+    'certify_phase_delay': '.certification.phase_delay',
+    'check_minimum_phase': '.certification.phase_delay',
+    'check_phase_delay': '.certification.phase_delay',
+    'exact_cascade_group_delay': '.certification.phase_delay',
+    'verify_phase_delay_certificate': '.certification.verify_phase_delay',
+    'FixedPointOverflowWitness': '.certification.wcpg',
+    'FixedPointWitnessReport': '.certification.wcpg',
+    'LimitCycleWitness': '.certification.wcpg',
+    'WcpgNodeBound': '.certification.wcpg',
+    'certify_wcpg': '.certification.wcpg',
+    'check_wcpg': '.certification.wcpg',
+    'synthesize_fixed_point_witness': '.certification.wcpg',
+    'verify_wcpg_certificate': '.certification.verify_wcpg',
+    'certify_fdn': '.certification.fdn',
+    'check_fdn': '.certification.fdn',
+    'verify_fdn_certificate': '.certification.verify_fdn',
+    'svf_state_matrix': '.certification.tv_svf',
+    'certify_tv_svf_trajectory': '.certification.tv_svf',
+    'check_tv_svf_trajectory': '.certification.tv_svf',
+    'certify_tv_svf_box': '.certification.tv_svf',
+    'check_tv_svf_box': '.certification.tv_svf',
+    'verify_tv_svf_certificate': '.certification.verify_tv_svf',
+    'certify_rational_sos': '.certification.rational_sos',
+    'check_rational_sos': '.certification.rational_sos',
+    'verify_rational_sos_certificate': '.certification.verify_rational_sos',
     'CascadeScalingResult': '.certification.scaling',
     'FixedPointReport': '.certification.scaling',
     'StageFixedPointMetrics': '.certification.scaling',
@@ -125,12 +186,21 @@ _LAZY_EXPORTS = {
     'publish_artifact_bundle': '.io.artifact',
 }
 
-__version__ = '0.3.0'
+__version__ = '0.4.0'
 __all__ = [
     'Biquad', 'coerce_sos', 'from_sos',
     'CheckResult', 'DiagnosticWitness',
     'check_filter', 'check_biquad', 'check_sos', 'check_partitioned_sos', 'check_hybrid_sos',
     'BandSpec', 'check_mask', 'verify_mask_certificate',
+    'PhaseDelayBandSpec', 'MinimumPhaseReport', 'check_minimum_phase',
+    'certify_phase_delay', 'check_phase_delay', 'verify_phase_delay_certificate',
+    'WcpgNodeBound', 'FixedPointOverflowWitness', 'LimitCycleWitness', 'FixedPointWitnessReport',
+    'certify_wcpg', 'check_wcpg', 'verify_wcpg_certificate', 'synthesize_fixed_point_witness',
+    'cos_to_hz_enclosure',
+    'certify_fdn', 'check_fdn', 'verify_fdn_certificate',
+    'svf_state_matrix', 'certify_tv_svf_trajectory', 'check_tv_svf_trajectory',
+    'certify_tv_svf_box', 'check_tv_svf_box', 'verify_tv_svf_certificate',
+    'certify_rational_sos', 'check_rational_sos', 'verify_rational_sos_certificate',
     'GainBounds', 'bound_peak_gain', 'bound_sos_peak_gain',
     'HeadroomReport', 'compute_headroom', 'bibo_l1_bound',
     'optimize_stage_order', 'balance_cascade_gains', 'pair_and_scale_sos',

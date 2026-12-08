@@ -6,6 +6,13 @@ The executable **exact-frequency** filter predicate and cascade verification are
 
 - [Exact biquad stability and gain decision](proofs/biquad.md)
 - [Cascaded filters and finite interval covers](proofs/cascade.md)
+- [Prepared SOS products and exact hybrid Sturm positivity](proofs/hybrid-cascade.md)
+- [Minimum-phase, additive group-delay, and interval Sturm proofs](proofs/phase-delay.md)
+- [Zero-state SOS impulse-response L1 enclosure](proofs/bibo-l1.md)
+- [State-space WCPG fixed-point verification and overflow witnesses](proofs/wcpg.md)
+- [Feedback Delay Network (FDN) and time-varying TPT-SVF stability proofs](proofs/fdn-svf.md)
+- [Chebyshev LDL* Rational Sum-of-Squares positivity certificates](proofs/rational-sos.md)
+- [Minimal Lean 4 Proof-Carrying Consumer Kernel](proofs/lean4-kernel.md)
 - [Conditional Crouzeix matrix-polynomial extension](proofs/crouzeix.md)
 
 ## External sources and review trail

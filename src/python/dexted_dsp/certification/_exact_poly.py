@@ -111,6 +111,30 @@ def evaluate(p, x, budget):
     return value
 
 
+def evaluate_rational_sign(p, num: int, den: int, budget: WorkBudget) -> int:
+    """Return exact sign(-1, 0, +1) of `p(num / den)` for `den > 0` using integer arithmetic."""
+    if den <= 0:
+        raise ValueError('rational denominator must be positive')
+    p = trim(p)
+    if len(p) == 1:
+        return sign(budget.check(p[0]))
+    if den == 1:
+        return sign(evaluate(p, num, budget))
+    common = gcd(abs(num), den)
+    if common > 1:
+        num //= common
+        den //= common
+    if den == 1:
+        return sign(evaluate(p, num, budget))
+    acc = budget.check(p[-1])
+    w_pow = 1
+    for idx in range(len(p) - 2, -1, -1):
+        w_pow = budget.product(w_pow, den)
+        term = budget.product(p[idx], w_pow)
+        acc = budget.add(budget.product(acc, num), term)
+    return sign(acc)
+
+
 def sign(value):
     return (value > 0) - (value < 0)
 
@@ -170,3 +194,48 @@ def sturm_summary(p, *, max_steps=100_000, max_integer_bits=MAX_INTEGER_BITS,
         raise ArithmeticError('invalid Sturm variation difference')
     return {'variations_minus': vm, 'variations_plus': vp,
             'roots_open_interval': roots, 'sign_at_zero': sign(p[0])}, budget
+
+
+def sturm_interval_summary(
+    p,
+    lo_num: int,
+    lo_den: int,
+    hi_num: int,
+    hi_den: int,
+    *,
+    max_steps: int = 100_000,
+    max_integer_bits: int = MAX_INTEGER_BITS,
+    _budget: WorkBudget | None = None,
+):
+    """Count distinct real roots of `p` in `(lo_num/lo_den, hi_num/hi_den)` with `lo < hi`."""
+    if lo_den <= 0 or hi_den <= 0:
+        raise ValueError('endpoint denominators must be positive')
+    if lo_num * hi_den >= hi_num * lo_den:
+        raise ValueError('Sturm interval requires lo < hi')
+    budget = WorkBudget(max_integer_bits, max_steps) if _budget is None else _budget
+    p = primitive(p, budget)
+    s_lo = evaluate_rational_sign(p, lo_num, lo_den, budget)
+    s_hi = evaluate_rational_sign(p, hi_num, hi_den, budget)
+    if p == (0,) or s_lo == 0 or s_hi == 0:
+        raise ValueError('Sturm interval summary requires a nonzero polynomial and nonroot endpoints')
+    signs_lo = [s_lo]
+    signs_hi = [s_hi]
+    if len(p) > 1:
+        derivative = primitive([budget.product(i, p[i]) for i in range(1, len(p))], budget)
+        a, b = p, derivative
+        while b != (0,):
+            signs_lo.append(evaluate_rational_sign(b, lo_num, lo_den, budget))
+            signs_hi.append(evaluate_rational_sign(b, hi_num, hi_den, budget))
+            a, b = b, negative_remainder(a, b, budget)
+    v_lo = variations(signs_lo)
+    v_hi = variations(signs_hi)
+    roots = v_lo - v_hi
+    if not 0 <= roots <= len(p) - 1:
+        raise ArithmeticError('invalid Sturm interval variation difference')
+    return {
+        'variations_lo': v_lo,
+        'variations_hi': v_hi,
+        'roots_open_interval': roots,
+        'sign_lo': s_lo,
+        'sign_hi': s_hi,
+    }, budget

@@ -51,14 +51,14 @@ Run the release checks above before committing. Push a topic branch, review the 
 
 ## 4. Build and check the real distribution
 
-The current project and CLI version is `0.3.0` (standard Semantic Versioning, so `dexted_dsp.__version__` and installed wheel metadata both report `0.3.0`). Follow the [versioning rules](../../AGENTS.md#versioning-and-releases) when preparing a release.
+The current project and CLI version is `0.4.0` (standard Semantic Versioning, so `dexted_dsp.__version__` and installed wheel metadata both report `0.4.0`). Follow the [versioning rules](../../AGENTS.md#versioning-and-releases) when preparing a release.
 
 ```bash
 python -m build --outdir dist .
 python -m twine check --strict dist/*.whl dist/*.tar.gz
 python -m venv .wheel-test
 # POSIX; Windows: .wheel-test\Scripts\python.exe
-.wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.3.0-py3-none-any.whl
+.wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.4.0-py3-none-any.whl
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
 .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 ```

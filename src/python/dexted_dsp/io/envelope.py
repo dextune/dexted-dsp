@@ -20,6 +20,11 @@ KNOWN_SCHEMAS = {
     'dexted-dsp/cascade/v2',
     'dexted-dsp/cascade-partitioned/v1',
     'dexted-dsp/mask/v1',
+    'dexted-dsp/phase-delay/v1',
+    'dexted-dsp/wcpg/v1',
+    'dexted-dsp/fdn/v1',
+    'dexted-dsp/tv-svf/v1',
+    'dexted-dsp/rational-sos/v1',
     'dexted-dsp/inspection/v1',
     'dexted-dsp/inspection/v2',
 }
@@ -165,7 +170,23 @@ def parse_certificate_json(payload: bytes, *, max_bytes: int = MAX_PROOF_BYTES) 
 def verify_serialized_certificate(payload: bytes, expected, max_gain: float = 1.0, *,
                                   precision: str = 'float64',
                                   fs: float | None = None,
-                                  bands=None) -> bool:
+                                  bands=None,
+                                  minimum_phase: str = 'none',
+                                  fmt: str = 'q31',
+                                  topology: str = 'df1',
+                                  quantization: str = 'round',
+                                  post_shift: int | None = None,
+                                  max_input: float = 1.0,
+                                  accumulator_guard_bits: int | None = None,
+                                  mixing_matrix=None,
+                                  horizon: int | None = None,
+                                  max_contraction: float | None = None,
+                                  input_kind: str = 'auto',
+                                  g_min: float | None = None,
+                                  g_max: float | None = None,
+                                  k_min: float | None = None,
+                                  k_max: float | None = None,
+                                  contraction: float | None = None) -> bool:
     """Reject malformed or unsupported payload and recheck it against caller data."""
     try:
         report = parse_certificate_json(payload)
@@ -187,6 +208,51 @@ def verify_serialized_certificate(payload: bytes, expected, max_gain: float = 1.
                 return False
             from dexted_dsp.certification.verify_mask import verify_mask_certificate
             return verify_mask_certificate(report, expected, bands, sample_rate_hz=fs, precision=precision)
+        if schema == 'dexted-dsp/phase-delay/v1':
+            from dexted_dsp.certification.verify_phase_delay import verify_phase_delay_certificate
+            return verify_phase_delay_certificate(
+                report,
+                expected,
+                bands=() if bands is None else bands,
+                sample_rate_hz=fs,
+                minimum_phase=minimum_phase,
+                precision=precision,
+            )
+        if schema == 'dexted-dsp/wcpg/v1':
+            from dexted_dsp.certification.verify_wcpg import verify_wcpg_certificate
+            return verify_wcpg_certificate(
+                report,
+                expected,
+                fmt=fmt,
+                topology=topology,
+                quantization=quantization,
+                post_shift=post_shift,
+                max_input=max_input,
+                accumulator_guard_bits=accumulator_guard_bits,
+                precision=precision,
+            )
+        if schema == 'dexted-dsp/fdn/v1':
+            if mixing_matrix is None:
+                return False
+            from dexted_dsp.certification.verify_fdn import verify_fdn_certificate
+            return verify_fdn_certificate(report, mixing_matrix, expected, precision=precision)
+        if schema == 'dexted-dsp/tv-svf/v1':
+            from dexted_dsp.certification.verify_tv_svf import verify_tv_svf_certificate
+            return verify_tv_svf_certificate(
+                report,
+                expected,
+                horizon=horizon,
+                max_contraction=max_contraction,
+                input_kind=input_kind,
+                g_min=g_min,
+                g_max=g_max,
+                k_min=k_min,
+                k_max=k_max,
+                contraction=contraction,
+            )
+        if schema == 'dexted-dsp/rational-sos/v1':
+            from dexted_dsp.certification.verify_rational_sos import verify_rational_sos_certificate
+            return verify_rational_sos_certificate(report, expected, max_gain, precision=precision)
         from dexted_dsp.certification.inspection import verify_inspection
         return verify_inspection(report, expected, precision=precision, max_gain=max_gain, fs=fs)
     except (TypeError, ValueError, KeyError, OverflowError, RecursionError, MemoryError):

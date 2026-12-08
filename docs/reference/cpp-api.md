@@ -21,6 +21,10 @@ ctest --test-dir build --output-on-failure
 | binary64 SOS (1–32) | `certify_cascade_f64` | `dexted_dsp_cascade_f64` |
 | binary32 SOS (1–64 partitioned) | `certify_partitioned_cascade_f32` | `dexted_dsp_partitioned_f32` |
 | binary64 SOS (1–64 partitioned) | `certify_partitioned_cascade_f64` | `dexted_dsp_partitioned_f64` |
+| binary32 / binary64 frequency mask (1–64) | `certify_mask_band_*`, `verify_mask_band_cover_*` | `dexted_dsp_mask_band_*`, `dexted_dsp_mask_band_proof_*`, `dexted_dsp_verify_mask_band_cover_*` |
+| binary32 / binary64 minimum-phase (1–64) | `check_minimum_phase_f32`, `check_minimum_phase_f64` | `dexted_dsp_minimum_phase_f32`, `dexted_dsp_minimum_phase_f64` |
+| binary32 / binary64 group-delay (1–64) | `certify_delay_band_*`, `verify_delay_band_cover_*` | `dexted_dsp_delay_band_*`, `dexted_dsp_delay_band_proof_*`, `dexted_dsp_verify_delay_band_cover_*` |
+| certified outward cosine/peak Hz enclosure | `cos_to_hz_enclosure`, `biquad_peak_hz_*` | `dexted_dsp_cos_to_hz_enclosure`, `dexted_dsp_biquad_peak_hz_*` |
 | biquad / SOS peak enclosure | `bound_biquad_peak_*`, `bound_cascade_peak_*` | `dexted_dsp_biquad_peak_*`, `dexted_dsp_cascade_peak_*` |
 
 Header functions are in namespace `dexted_dsp`. Include `biquad.hpp` or

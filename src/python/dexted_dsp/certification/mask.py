@@ -15,9 +15,17 @@ from math import gcd, lcm
 import math
 from pathlib import Path
 
+from dexted_dsp.certification._exact_poly import (
+    MAX_INTEGER_BITS,
+    WorkBudget,
+    evaluate_rational_sign,
+    primitive,
+    sturm_interval_summary,
+)
 from dexted_dsp.certification.gate import CheckResult, DiagnosticWitness, _exact_cascade_gain_sq
 from dexted_dsp.certification.partitioned import MAX_PARTITIONED_SECTIONS, _section_quadratics, _validate_precision
-from dexted_dsp.filters.cascade import validate_sections
+from dexted_dsp.certification.prepared import prepare_cascade
+from dexted_dsp.filters.cascade import ResourceLimitError, validate_sections
 from dexted_dsp.filters.model import Biquad, coerce_sos
 from dexted_dsp.io._wire import canonical_json_bytes
 from dexted_dsp.io.envelope import parse_certificate_json
@@ -177,6 +185,27 @@ def hz_to_cos_enclosure(low_hz: float, high_hz: float, sample_rate_hz: float) ->
     return c_lo, c_hi
 
 
+def hz_to_cos_inward_enclosure(low_hz: float, high_hz: float, sample_rate_hz: float) -> tuple[Fraction, Fraction] | None:
+    """Map `[low_hz, high_hz]` to a certified inward `[cos_in_lo, cos_in_hi]` subset, or None if unseparated."""
+    lo = _finite_nonneg_float(low_hz, 'low_hz', allow_zero=True)
+    hi = _finite_nonneg_float(high_hz, 'high_hz', allow_zero=True)
+    fs = _finite_nonneg_float(sample_rate_hz, 'sample_rate_hz', allow_zero=False)
+    if lo > hi:
+        raise ValueError('low_hz must be <= high_hz')
+    f_lo = Fraction(*lo.as_integer_ratio())
+    f_hi = Fraction(*hi.as_integer_ratio())
+    f_fs = Fraction(*fs.as_integer_ratio())
+    if 2 * f_hi > f_fs:
+        raise ValueError('high_hz exceeds Nyquist (sample_rate_hz / 2)')
+    r_lo = (2 * f_lo) / f_fs
+    r_hi = (2 * f_hi) / f_fs
+    _, c_in_lo = _cos_pi_ratio_enclosure(r_hi)
+    c_in_hi, _ = _cos_pi_ratio_enclosure(r_lo)
+    if c_in_lo > c_in_hi:
+        return None
+    return c_in_lo, c_in_hi
+
+
 def _mask_digest(rows: tuple[Biquad, ...], bands: tuple[BandSpec, ...], fs: float, precision: str) -> str:
     payload = {
         'model': 'fixed-real-lti-sos-mask',
@@ -225,13 +254,171 @@ def _point_violation_kind(
     return None
 
 
+def _build_scaled_difference(
+    pos_poly: tuple[int, ...],
+    pos_weight: int,
+    neg_poly: tuple[int, ...],
+    neg_weight: int,
+    budget: WorkBudget,
+) -> tuple[int, ...]:
+    size = max(len(pos_poly), len(neg_poly))
+    coeffs: list[int] = []
+    for idx in range(size):
+        a = pos_poly[idx] if idx < len(pos_poly) else 0
+        b = neg_poly[idx] if idx < len(neg_poly) else 0
+        coeffs.append(budget.add(budget.product(pos_weight, a), -budget.product(neg_weight, b)))
+    return primitive(coeffs, budget)
+
+
+def _isolate_inward_sturm_witness(
+    poly: tuple[int, ...],
+    quads: list[tuple[int, int, int, int, int, int]],
+    ci_lo: Fraction,
+    ci_hi: Fraction,
+    min_pair: tuple[int, int] | None,
+    max_pair: tuple[int, int] | None,
+    expected_kind: str,
+    budget: WorkBudget,
+) -> Fraction:
+    left = ci_lo
+    right = ci_hi
+    for _ in range(40):
+        mid = (left + right) / 2
+        v_mid = _point_violation_kind(quads, mid.numerator, mid.denominator, min_pair, max_pair)
+        if v_mid == expected_kind:
+            return mid
+        s_mid = evaluate_rational_sign(poly, mid.numerator, mid.denominator, budget)
+        if s_mid <= 0:
+            return mid
+        left_sum, _ = sturm_interval_summary(
+            poly, left.numerator, left.denominator, mid.numerator, mid.denominator, _budget=budget
+        )
+        if left_sum['roots_open_interval'] > 0:
+            right = mid
+        else:
+            left = mid
+    return (left + right) / 2
+
+
+def _sturm_band_fallback(
+    rows: tuple[Biquad, ...],
+    quads: list[tuple[int, int, int, int, int, int]],
+    band: BandSpec,
+    base: dict,
+    c_lo: Fraction,
+    c_hi: Fraction,
+    fs: float,
+    precision: str,
+    min_pair: tuple[int, int] | None,
+    max_pair: tuple[int, int] | None,
+    nodes: int,
+    seen_depth: int,
+    max_sturm_steps: int,
+) -> tuple[str, dict]:
+    if max_sturm_steps <= 0 or len(rows) > 32 or c_lo >= c_hi:
+        return 'unknown', {**base, 'nodes': nodes, 'max_depth': seen_depth}
+    try:
+        budget = WorkBudget(MAX_INTEGER_BITS, max_sturm_steps)
+        prepared = prepare_cascade(rows, precision=precision, max_integer_bits=MAX_INTEGER_BITS)
+        num_poly = prepared.numerator
+        den_poly = prepared.denominator
+
+        checks: list[tuple[str, str, tuple[int, ...]]] = []
+        if max_pair is not None:
+            p_max2, q_max2 = max_pair
+            p_max = _build_scaled_difference(den_poly, p_max2, num_poly, q_max2, budget)
+            checks.append(('max_gain', 'max_gain_exceeded', p_max))
+        if min_pair is not None:
+            p_min2, q_min2 = min_pair
+            if p_min2 == 0:
+                p_min = primitive(num_poly, budget)
+            else:
+                p_min = _build_scaled_difference(num_poly, q_min2, den_poly, p_min2, budget)
+            checks.append(('min_gain', 'min_gain_violated', p_min))
+
+        sturm_record: dict[str, dict] = {}
+        inward = None
+        inward_computed = False
+
+        for key, violation_kind, poly in checks:
+            s_lo = evaluate_rational_sign(poly, c_lo.numerator, c_lo.denominator, budget)
+            s_hi = evaluate_rational_sign(poly, c_hi.numerator, c_hi.denominator, budget)
+            if s_lo > 0 and s_hi > 0:
+                summary, _ = sturm_interval_summary(
+                    poly, c_lo.numerator, c_lo.denominator, c_hi.numerator, c_hi.denominator, _budget=budget
+                )
+                if summary['roots_open_interval'] == 0:
+                    sturm_record[key] = summary
+                    continue
+
+            if not inward_computed:
+                inward = hz_to_cos_inward_enclosure(band.low_hz, band.high_hz, fs)
+                inward_computed = True
+            if inward is None:
+                return 'unknown', {**base, 'nodes': nodes, 'max_depth': seen_depth}
+            ci_lo, ci_hi = inward
+            for c_pt in (ci_lo, ci_hi):
+                if _point_violation_kind(quads, c_pt.numerator, c_pt.denominator, min_pair, max_pair) == violation_kind:
+                    return 'condition_failed', {
+                        **base,
+                        'violation_kind': violation_kind,
+                        'witness_cos_rational': f'{c_pt.numerator}/{c_pt.denominator}',
+                        'witness_t': None,
+                        'nodes': nodes,
+                        'max_depth': seen_depth,
+                    }
+            if ci_lo >= ci_hi:
+                return 'unknown', {**base, 'nodes': nodes, 'max_depth': seen_depth}
+            si_lo = evaluate_rational_sign(poly, ci_lo.numerator, ci_lo.denominator, budget)
+            si_hi = evaluate_rational_sign(poly, ci_hi.numerator, ci_hi.denominator, budget)
+            if si_lo <= 0 or si_hi <= 0:
+                c_pt = ci_lo if si_lo <= 0 else ci_hi
+                return 'condition_failed', {
+                    **base,
+                    'violation_kind': violation_kind,
+                    'witness_cos_rational': f'{c_pt.numerator}/{c_pt.denominator}',
+                    'witness_t': None,
+                    'nodes': nodes,
+                    'max_depth': seen_depth,
+                }
+            in_sum, _ = sturm_interval_summary(
+                poly, ci_lo.numerator, ci_lo.denominator, ci_hi.numerator, ci_hi.denominator, _budget=budget
+            )
+            if in_sum['roots_open_interval'] > 0:
+                c_wit = _isolate_inward_sturm_witness(
+                    poly, quads, ci_lo, ci_hi, min_pair, max_pair, violation_kind, budget
+                )
+                return 'condition_failed', {
+                    **base,
+                    'violation_kind': violation_kind,
+                    'witness_cos_rational': f'{c_wit.numerator}/{c_wit.denominator}',
+                    'witness_t': None,
+                    'nodes': nodes,
+                    'max_depth': seen_depth,
+                }
+            return 'unknown', {**base, 'nodes': nodes, 'max_depth': seen_depth}
+
+        return 'certified', {
+            **base,
+            'nodes': nodes,
+            'max_depth': seen_depth,
+            'proof_kind': 'sturm',
+            'sturm': sturm_record,
+        }
+    except (ResourceLimitError, MemoryError, ValueError, ArithmeticError):
+        return 'unknown', {**base, 'nodes': nodes, 'max_depth': seen_depth}
+
+
 def _certify_single_band(
+    rows: tuple[Biquad, ...],
     quads: list[tuple[int, int, int, int, int, int]],
     band: BandSpec,
     band_index: int,
     fs: float,
+    precision: str,
     max_depth: int,
     max_nodes: int,
+    max_sturm_steps: int,
 ) -> tuple[str, dict]:
     c_lo, c_hi = hz_to_cos_enclosure(band.low_hz, band.high_hz, fs)
     min_pair = None
@@ -384,7 +571,21 @@ def _certify_single_band(
         stack.append((2 * index, depth + 1))
 
     if incomplete:
-        return 'unknown', {**base, 'nodes': nodes, 'max_depth': seen_depth}
+        return _sturm_band_fallback(
+            rows,
+            quads,
+            band,
+            base,
+            c_lo,
+            c_hi,
+            fs,
+            precision,
+            min_pair,
+            max_pair,
+            nodes,
+            seen_depth,
+            max_sturm_steps,
+        )
     return 'certified', {**base, 'nodes': nodes, 'max_depth': seen_depth, 'cover': cover}
 
 
@@ -412,12 +613,15 @@ def certify_mask(
     precision: str = 'float64',
     max_depth: int = 48,
     max_nodes: int = 40_000,
+    max_sturm_steps: int = 100_000,
 ) -> dict:
     """Produce a `dexted-dsp/mask/v1` certificate or failure/unknown report."""
     if type(max_depth) is not int or not 0 <= max_depth <= 128:
         raise ValueError('max_depth must be an integer in [0, 128]')
     if type(max_nodes) is not int or not 1 <= max_nodes <= 200_000:
         raise ValueError('max_nodes must be an integer in [1, 200000]')
+    if type(max_sturm_steps) is not int or not 0 <= max_sturm_steps <= 1_000_000:
+        raise ValueError('max_sturm_steps must be an integer in [0, 1000000]')
     fs = _finite_nonneg_float(sample_rate_hz, 'sample_rate_hz', allow_zero=False)
     rows = validate_sections(sections)
     if len(rows) > MAX_PARTITIONED_SECTIONS:
@@ -456,7 +660,9 @@ def certify_mask(
     band_reports: list[dict] = []
     has_unknown = False
     for idx, b in enumerate(band_tuple):
-        b_status, b_rep = _certify_single_band(quads, b, idx, fs, max_depth, max_nodes)
+        b_status, b_rep = _certify_single_band(
+            rows, quads, b, idx, fs, precision, max_depth, max_nodes, max_sturm_steps
+        )
         band_reports.append(b_rep)
         if b_status == 'condition_failed':
             name = f"'{b.label}' " if b.label else ''
@@ -568,6 +774,7 @@ def check_mask(
     normalize_a0: bool = False,
     max_depth: int = 48,
     max_nodes: int = 40_000,
+    max_sturm_steps: int = 100_000,
     max_proof_bytes: int = 4_194_304,
 ) -> CheckResult:
     """Certify and independently re-verify a piecewise frequency-response mask."""
@@ -599,6 +806,7 @@ def check_mask(
         precision=effective_precision,
         max_depth=max_depth,
         max_nodes=max_nodes,
+        max_sturm_steps=max_sturm_steps,
     )
     if result['status'] != 'certified':
         diag = _mask_diagnostic(rows, band_tuple, fs, result)

@@ -5,7 +5,7 @@ inputs:
     description: 'Path to filter file (Dexted JSON, SciPy SOS JSON, AutoEq/REW .txt, or CamillaDSP .yml)'
     required: true
   mode:
-    description: 'Action mode: check, headroom, optimize-stages, or export-cmsis'
+    description: 'Action mode: check, check-rational-sos, check-wcpg, check-fdn, check-tv-svf, headroom, optimize-stages, or export-cmsis'
     required: false
     default: 'check'
   format:
@@ -32,6 +32,14 @@ inputs:
     description: 'CMSIS-DSP export format when mode=export-cmsis (q15, q31, f32, df2t_f32, df2t_f64)'
     required: false
     default: 'df2t_f32'
+  cmsis-verify-wcpg:
+    description: 'Require DF1 WCPG register non-overflow proof during q15/q31 export-cmsis (true or false)'
+    required: false
+    default: 'false'
+  wcpg-topology:
+    description: 'Realization topology when mode=check-wcpg (df1, df2, df2t)'
+    required: false
+    default: 'df1'
 runs:
   using: 'composite'
   steps:
@@ -52,6 +60,8 @@ runs:
         DEXTED_MAX_GAIN: ${{ inputs.max-gain }}
         DEXTED_ENGINE: ${{ inputs.engine }}
         DEXTED_CMSIS_FMT: ${{ inputs.cmsis-format }}
+        DEXTED_CMSIS_WCPG: ${{ inputs.cmsis-verify-wcpg }}
+        DEXTED_WCPG_TOPO: ${{ inputs.wcpg-topology }}
       run: |
         set +e
         OUT_FILE=$(mktemp)
@@ -69,12 +79,37 @@ runs:
             --precision "$DEXTED_PREC" > "$OUT_FILE"
           RC=$?
         elif [ "$DEXTED_MODE" = "export-cmsis" ]; then
+          EXTRA_WCPG=""
+          if [ "$DEXTED_CMSIS_WCPG" = "true" ]; then
+            EXTRA_WCPG="--verify-wcpg"
+          fi
           dexted-dsp export-cmsis "$DEXTED_FILE" \
             --format "$DEXTED_FORMAT" \
             --sample-rate "$DEXTED_SR" \
             --fmt "$DEXTED_CMSIS_FMT" \
             --engine "$DEXTED_ENGINE" \
+            --max-gain "$DEXTED_MAX_GAIN" $EXTRA_WCPG > "$OUT_FILE"
+          RC=$?
+        elif [ "$DEXTED_MODE" = "check-rational-sos" ]; then
+          dexted-dsp check-rational-sos "$DEXTED_FILE" \
+            --format "$DEXTED_FORMAT" \
+            --sample-rate "$DEXTED_SR" \
+            --precision "$DEXTED_PREC" \
             --max-gain "$DEXTED_MAX_GAIN" > "$OUT_FILE"
+          RC=$?
+        elif [ "$DEXTED_MODE" = "check-wcpg" ]; then
+          dexted-dsp check-wcpg "$DEXTED_FILE" \
+            --format "$DEXTED_FORMAT" \
+            --sample-rate "$DEXTED_SR" \
+            --precision "$DEXTED_PREC" \
+            --fmt "$DEXTED_CMSIS_FMT" \
+            --topology "$DEXTED_WCPG_TOPO" > "$OUT_FILE"
+          RC=$?
+        elif [ "$DEXTED_MODE" = "check-fdn" ]; then
+          dexted-dsp check-fdn "$DEXTED_FILE" --precision "$DEXTED_PREC" > "$OUT_FILE"
+          RC=$?
+        elif [ "$DEXTED_MODE" = "check-tv-svf" ]; then
+          dexted-dsp check-tv-svf "$DEXTED_FILE" > "$OUT_FILE"
           RC=$?
         else
           dexted-dsp check "$DEXTED_FILE" \

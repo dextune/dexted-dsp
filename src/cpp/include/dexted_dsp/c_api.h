@@ -126,6 +126,111 @@ DEXTED_DSP_API int dexted_dsp_cascade_peak_f32(
 DEXTED_DSP_API int dexted_dsp_cascade_peak_f64(
     const double *rows, size_t count, unsigned precision_bits,
     unsigned max_depth, size_t max_nodes, dexted_dsp_peak_bounds *out);
+
+/* 1..64-section frequency-band mask producer, Q64 outward cosine bracket,
+   independent rational cover verifier (parity with Python dexted-dsp/mask/v1),
+   and exact strict/weak minimum-phase predicate.
+   Returns 1=certified/valid, 0=failed/invalid, -1=invalid input, -2=error, -3=unknown. */
+typedef struct dexted_dsp_mask_band_spec {
+    double low_hz;
+    double high_hz;
+    double sample_rate_hz;
+    double min_gain;
+    double max_gain;
+    uint32_t has_min_gain;
+    uint32_t has_max_gain;
+} dexted_dsp_mask_band_spec;
+
+typedef struct dexted_dsp_cosine_q64 {
+    int32_t lo_sign;
+    int32_t hi_sign;
+    uint64_t lo_mag_hi;
+    uint64_t lo_mag_lo;
+    uint64_t hi_mag_hi;
+    uint64_t hi_mag_lo;
+} dexted_dsp_cosine_q64;
+
+DEXTED_DSP_API int dexted_dsp_mask_band_f32(
+    const float *rows, size_t count, const dexted_dsp_mask_band_spec *spec,
+    unsigned max_depth, size_t max_nodes);
+DEXTED_DSP_API int dexted_dsp_mask_band_f64(
+    const double *rows, size_t count, const dexted_dsp_mask_band_spec *spec,
+    unsigned max_depth, size_t max_nodes);
+DEXTED_DSP_API int dexted_dsp_mask_band_proof_f32(
+    const float *rows, size_t count, const dexted_dsp_mask_band_spec *spec,
+    unsigned max_depth, size_t max_nodes, dexted_dsp_proof_info *info,
+    dexted_dsp_cosine_q64 *bracket_out, dexted_dsp_dyadic_leaf *leaves, size_t capacity);
+DEXTED_DSP_API int dexted_dsp_mask_band_proof_f64(
+    const double *rows, size_t count, const dexted_dsp_mask_band_spec *spec,
+    unsigned max_depth, size_t max_nodes, dexted_dsp_proof_info *info,
+    dexted_dsp_cosine_q64 *bracket_out, dexted_dsp_dyadic_leaf *leaves, size_t capacity);
+DEXTED_DSP_API int dexted_dsp_verify_mask_band_cover_f32(
+    const float *rows, size_t count, const dexted_dsp_mask_band_spec *spec,
+    const dexted_dsp_cosine_q64 *bracket, const dexted_dsp_dyadic_leaf *leaves,
+    size_t leaf_count, size_t max_operations);
+DEXTED_DSP_API int dexted_dsp_verify_mask_band_cover_f64(
+    const double *rows, size_t count, const dexted_dsp_mask_band_spec *spec,
+    const dexted_dsp_cosine_q64 *bracket, const dexted_dsp_dyadic_leaf *leaves,
+    size_t leaf_count, size_t max_operations);
+DEXTED_DSP_API int dexted_dsp_minimum_phase_f32(
+    const float *rows, size_t count, int strict_mode);
+DEXTED_DSP_API int dexted_dsp_minimum_phase_f64(
+    const double *rows, size_t count, int strict_mode);
+
+/* 1..64-section additive affine-over-quadratic group-delay producer, independent
+   rational cover verifier (parity with Python dexted-dsp/phase-delay/v1), and
+   certified outward cosine-to-Hz / biquad peak-Hz enclosures (U-03). */
+#ifndef DEXTED_DSP_PHASE_DELAY_TYPES
+#define DEXTED_DSP_PHASE_DELAY_TYPES
+typedef struct dexted_dsp_delay_band_spec {
+    double low_hz;
+    double high_hz;
+    double sample_rate_hz;
+    double min_delay_samples;
+    double max_delay_samples;
+    double max_ripple_samples;
+    uint32_t has_min_delay;
+    uint32_t has_max_delay;
+    uint32_t has_max_ripple;
+} dexted_dsp_delay_band_spec;
+
+typedef struct dexted_dsp_hz_enclosure {
+    double low_hz;
+    double high_hz;
+    int32_t status;
+} dexted_dsp_hz_enclosure;
+#endif
+
+DEXTED_DSP_API int dexted_dsp_delay_band_f32(
+    const float *rows, size_t count, const dexted_dsp_delay_band_spec *spec,
+    unsigned max_depth, size_t max_nodes);
+DEXTED_DSP_API int dexted_dsp_delay_band_f64(
+    const double *rows, size_t count, const dexted_dsp_delay_band_spec *spec,
+    unsigned max_depth, size_t max_nodes);
+DEXTED_DSP_API int dexted_dsp_delay_band_proof_f32(
+    const float *rows, size_t count, const dexted_dsp_delay_band_spec *spec,
+    unsigned max_depth, size_t max_nodes, dexted_dsp_proof_info *info,
+    dexted_dsp_cosine_q64 *bracket_out, dexted_dsp_dyadic_leaf *leaves, size_t capacity);
+DEXTED_DSP_API int dexted_dsp_delay_band_proof_f64(
+    const double *rows, size_t count, const dexted_dsp_delay_band_spec *spec,
+    unsigned max_depth, size_t max_nodes, dexted_dsp_proof_info *info,
+    dexted_dsp_cosine_q64 *bracket_out, dexted_dsp_dyadic_leaf *leaves, size_t capacity);
+DEXTED_DSP_API int dexted_dsp_verify_delay_band_cover_f32(
+    const float *rows, size_t count, const dexted_dsp_delay_band_spec *spec,
+    const dexted_dsp_cosine_q64 *bracket, const dexted_dsp_dyadic_leaf *leaves,
+    size_t leaf_count, size_t max_operations);
+DEXTED_DSP_API int dexted_dsp_verify_delay_band_cover_f64(
+    const double *rows, size_t count, const dexted_dsp_delay_band_spec *spec,
+    const dexted_dsp_cosine_q64 *bracket, const dexted_dsp_dyadic_leaf *leaves,
+    size_t leaf_count, size_t max_operations);
+DEXTED_DSP_API int dexted_dsp_cos_to_hz_enclosure(
+    double cos_lo, double cos_hi, double sample_rate_hz, dexted_dsp_hz_enclosure *out);
+DEXTED_DSP_API int dexted_dsp_biquad_peak_hz_f32(
+    const float *coefficients, double sample_rate_hz, unsigned isolation_bits,
+    dexted_dsp_hz_enclosure *out);
+DEXTED_DSP_API int dexted_dsp_biquad_peak_hz_f64(
+    const double *coefficients, double sample_rate_hz, unsigned isolation_bits,
+    dexted_dsp_hz_enclosure *out);
 #ifdef __cplusplus
 }
 #endif

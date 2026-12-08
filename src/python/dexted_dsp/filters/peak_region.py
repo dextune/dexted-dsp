@@ -8,7 +8,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction as Q
-from math import acos, pi
+from math import acos, nextafter, pi
+import math
 
 from dexted_dsp.filters.biquad import integer_coefficients, squared_coefficients
 from dexted_dsp.filters.model import Biquad, positive_gamma
@@ -145,3 +146,77 @@ def localize_peak(f: Biquad, *, isolation_bits: int = 24,
                        for lo,hi in survivors)
     return PeakRegion(tuple((_text(lo),_text(hi)) for lo,hi in survivors),
                       status,isolation_bits,'exact-rational-stationary-isolation',approx)
+
+
+def _to_exact_cosine(val) -> Q:
+    if isinstance(val, Q):
+        q = val
+    elif isinstance(val, str):
+        q = Q(val)
+    elif isinstance(val, bool) or not isinstance(val, (int, float)):
+        raise TypeError('cosine endpoint must be a Fraction, int, float, or rational string')
+    else:
+        f = float(val)
+        if not math.isfinite(f):
+            raise ValueError('cosine endpoint must be finite')
+        q = Q(*f.as_integer_ratio())
+    if q < -1 or q > 1:
+        raise ValueError('cosine endpoint must lie in [-1, 1]')
+    return q
+
+
+def _outward_hz_float(q_val: Q, *, upper: bool) -> float:
+    f = float(q_val)
+    if upper:
+        if Q(*f.as_integer_ratio()) < q_val:
+            f = nextafter(f, math.inf)
+    else:
+        if Q(*f.as_integer_ratio()) > q_val:
+            f = nextafter(f, -math.inf)
+    return max(0.0, f)
+
+
+def cos_to_hz_enclosure(cos_lo, cos_hi, sample_rate_hz: float, *, bisection_bits: int = 64) -> tuple[float, float]:
+    """Convert `[cos_lo, cos_hi] subseteq [-1, 1]` to a certified outward `[low_hz, high_hz]` enclosure.
+
+    Uses exact monotone bisection against outward rational Taylor cosine bounds so that
+    `low_hz <= (fs / (2*pi)) * arccos(cos_hi) <= (fs / (2*pi)) * arccos(cos_lo) <= high_hz`,
+    with zero derivative singularity at `cos = +/-1`.
+    """
+    from dexted_dsp.certification.mask import _cos_pi_ratio_enclosure
+
+    if type(bisection_bits) is not int or not 8 <= bisection_bits <= 96:
+        raise ValueError('bisection_bits must be an integer in [8, 96]')
+    fs = positive_gamma(sample_rate_hz)
+    c_lo = _to_exact_cosine(cos_lo)
+    c_hi = _to_exact_cosine(cos_hi)
+    if c_lo > c_hi:
+        raise ValueError('cos_lo must be <= cos_hi')
+
+    def arccos_ratio_bounds(c_target: Q) -> tuple[Q, Q]:
+        if c_target == 1:
+            return Q(0, 1), Q(0, 1)
+        if c_target == 0:
+            return Q(1, 2), Q(1, 2)
+        if c_target == -1:
+            return Q(1, 1), Q(1, 1)
+        # r in [0, 1] -> cos(pi * r) strictly decreasing
+        lo_r = Q(0, 1)
+        hi_r = Q(1, 1)
+        for _ in range(bisection_bits):
+            mid = (lo_r + hi_r) / 2
+            c_m_lo, c_m_hi = _cos_pi_ratio_enclosure(mid)
+            if c_m_lo >= c_target:
+                lo_r = mid
+            elif c_m_hi <= c_target:
+                hi_r = mid
+            else:
+                break
+        return lo_r, hi_r
+
+    r_low_min, _ = arccos_ratio_bounds(c_hi)
+    _, r_high_max = arccos_ratio_bounds(c_lo)
+    half_fs = Q(*fs.as_integer_ratio()) / 2
+    low_hz = _outward_hz_float(r_low_min * half_fs, upper=False)
+    high_hz = min(fs / 2.0, _outward_hz_float(r_high_max * half_fs, upper=True))
+    return low_hz, high_hz
