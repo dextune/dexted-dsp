@@ -9,12 +9,12 @@
   <br><br>
 
   <p>
-    <strong>Ship safe Arm CMSIS-DSP firmware &amp; CI-verified IIR filters — checked whole-band gain and scalar fixed-point headroom.</strong><br>
-    Zero-dependency <strong>Python 3.10+</strong> &amp; <strong>C++20</strong> · <strong>+91.7 dB</strong> Arm Q31 / <strong>+33 dB</strong> Q15 SNR · Linked against official <strong>Arm CMSIS-DSP v1.16.2</strong>
+    <strong>Verify exact whole-band IIR gain and scalar Arm CMSIS-DSP Q15/Q31 deployment bounds.</strong><br>
+    Zero-dependency <strong>Python 3.10+</strong> &amp; <strong>C++20</strong> · Pinned scalar <strong>Arm CMSIS-DSP v1.16.2</strong>
   </p>
 
   <p>
-    <a href="https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml"><img src="https://github.com/dextune/dexted-dsp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <a href="validation/runs/release/20261208-085404-cmsis-scalar-051/README.md"><strong>0.5.1 validation</strong></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/pyproject.toml"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/version.svg" alt="Version 0.5.1"></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/pyproject.toml"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/python.svg" alt="Python 3.10+ (0 deps)"></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/src/cpp/CMakeLists.txt"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/cpp.svg" alt="C++20 (0 deps)"></a>
@@ -43,9 +43,13 @@
 
 ---
 
+## Dexted DSP 0.5.1 release candidate
+
+The [0.5.1 validation record](validation/runs/release/20261208-085404-cmsis-scalar-051/README.md) covers exact repeated-pole checks, external coefficient identity, and QEMU replay of the linked scalar firmware on Cortex-M4, M7, and M55. The application holdout approved **3 of 11 Q31** and **0 of 11 Q15** preset cases. The 48-stage Q31 REW case remained resource-limited.
+
 ## See and Hear the Difference
 
-Sampled `freqz` grids miss narrow resonances between FFT bins and ignore internal fixed-point overflow. Below is the **actual bit-true Q15 output** of a 3-stage 48 kHz EQ before and after `pair_and_scale_sos`:
+Sampled `freqz` grids can miss narrow resonances between FFT bins. This archived **0.4.0** demo shows bit-true Q15 output from a 3-stage 48 kHz EQ before and after `pair_and_scale_sos`.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/before-after-audio-visual.png" alt="Real Q15 EQ waveform and FFT harmonic distortion before vs after Dexted DSP scaling" width="880">
@@ -62,7 +66,7 @@ Sampled `freqz` grids miss narrow resonances between FFT bins and ignore interna
 
 ## Impact at a Glance
 
-Reproduce all five Before/After DSP benchmarks locally in **under 1 second** (`python examples/performance-showcase/run_all.py`) or run the `0.4.0` phase/WCPG/FDN/TV-SVF/Rational-SOS showcase (`python examples/phase-wcpg-and-fdn/run_demo.py`):
+These archived `0.4.0` measurements describe the specific demo fixtures. Run `python examples/performance-showcase/run_all.py` to reproduce the examples.
 
 | DSP Failure Mode | Before (Conventional) | After (Dexted DSP `0.4.0`) | Result |
 | :--- | :--- | :--- | :--- |
@@ -119,18 +123,20 @@ cmsis = export_cmsis_c_header(scaled, fmt="df2t_f32", symbol="main_eq", max_gain
 assert cmsis.verified
 ```
 
-### CLI
+### CLI — verify and extract a scalar Q31 header
 
 ```bash
-# 1. Certify whole-band gain (1..64 sections) or piecewise Hz mask & save proof JSON:
-dexted-dsp check examples/high-order-room-eq/room_crossover_48_rew.txt --sample-rate 48000 --max-gain 1.0 --output proof.json
+example=examples/cmsis-scalar-release
+work=$(mktemp -d)
+expected=$(cat "$example/expected-coefficients.sha256")
 
-# 2. Compute exact worst-case peak, BIBO l1 bound, and patch a safe Preamp:
-dexted-dsp headroom preset.txt --sample-rate 48000 --target-db -0.5 --check-stages --bibo-l1 --apply-output preset_safe.txt
-
-# 3. Prepare and verify a scalar Q15 deployment bundle:
-dexted-dsp export-cmsis preset_safe.txt --sample-rate 48000 --fmt q15 --wcpg-max-input 0.5 --manifest main_eq.deployment.json
+dexted-dsp export-cmsis "$example/preset.json" --policy "$example/policy.json" \
+  --manifest "$work/release.json"
+dexted-dsp verify-deployment "$work/release.json" --policy "$example/policy.json" \
+  --expected-coefficients-sha256 "$expected" --output "$work/release.h"
 ```
+
+The [firmware example](examples/cmsis-scalar-release/cmsis-scalar-release.md) continues with kernel linking and Cortex-M QEMU replay.
 
 ---
 
@@ -147,7 +153,7 @@ flowchart LR
     C -- "Violates Spec" --> R["Exit 1: Reject<br/>Exact Hz, dB, or Bit-True Q15 Witness"]
     C -- "Budget Hit" --> U["Exit 3: Unknown<br/>Fail-Closed Block"]
     C -- "JSON Certificate" --> V{"Independent<br/>Rational Consumer"}
-    V -- "Verified" --> S["Exit 0: Ship<br/>proof.json · Safe EQ · CMSIS .h"]
+    V -- "Verified" --> S["Exit 0: Requested check passed<br/>Proof or verified bundle"]
 ```
 
 <div align="center">
@@ -184,7 +190,7 @@ ctest --test-dir build -C Release --output-on-failure   # 8/8 native suites (f32
 </details>
 
 <details>
-<summary><strong>3. Supported Ecosystems &amp; Validation Scorecard (1,024+ Filters)</strong></summary>
+<summary><strong>3. Supported Ecosystems &amp; Validation Evidence</strong></summary>
 <br>
 
 | Ecosystem / Target | Capabilities | Guides |
