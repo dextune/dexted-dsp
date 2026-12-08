@@ -10,11 +10,18 @@ Use this file as the primary contributor and maintainer reference for Dexted DSP
 | `src/python/` | Zero-dependency Python 3.10+ package (`dexted_dsp`), CLI (`dexted-dsp`), and standalone sdist packaging metadata. |
 | `src/cpp/` | Zero-dependency standard C++20 library, C ABI (`c_api.h`), CMake package config, and `ctest` suite. |
 | `examples/` | Topic-named runnable workflows (`examples/<slug>/<slug>.md`) indexed in [examples/README.md](examples/README.md). |
-| `docs/` | Canonical English documentation: user/integration/testing guides, API reference, release workflow, and mathematical derivations. |
+| `docs/` | Canonical English documentation: user/integration/testing guides, API reference, release workflow, mathematical derivations, and dated planning sets under `docs/plan/`. |
 | `dev/` | Unit/proof/runtime/integration tests (`dev/tests/`) and maintainer build/validation/documentation tools (`dev/tools/`). |
 | `benchmarks/`, `validation/` | Reproducible benchmark harnesses, exact SymPy holdout oracle (`validation/oracle/`), and historical validation archives. |
 
 Keep the repository root limited to the role directories above plus `README.md`, `AGENTS.md`, `LICENSE`, `pyproject.toml`, `.gitattributes`, `.gitignore`, and GitHub integration files (`action.yml`, `.github/`). Do not commit build artifacts (`build/`, `dist/`, `.venv/`, `.wheel-test/`, `_build/`) or dump routine test logs into `validation/runs/`.
+
+### Planning document convention (`docs/plan/`)
+
+- Store every plan inside a dated subdirectory named `docs/plan/YYYYMMDD-<title>/` using a valid calendar date (`YYYYMMDD`) and a lowercase kebab-case slug (`[a-z0-9]+(?:-[a-z0-9]+)*`), for example `docs/plan/20261208-production-dsp-roadmap/`.
+- Do not place loose planning files directly in `docs/plan/` other than the master index [docs/plan/README.md](docs/plan/README.md).
+- Every `docs/plan/YYYYMMDD-<title>/` folder must contain a `README.md` entrypoint. For large roadmaps or multi-phase specifications, split the content into numbered, focused documents (`01-*.md`, `02-*.md`, ...) indexed from that folder's `README.md`, and register the new folder in [docs/plan/README.md](docs/plan/README.md) and [docs/README.md](docs/README.md).
+- Keep all planning documents in canonical English and preserve historical `YYYYMMDD-<title>/` folders without rewriting past evidence; enforced automatically by `check_repository_layout.py`, `check_documentation.py`, and `check_links.py`.
 
 ## Versioning and releases
 

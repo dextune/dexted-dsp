@@ -72,9 +72,8 @@ def check() -> dict:
             except SyntaxError as exc:
                 failures.append(f"Snippet syntax {file.relative_to(ROOT)}: {exc}")
 
-    planning_files = list((ROOT / "docs" / "plan").glob("*.md"))
-    planning_files += list((ROOT / "docs" / "plan" / "core").glob("*.md"))
-    planning_files += [ROOT / "docs" / "plan" / "MATHEMATICS_FIRST_RESEARCH_PROGRAM.json"]
+    plan_dir = ROOT / "docs" / "plan"
+    planning_files = sorted(plan_dir.rglob("*.md")) + sorted(plan_dir.rglob("*.json"))
     for file in planning_files:
         if file.is_file() and RETIRED_LOCALE_SCRIPTS.search(file.read_text(encoding="utf-8")):
             failures.append(f"Non-English text in planning file: {file.relative_to(ROOT)}")

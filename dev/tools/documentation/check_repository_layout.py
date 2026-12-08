@@ -21,7 +21,7 @@ REQUIRED_DOCS = (
     "docs/guides/USER_GUIDE.md", "docs/guides/TESTING.md", "docs/benchmarks/BENCHMARKS.md",
     "docs/research/MATHEMATICS.md", "docs/research/PROVENANCE.md", "docs/reference/README.md",
     "docs/research/README.md", "docs/project/README.md", "docs/CONTRIBUTING.md",
-    "docs/SECURITY.md", "docs/ISSUE_TEMPLATE/bug_report.md", "docs/legal/NOTICE.md", "validation/README.md",
+    "docs/SECURITY.md", "docs/ISSUE_TEMPLATE/bug_report.md", "docs/legal/NOTICE.md", "docs/plan/README.md", "validation/README.md",
     "dev/github/README.md", "dev/tools/documentation/check_links.py",
     "docs/project/CITATION.cff", "pyproject.toml", "src/cpp/CMakeLists.txt", "src/python/pyproject.toml",
     "src/python/MANIFEST.in", "src/python/packaging/LICENSE", "src/python/packaging/NOTICE",
@@ -186,6 +186,28 @@ def check_public_examples(root=ROOT):
     return failures
 
 
+def check_plan_docs(root=ROOT):
+    failures = []
+    base = root / "docs" / "plan"
+    if not base.is_dir():
+        return [f"missing: {base.relative_to(root)}"]
+    for item in sorted(base.iterdir()):
+        if item.name == "README.md" and item.is_file() and not item.is_symlink():
+            continue
+        match = re.fullmatch(rf"([0-9]{{8}})-({SLUG})", item.name)
+        if not item.is_dir() or item.is_symlink() or not match:
+            failures.append(f"invalid plan entry (expected YYYYMMDD-<slug>/): {item.relative_to(root)}")
+            continue
+        try:
+            datetime.strptime(match[1], "%Y%m%d")
+        except ValueError:
+            failures.append(f"invalid plan folder date: {item.relative_to(root)}")
+        readme = item / "README.md"
+        if not readme.is_file() or readme.is_symlink():
+            failures.append(f"missing plan folder index: {readme.relative_to(root)}")
+    return failures
+
+
 def check():
     files = {p.name for p in ROOT.iterdir() if p.is_file() and p.name != ".git"}
     folders = {p.name for p in ROOT.iterdir() if p.is_dir() and p.name not in GENERATED_DIRS and not p.name.endswith('.egg-info')}
@@ -216,6 +238,7 @@ def check():
         if not (ROOT / path).is_file():
             failures.append(f"missing: {path}")
     failures.extend(check_runs())
+    failures.extend(check_plan_docs())
     if (ROOT / "examples").is_dir():
         failures.extend(check_public_examples())
     if len((ROOT/'README.md').read_bytes())>16000:

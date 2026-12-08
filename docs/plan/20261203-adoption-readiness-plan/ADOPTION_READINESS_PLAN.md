@@ -43,7 +43,7 @@ Profile the approved path before changing the solver. Measure whether the cost s
 
 - [Pinned README](https://github.com/dextune/dexted-dsp/blob/eaa68a65f2d5362aa8da193088aa617d6a7f3e48/README.md) and [browser demo source](https://github.com/dextune/dexted-dsp/blob/eaa68a65f2d5362aa8da193088aa617d6a7f3e48/docs/web-demo/index.html).
 - [Deployment benchmark and raw trials](https://github.com/dextune/dexted-dsp/tree/eaa68a65f2d5362aa8da193088aa617d6a7f3e48/validation/runs/deployment/20261203-020022-eq-gate-replacement). The approval p95 uses the 70 Dexted timings for the 10 oracle-approved public cases.
-- [Release and installation rules](../project/RELEASING.md) and [tested workflows](../../examples/README.md).
+- [Release and installation rules](../../project/RELEASING.md) and [tested workflows](../../../examples/README.md).
 - The [SciPy SOS response](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.freqz_sos.html) API samples a frequency response. The [python-control norm](https://python-control.readthedocs.io/en/stable/generated/control.linfnorm.html) API provides a numerical estimate. The [CamillaDSP configuration check](https://www.camilladsp.com/docs/camilladsp/4.1.x/) validates the configuration.
 
 With a fresh installation, save the one-row SciPy array below as sos.json.
@@ -61,4 +61,4 @@ At 0.03 these commands exit 2, 0 and 2 respectively. With the following two-line
 
 ## 0.04 execution status
 
-The [adoption checkpoint](../../validation/runs/adoption/20261203-024323-portable-proof/README.md) records the portable-request handoff, measured local first use, 136 comparison cases, and runtime replays. Independent participants, Windows, and public package publication have separate pending acceptance checks.
+The [adoption checkpoint](../../../validation/runs/adoption/20261203-024323-portable-proof/README.md) records the portable-request handoff, measured local first use, 136 comparison cases, and runtime replays. Independent participants, Windows, and public package publication have separate pending acceptance checks.

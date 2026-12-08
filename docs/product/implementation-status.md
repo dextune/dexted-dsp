@@ -1,6 +1,6 @@
 # Implementation progress against the 9.5/10 plan
 
-Current work is tracked in the [research ledger](../plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.json) and the [research program](../plan/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md). The earlier assessments below provide historical context.
+Current engineering work is tracked in the [2026-12-08 production DSP plan set](../plan/20261208-production-dsp-roadmap/README.md) (indexed in [docs/plan/README.md](../plan/README.md)). Historical `0.07` checkpoint records remain in the [research ledger](../plan/20261203-mathematics-first-research-program/MATHEMATICS_FIRST_RESEARCH_PROGRAM.json) and [research program](../plan/20261203-mathematics-first-research-program/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md). The earlier assessments below provide historical context.
 
 ## 2026-12-01 Python v1 SOS consumer
 

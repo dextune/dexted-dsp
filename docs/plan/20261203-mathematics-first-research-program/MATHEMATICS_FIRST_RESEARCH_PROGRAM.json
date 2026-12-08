@@ -1,7 +1,7 @@
 {
   "checkpoint": "0.07",
   "baseline": "8d6a226f84229516f45cdb6c603ed1b35d296a63",
-  "evidence": "../../validation/runs/deployment/20261203-190647-verified-deployment-handoff/README.md",
+  "evidence": "../../../validation/runs/deployment/20261203-190647-verified-deployment-handoff/README.md",
   "production": {
     "bibo": "exact represented coefficients and zero-state linear arithmetic",
     "deployment": "independent serialized-proof checks after final coefficient quantization or reparse",
@@ -20,7 +20,7 @@
     "general Crouzeix constant 2 and exact DFT power-saving implementation"
   ],
   "scheduler": "manual checkpoint",
-  "prior_evidence": "../../validation/runs/adoption/20261203-024323-portable-proof/README.md",
+  "prior_evidence": "../../../validation/runs/adoption/20261203-024323-portable-proof/README.md",
   "deployment_benchmark": {
     "public_presets": 9,
     "public_cases": 36,
@@ -50,11 +50,11 @@
     "public_approval_p95_ms": 4.067681
   },
   "release_candidate": {
-    "evidence": "../../validation/runs/release/20261203-041718-standalone-candidate/README.md",
+    "evidence": "../../../validation/runs/release/20261203-041718-standalone-candidate/README.md",
     "scope": "Linux x86-64, CPython 3.12, Python wheel and sdist installed without a checkout",
     "registry_publication": false
   },
-  "proof_verifier_evidence": "../../validation/runs/performance/20261203-031959-v1-proof-verifier/README.md",
+  "proof_verifier_evidence": "../../../validation/runs/performance/20261203-031959-v1-proof-verifier/README.md",
   "verified_headphone_eq": {
     "public_cases": 36,
     "designed_cases": 6,
@@ -67,13 +67,13 @@
     ],
     "scope": "Linux x86-64 host kernels and offline CamillaDSP file replay"
   },
-  "deployment_006_evidence": "../../validation/runs/deployment/20261203-081937-verified-headphone-eq/README.md",
+  "deployment_006_evidence": "../../../validation/runs/deployment/20261203-081937-verified-headphone-eq/README.md",
   "verified_deployment_handoff": {
     "public_presets": 15,
     "public_cases": 60,
     "designed_cases": 6,
     "paired_proof_cases": 136,
     "physical_runtime_scope": "Linux x86-64 CamillaDSP file replay and CMSIS-DSP scalar host kernels",
-    "warm_oracle_and_cold_data": "../../validation/runs/deployment/20261203-190647-verified-deployment-handoff/README.md"
+    "warm_oracle_and_cold_data": "../../../validation/runs/deployment/20261203-190647-verified-deployment-handoff/README.md"
   }
 }
