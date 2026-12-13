@@ -51,6 +51,7 @@ class FilterRequest:
     sample_rate_hz: float | None
     payload_digest: str
     input_digest: str
+    gain_declared: bool = False
 
 
 def parse_filter_request(payload: bytes, *, max_bytes: int = 131_072) -> FilterRequest:
@@ -95,4 +96,4 @@ def parse_filter_request(payload: bytes, *, max_bytes: int = 131_072) -> FilterR
     canonical = json.dumps(identity, sort_keys=True, separators=(',', ':')).encode('ascii')
     return FilterRequest(kind, precision, rows, gamma, sample_rate,
                          hashlib.sha256(payload).hexdigest(),
-                         hashlib.sha256(canonical).hexdigest())
+                         hashlib.sha256(canonical).hexdigest(), 'max_gain' in obj)

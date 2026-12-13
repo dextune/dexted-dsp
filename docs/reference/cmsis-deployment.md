@@ -1,6 +1,6 @@
 # Scalar CMSIS-DSP deployment
 
-Dexted DSP 0.5 applies hardware-safe verification by default for Q15 and Q31 Direct Form I exports. The two supported profiles pin the scalar, non-unrolled upstream CMSIS-DSP v1.16.2 kernels at commit `d5717e454fec0337bef114a21f1d2d01d74f2701`. They use 64-bit sequential MACs and arithmetic right shift. Q15 uses a padded six-tap storage row and a signed 32-bit conversion before saturation. Q31 uses five stored taps and narrows the shifted accumulator to signed 32 bits. The output must fit the register in both profiles. The Q15/Q31 allowed `postShift` ranges are 0–15 and 0–30 respectively.
+Dexted DSP applies hardware-safe verification by default for Q15 and Q31 Direct Form I exports. The two supported profiles pin the scalar, non-unrolled upstream CMSIS-DSP v1.16.2 kernels at commit `d5717e454fec0337bef114a21f1d2d01d74f2701`. They use 64-bit sequential MACs and arithmetic right shift. Q15 uses a padded six-tap storage row and a signed 32-bit conversion before saturation. Q31 uses five stored taps and narrows the shifted accumulator to signed 32 bits. The output must fit the register in both profiles. The Q15/Q31 allowed `postShift` ranges are 0–15 and 0–30 respectively.
 
 ## Policy, export, and replay
 
@@ -40,6 +40,28 @@ The accepted integer input interval comes directly from the independent cap. If 
 The scaler rounds prospective coefficients to nearest with ties to even. The kernel's per-sample quantizer truncates by arithmetic shift. With no pinned Q31 shift, the exporter can retry up to four larger shifts after an accumulator-bound refusal. Each candidate is requantized and independently checked against the same transfer and input policies.
 
 A successful manifest publication stages, flushes, rereads, and verifies one complete file before same-directory atomic replacement. The header, represented coefficients, proofs, and policy bindings are all in that file. A failed check preserves the previous generation. The verifier compares every header byte with the canonical encoding of the checked inputs. The header is extracted in a separate command, and consumers can replay the bundle with their detached header before compilation. Filesystem durability of the directory entry after power loss depends on the host filesystem.
+
+## Order, identity and compatibility
+
+An explicit sample rate or gain limit in canonical JSON must agree with an external policy. With no external policy, export and check inherit the request's gain limit and allow an explicitly tighter limit. A conflict returns exit 2 before replacing any output. The Action accepts a `mask-file` for `check-mask` or `check-phase-delay`, and `minimum-phase` for the latter. An unrecognized mode fails.
+
+Use `--stage-order input` or `--no-optimize-stages` to preserve tap order. A pinned `--expected-coefficients-sha256` enforces that order and rejects any mismatch before publication. If a prior build used peak sorting, supply the previously reviewed ordered rows and shift. Never learn the expected digest from the candidate being checked.
+
+The default for multi-stage scalar Q31 first tests the input order. If its hardware bound is inconclusive, it may try ascending pole radius and the existing peak optimizer. `--stage-order radius` and `--stage-order peak` select explicit strategies. An explicit preamp or gain balancing request, Q15 and transfer-only exports retain peak sorting in auto mode. Use `stage_strategy` and `expected_coefficients_sha256` in Python. Multi-stage Q31 deployment now defaults to skipping descriptive peak scans in Python. Pass `diagnostics=True` to request them.
+
+0.7 accepts historical scalar bundles. Upgrade the Python consumer before producing new bundles. The [simple-pole witness and paired Bernstein method](../research/proofs/cmsis-modal.md) require the new Python consumer. The standalone C++ partitioned verifier accepts the original product method. The header ABI and pinned kernel are unchanged.
+
+## Quality measurement
+
+`measure_cmsis_quality(payload, policy, reference, ...)` rechecks the deployment and compares it with supplied reference sections. The [CLI example](../../examples/cmsis-realtime/cmsis-realtime.md) uses a separately pinned digest and the original preset with preamp applied. Keep the reference source under independent control. The response includes any gain changes made while preparing the filter.
+
+- The default response scan uses 8,192 logarithmic points from 20 Hz to the smaller of 20 kHz and Nyquist. An unmatched exact zero returns a null dB difference and fails a requested response limit. These samples carry no whole-band guarantee.
+- The default stimulus sums 64, 251, 997 and 5,003 Hz tones below Nyquist at a combined 96% of the integer input cap. It runs for one second followed by one second of zeros. `--samples` sets the length of each phase. The float64 reference gets exactly the same quantized input.
+- SNR compares signal energy with error energy during the active phase. AC SNR removes each mean first. Null SNR has explicit zero-signal and zero-error flags. Silent-tail RMS, peak and signed mean use the last quarter of the zero phase. A zero residual is encoded as null dBFS and zero LSB.
+- A nonzero state repeated during the final 256 zero samples (or fewer for a short phase) witnesses a cycle. Period one includes a constant bias. A null period leaves longer cycles and other inputs unresolved.
+- `--max-response-error-db`, `--min-snr-db` and `--max-silence-dbfs` apply to measured response, full SNR and silent-tail RMS respectively. Exit 1 indicates a failed requested limit. With no thresholds, `quality_passed` is null. These limits never grant a deployment approval.
+
+The separate `fixed-point-audit` estimates noise on the supplied coefficients. Use the represented sections for deployed comparisons. The periodic-state bound sums all error paths using less than one LSB per arithmetic shift or at most half an LSB for nearest rounding. It does not bound the transient immediately after the input stops.
 
 ## Arithmetic and runtime contract
 

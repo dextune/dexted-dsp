@@ -1,6 +1,7 @@
 """Construct candidate scalar DF1 witnesses for the independent checker."""
 from fractions import Fraction
 
+from dexted_dsp.certification import modal_bounds
 from dexted_dsp.certification.headroom import _pole_radius_upper
 from dexted_dsp.certification.verify_cmsis_bounds import (
     SCHEMA, _PREFIX_LENGTHS, CmsisBoundsBudgetError, check_cmsis_bounds,
@@ -9,6 +10,19 @@ from dexted_dsp.certification.verify_cmsis_bounds import (
 
 def prove_cmsis_bounds(rows, shift, policy):
     profile = policy.profile
+    if profile.fmt == 'q31' and 1 < len(rows) <= 64:
+        short, medium, long = modal_bounds.PREFIXES
+        counts = (medium, long) if len(rows) > 32 else (short, long)
+        for count in counts:
+            proof = {'schema': modal_bounds.SCHEMA, 'prefix_samples': count}
+            try:
+                status, bounds = check_cmsis_bounds(proof, rows, shift, policy)
+            except ValueError:
+                # Repeated or inseparable poles require the original disk proof.
+                break
+            if status == 'certified':
+                return status, proof, bounds
+
     divisor = 1 << (profile.fractional_bits - shift)
     disks = []
     for row in rows:

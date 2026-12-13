@@ -5,9 +5,15 @@ inputs:
     description: 'Path to filter file (Dexted JSON, SciPy SOS JSON, AutoEq/REW .txt, or CamillaDSP .yml)'
     required: true
   mode:
-    description: 'Action mode: check, check-rational-sos, check-wcpg, check-fdn, check-tv-svf, headroom, optimize-stages, or export-cmsis'
+    description: 'Action mode: check, check-mask, check-phase-delay, check-rational-sos, check-wcpg, check-fdn, check-tv-svf, headroom, optimize-stages, or export-cmsis'
     required: false
     default: 'check'
+  mask-file:
+    description: 'Path to a band mask or phase-delay JSON specification'
+    required: false
+  minimum-phase:
+    description: 'Minimum phase test for check-phase-delay (weak or strict)'
+    required: false
   format:
     description: 'Input format (auto, json, autoeq, camilladsp)'
     required: false
@@ -15,7 +21,7 @@ inputs:
   sample-rate:
     description: 'Sample rate in Hz for parametric EQ inputs'
     required: false
-    default: '48000'
+    default: ''
   precision:
     description: 'Coefficient precision (float64 or float32)'
     required: false
@@ -23,7 +29,7 @@ inputs:
   max-gain:
     description: 'Strict linear max gain ceiling (default 1.0)'
     required: false
-    default: '1.0'
+    default: ''
   engine:
     description: 'Verification engine: auto (default, 1..64 sections), legacy, partitioned, or hybrid'
     required: false
@@ -31,7 +37,7 @@ inputs:
   cmsis-format:
     description: 'CMSIS-DSP export format when mode=export-cmsis (q15, q31, f32, df2t_f32, df2t_f64)'
     required: false
-    default: 'df2t_f32'
+    default: ''
   cmsis-verify-wcpg:
     description: 'Deprecated opt-in. true selects hardware_safe. Fixed-point exports already default to hardware_safe.'
     required: false
@@ -64,6 +70,8 @@ runs:
       shell: bash
       env:
         DEXTED_MODE: ${{ inputs.mode }}
+        DEXTED_MASK: ${{ inputs.mask-file }}
+        DEXTED_MIN_PHASE: ${{ inputs.minimum-phase }}
         DEXTED_FILE: ${{ inputs.filter-file }}
         DEXTED_FORMAT: ${{ inputs.format }}
         DEXTED_SR: ${{ inputs.sample-rate }}
@@ -80,17 +88,35 @@ runs:
       run: |
         set +e
         OUT_FILE=$(mktemp)
-        if [ "$DEXTED_MODE" = "headroom" ]; then
+        trap 'rm -f "$OUT_FILE"' EXIT
+        RATE=()
+        GAIN=()
+        if [ -n "$DEXTED_SR" ]; then RATE+=(--sample-rate "$DEXTED_SR"); fi
+        if [ -n "$DEXTED_MAX_GAIN" ]; then GAIN+=(--max-gain "$DEXTED_MAX_GAIN"); fi
+        if [ "$DEXTED_MODE" != "check-phase-delay" ] && [ -n "$DEXTED_MIN_PHASE" ]; then
+          echo "minimum-phase requires check-phase-delay" >&2
+          exit 2
+        fi
+        if [ "$DEXTED_MODE" = "check-mask" ] || [ "$DEXTED_MODE" = "check-phase-delay" ]; then
+          SPECS=()
+          if [ -n "$DEXTED_MASK" ]; then SPECS+=(--mask "$DEXTED_MASK"); fi
+          if [ -n "$DEXTED_MIN_PHASE" ]; then SPECS+=(--minimum-phase "$DEXTED_MIN_PHASE"); fi
+          dexted-dsp "$DEXTED_MODE" "$DEXTED_FILE" --format "$DEXTED_FORMAT" "${RATE[@]}" --precision "$DEXTED_PREC" "${SPECS[@]}" > "$OUT_FILE"
+          RC=$?
+        elif [ -n "$DEXTED_MASK" ]; then
+          echo "mask-file requires check-mask or check-phase-delay" >&2
+          exit 2
+        elif [ "$DEXTED_MODE" = "headroom" ]; then
           dexted-dsp headroom "$DEXTED_FILE" \
             --format "$DEXTED_FORMAT" \
-            --sample-rate "$DEXTED_SR" \
+            "${RATE[@]}" \
             --precision "$DEXTED_PREC" \
             --check-stages --bibo-l1 > "$OUT_FILE"
           RC=$?
         elif [ "$DEXTED_MODE" = "optimize-stages" ]; then
           dexted-dsp optimize-stages "$DEXTED_FILE" \
             --format "$DEXTED_FORMAT" \
-            --sample-rate "$DEXTED_SR" \
+            "${RATE[@]}" \
             --precision "$DEXTED_PREC" > "$OUT_FILE"
           RC=$?
         elif [ "$DEXTED_MODE" = "export-cmsis" ]; then
@@ -107,24 +133,26 @@ runs:
           if [ -n "$DEXTED_MANIFEST" ]; then EXTRA_CMSIS+=(--manifest "$DEXTED_MANIFEST"); fi
           dexted-dsp export-cmsis "$DEXTED_FILE" \
             --format "$DEXTED_FORMAT" \
-            --sample-rate "$DEXTED_SR" \
-            --fmt "$DEXTED_CMSIS_FMT" \
+            "${RATE[@]}" \
+            --fmt "${DEXTED_CMSIS_FMT:-df2t_f32}" \
             --engine "$DEXTED_ENGINE" \
-            --max-gain "$DEXTED_MAX_GAIN" "${EXTRA_CMSIS[@]}" > "$OUT_FILE"
+            "${GAIN[@]}" "${EXTRA_CMSIS[@]}" > "$OUT_FILE"
           RC=$?
         elif [ "$DEXTED_MODE" = "check-rational-sos" ]; then
           dexted-dsp check-rational-sos "$DEXTED_FILE" \
             --format "$DEXTED_FORMAT" \
-            --sample-rate "$DEXTED_SR" \
+            "${RATE[@]}" \
             --precision "$DEXTED_PREC" \
-            --max-gain "$DEXTED_MAX_GAIN" > "$OUT_FILE"
+            "${GAIN[@]}" > "$OUT_FILE"
           RC=$?
         elif [ "$DEXTED_MODE" = "check-wcpg" ]; then
+          WCPG_FMT="$DEXTED_CMSIS_FMT"
+          if [ -z "$WCPG_FMT" ]; then WCPG_FMT=q31; fi
           dexted-dsp check-wcpg "$DEXTED_FILE" \
             --format "$DEXTED_FORMAT" \
-            --sample-rate "$DEXTED_SR" \
+            "${RATE[@]}" \
             --precision "$DEXTED_PREC" \
-            --fmt "$DEXTED_CMSIS_FMT" \
+            --fmt "$WCPG_FMT" \
             --topology "$DEXTED_WCPG_TOPO" > "$OUT_FILE"
           RC=$?
         elif [ "$DEXTED_MODE" = "check-fdn" ]; then
@@ -133,14 +161,17 @@ runs:
         elif [ "$DEXTED_MODE" = "check-tv-svf" ]; then
           dexted-dsp check-tv-svf "$DEXTED_FILE" > "$OUT_FILE"
           RC=$?
-        else
+        elif [ "$DEXTED_MODE" = "check" ]; then
           dexted-dsp check "$DEXTED_FILE" \
             --format "$DEXTED_FORMAT" \
-            --sample-rate "$DEXTED_SR" \
+            "${RATE[@]}" \
             --precision "$DEXTED_PREC" \
             --engine "$DEXTED_ENGINE" \
-            --max-gain "$DEXTED_MAX_GAIN" > "$OUT_FILE"
+            "${GAIN[@]}" > "$OUT_FILE"
           RC=$?
+        else
+          echo "Unsupported Dexted DSP mode: $DEXTED_MODE" >&2
+          exit 2
         fi
         cat "$OUT_FILE"
         if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
@@ -171,7 +202,7 @@ runs:
             print(f"- **Deployment approved:** `{data.get('deployment_approved')}`")
         else:
             status = data.get("status", "certified" if rc == 0 else "failed")
-            print(f"- **Status:** `{status}` · **Max Gain Cap:** `{os.environ['DEXTED_MAX_GAIN']}`")
+            print(f"- **Status:** `{status}`")
         PY
         fi
         rm -f "$OUT_FILE"

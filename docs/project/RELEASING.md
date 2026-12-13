@@ -49,20 +49,24 @@ git push -u origin HEAD
 
 Run the release checks above before committing. Push a topic branch, review the GitHub diff and recorded VM validation results, then merge through your normal review process. Do not force-push the main branch. Build outputs in `dist/` are local artifacts, not source files to commit.
 
+## 0.7.0 practical qualification
+
+Reproduce the [host checkpoint](../../validation/runs/release/20261213-120939-practical-070/README.md) and the [stereo workflow](../../examples/cmsis-realtime/cmsis-realtime.md). Review the selected coefficient digest and the application quality thresholds separately. Record physical measurements before claiming any MCU deadline.
+
 ## 0.5.1 scalar release evidence
 
 The [verified Linux checkpoint](../../validation/runs/release/20261208-085404-cmsis-scalar-051/README.md) records the exact source SHA, tested package SHA-256 values, and the complete scalar release run. The build and package validation apply to the source commit identified in that checkpoint.
 
 ## 4. Build and check the real distribution
 
-The current project and CLI version is `0.5.1` (standard Semantic Versioning, so `dexted_dsp.__version__` and installed wheel metadata both report `0.5.1`). Follow the [versioning rules](../../AGENTS.md#versioning-and-releases) when preparing a release.
+The current project and CLI version is `0.7.0` (standard Semantic Versioning, so `dexted_dsp.__version__` and installed wheel metadata both report `0.7.0`). Follow the [versioning rules](../../AGENTS.md#versioning-and-releases) when preparing a release.
 
 ```bash
 python -m build --outdir dist .
 python -m twine check --strict dist/*.whl dist/*.tar.gz
 python -m venv .wheel-test
 # POSIX; Windows: .wheel-test\Scripts\python.exe
-.wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.5.1-py3-none-any.whl
+.wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.7.0-py3-none-any.whl
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
 .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 ```

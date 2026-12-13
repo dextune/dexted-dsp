@@ -91,8 +91,12 @@ def certify_partitioned_cascade(
     precision: str = 'float64',
     max_depth: int = 48,
     max_nodes: int = 20_000,
+    paired_ratios: bool = False,
 ) -> dict:
     """Certify 1..64 SOS sections using per-section quadratic Bernstein bounds on a dyadic cover."""
+    if type(paired_ratios) is not bool:
+        raise ValueError('paired_ratios must be boolean')
+    method = 'dyadic-quadratic-bernstein-ratios' if paired_ratios else METHOD
     if type(max_depth) is not int or not 0 <= max_depth <= 128:
         raise ValueError('max_depth must be an integer in [0, 128]')
     if type(max_nodes) is not int or not 1 <= max_nodes <= 100_000:
@@ -111,7 +115,7 @@ def certify_partitioned_cascade(
         if not stable:
             return {
                 'schema': SCHEMA,
-                'method': METHOD,
+                'method': method,
                 'status': 'denominator_not_schur',
                 'certified': False,
                 'strict': True,
@@ -134,7 +138,7 @@ def certify_partitioned_cascade(
         if _violates_at_point(quads, u_end, 1, p_g2, q_g2):
             return {
                 'schema': SCHEMA,
-                'method': METHOD,
+                'method': method,
                 'status': 'condition_failed',
                 'certified': False,
                 'strict': True,
@@ -194,6 +198,17 @@ def certify_partitioned_cascade(
             nu0 = n0 * w2 + n1 * u0_w + n2 * u0_2
             nu1 = n0 * w2 + n1 * m_w + n2 * u0_u1
             nu2 = n0 * w2 + n1 * u1_w + n2 * u1_2
+            if paired_ratios:
+                # With positive denominator controls the section ratio lies
+                # in the convex hull of the three paired control ratios.
+                top, bottom = max(0, nu0), dl0
+                if nu1 * bottom > top * dl1:
+                    top, bottom = nu1, dl1
+                if nu2 * bottom > top * dl2:
+                    top, bottom = nu2, dl2
+                prod_u *= top
+                prod_l *= bottom
+                continue
             high_n = 0
             if nu0 > high_n:
                 high_n = nu0
@@ -215,7 +230,7 @@ def certify_partitioned_cascade(
         if _violates_at_point(quads, m, w, p_g2, q_g2):
             return {
                 'schema': SCHEMA,
-                'method': METHOD,
+                'method': method,
                 'status': 'condition_failed',
                 'certified': False,
                 'strict': True,
@@ -241,7 +256,7 @@ def certify_partitioned_cascade(
     if incomplete:
         return {
             'schema': SCHEMA,
-            'method': METHOD,
+            'method': method,
             'status': 'unknown',
             'certified': False,
             'strict': True,
@@ -259,7 +274,7 @@ def certify_partitioned_cascade(
 
     return {
         'schema': SCHEMA,
-        'method': METHOD,
+        'method': method,
         'status': 'certified',
         'certified': True,
         'strict': True,

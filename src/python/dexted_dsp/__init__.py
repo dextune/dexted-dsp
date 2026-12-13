@@ -27,6 +27,7 @@ from dexted_dsp.io.formats import (
 )
 
 if TYPE_CHECKING:
+    from dexted_dsp.runtime.quality import measure_cmsis_quality
     from dexted_dsp.certification.inspection import InspectionReport, inspect_biquad, inspect_sos, inspect_cascade, verify_inspection
     from dexted_dsp.certification.headroom import (
         BiboL1Bound,
@@ -170,6 +171,7 @@ _LAZY_EXPORTS = {
     'verify_hybrid_rejection': '.certification.verify_hybrid',
     'PreparedFactorVerifier': '.certification.verify_hybrid',
     'prepare_factor_verifier': '.certification.verify_hybrid',
+    'measure_cmsis_quality': '.runtime.quality',
     'CmsisExportResult': '.io.cmsis',
     'export_cmsis_c_header': '.io.cmsis',
     'VerificationLevel': '.io.cmsis',
@@ -192,7 +194,7 @@ _LAZY_EXPORTS = {
     'publish_artifact_bundle': '.io.artifact',
 }
 
-__version__ = '0.5.1'
+__version__ = '0.7.0'
 # Core production front-door API (everyday embedded & CI DSP safety workflows).
 # Specialized/research verifiers (phase_delay, wcpg, fdn, tv_svf, rational_sos, hybrid)
 # are grouped under `dexted_dsp.advanced` and remain lazily importable at top level
@@ -205,6 +207,7 @@ __all__ = [
     'HeadroomReport', 'compute_headroom', 'bibo_l1_bound',
     'pair_and_scale_sos', 'balance_cascade_gains', 'optimize_stage_order',
     'FixedPointReport', 'analyze_fixed_point',
+    'measure_cmsis_quality',
     'CmsisExportResult', 'export_cmsis_c_header', 'VerificationLevel',
     'CmsisDeploymentPolicy', 'CmsisDeploymentVerification', 'verify_cmsis_deployment',
     'from_cmsis_float', 'from_cmsis_q', 'load_filter_file',

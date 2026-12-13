@@ -62,4 +62,6 @@ defaults to 256 MiB; this is not a hard RSS quota. See the
 [worker contract](worker.md) for supported platforms, explicit wall-only mode,
 failure states, and the remaining industrial resource gates.
 
+Use `measure-quality` with a trusted policy, a reference filter and a verified manifest to measure a deployed scalar cascade. See the [complete stereo workflow](../../examples/cmsis-realtime/cmsis-realtime.md). Use `fixed-point-audit --quantization truncate` for arithmetic shifts or `--quantization round` for a nearest-rounding model.
+
 For Q15/Q31 firmware use [scalar deployment](cmsis-deployment.md) and `verify-deployment` with trusted policy and a separately reviewed `--expected-coefficients-sha256`. `export-cmsis --diagnostics` includes descriptive peak and per-stage headroom scans.

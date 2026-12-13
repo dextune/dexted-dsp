@@ -1,11 +1,13 @@
 """Independent exact consumer for scalar DF1 bounded-input certificates.
 
-A witness supplies only pole disks and an impulse prefix length. The checker
+A witness supplies only an impulse prefix length and optional pole disks. The checker
 reconstructs every bound from the raw taps, never trusting submitted peaks.
 """
 from fractions import Fraction
 from math import isqrt
 import re
+
+from dexted_dsp.certification import modal_bounds
 
 SCHEMA = 'dexted-dsp/cmsis-df1-bounds/v1'
 _PREFIX_LENGTHS = (16, 40, 96)
@@ -167,6 +169,11 @@ def _bounds_status(bounds, policy):
 
 def check_cmsis_bounds(witness, rows, shift, policy):
     """Return recomputed stage bounds (in raw units) or reject the witness."""
+    if type(witness) is dict and witness.get('schema') == modal_bounds.SCHEMA:
+        if set(witness) != {'schema', 'prefix_samples'}:
+            raise ValueError('invalid modal proof fields')
+        bounds = modal_bounds.modal_bounds(rows, shift, policy, witness['prefix_samples'])
+        return _bounds_status(bounds, policy), bounds
     if (type(witness) is not dict or set(witness) != {'schema', 'prefix_samples', 'pole_radii'}
             or witness['schema'] != SCHEMA):
         raise ValueError('invalid scalar DF1 bound witness')

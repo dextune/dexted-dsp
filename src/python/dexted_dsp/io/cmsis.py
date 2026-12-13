@@ -9,6 +9,7 @@ End-to-end embedded firmware pipeline:
 """
 from __future__ import annotations
 
+import cmath
 from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
@@ -240,6 +241,13 @@ def _format_c_header(
     return '\n'.join(lines)
 
 
+def _pole_radius(section):
+    """Heuristic only. Each resulting integer cascade is certified afresh."""
+    a1, a2 = section.a[1:]
+    delta = cmath.sqrt(a1*a1 - 4*a2)
+    return max(abs(a1 + delta), abs(a1 - delta)) / 2
+
+
 def export_cmsis_c_header(
     sections: Sequence[Biquad],
     *,
@@ -248,6 +256,8 @@ def export_cmsis_c_header(
     post_shift: int | None = None,
     max_gain: float = 1.0,
     optimize_stages: bool = True,
+    stage_strategy: str = 'auto',
+    expected_coefficients_sha256: str | None = None,
     scale_stage_gains: bool = False,
     apply_safe_preamp: bool = False,
     peak_bits: int = 10,
@@ -260,11 +270,11 @@ def export_cmsis_c_header(
     hardware_profile: str | None = None,
     sample_rate_hz: float = 48000.0,
     deployment_policy: CmsisDeploymentPolicy | None = None,
-    diagnostics: bool = True,
+    diagnostics: bool | None = None,
 ) -> CmsisExportResult:
-    """Quantize and verify SOS. Skip descriptive peak scans with diagnostics=False."""
-    if type(diagnostics) is not bool:
-        raise ValueError('diagnostics must be a boolean')
+    """Quantize and verify SOS. Multi-stage Q31 deployments skip descriptive scans by default."""
+    if diagnostics is not None and type(diagnostics) is not bool:
+        raise ValueError('diagnostics must be a boolean or None')
     if fmt not in _SUPPORTED_CMSIS_FORMATS:
         raise ValueError("fmt must be 'q15', 'q31', 'f32', 'df2t_f32', or 'df2t_f64'")
     level = _resolve_verification_level(fmt, verification_level, verify_wcpg)
@@ -299,10 +309,52 @@ def export_cmsis_c_header(
     gamma = positive_gamma(max_gain)
     rows = validate_sections(sections)
 
+    if diagnostics is None:
+        diagnostics = not (policy is not None and fmt == 'q31' and len(rows) > 1)
+    if expected_coefficients_sha256 is not None and (
+            type(expected_coefficients_sha256) is not str
+            or not re.fullmatch(r'[0-9a-f]{64}', expected_coefficients_sha256)):
+        raise ValueError('expected a lowercase SHA-256 digest')
+    if stage_strategy not in ('auto', 'input', 'radius', 'peak'):
+        raise ValueError('unknown stage strategy')
+    if not optimize_stages or expected_coefficients_sha256 is not None:
+        if stage_strategy not in ('input', 'auto'):
+            raise ValueError('fixed order or a pinned digest forbids stage reordering')
+        stage_strategy = 'input'
+    if expected_coefficients_sha256 is not None and policy is None:
+        raise ValueError('coefficient identity requires hardware_safe verification')
+    if stage_strategy == 'auto' and len(rows) > 1:
+        if policy and fmt == 'q31' and not (scale_stage_gains or apply_safe_preamp):
+            # Prefer preserving the request. A different order can affect every
+            # fixed-point sample. Only try alternatives for a hardware bound.
+            def candidate(strategy):
+                return export_cmsis_c_header(
+                    rows, fmt=fmt, deployment_policy=policy, engine=engine,
+                    diagnostics=diagnostics, peak_bits=peak_bits, stage_strategy=strategy,
+                )
+
+            original = candidate('input')
+            if original.wcpg_status not in ('resource_limited', 'condition_failed') or (
+                    original.verification_status == 'verification_failed'):
+                return original
+            if tuple(sorted(rows, key=_pole_radius)) != tuple(rows):
+                radius = candidate('radius')
+                if radius.deployment_approved or radius.verification_status == 'verification_failed':
+                    return radius
+            peak = candidate('peak')
+            if peak.deployment_approved or peak.verification_status == 'verification_failed':
+                return peak
+            return original
+        stage_strategy = 'peak'
+
     stage_order = tuple(range(len(rows)))
     stage_improvement_db: float | None = 0.0
     working = rows
-    if optimize_stages and len(rows) > 1:
+    if stage_strategy == 'radius' and len(rows) > 1:
+        stage_order = tuple(sorted(stage_order, key=lambda i: _pole_radius(rows[i])))
+        working = tuple(rows[i] for i in stage_order)
+        stage_improvement_db = None
+    elif stage_strategy == 'peak' and len(rows) > 1:
         opt = optimize_stage_order(rows, peak_bits=peak_bits)
         working = opt.optimized_sections
         stage_order = opt.optimized_order
@@ -399,6 +451,8 @@ def export_cmsis_c_header(
     else:
         from dexted_dsp.io.cmsis_manifest import deployment_coefficients_sha256
         digest = deployment_coefficients_sha256(policy, raw_rows, chosen_shift)
+        if expected_coefficients_sha256 is not None and expected_coefficients_sha256 != digest:
+            raise ValueError('represented coefficients differ from the pinned digest')
     header = approved_header or (_format_c_header(
         fmt=fmt,
         symbol=symbol,
@@ -477,7 +531,8 @@ def _check_transfer(sections, gamma, fmt, engine):
         return False, None, 'denominator_not_schur'
     if engine == 'partitioned' or (engine == 'auto' and len(sections) > 32):
         precision = 'float32' if fmt in ('f32', 'df2t_f32') else 'float64'
-        gate = check_partitioned_sos(sections, max_gain=gamma, precision=precision)
+        gate = check_partitioned_sos(sections, max_gain=gamma, precision=precision,
+                                     paired_ratios=fmt == 'q31' and len(sections) > 32)
     else:
         gate = check_sos(sections, max_gain=gamma)
     if gate.execution_status == 'resource_limited':

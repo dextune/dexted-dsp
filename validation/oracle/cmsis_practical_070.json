@@ -1,0 +1,86 @@
+{
+  "autoeq_commit": "7ae0f56d53074872b028649617a22bbb4232feb7",
+  "schema": "dexted-dsp/cmsis-practical-inputs/v1",
+  "sources": [
+    {
+      "id": "7Hz Timeless",
+      "kind": "autoeq",
+      "path": "results/oratory1990/in-ear/7Hz Timeless/7Hz Timeless ParametricEQ.txt",
+      "sha256": "6d2f4026531d9f34349921f05c1256e43a6d76473d0147f627f638e0aaf373af",
+      "split": "additional",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/7Hz%20Timeless/7Hz%20Timeless%20ParametricEQ.txt"
+    },
+    {
+      "id": "Etymotic ER2XR",
+      "kind": "autoeq",
+      "path": "results/oratory1990/in-ear/Etymotic ER2XR/Etymotic ER2XR ParametricEQ.txt",
+      "sha256": "17df41f271903dcdd7473e79811cd96ba719632b5d89eccaed16d4808f076792",
+      "split": "additional",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Etymotic%20ER2XR/Etymotic%20ER2XR%20ParametricEQ.txt"
+    },
+    {
+      "id": "Moondrop Aria",
+      "kind": "autoeq",
+      "path": "results/oratory1990/in-ear/Moondrop Aria/Moondrop Aria ParametricEQ.txt",
+      "sha256": "90c00cf1317eb22d2c37b1d9659733a2382564beec833d99f3bd1b8da53e97ad",
+      "split": "additional",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Moondrop%20Aria/Moondrop%20Aria%20ParametricEQ.txt"
+    },
+    {
+      "id": "Samsung Galaxy Buds2 Pro",
+      "kind": "autoeq",
+      "path": "results/oratory1990/in-ear/Samsung Galaxy Buds2 Pro/Samsung Galaxy Buds2 Pro ParametricEQ.txt",
+      "sha256": "436cb035ffe4e0d2d82f8d7fa2faba2c726ab5e96f1347ebb7f41b0e09ad109f",
+      "split": "additional",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Samsung%20Galaxy%20Buds2%20Pro/Samsung%20Galaxy%20Buds2%20Pro%20ParametricEQ.txt"
+    },
+    {
+      "id": "Tin HiFi T2",
+      "kind": "autoeq",
+      "path": "results/oratory1990/in-ear/Tin HiFi T2/Tin HiFi T2 ParametricEQ.txt",
+      "sha256": "26879134977dfa43c941d2e28b75fd1c4bf7c99fffb1ee5ea9788ec08f623335",
+      "split": "additional",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Tin%20HiFi%20T2/Tin%20HiFi%20T2%20ParametricEQ.txt"
+    },
+    {
+      "id": "AKG K371",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/AKG K371/AKG K371 ParametricEQ.txt",
+      "sha256": "76a99a4ac1e9e79152917c932e18acec2b7c15d24e9e927dde7488acb9367191",
+      "split": "additional",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/AKG%20K371/AKG%20K371%20ParametricEQ.txt"
+    },
+    {
+      "id": "Audio-Technica ATH-M50x",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/Audio-Technica ATH-M50x/Audio-Technica ATH-M50x ParametricEQ.txt",
+      "sha256": "722719aded857efa6a106821b445694fb4ebcc5626be6275cfb40264ec9dd21c",
+      "split": "additional",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Audio-Technica%20ATH-M50x/Audio-Technica%20ATH-M50x%20ParametricEQ.txt"
+    },
+    {
+      "id": "Meze 99 Classics",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/Meze 99 Classics/Meze 99 Classics ParametricEQ.txt",
+      "sha256": "d79a2b02c1192133434a5cf31eac066eb981ea303bbb4c3312c2f63cb516776d",
+      "split": "additional",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Meze%2099%20Classics/Meze%2099%20Classics%20ParametricEQ.txt"
+    },
+    {
+      "id": "Sennheiser HD 600",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/Sennheiser HD 600/Sennheiser HD 600 ParametricEQ.txt",
+      "sha256": "a1929b782f46c9f4e481b920e495fd574349994f598660b086388148a3813b00",
+      "split": "additional",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Sennheiser%20HD%20600/Sennheiser%20HD%20600%20ParametricEQ.txt"
+    },
+    {
+      "id": "Shure SRH440",
+      "kind": "autoeq",
+      "path": "results/oratory1990/over-ear/Shure SRH440/Shure SRH440 ParametricEQ.txt",
+      "sha256": "762891565d7706810660f147ee60558456ddd976e6112b30caf0a630f2ca92e5",
+      "split": "additional",
+      "url": "https://raw.githubusercontent.com/jaakkopasanen/AutoEq/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Shure%20SRH440/Shure%20SRH440%20ParametricEQ.txt"
+    }
+  ]
+}

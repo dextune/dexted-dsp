@@ -98,6 +98,9 @@ jobs:
       - name: Compile, link, and execute exported headers against official ARM-software/CMSIS-DSP v1.16.2
         shell: bash
         run: python dev/tools/validation/verify_official_cmsis_dsp.py --cmsis-dir "${{ runner.temp }}/cmsis-dsp-v1.16.2"
+      - name: Check all stereo blocks and timer arithmetic against the pinned Q31 kernel
+        if: runner.os == 'Linux'
+        run: python dev/tools/validation/measure_cmsis_realtime.py --cmsis-dir "${{ runner.temp }}/cmsis-dsp-v1.16.2"
 
   cortex-m-scalar:
     runs-on: ubuntu-latest
@@ -117,7 +120,10 @@ jobs:
           git clone --depth 1 --branch v6.1.0 https://github.com/ARM-software/CMSIS_6.git "${RUNNER_TEMP}/cmsis-core"
       - name: Replay certified Q15 and Q31 firmware on M4, M7, and M55
         run: |
-          python dev/tools/validation/verify_cortex_m_cmsis.py --cmsis-dir "${RUNNER_TEMP}/cmsis-dsp" --core-dir "${RUNNER_TEMP}/cmsis-core" --newlib-include /usr/include/newlib
+          fixture=examples/cmsis-realtime
+          digest=36646e2329302175251e68339c95f5d7881c851749e07085e8e83c631d473dc0
+          dexted-dsp export-cmsis "$fixture/preset.txt" --policy "$fixture/policy.json" --expected-coefficients-sha256 "$digest" --manifest "${RUNNER_TEMP}/stereo.json"
+          python dev/tools/validation/verify_cortex_m_cmsis.py --cmsis-dir "${RUNNER_TEMP}/cmsis-dsp" --core-dir "${RUNNER_TEMP}/cmsis-core" --newlib-include /usr/include/newlib --deployment-bundle "${RUNNER_TEMP}/stereo.json" --deployment-policy "$fixture/policy.json" --expected-coefficients-sha256 "$digest"
           python dev/tools/validation/qualify_cmsis_scalar.py
 
   lean4-rational:

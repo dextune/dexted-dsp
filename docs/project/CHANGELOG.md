@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0 · 2026-12-13
+
+This candidate consolidates the deployment, performance and quality milestones in one package.
+
+- Reject conflicting canonical sample rates and explicit gain caps before publishing. Route mask and phase-delay Action modes to their own checks. Reject unknown modes and missing specifications.
+- Distinguish floor truncation and nearest rounding in fixed-point audits. Bound simultaneous quantizer contributions at the final output.
+- Add a Q31 integer simple-pole bound consumer and paired Bernstein ratios for long cascades. Preserve the earlier disk and product consumers. Try the input order first for plain Q31 deployments. Expose explicit radius and peak strategies and pin coefficients at export.
+- Add `measure_cmsis_quality` and `measure-quality` for sampled response error, SNR with and without DC, silent-tail RMS and repeated internal states. Quality limits are optional and independent of the deployment proof.
+- Add hash-pinned practical benchmarks, a ten-band stereo example, an upstream C kernel host test and a board timer interface. Physical board timing is still pending.
+
 ## 0.5.1 · 2026-12-08
 
 - Tightened exact scalar DF1 impulse and tail bounds for repeated and nearby poles. Kept the existing enclosing fallback and bundle format.

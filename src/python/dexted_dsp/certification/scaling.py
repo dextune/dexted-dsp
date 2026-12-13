@@ -423,6 +423,7 @@ class FixedPointReport:
     worst_limit_cycle_lsb: int
     worst_limit_cycle_dbfs: float | None
     stages: tuple[StageFixedPointMetrics, ...]
+    quantization: str = 'truncate'
 
     def as_dict(self) -> dict:
         return {
@@ -438,6 +439,7 @@ class FixedPointReport:
             'truncation_noise_dbfs': self.truncation_noise_dbfs,
             'max_required_guard_bits': self.max_required_guard_bits,
             'worst_limit_cycle_lsb': self.worst_limit_cycle_lsb,
+            'quantization': self.quantization,
             'worst_limit_cycle_dbfs': self.worst_limit_cycle_dbfs,
             'stages': [s.as_dict() for s in self.stages],
             'scope': (
@@ -452,6 +454,7 @@ def analyze_fixed_point(
     *,
     fmt: str = 'q31',
     post_shift: int | None = None,
+    quantization: str = 'truncate',
 ) -> FixedPointReport:
     """Analyze Direct Form I fixed-point roundoff noise (dBFS), guard bits, and limit cycles.
 
@@ -460,6 +463,8 @@ def analyze_fixed_point(
     stage `k`'s quantizer error traverses `G_k(z) = (1 / A_k(z)) * prod_{j=k+1}^M (B_j(z) / A_j(z))`,
     whose Parseval energy `||G_k||_2^2` is computed in exact rational arithmetic.
     """
+    if quantization not in ('truncate', 'round'):
+        raise ValueError("quantization must be 'truncate' or 'round'")
     fmt_norm = fmt.lower()
     if fmt_norm not in ('q15', 'q31'):
         raise ValueError("fmt must be 'q15' or 'q31'")
@@ -467,6 +472,7 @@ def analyze_fixed_point(
     rows = coerce_sos(sections, precision='float64')
     n = len(rows)
 
+    max_shift = 15 if fmt_norm == 'q15' else 30
     if post_shift is None:
         max_coeff = max(
             abs(c)
@@ -475,11 +481,11 @@ def analyze_fixed_point(
         )
         ps = 0
         limit = 1.0 - (2.0 ** (-frac_bits))
-        while max_coeff / (1 << ps) > limit and ps < 15:
+        while max_coeff / (1 << ps) > limit and ps < max_shift:
             ps += 1
     else:
-        if type(post_shift) is not int or not 0 <= post_shift <= 15:
-            raise ValueError('post_shift must be an integer in [0, 15]')
+        if type(post_shift) is not int or not 0 <= post_shift <= max_shift:
+            raise ValueError(f'post_shift must be an integer in [0, {max_shift}]')
         ps = post_shift
 
     cascade_l2_sq = float(exact_sos_l2_norm_sq(rows))
@@ -494,6 +500,7 @@ def analyze_fixed_point(
 
     stage_metrics: list[StageFixedPointMetrics] = []
     total_noise_l2_sq = Fraction(0)
+    combined_error = Fraction(0)
     prev_l1 = 1.0
 
     for k in range(n):
@@ -518,13 +525,21 @@ def analyze_fixed_point(
         # Zero-input granular limit-cycle analysis for 1 / A_k(z)
         rec_only = Biquad.from_coefficients([1.0, 0.0, 0.0, r.a[1], r.a[2]], precision='float64')
         rec_l1 = bibo_l1_bound((rec_only,), max_samples=512)
-        rigorous_lsb = int(math.floor(0.5 * rec_l1.l1_upper))
+        # A floor residual is strictly below one LSB. A nearest-rounding
+        # residual can attain half an LSB. Preserve the fractional bound
+        # until after downstream gain multiplication.
+        inverse_gain = (1 / (1 - abs(Fraction(r.a[1]))) if r.a[2] == 0
+                        else Fraction(rec_l1.l1_upper))
+        error = inverse_gain * (1 if quantization == 'truncate' else Fraction(1, 2))
+        rigorous_lsb = math.ceil(error) - 1 if quantization == 'truncate' else math.floor(error)
         jackson_lsb = int(math.floor(0.5 / max(1.0 - abs(r.a[2]), 1e-12)))
         if k + 1 < n:
             down_l1 = bibo_l1_bound(rows[k + 1 :], max_samples=512).l1_upper
         else:
             down_l1 = 1.0
-        out_lc_lsb = int(math.ceil(rigorous_lsb * down_l1))
+        propagated = error * Fraction(down_l1)
+        combined_error += propagated
+        out_lc_lsb = math.ceil(propagated)
 
         gk_f = max(1e-300, float(gk_l2_sq))
         stage_metrics.append(
@@ -552,7 +567,10 @@ def analyze_fixed_point(
     trunc_dbfs = 20.0 * math.log10(max(trunc_rms, 1e-300))
 
     max_guard = max((s.required_guard_bits for s in stage_metrics), default=0)
-    worst_lc_lsb = max((s.output_propagated_limit_cycle_lsb for s in stage_metrics), default=0)
+    # Contributions from different quantizers may coincide. Only the final
+    # register is on an integer grid after superposition.
+    worst_lc_lsb = (math.ceil(combined_error) - 1 if quantization == 'truncate'
+                    else math.floor(combined_error))
     worst_lc_dbfs = (
         20.0 * math.log10(worst_lc_lsb * lsb) if worst_lc_lsb > 0 else None
     )
@@ -571,5 +589,6 @@ def analyze_fixed_point(
         max_required_guard_bits=max_guard,
         worst_limit_cycle_lsb=worst_lc_lsb,
         worst_limit_cycle_dbfs=worst_lc_dbfs,
+        quantization=quantization,
         stages=tuple(stage_metrics),
     )

@@ -250,11 +250,14 @@ def load_filter_file(
             )
         from dexted_dsp.io.request import parse_filter_request
         req = parse_filter_request(raw_bytes)
+        if (req.sample_rate_hz is not None and sample_rate_hz is not None
+                and positive_gamma(sample_rate_hz) != req.sample_rate_hz):
+            raise ValueError('sample rate conflicts with the canonical JSON request')
         return ParsedFilterInput(
             format='dexted-json',
             sections=req.sections,
             precision=req.precision,
             sample_rate_hz=req.sample_rate_hz if sample_rate_hz is None else positive_gamma(sample_rate_hz),
-            max_gain=req.max_gain, kind=req.kind,
+            max_gain=req.max_gain, kind=req.kind, gain_declared=req.gain_declared,
         )
     raise ValueError(f'unsupported format: {fmt}')

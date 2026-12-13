@@ -405,6 +405,7 @@ def check_partitioned_sos(
     precision=None,
     max_depth=48,
     max_nodes=20_000,
+    paired_ratios=False,
     max_proof_bytes=4_194_304,
     sample_rate_hz: float | None = None,
 ) -> CheckResult:
@@ -424,7 +425,7 @@ def check_partitioned_sos(
     ).encode()
     digest = hashlib.sha256(raw).hexdigest()
     result = certify_partitioned_cascade(
-        rows, gamma, precision=precision, max_depth=max_depth, max_nodes=max_nodes
+        rows, gamma, precision=precision, max_depth=max_depth, max_nodes=max_nodes, paired_ratios=paired_ratios
     )
     if result['status'] != 'certified':
         diag = _build_diagnostic_witness(rows, gamma, result['status'], result, fs)

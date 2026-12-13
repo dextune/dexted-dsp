@@ -8,6 +8,8 @@ Guides live under `docs/`; see the [practical examples](../examples/README.md) f
 - [Benchmark interpretation and archived numbers](benchmarks/BENCHMARKS.md) · [Mathematics](research/MATHEMATICS.md) · [Provenance](research/PROVENANCE.md)
 - [Repository and run conventions](../AGENTS.md) · [Repository layout migration](project/REPOSITORY_LAYOUT.md)
 
+- [Scalar Q31 deployment and quality](reference/cmsis-deployment.md) · [Stereo benchmark](../examples/cmsis-realtime/cmsis-realtime.md) · [0.7.0 evidence](../validation/runs/release/20261213-120939-practical-070/README.md)
+
 ## Shared canonical references
 
 - [API reference and C++/Python contract](reference/README.md)

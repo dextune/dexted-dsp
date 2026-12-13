@@ -174,7 +174,8 @@ def verify_partitioned_cascade(
 
         if (
             report['schema'] != 'dexted-dsp/cascade-partitioned/v1'
-            or report['method'] != 'dyadic-quadratic-bernstein-product'
+            or report['method'] not in ('dyadic-quadratic-bernstein-product',
+                                         'dyadic-quadratic-bernstein-ratios')
             or report['status'] != 'certified'
             or report['certified'] is not True
             or report['strict'] is not True
@@ -252,14 +253,16 @@ def verify_partitioned_cascade(
                 n_b0 = n0 * w2 + n1 * c0_w + n2 * c0_2
                 n_b1 = n0 * w2 + n1 * cm_w + n2 * c0_c1
                 n_b2 = n0 * w2 + n1 * c1_w + n2 * c1_2
-                n_max = 0
-                if n_b0 > n_max:
-                    n_max = n_b0
-                if n_b1 > n_max:
-                    n_max = n_b1
-                if n_b2 > n_max:
-                    n_max = n_b2
-
+                if report['method'] == 'dyadic-quadratic-bernstein-ratios':
+                    # Find a supporting ratio t/s with t*d_i >= s*n_i
+                    # at all three Bernstein controls, including the middle.
+                    pairs = ((n_b2, d_b2), (n_b1, d_b1), (n_b0, d_b0))
+                    n_max, d_min = next((t, s) for t, s in pairs
+                                        if all(t*d >= s*n for n, d in pairs))
+                    if n_max < 0:
+                        return False
+                else:
+                    n_max = max(0, n_b0, n_b1, n_b2)
                 lhs *= n_max
                 rhs *= d_min
                 if not (_within_int_bits(lhs) and _within_int_bits(rhs)):
@@ -268,5 +271,5 @@ def verify_partitioned_cascade(
                 return False
 
         return cursor == scale_md
-    except (KeyError, TypeError, ValueError, OverflowError, ZeroDivisionError, ArithmeticError, MemoryError):
+    except (KeyError, TypeError, ValueError, OverflowError, ZeroDivisionError, ArithmeticError, MemoryError, StopIteration):
         return False

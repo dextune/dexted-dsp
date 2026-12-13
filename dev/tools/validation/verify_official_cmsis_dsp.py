@@ -545,18 +545,28 @@ endif()
         (td / 'CMakeLists.txt').write_text(cmakelists, encoding='utf-8')
 
         build_dir = td / 'build'
-        subprocess.run(
-            ['cmake', '-S', str(td), '-B', str(build_dir), '-DCMAKE_BUILD_TYPE=Release'],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-        subprocess.run(
-            ['cmake', '--build', str(build_dir), '--config', 'Release'],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
+        if shutil.which('cmake'):
+            subprocess.run(
+                ['cmake', '-S', str(td), '-B', str(build_dir), '-DCMAKE_BUILD_TYPE=Release'],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            subprocess.run(
+                ['cmake', '--build', str(build_dir), '--config', 'Release'],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+
+        else:
+            build_dir.mkdir()
+            subprocess.run([
+                'cc', '-std=c11', '-O3', '-D__GNUC_PYTHON__',
+                '-I', gen_inc, '-I', cmsis_root/'Include', '-I', cmsis_root/'PrivateInclude',
+                td/'main.c', *(cmsis_root/rel for rel in CMSIS_BIQUAD_SOURCES),
+                '-o', build_dir/'verify_cmsis', '-lm',
+            ], check=True)
 
         exe_candidates = [
             build_dir / 'Release' / 'verify_cmsis.exe',

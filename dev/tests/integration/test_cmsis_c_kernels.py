@@ -256,8 +256,8 @@ int main() {
 
 class CmsisCompiledKernelTests(unittest.TestCase):
     def test_compiled_c_kernels_match_reference_and_analytical_l2_noise(self):
-        if shutil.which('cmake') is None:
-            self.skipTest('cmake is not available on PATH')
+        if not shutil.which('cmake') and not shutil.which('c++'):
+            self.skipTest('CMake or a C++17 compiler required')
 
         ellip8 = json.loads(
             (ROOT / 'examples' / 'filter-mask-verification' / 'elliptic8_48k_sos.json').read_text(encoding='utf-8')
@@ -305,8 +305,15 @@ class CmsisCompiledKernelTests(unittest.TestCase):
                 encoding='utf-8',
             )
             bdir = tdir / 'build'
-            subprocess.run(['cmake', '-S', str(tdir), '-B', str(bdir)], check=True, capture_output=True, text=True)
-            build_run = subprocess.run(['cmake', '--build', str(bdir), '--config', 'Release'], capture_output=True, text=True)
+            if shutil.which('cmake'):
+                subprocess.run(['cmake', '-S', str(tdir), '-B', str(bdir)], check=True, capture_output=True, text=True)
+                build_run = subprocess.run(['cmake', '--build', str(bdir), '--config', 'Release'], capture_output=True, text=True)
+            else:
+                bdir.mkdir()
+                build_run = subprocess.run(
+                    ['c++', '-std=c++17', '-O2', '-I', str(tdir), str(tdir/'harness.cpp'), '-o', str(bdir/'harness')],
+                    capture_output=True, text=True,
+                )
             if build_run.returncode != 0:
                 self.fail(f'C harness build failed:\n{build_run.stdout}\n{build_run.stderr}')
 

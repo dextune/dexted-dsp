@@ -50,6 +50,13 @@ def _write_deployment_file(path: Path, content: str, *, recheck=None) -> None:
             temporary.unlink(missing_ok=True)
 
 
+def _request_gain(parsed, supplied):
+    gain = parsed.max_gain if supplied is None else positive_gamma(supplied)
+    if parsed.gain_declared and gain > parsed.max_gain:
+        raise ValueError('cannot relax the gain declared in the canonical JSON request')
+    return gain
+
+
 def _export_cmsis_command(args):
     from fractions import Fraction
     import re
@@ -62,8 +69,11 @@ def _export_cmsis_command(args):
     if output is not None and any(_same_file(output, source) for source in (args.input, args.policy) if source):
         raise ValueError('output must not overwrite input or trusted policy')
     policy = CmsisDeploymentPolicy.from_bytes(read_bounded_file(args.policy)) if args.policy else None
-    if policy is not None and (args.sample_rate is not None or args.wcpg_max_input is not None):
-        raise ValueError('sample rate and input cap must come from the supplied policy')
+    if policy is not None and any(value is not None for value in (
+        args.sample_rate, args.wcpg_max_input, args.symbol, args.max_gain,
+        args.post_shift, args.wcpg_acc_guard_bits,
+    )):
+        raise ValueError('supply either --policy or individual policy parameters')
     input_cap = args.wcpg_max_input
     if input_cap is not None and (len(input_cap) > 160 or not re.fullmatch(
         r'(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]{1,3})?)', input_cap
@@ -76,9 +86,14 @@ def _export_cmsis_command(args):
     )
     if policy is not None and parsed.sample_rate_hz is not None and parsed.sample_rate_hz != policy.sample_rate_hz:
         raise ValueError('filter sample rate differs from the supplied policy')
+    if policy and parsed.gain_declared and parsed.max_gain != policy.max_gain:
+        raise ValueError('filter gain differs from the supplied policy')
+    gain = _request_gain(parsed, args.max_gain)
     result = export_cmsis_c_header(
-        parsed.sections, fmt=args.fmt or (policy.profile.fmt if policy else 'q31'), symbol=args.symbol,
-        post_shift=args.post_shift, max_gain=args.max_gain, optimize_stages=not args.no_optimize_stages,
+        parsed.sections, fmt=args.fmt or (policy.profile.fmt if policy else 'q31'),
+        symbol='dexted_eq' if args.symbol is None else args.symbol,
+        post_shift=args.post_shift, max_gain=1.0 if policy else gain, optimize_stages=not args.no_optimize_stages,
+        stage_strategy=args.stage_order, expected_coefficients_sha256=args.expected_coefficients_sha256,
         scale_stage_gains=args.scale_gains, apply_safe_preamp=args.safe_preamp, engine=args.engine,
         verify_wcpg=args.verify_wcpg, wcpg_max_input=Fraction(input_cap) if input_cap is not None else 1,
         wcpg_quantization=args.wcpg_quantization, wcpg_accumulator_guard_bits=args.wcpg_acc_guard_bits,
@@ -230,7 +245,11 @@ def _load_cli_input(args):
                               precision=args.precision or 'float64', channel=args.channel)
     if args.precision is not None and parsed.format == 'dexted-json' and args.precision != parsed.precision:
         raise ValueError('precision conflicts with the canonical request; import the original coefficients to round again')
-    gamma = parsed.max_gain if args.max_gain is None else positive_gamma(args.max_gain)
+    if args.command == 'verify' and args.max_gain is not None:
+        # A detached check may intentionally challenge a different threshold.
+        gamma = positive_gamma(args.max_gain)
+    else:
+        gamma = _request_gain(parsed, args.max_gain)
     return parsed, gamma
 
 
@@ -304,7 +323,8 @@ def main(argv=None):
     fp_audit.add_argument('--sample-rate', type=float, help='sample rate in Hz (default 48000 for parametric formats)')
     fp_audit.add_argument('--channel', type=int, help='select a zero-based CamillaDSP pipeline channel')
     fp_audit.add_argument('--fmt', choices=['q15', 'q31'], default='q31', help='fixed-point format (default q31)')
-    fp_audit.add_argument('--post-shift', type=int, help='override automatic postShift (0..15)')
+    fp_audit.add_argument('--post-shift', type=int, help='postShift (Q15 0..15, Q31 0..30)')
+    fp_audit.add_argument('--quantization', choices=['round', 'truncate'], default='truncate')
     fp_audit.add_argument('--no-preamp', action='store_true', help='ignore preamp lines in AutoEq/CamillaDSP inputs')
     fp_audit.add_argument('--output', type=Path, help='write JSON fixed-point audit report to file')
 
@@ -318,10 +338,13 @@ def main(argv=None):
         choices=['q15', 'q31', 'f32', 'df2t_f32', 'df2t_f64'],
         help='target CMSIS-DSP format (default q31 or the trusted policy format)',
     )
-    exp_cmsis.add_argument('--symbol', default='dexted_eq', help='C identifier prefix for generated arrays and macros')
+    exp_cmsis.add_argument('--symbol', help='C identifier prefix for generated arrays and macros')
     exp_cmsis.add_argument('--post-shift', type=int, help='override automatic CMSIS-DSP postShift (for q15/q31)')
-    exp_cmsis.add_argument('--max-gain', type=float, default=1.0, help='linear max gain cap for post-quantization verification')
-    exp_cmsis.add_argument('--no-optimize-stages', action='store_true', help='keep original section ordering instead of minimizing internal peaks')
+    exp_cmsis.add_argument('--max-gain', type=float, help='tighten the input gain cap (default: request or 1.0)')
+    order = exp_cmsis.add_mutually_exclusive_group()
+    order.add_argument('--no-optimize-stages', action='store_true', help='preserve input order')
+    order.add_argument('--stage-order', choices=['auto', 'input', 'radius', 'peak'], default='auto')
+    exp_cmsis.add_argument('--expected-coefficients-sha256', help='pin represented taps and preserve input order')
     exp_cmsis.add_argument('--diagnostics', action='store_true',
                            help='also compute descriptive exact peak and per-stage headroom estimates')
     exp_cmsis.add_argument('--scale-gains', action='store_true', help='balance intermediate stage gains to 0 dB via L-infinity scaling')
@@ -349,6 +372,18 @@ def main(argv=None):
     verify_deployment.add_argument('--expected-coefficients-sha256',
                                    help='require the independently approved represented-coefficient SHA-256')
     verify_deployment.add_argument('--output', type=Path, help='extract the independently verified header')
+
+    quality = subs.add_parser('measure-quality', help='measure scalar DF1 response, SNR and silent tail')
+    quality.add_argument('manifest', type=Path)
+    quality.add_argument('--reference', type=Path, required=True)
+    quality.add_argument('--policy', type=Path, required=True)
+    quality.add_argument('--expected-coefficients-sha256')
+    quality.add_argument('--channel', type=int)
+    quality.add_argument('--samples', type=int, help='samples per phase, default one second')
+    quality.add_argument('--points', type=int, default=8192)
+    quality.add_argument('--max-response-error-db', type=float)
+    quality.add_argument('--min-snr-db', type=float)
+    quality.add_argument('--max-silence-dbfs', type=float)
 
     verify = subs.add_parser('verify', help='recheck a PASS certificate against original input')
     verify.add_argument('input', type=Path)
@@ -543,6 +578,26 @@ def main(argv=None):
             print(text, end='')
             return 0 if rep.peak_bounds.status == 'bounded' else 3
 
+        if args.command == 'measure-quality':
+            from dexted_dsp.io.cmsis_manifest import MAX_DEPLOYMENT_BYTES
+            from dexted_dsp.io.cmsis_profiles import CmsisDeploymentPolicy
+            from dexted_dsp.io.formats import load_filter_file
+            from dexted_dsp.runtime.quality import measure_cmsis_quality
+
+            policy = CmsisDeploymentPolicy.from_bytes(read_bounded_file(args.policy))
+            reference = load_filter_file(args.reference, sample_rate_hz=policy.sample_rate_hz,
+                                         channel=args.channel, apply_preamp=True)
+            if reference.gain_declared and reference.max_gain != policy.max_gain:
+                raise ValueError('reference gain differs from the supplied policy')
+            report = measure_cmsis_quality(
+                read_bounded_file(args.manifest, max_bytes=MAX_DEPLOYMENT_BYTES), policy, reference.sections,
+                expected_coefficients_sha256=args.expected_coefficients_sha256, samples=args.samples,
+                points=args.points, max_response_error_db=args.max_response_error_db,
+                min_snr_db=args.min_snr_db, max_silence_dbfs=args.max_silence_dbfs,
+            )
+            print(json.dumps(report, indent=2, allow_nan=False))
+            return 1 if report['quality_passed'] is False else 0
+
         if args.command == 'verify-deployment':
             return _verify_cmsis_command(args)
 
@@ -607,7 +662,8 @@ def main(argv=None):
                 apply_preamp=not args.no_preamp,
                 channel=args.channel,
             )
-            rep_fp = analyze_fixed_point(parsed.sections, fmt=args.fmt, post_shift=args.post_shift)
+            rep_fp = analyze_fixed_point(parsed.sections, fmt=args.fmt, post_shift=args.post_shift,
+                                         quantization=args.quantization)
             payload = rep_fp.as_dict()
             payload['input_format'] = parsed.format
             payload['sample_rate_hz'] = parsed.sample_rate_hz
@@ -1077,6 +1133,9 @@ def main(argv=None):
         if result.math_status == 'unknown' or result.execution_status == 'resource_limited':
             return 3
         return 2 if result.math_status == 'certified' else 1
-    except (ValueError, TypeError, KeyError, OSError, OverflowError, RecursionError, MemoryError) as exc:
+    except MemoryError:
+        print(json.dumps({'status': 'resource_limited'}), file=sys.stderr)
+        return 3
+    except (ValueError, TypeError, KeyError, OSError, ArithmeticError, RecursionError) as exc:
         print(json.dumps({'status': 'invalid_input', 'error': str(exc)}), file=sys.stderr)
         return 2

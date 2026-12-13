@@ -14,8 +14,8 @@
   </p>
 
   <p>
-    <a href="validation/runs/release/20261208-085404-cmsis-scalar-051/README.md"><strong>0.5.1 validation</strong></a>
-    <a href="https://github.com/dextune/dexted-dsp/blob/main/pyproject.toml"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/version.svg" alt="Version 0.5.1"></a>
+    <a href="validation/runs/release/20261213-120939-practical-070/README.md"><strong>0.7.0 validation</strong></a>
+    <a href="https://github.com/dextune/dexted-dsp/blob/main/pyproject.toml"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/version.svg" alt="Version 0.7.0"></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/pyproject.toml"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/python.svg" alt="Python 3.10+ (0 deps)"></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/src/cpp/CMakeLists.txt"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/cpp.svg" alt="C++20 (0 deps)"></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/dev/tools/validation/lean4_verifier/README.md"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/lean4.svg" alt="Lean 4 rational proofs"></a>
@@ -43,9 +43,11 @@
 
 ---
 
-## Dexted DSP 0.5.1 release candidate
+## Dexted DSP 0.7.0 release candidate
 
-The [0.5.1 validation record](validation/runs/release/20261208-085404-cmsis-scalar-051/README.md) covers exact repeated-pole checks, external coefficient identity, and QEMU replay of the linked scalar firmware on Cortex-M4, M7, and M55. The application holdout approved **3 of 11 Q31** and **0 of 11 Q15** preset cases. The 48-stage Q31 REW case remained resource-limited.
+The [host validation record](validation/runs/release/20261213-120939-practical-070/README.md) covers 87 deployment cases and 1,000 synthetic checks. On the same 11 application presets, Q31 approval rose from **3 to 11**. Q15 retained 4 refusals and 7 inconclusive results. The secondary reference remained inconclusive on all 11 Q31 presets.
+
+The 48-stage REW filter passed export and detached verification in **3.18 s at p95** across 30 host trials. [Run the stereo Q31 example](examples/cmsis-realtime/cmsis-realtime.md) to measure response error, SNR, residual signal, block latency and deadline misses. Physical Cortex-M timing remains open.
 
 ## See and Hear the Difference
 
@@ -92,7 +94,7 @@ dexted-dsp demo hidden-peak
 
 ### Python — 6-Function Core API (`dexted_dsp`)
 
-**0.5.1 fixed-point deployments** bind the approved represented coefficients to a trusted policy and optional external coefficient SHA-256. The reference build records pinned linked kernels and the Cortex-M4/M7/M55 QEMU firmware replay. [Runnable export-to-firmware workflow](examples/cmsis-scalar-release/cmsis-scalar-release.md).
+**0.7.0 fixed-point deployments** bind the represented coefficients to a trusted policy and optional external coefficient SHA-256. The [deployment guide](docs/reference/cmsis-deployment.md) explains order selection, proof compatibility and separate quality thresholds. [Earlier QEMU evidence](validation/runs/release/20261208-085404-cmsis-scalar-051/README.md) covers the 0.5.1 firmware fixtures.
 
 Start with the core embedded &amp; CI front door (`pair_and_scale_sos`, `check_filter`, `check_mask`, `compute_headroom`, `analyze_fixed_point`, `export_cmsis_c_header`). Specialized verifiers (`check_phase_delay`, `check_wcpg`, `check_fdn`, `check_tv_svf_box`, `check_rational_sos`) live cleanly under `dexted_dsp.advanced`:
 

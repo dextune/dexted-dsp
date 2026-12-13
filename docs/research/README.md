@@ -8,6 +8,7 @@ The executable **exact-frequency** filter predicate and cascade verification are
 - [Cascaded filters and finite interval covers](proofs/cascade.md)
 - [Prepared SOS products and exact hybrid Sturm positivity](proofs/hybrid-cascade.md)
 - [Minimum-phase, additive group-delay, and interval Sturm proofs](proofs/phase-delay.md)
+- [Simple-pole DF1 enclosure and paired Bernstein ratios](proofs/cmsis-modal.md)
 - [Zero-state SOS impulse-response L1 enclosure](proofs/bibo-l1.md)
 - [State-space WCPG fixed-point verification and overflow witnesses](proofs/wcpg.md)
 - [Feedback Delay Network (FDN) and time-varying TPT-SVF stability proofs](proofs/fdn-svf.md)
