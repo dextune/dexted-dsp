@@ -32,7 +32,7 @@ EXAMPLES_SHOWCASE = ROOT / 'examples' / 'performance-showcase'
 if str(EXAMPLES_SHOWCASE) not in sys.path:
     sys.path.insert(0, str(EXAMPLES_SHOWCASE))
 
-from dexted_dsp import check_sos, compute_headroom, from_sos, pair_and_scale_sos  # noqa: E402
+from dexted_dsp import __version__, check_sos, compute_headroom, from_sos, pair_and_scale_sos  # noqa: E402
 from common import (  # noqa: E402
     compute_snr_db,
     simulate_sos_fixed_point,
@@ -103,7 +103,7 @@ def generate_dark_wordmark_and_badges() -> None:
         )
 
     badges = {
-        'version.svg': ('version', '0.4.0', '#2563eb'),
+        'version.svg': ('version', __version__, '#2563eb'),
         'python.svg': ('python', '3.10+ (0 deps)', '#0f766e'),
         'cpp.svg': ('C++', '20 (0 deps)', '#0f766e'),
         'lean4.svg': ('Lean 4', 'v4.14 verified', '#7c3aed'),

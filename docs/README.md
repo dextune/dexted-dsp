@@ -1,6 +1,17 @@
 # Dexted DSP — documentation hub
 
-Guides live under `docs/`; see the [practical examples](../examples/README.md) for runnable workflows. The [GitHub README](../README.md) is a short landing page; this index is the canonical navigation entry.
+[Dexted DSP](../README.md) checks the coefficients you plan to deploy. Start with the [installation guide](guides/USER_GUIDE.md#2-installation-choices) and run the [examples](../examples/README.md) from the repository root.
+
+## 0.7.0 release candidate
+
+| Goal | Instructions | Expected result |
+| --- | --- | --- |
+| Check a filter | [CLI](reference/cli.md#check-and-replay-a-filter) · [Python](reference/python-api.md) | A certificate you can replay against the original input |
+| Approve a scalar Q31 preset | [CLI](reference/cli.md#deploy-scalar-q31-and-check-quality) · [Python](reference/python-api.md#verify-a-q31-candidate-in-python) | A verified header and a separate quality verdict |
+| Process audio blocks | [C integration](guides/DSP_INTEGRATION.md#scalar-q31-firmware) · [Stereo example](../examples/cmsis-realtime/cmsis-realtime.md) | Persistent per-channel state and explicit input checks |
+| Test without a board | [QEMU and Arm FVP](guides/TESTING.md#scalar-cmsis-dsp-qualification) | Output and state comparisons, plus optional M55 model timing |
+
+Read the [host results](../validation/runs/release/20261213-120939-practical-070/README.md) for preset approval, export latency and measured audio quality. The [Cortex-M comparison](../validation/runs/release/20261213-130044-cortex-m-q31-070/README.md) covers stereo blocks and the Q31 Helium mismatch. Physical board timing remains open.
 
 ## Find the right document
 
@@ -8,11 +19,9 @@ Guides live under `docs/`; see the [practical examples](../examples/README.md) f
 - [Benchmark interpretation and archived numbers](benchmarks/BENCHMARKS.md) · [Mathematics](research/MATHEMATICS.md) · [Provenance](research/PROVENANCE.md)
 - [Repository and run conventions](../AGENTS.md) · [Repository layout migration](project/REPOSITORY_LAYOUT.md)
 
-- [Scalar Q31 deployment and quality](reference/cmsis-deployment.md) · [Stereo benchmark](../examples/cmsis-realtime/cmsis-realtime.md) · [0.7.0 evidence](../validation/runs/release/20261213-120939-practical-070/README.md)
-
 ## Shared canonical references
 
-- [API reference and C++/Python contract](reference/README.md)
+- [API reference and C++/Python contract](reference/README.md) · [Scalar CMSIS-DSP contract](reference/cmsis-deployment.md)
 - [Formal derivations, proof limitations, OpenAI reference](research/README.md)
 - [Architecture, changelog, legal notice and contributing](project/README.md)
 - [Benchmark raw evidence and source snapshots](../benchmarks/README.md)
@@ -24,14 +33,13 @@ The runnable exact biquad/cascade predicates use classical mathematical methods.
 
 Reference command: run `python dev/tools/documentation/check_links.py`, `python dev/tools/documentation/check_documentation.py`, and `python -m unittest discover -s dev/tests -v` from the repository root. Benchmark archive hashes are preserved; see the [repository layout migration](project/REPOSITORY_LAYOUT.md) for exact source pins.
 
-## New hands-on entry points
+## Practical workflows
 
-- [Runnable 5-example performance showcase](../examples/performance-showcase/performance-showcase.md) — sub-second Before vs After demos (clipping, `+33 dB` Q15 SNR, `-98 dB` noise floor, mask leak, 48-section export)
+- [Runnable 5-example performance showcase](../examples/performance-showcase/performance-showcase.md) — clipping, Q15 SNR, noise floor, mask leakage and 48-section export
 - [Inspection API, exact gain bounds and proof schema](product/inspection.md)
 - [Implementation gates and what remains unverified](product/implementation-status.md)
 - [Reproducible hidden-peak demo](../dev/examples/hidden_peak/README.md)
 - [Release-gate example](../dev/examples/release_gate/README.md)
-
 
 ## Current-source verification additions
 

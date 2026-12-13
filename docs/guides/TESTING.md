@@ -3,18 +3,20 @@
 
 [Dexted DSP](../../README.md)
 
-## 1. Test layers, not one ambiguous “pass” count
+## 1. What each test covers
 
-| Layer | Command / data | Meaning |
-|---|---|---|
-| Core regression at the archival documentation refresh | 35 unittest methods | API, exact predicate, limits, certificates and CLI |
-| Documentation scenarios | 12 checks in `documentation_smoke.py` | The examples and exit-code contract in these guides |
-| Native test at the archival refresh | 1 CTest entry with multiple assertions | C++ header/C ABI agreement on fixed edge cases |
-| Native wrapper smoke | 256 seeded filters | Python ctypes integration and rejection of implicit float32 changes |
-| Saved full benchmark | 4,096 filters plus 2,048 bit-pattern rows | Recorded algorithm comparisons and native decoding checks |
-| Documentation refresh benchmark | 4 × 32 filters, 3 trials | Command-path smoke test only; not the published timing table |
+| Layer | Run or evidence | What a pass establishes |
+| --- | --- | --- |
+| Python regression | `python -m unittest discover -s dev/tests -v` | Behavior of the executed tests. Record skips separately. |
+| Documentation | `documentation_smoke.py` | Positive examples and expected failure exits |
+| C++ and C ABI | CMake, CTest and the native wrapper below | Compiled predicates, proof checks and conversion behavior |
+| Independent math check | [SymPy holdout](../../validation/oracle/reference_holdout_64.json) | Exact comparison on the 64 frozen synthetic cases |
+| Scalar deployment | [0.7.0 host qualification](../../validation/runs/release/20261213-120939-practical-070/README.md) | Decisions for the named presets and synthetic cases |
+| Cortex-M firmware | [QEMU and FVP comparison](../../validation/runs/release/20261213-130044-cortex-m-q31-070/README.md) | Sample and state agreement for each specified build, including expected SIMD differences |
 
-The figures above describe the archived documentation refresh, not the current suite. A test method can contain many seeded cases; do not count them as independent experiments or use them to claim an external audit or Lean verification. Original logs remain in `validation/`; this refresh writes separate logs under `validation/docs_refresh/`.
+A passing test may confirm a refusal or an inconclusive result. Retain the
+verdicts for individual filters. No simulation establishes a physical
+audio callback deadline.
 
 ## 2. Minimal local test, no benchmark dependencies
 
@@ -74,13 +76,16 @@ Compiler warnings must be preserved. The original GCC/Boost inlining warning and
 
 ## 5. Audit saved benchmark evidence without timing anything
 
+Use a dedicated environment for the archived dataset. A fresh checkout omits `fixtures.npz`. Reconstructing it requires Dexted DSP, NumPy 2.3.5 and SciPy 1.17.0. The [pinned requirements](../../benchmarks/biquad/requirements-bench-tested.txt) also install the plotting dependency. Use Python 3.12 or 3.13 for this workflow.
+
 ```bash
+python -m pip install . -r benchmarks/biquad/requirements-bench-tested.txt
+python dev/tools/benchmark/restore_fixtures.py
 python dev/tools/benchmark/audit_benchmark.py
-# Needs installed project + NumPy:
 python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
 ```
 
-The first command checks the saved NPZ hash, 12 measured source hashes, raw-trial count, medians, paired ratios and count consistency. The second reloads the saved arrays with `allow_pickle=False`, recomputes **all 4,096** exact decisions with the integer and Fraction expressions, and checks family pass counts.
+The restore step checks the SHA-256 before writing the reconstructed dataset. The first audit checks the saved NPZ hash, 12 measured source hashes, raw-trial count, medians, paired ratios and count consistency. The second audit reloads the saved arrays with `allow_pickle=False`, recomputes **all 4,096** exact decisions with the integer and Fraction expressions, and checks family pass counts.
 
 Expected fields include `status: passed`, `fixture_rows: 4096`, and, with rechecking, `exact_recheck_rows: 4096`. This does not independently recompute historical native timing or every baseline's historical confusion count. It verifies archive consistency and the current exact predicates.
 
@@ -109,14 +114,15 @@ python benchmarks/biquad/plot.py --results benchmarks/results/benchmark.json --o
 From the source root, create a separate environment and install a wheel built from this checkout:
 
 ```bash
-python -m pip install build
-python -m build --outdir dist .
+python -m pip wheel --no-deps --wheel-dir dist .
 python -m venv .wheel-test
 # POSIX:
-.wheel-test/bin/python -m pip install --no-deps dist/dexted_dsp-0.4.0-py3-none-any.whl
+unset PYTHONPATH
+.wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.7.0-py3-none-any.whl
+.wheel-test/bin/python -m dexted_dsp --version
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
 .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
-# Windows: replace .wheel-test/bin/python with .wheel-test\Scripts\python.exe
+# On Windows clear PYTHONPATH and use .wheel-test\Scripts\python.exe
 ```
 
 Do not set `PYTHONPATH=src/python` for this test; that would hide an incomplete wheel. To rebuild from source, install the optional development build tools and use `python -m build --outdir dist src/python`, then `python -m twine check dist/*`. Building/checking is not publishing. Rebuild wheels after changing their README metadata.
@@ -127,14 +133,56 @@ See the [integration guide](DSP_INTEGRATION.md) and the [validation evidence ind
 
 ### Scalar CMSIS-DSP qualification
 
-Install the Arm bare-metal GCC toolchain, newlib headers and `qemu-system-arm`. Use pinned CMSIS-DSP and CMSIS Core checkouts from the [Cortex-M harness](../../dev/tools/validation/verify_cortex_m_cmsis.py).
+For a quick check from an installed checkout, run the CMSIS tests first.
 
 ```bash
-python dev/tools/validation/verify_cortex_m_cmsis.py --cmsis-dir /path/to/cmsis-dsp --core-dir /path/to/cmsis-core
-python dev/tools/validation/qualify_cmsis_scalar.py
+python -m unittest discover -s dev/tests -p 'test_cmsis*.py' -v
 ```
 
-The harness checks all output samples and four state registers per stage at every block boundary. It also checks rejected input leaves preexisting output and state untouched. The [0.5.0 checkpoint](../../validation/runs/deployment/20261208-073000-cmsis-scalar-release/README.md) records local scope and exact tool versions.
+The firmware harnesses require a clean Git checkout of each dependency.
+Set `CMSIS_DSP` and `CMSIS_CORE` to their repository roots. The host timing
+test only needs CMSIS-DSP and a C compiler with link-time optimization.
+
+| Variable | Source | Required commit |
+| --- | --- | --- |
+| `CMSIS_DSP` | [CMSIS-DSP](https://github.com/ARM-software/CMSIS-DSP) | `d5717e454fec0337bef114a21f1d2d01d74f2701` |
+| `CMSIS_CORE` | [CMSIS 6](https://github.com/ARM-software/CMSIS_6) | `b0bbb0423b278ca632cfe1474eb227961d835fd2` |
+
+```bash
+mkdir -p build/arm
+python dev/tools/validation/measure_cmsis_realtime.py --room --compare \
+  --cmsis-dir "$CMSIS_DSP" --output build/arm/host.json
+```
+
+For QEMU, install `arm-none-eabi-gcc`, its binutils, newlib headers
+and `qemu-system-arm` with `mps2-an386`, `mps2-an500` and `mps3-an547`.
+Adjust the newlib path to match your installation. The [single-preset
+walkthrough](../../examples/cmsis-scalar-release/cmsis-scalar-release.md)
+shows how to keep the firmware, linker map and per-board receipts.
+
+```bash
+set -eu
+mkdir -p build/arm
+python dev/tools/validation/verify_cortex_m_cmsis.py \
+  --cmsis-dir "$CMSIS_DSP" --core-dir "$CMSIS_CORE" --newlib-include /usr/include/newlib
+python dev/tools/validation/verify_cortex_m_stereo.py --compare \
+  --cmsis-dir "$CMSIS_DSP" --core-dir "$CMSIS_CORE" --newlib-include /usr/include/newlib \
+  --output build/arm/stereo.json
+python dev/tools/validation/verify_cortex_m_simd.py \
+  --cmsis-dir "$CMSIS_DSP" --core-dir "$CMSIS_CORE" --newlib-include /usr/include/newlib \
+  --output build/arm/simd.json
+```
+
+For optional M55 replay, append `--fvp "$FVP"` to the last two commands.
+Set `FVP` to the installed `FVP_Corstone_SSE-300_Ethos-U55` executable.
+The [0.7.0 report](../../validation/runs/release/20261213-130044-cortex-m-q31-070/README.md)
+lists the compiler, emulator and model versions used.
+
+- The firmware matrix checks nine built-in fixtures. A supplied bundle adds one. It compares output and every stage's four state registers across block boundaries.
+- The stereo test checks 10 and 48 stages. QEMU covers functional parity. FVP adds model timing for scalar builds. The vector input check retains the scalar filter, and its timing is excluded.
+- The SIMD audit runs the upstream kernels on padded arrays. A successful run **must reproduce** the Q31 Helium rounding counterexample and the room filter divergence. The report keeps `deployment_approved` false.
+
+Before selecting a device clock, [measure the board](../../examples/cmsis-realtime/cmsis-realtime.md#physical-cortex-m-port) with the application audio path, DMA and interrupts enabled.
 
 ### Complete Linux scalar release check
 
@@ -151,7 +199,10 @@ The command checks native and installed Python packages, exact oracles, Lean vec
 
 ## 9. Documentation and release checks
 
+Run the documentation checks from the repository root. The final command uses the [benchmark environment from section 5](#5-audit-saved-benchmark-evidence-without-timing-anything).
+
 ```bash
+python dev/tools/documentation/check_repository_layout.py
 python dev/tools/documentation/check_links.py
 python dev/tools/documentation/check_documentation.py
 python dev/tools/benchmark/audit_benchmark.py
@@ -159,7 +210,8 @@ python dev/tools/benchmark/audit_benchmark.py
 
 These checks validate local links, the required English documents, shared benchmark identity, required result tables, and archived source consistency. They do not evaluate editorial quality or prove the mathematics. No hosted GitHub Actions or independent external audit is implied.
 
-Before publication inspect validation/docs_refresh/summary.json (archived path `../../validation/docs_refresh/summary.json`), retain raw logs, ensure README numbers refer to the intended run, rebuild the distribution metadata, and only then follow the [release guide](../project/RELEASING.md). The ZIP checksum and `MANIFEST.sha256` identify the delivered artifact; hashes detect byte changes, not mathematical correctness.
+Before publication compare the README numbers with the [0.7.0 qualification records](../project/RELEASING.md#070-practical-qualification). Retain raw logs, verify the wheel in a clean environment and record the hashes of the actual distribution files.
+
 
 [OAI-README]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/README.md
 [OAI-325]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-direct-proof-of-the-complete-Crouzeix-inequality-September-26-2026/build/main.tex

@@ -1,8 +1,8 @@
 # Dexted DSP — architecture and capabilities overview
 
-**Version 0.7.0** · Zero-dependency Python 3.10+ & C++20 · [MIT License](../../LICENSE)
+**0.7.0 release candidate** · Zero-dependency Python 3.10+ & C++20 · [MIT License](../../LICENSE)
 
-[Get started](../../README.md#quickstart) · [User guide](../guides/USER_GUIDE.md) · [DSP & CI integration](../guides/DSP_INTEGRATION.md) · [Benchmarks](../benchmarks/BENCHMARKS.md) · [Mathematics](../research/MATHEMATICS.md)
+[Get started](../../README.md#30-second-quickstart) · [User guide](../guides/USER_GUIDE.md) · [DSP & CI integration](../guides/DSP_INTEGRATION.md) · [Benchmarks](../benchmarks/BENCHMARKS.md) · [Mathematics](../research/MATHEMATICS.md)
 
 ---
 
@@ -27,6 +27,7 @@ Dexted DSP operates **offline, after coefficient quantization**, using exact int
 | **Hybrid Sturm v2 engine** | `certification/hybrid.py`, `certification/verify_hybrid.py` | Prepared product trees, factorized upper bounds, and exact primitive Sturm root counting (`dexted-dsp/cascade/v2`). |
 | **Headroom, pairing, $L_\infty$ scaling & fixed-point audit** | `certification/headroom.py`, `certification/scaling.py`, `filters/peak.py` | Certified rational gain enclosures, safe `Preamp` patching, pole-zero proximity pairing (`pair_and_scale_sos`), inter-stage $L_\infty$ scaling (`balance_cascade_gains`), exact Åström/Jury Parseval $L_2$ Q15/Q31 noise & limit-cycle analysis (`analyze_fixed_point`), and exact impulse $\ell_1$ bounds (`bibo_l1_bound`). |
 | **External DSP & firmware I/O** | `io/formats.py`, `io/camilladsp.py`, `io/cmsis.py` | Parsers and verified exporters for SciPy SOS, AutoEq, Room EQ Wizard (REW), CamillaDSP YAML, and Arm CMSIS-DSP (`q15`, `q31`, `f32` DF1 and `df2t_f32`, `df2t_f64` DF2T). |
+| **Scalar Q15/Q31 deployment** | `io/cmsis_manifest.py`, `certification/verify_cmsis_bounds.py`, `runtime/quality.py` | [Replay a bundle](../reference/cmsis-deployment.md) with a trusted policy and coefficient digest. [Measure quality](../reference/cmsis-deployment.md#quality-measurement) against a float64 reference separately. |
 | **Zero-dependency C++20 & C ABI** | `src/cpp/include/dexted_dsp/` (`bigint.hpp`, `biquad.hpp`, `cascade.hpp`, `partitioned.hpp`, `peak.hpp`, `verify.hpp`, `c_api.h`) | Standalone standard C++20 implementation (1–32 section v1, 1–64 section partitioned producer/verifier, and peak-gain bounds) with exception-safe C ABI and `ctypes` bridge (`dexted_dsp.runtime.native`). |
 
 ## End-to-end Python usage
@@ -65,5 +66,6 @@ assert cmsis.verified
 ## Verification boundaries and mathematical provenance
 
 - **What is proven:** Strict discrete-time denominator stability ($|z_p| < 1$ for every section) and strict continuous-frequency gain ceiling ($\sup_{\omega \in [0, \pi]} |H(e^{i\omega})| < \gamma$) for the **exact represented coefficients**, plus optional zero-state time-domain BIBO $\ell_1$ bounds in exact linear arithmetic.
-- **What requires target validation:** Finite-precision runtime state rounding, fixed-point accumulator overflow, saturation, and zero-input limit cycles depend on target DSP kernel instructions and signal scaling.
+- **Scalar Q15/Q31 deployment** also checks stage output and accumulator bounds for the approved coefficients, kernel, input interval and zero initial state. See the [runtime contract](../reference/cmsis-deployment.md#arithmetic-and-runtime-contract).
+- **Target validation** covers the linked kernel implementation, application signal path and callback timing. Evaluate zero-input behavior with application-specific quality limits.
 - **Provenance:** All shipped runtime verifiers use classical Jury/Schur stability, Bernstein polynomial positivity, and Sturm root-counting theorems. Exploratory notes inspired by external mathematical preprints (`openai/math`) are isolated from the runtime and documented in [Research provenance](../research/PROVENANCE.md).

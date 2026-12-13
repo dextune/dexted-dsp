@@ -1,8 +1,8 @@
 # Phase/group-delay certification, interval Sturm masks, and WCPG-gated CMSIS export
 
-**Tested library:** Dexted DSP `0.4.0`
+**Tested library:** Dexted DSP `0.7.0`
 
-Whole-band magnitude certification (`H-infinity` gain limits) is only part of real-world audio and embedded DSP verification. Production filters also require **minimum-phase invertibility**, **bounded passband group-delay ripple**, **exact resolution of ultra-tight equiripple or resonant peaks**, and **guaranteed fixed-point register non-overflow** across concrete hardware realizations (`DF1`, `DF2`, `DF2T`).
+A filter can pass a whole-band gain check while an internal fixed-point state exceeds its register range. This example checks phase and delay, localizes a narrow peak, and shows how topology and the allowed input level affect a Q15 decision.
 
 This runnable showcase demonstrates five proof-carrying verification workflows in a single zero-dependency script:
 
@@ -14,21 +14,19 @@ This runnable showcase demonstrates five proof-carrying verification workflows i
 
 ## Files in this folder
 
-- [run_demo.py](run_demo.py) — Zero-dependency Python script executing all four verified workflows in under 1 second
+- [run_demo.py](run_demo.py) — Zero-dependency Python script that runs all five workflows.
 
 ## Running the showcase
 
-From the repository root:
-
-```bash
-PYTHONPATH=src/python python examples/phase-wcpg-and-fdn/run_demo.py
-```
-
-Or after installing the package (`pip install -e .`):
+From the repository root with Python 3.10 or later, run the following command. The script loads the local source when available.
 
 ```bash
 python examples/phase-wcpg-and-fdn/run_demo.py
 ```
+
+In the Q15 all-pass example the transfer-only check succeeds. The scalar deployment check refuses full-scale input and approves a 0.4 FS limit. That limit is a requirement on the samples the application supplies. The exporter does not attenuate the signal.
+
+The example retains the legacy `verify_wcpg` argument for comparison. In 0.7.0, Q15 and Q31 default to hardware-safe verification. Use [a trusted policy and detached replay](../../docs/reference/cmsis-deployment.md#policy-export-and-replay) for a firmware release.
 
 ## Highlights from the Python API
 
@@ -85,7 +83,7 @@ allpass_09 = [Biquad.from_coefficients((-0.54, 0.9, 0.0, -0.6, 0.0))]
 blocked = export_cmsis_c_header(allpass_09, fmt="q15", symbol="ap_demo", max_gain=1.0, verify_wcpg=True, wcpg_max_input=1.0)
 assert not blocked.verified and blocked.header_text == "" and blocked.verification_status == "wcpg_overflow_risk"
 passed = export_cmsis_c_header(allpass_09, fmt="q15", symbol="ap_demo", max_gain=1.0, verify_wcpg=True, wcpg_max_input=0.4)
-assert passed.verified and "#define AP_DEMO_WCPG_VERIFIED (1)" in passed.header_text
+assert passed.deployment_approved and "#define AP_DEMO_WCPG_VERIFIED (1)" in passed.header_text
 ```
 
 ## Mathematical background

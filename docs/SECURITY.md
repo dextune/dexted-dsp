@@ -1,19 +1,17 @@
 # Security and assurance boundaries
 
-No external safety certification or formal proof-assistant verification is claimed.
-Do not use this research alpha as the sole control protecting people or equipment.
-A mathematical pass does not certify runtime arithmetic, clipping, a nonlinear model
-or a whole device. Inspect `docs/reference/API.md` and the mathematics before integration.
+Dexted DSP has no external safety certification. Do not use it as the sole control protecting people or equipment. The [transfer checks](reference/API.md) apply to the specified coefficient model. The [scalar deployment checks](reference/cmsis-deployment.md#arithmetic-and-runtime-contract) also cover defined finite-width arithmetic under a pinned kernel, initial state and input range. Device timing, peripheral behavior and the surrounding signal path require separate validation.
 
-The CLI reads JSON and writes optional reports; it does not play audio, execute
-uploaded plugins or contact a service. Arbitrary-precision arithmetic can consume
-substantial resources; size limits do not make the checker a hostile-input sandbox.
-Run untrusted input in a separately resource-limited process.
+## Inputs and execution
 
-Proof JSON files are not signed. Always supply the expected coefficients and threshold
-to the verifier; never authorize deployment from `certified: true` alone.
-Native raw pointer APIs require correctly sized caller-owned buffers and explicit
-handling of negative error codes. Load only locally trusted native libraries.
+The CLI reads local files and writes optional reports. Arbitrary-precision arithmetic can consume substantial resources. Use a separately resource-limited process for untrusted input and review the [file limits](reference/cli.md#file-limits) and [worker contract](reference/worker.md).
 
-After publishing, maintainers should enable GitHub private vulnerability reporting.
-No maintainer email or reporting endpoint is invented in this generated bundle.
+## Proofs and firmware
+
+Proofs are unsigned. Verify them against independently supplied coefficients and thresholds. For fixed-point CMSIS-DSP, keep the policy and reviewed coefficient digest outside the candidate bundle. [Replay the bundle](reference/cli.md#deploy-scalar-q31-and-check-quality), check deployment approval and consume only the verified header bytes. Stop on every nonzero exit, including an inconclusive result.
+
+Native raw pointer APIs require correctly sized caller-owned buffers and explicit handling of negative error codes. Load only trusted native libraries.
+
+## Reporting
+
+Use GitHub private vulnerability reporting when the repository offers it. Keep sensitive reproduction details out of public issues.

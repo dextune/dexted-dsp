@@ -2,7 +2,7 @@
 
 Dexted DSP applies hardware-safe verification by default for Q15 and Q31 Direct Form I exports. The two supported profiles pin the scalar, non-unrolled upstream CMSIS-DSP v1.16.2 kernels at commit `d5717e454fec0337bef114a21f1d2d01d74f2701`. They use 64-bit sequential MACs and arithmetic right shift. Q15 uses a padded six-tap storage row and a signed 32-bit conversion before saturation. Q31 uses five stored taps and narrows the shifted accumulator to signed 32 bits. The output must fit the register in both profiles. The Q15/Q31 allowed `postShift` ranges are 0–15 and 0–30 respectively.
 
-### Fixed Q31 and vector kernels
+## Fixed Q31 and vector kernels
 
 The [0.7.0 board example](../../examples/cmsis-realtime/cmsis-realtime.md#optimize-scalar-q31)
 uses the same approved Q31 taps, postShift and persistent state while exposing
@@ -36,8 +36,14 @@ policy = CmsisDeploymentPolicy(
 Path("policy.json").write_bytes(policy.to_bytes())
 ```
 
+This Q15 template assumes a local `preset.json` and a reviewed digest in
+`EXPECTED_COEFFICIENTS_SHA256`. For a complete example with a supplied preset,
+policy and digest, use the [Q31 walkthrough](cli.md#deploy-scalar-q31-and-check-quality).
+
 ```bash
-dexted-dsp export-cmsis preset.json --policy policy.json --manifest main_eq.deployment.json
+set -eu
+dexted-dsp export-cmsis preset.json --policy policy.json \
+  --expected-coefficients-sha256 "$EXPECTED_COEFFICIENTS_SHA256" --manifest main_eq.deployment.json
 dexted-dsp verify-deployment main_eq.deployment.json --policy policy.json \
   --expected-coefficients-sha256 "$EXPECTED_COEFFICIENTS_SHA256" --output main_eq.h
 dexted-dsp verify-deployment main_eq.deployment.json --policy policy.json \
@@ -82,7 +88,7 @@ The separate `fixed-point-audit` estimates noise on the supplied coefficients. U
 
 The verifier checks strict Schur stability and the full-band strict gain cap using the existing V1/partitioned transfer proof consumer. The scalar DF1 bounds witness supplies scaled Schur pole disks and a bounded impulse prefix length. The independent consumer recomputes exact rational paths from the external input and every stage's quantization error to every stage output and every MAC prefix. Its pole-disk tail follows from the two geometric factors of the denominator, including coincident poles. The exact unbounded floor contributes less than one register LSB of error per stage and per sample. Fit of every checked unbounded output and partial sum gives equality with the modeled finite-width kernel by induction from zero state.
 
-The canonical C header exposes a `<symbol>_deployment` object and allocation-free `<symbol>_reset` and `<symbol>_process` functions. Reset the object before processing, keep its address and coefficient storage fixed, use identical or disjoint buffers, and serialize calls to each instance. A rejected block leaves state and output untouched. The firmware build must link the pinned scalar translation units under the same profile. Header preprocessor guards catch conflicting configuration in the including translation unit. The bundle records a whole-band transfer cap. Frequency-specific masks and phase or delay contracts use their own certificate workflows.
+The [C integration example](../guides/DSP_INTEGRATION.md#scalar-q31-firmware) shows the block interface. The canonical C header exposes a `<symbol>_deployment` object and allocation-free `<symbol>_reset` and `<symbol>_process` functions. Reset the object before processing, keep its address and coefficient storage fixed, use identical or disjoint buffers, and serialize calls to each instance. A rejected block leaves state and output untouched. The firmware build must link the pinned scalar translation units under the same profile. Header preprocessor guards catch conflicting configuration in the including translation unit. The bundle records a whole-band transfer cap. Frequency-specific masks and phase or delay contracts use their own certificate workflows.
 
 | Exit | Outcome |
 | --- | --- |

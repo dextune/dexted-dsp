@@ -14,7 +14,9 @@ All comparisons are strict. Input errors raise `ValueError` (wrong object type: 
 
 `certify_cascade(sections, max_gain=1.0, max_depth=48, max_nodes=20000) -> dict`:
 status is `certified`, `condition_failed`, `unknown`, or `denominator_not_schur`.
-Maximum public budgets: depth 128, nodes 100,000; maximum 32 sections.
+The producer accepts up to 64 sections with depth up to 128 and at most 100,000 nodes.
+The v1 consumer independently verifies at most 32 sections. For 33–64 sections,
+use `check_filter(sections, engine="auto")` or `check_partitioned_sos` for a verifiable result.
 `condition_failed` identifies an exact nonpositive value of the strict-gain gap.
 `unknown` is a resource-limited lack of proof. Neither is a general instability claim.
 
@@ -75,7 +77,7 @@ objects yourself. No autograd/graph adapter is shipped. For SciPy, `coerce_sos` 
 `from_sos` require no SciPy import. The CLI accepts canonical Dexted JSON, raw SciPy
 SOS JSON, AutoEq / Room EQ Wizard `.txt`, and CamillaDSP `.yml`/`.yaml` (`[camilladsp]`).
 
-### 0.3.0 high-level DSP verification, masks, scaling & fixed-point APIs
+### High-level DSP verification, masks, scaling and fixed-point analysis
 
 - `check_filter(source, max_gain=1.0, *, precision='float64', sample_rate_hz=None, engine='auto') -> CheckResult`:
   verifies 1–64 sections (`cascade/v1` up to 32, `cascade-partitioned/v1` up to 64) and populates
@@ -87,7 +89,23 @@ SOS JSON, AutoEq / Room EQ Wizard `.txt`, and CamillaDSP `.yml`/`.yaml` (`[camil
   Jackson/Oppenheim pole-zero proximity pairing, inter-stage $L_\infty$ gain scaling, and exact
   rational Åström/Jury Parseval $L_2$ Q15/Q31 quantization noise, guard-bit, and limit-cycle analysis.
 
+### Scalar CMSIS-DSP deployment in 0.7.0
+
+| Operation | Consumer decision |
+| --- | --- |
+| `export_cmsis_c_header(sections, fmt=..., deployment_policy=..., expected_coefficients_sha256=...)` | For hardware-safe Q15/Q31, require `deployment_approved` before passing on `deployment_bundle`. |
+| `verify_cmsis_deployment(payload, expected_policy, ...)` | Require `deployment_approved` and use the returned `header` bytes. Supply `header=` to compare an existing file. |
+| `measure_cmsis_quality(payload, policy, reference, ...)` | `quality_passed` is true or false with limits and null without limits. This is a sampled measurement. |
+
+Specify `fmt="q15"` explicitly for a Q15 policy. The Python exporter defaults
+to Q31. A whole-band transfer certificate alone provides no authorization for
+fixed-point firmware. The [runnable Python example](python-api.md#verify-a-q31-candidate-in-python)
+and [deployment contract](cmsis-deployment.md) cover trusted inputs, stage
+order, postShift and runtime restrictions.
+
 ## CLI
+
+The commands below use placeholder input paths. For included presets and their expected results, see the [CLI examples](cli.md).
 
 ```bash
 dexted-dsp check input.json --output proof.json
@@ -213,7 +231,7 @@ independent theorem/formal-artifact review. See [proof and scope](../research/pr
 
 `localize_peak(Biquad, isolation_bits=24, fs=None) -> PeakRegion | None` returns **closed rational `cos(ω)` intervals** including *every* ideal global maximizer for a strictly stable real biquad. `PeakRegion.frequency_hz_approx` is for visual orientation only; use `cos_to_hz_enclosure(cos_lo, cos_hi, sample_rate_hz)` (or native `dexted_dsp_cos_to_hz_enclosure` / `dexted_dsp_biquad_peak_hz_f32/f64`) for certified outward rational Hz enclosures. `inspect_biquad(..., region_bits=24)` adds the `peak_region` proof field to `dexted-dsp/inspection/v2`; `verify_inspection` recomputes it and continues to verify old `inspection/v1` reports. The CLI accepts `--region-bits` and optional JSON `sample_rate_hz`. Details: [mathematical derivation](../research/proofs/peak-localization.md) and [API guide](../product/inspection.md).
 
-## Phase/delay, state-space WCPG, FDN, TV-SVF, and Rational SOS (0.4.0)
+## Phase/delay, state-space WCPG, FDN, TV-SVF, and Rational SOS
 
 - `check_minimum_phase`, `certify_phase_delay`, `check_phase_delay`, `verify_phase_delay_certificate` (`dexted-dsp/phase-delay/v1`): numerator Schur minimum-phase (`strict`/`weak`) and additive per-section affine-over-quadratic group-delay certification with C++20 native parity (`phase_delay.hpp`).
 - `certify_wcpg`, `check_wcpg`, `verify_wcpg_certificate`, `synthesize_fixed_point_witness` (`dexted-dsp/wcpg/v1`): multi-topology (`df1`/`df2`/`df2t`) fixed-point state-space WCPG non-overflow + rounding-error certificates, bit-true `Q15`/`Q31` overflow/deadband witnesses, and optional `verify_wcpg=True` gate in `export_cmsis_c_header`.

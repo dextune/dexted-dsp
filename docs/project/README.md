@@ -8,8 +8,8 @@
 - [Contributing](../CONTRIBUTING.md) · [Security reports](../SECURITY.md)
 - [License](../../LICENSE) · [Notices](../legal/NOTICE.md) · [Citation](CITATION.cff)
 
-Project status: **research alpha**. Historical logs and benchmark source hashes remain unchanged by documentation restructuring.
+The **0.7.0 release candidate** is available from the source checkout. The package remains unpublished. See the [installation guide](../guides/USER_GUIDE.md#2-installation-choices) and [qualification results](../product/implementation-status.md#070-release-candidate).
 
 ## Current implementation track
 
-[Unreleased implementation changes](HOOK_CHANGELOG.md) · [9.5-plan delivery gates](../product/implementation-status.md)
+[Release checks](../guides/TESTING.md) · [Implementation history](HOOK_CHANGELOG.md) · [Open validation work](roadmap.md)

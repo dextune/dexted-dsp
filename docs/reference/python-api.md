@@ -1,6 +1,6 @@
 # Python interface
 
-Install with `python -m pip install dexted-dsp` (or `python -m pip install .` from a source checkout).
+Install the 0.7.0 candidate from the repository root with `python -m pip install .`. For an offline installation, use the [local wheel instructions](../guides/USER_GUIDE.md#install-from-a-local-wheel).
 
 ## Core front-door API (`dexted_dsp`)
 
@@ -8,7 +8,7 @@ Start here for everyday embedded fixed-point, audio EQ, and CI gate workflows:
 
 | Function | Responsibility |
 | --- | --- |
-| `pair_and_scale_sos` | Pole-zero proximity pairing + inter-stage $L_\infty$ scaling (eliminates internal Q15 clipping) |
+| `pair_and_scale_sos` | Pair poles and zeros and scale intermediate peaks. Verify the quantized stages separately. |
 | `check_filter` | Whole-band exact $H_\infty$ gate (1–64 sections) with Hz/dB `DiagnosticWitness` |
 | `check_mask` | Piecewise passband/stopband Hz mask verification (`BandSpec`, with Sturm fallback) |
 | `compute_headroom` | Certified `[lower, upper]` peak gain, per-stage peaks, BIBO $\ell_1$ bound, and safe `Preamp` |
@@ -16,6 +16,51 @@ Start here for everyday embedded fixed-point, audio EQ, and CI gate workflows:
 | `measure_cmsis_quality` | Compare verified Q15 or Q31 output with a float64 reference. See [quality measurement](cmsis-deployment.md#quality-measurement). |
 | `CmsisDeploymentPolicy`, `verify_cmsis_deployment` | Trusted scalar profile policy and detached bundle replay. See [scalar deployment](cmsis-deployment.md). |
 | `export_cmsis_c_header` | Fail-closed Arm CMSIS-DSP `.h` export (`q15`, `q31`, `f32`, `df2t_f32`, `df2t_f64`) with hardware-safe Q15/Q31 defaults |
+
+## Verify a Q31 candidate in Python
+
+Run from the repository root. The example uses a one-stage filter, an
+independent policy and a reviewed coefficient digest. A rejected candidate
+stops the workflow before the caller can use the header.
+
+```python
+from pathlib import Path
+from dexted_dsp import (
+    CmsisDeploymentPolicy, export_cmsis_c_header, load_filter_file,
+    measure_cmsis_quality, verify_cmsis_deployment,
+)
+
+fixture = Path("examples/cmsis-scalar-release")
+policy = CmsisDeploymentPolicy.from_bytes((fixture / "policy.json").read_bytes())
+digest = (fixture / "expected-coefficients.sha256").read_text().strip()
+source = load_filter_file(fixture / "preset.json", sample_rate_hz=policy.sample_rate_hz)
+candidate = export_cmsis_c_header(
+    source.sections, fmt="q31", deployment_policy=policy,
+    expected_coefficients_sha256=digest, diagnostics=False,
+)
+if not candidate.deployment_approved:
+    raise RuntimeError(candidate.verification_status)
+
+bundle = candidate.deployment_bundle
+checked = verify_cmsis_deployment(bundle, policy, expected_coefficients_sha256=digest)
+if not checked.deployment_approved or checked.header is None:
+    raise RuntimeError(checked.status)
+
+quality = measure_cmsis_quality(
+    bundle, policy, source.sections,
+    expected_coefficients_sha256=digest, max_response_error_db=0.1,
+)
+if quality["quality_passed"] is not True:
+    raise RuntimeError("Response limit failed or was not evaluated")
+header_bytes = checked.header
+```
+
+The 0.1 dB response limit is illustrative. With no quality thresholds the
+report sets `quality_passed` to `None`. Keep policy and coefficient pins under
+independent control. To verify a candidate supplied by another process,
+start with its serialized bytes at the `verify_cmsis_deployment` step.
+See [quality metrics](cmsis-deployment.md#quality-measurement) and
+[firmware integration](../guides/DSP_INTEGRATION.md#scalar-q31-firmware).
 
 ## Advanced & research verifiers (`dexted_dsp.advanced`)
 

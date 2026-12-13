@@ -3,6 +3,12 @@
 
 [Dexted DSP](../../README.md)
 
+## Which performance result applies?
+
+- For **0.7.0 preset verification**, see the [host checkpoint](../../validation/runs/release/20261213-120939-practical-070/README.md). Export time includes deployment checks and, on success, a separate replay. It measures work before playback.
+- For **0.7.0 stereo processing**, see the [scalar and SIMD comparison](../../validation/runs/release/20261213-130044-cortex-m-q31-070/README.md). A 64-frame block at 48 kHz has 1,333.33 µs available. QEMU checks correctness. The M55 FVP reports modeled intervals. The [board port](../../examples/cmsis-realtime/cmsis-realtime.md#physical-cortex-m-port) describes physical timing.
+- For the **archived v0.1.0 biquad predicate**, use the tables below. They measure a different operation and dataset.
+
 ## 1. Question and provenance
 
 The experiment asks: **how long do these implementations take to check a strict biquad gain condition, and which numerical methods disagree with exact rational arithmetic on constructed inputs?** It does not test speech enhancement, video restoration, FFT speed, or OpenAI's Crouzeix theorem.
@@ -146,9 +152,11 @@ For `alpha=2^-14`, `H(z)=alpha(1-z^-2)/(1+(1-alpha)z^-2)` has magnitude 2 at `om
 
 ## 9. Reproduce without overwriting the baseline
 
-Install `./src/python[bench]` in the project environment. `benchmarks/biquad/requirements-bench-tested.txt` records the historical versions; on a different Python version use compatible optional dependencies and record that difference.
+Use a separate Python 3.12 or 3.13 environment for the [archive audit](../guides/TESTING.md#5-audit-saved-benchmark-evidence-without-timing-anything). The restore step requires the pinned NumPy and SciPy versions to reproduce the exact bytes. For a new measurement, you can use compatible `.[bench]` dependencies and record the versions used.
 
 ```bash
+python -m pip install . -r benchmarks/biquad/requirements-bench-tested.txt
+python dev/tools/benchmark/restore_fixtures.py
 python dev/tools/benchmark/audit_benchmark.py
 python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
 python dev/tools/benchmark/run_evidence.py --suite biquad --title smoke -- --n 32 --trials 3

@@ -1,20 +1,17 @@
 # API references
 
-The complete source-of-truth interface and input semantics are in [API.md](API.md).
+Start with [input semantics and verification results](API.md). For a firmware integration, use the scalar policy and replay contract below.
 
 | Language / interface | Entry point |
 |---|---|
-| Python: biquad, cascades, verifier | [Python API](python-api.md) |
+| Python biquads, cascades and deployment | [Python API](python-api.md) · [Q31 walkthrough](python-api.md#verify-a-q31-candidate-in-python) |
 | C++20/C ABI and CMake integration | [C++ API](cpp-api.md) |
 | Command-line tool, exit codes | [CLI](cli.md) |
 | CMSIS Q15/Q31 policy, proof bundle, and migration | [Scalar deployment](cmsis-deployment.md) |
 | Certificate fields and trust boundary | [Certificate format](certificate-format.md) |
 
-Examples can be run from the repository root. API parameters and status strings are identical throughout the guides.
+Run examples from the repository root. The [CLI exit table](cli.md#exit-codes) distinguishes mathematical failures, invalid input and exhausted proof budgets.
 
 ## Inspection and bound APIs
 
-[High-level Python inspection, gain enclosures and C++ SOS predicate](../product/inspection.md) · [Mathematical enclosure proof](../research/proofs/peak-enclosure.md)
-
-
-- [Inspection v2 peak-region contract and v1 verification compatibility](../product/inspection.md)
+[Inspection and peak regions](../product/inspection.md) · [CLI example](cli.md#inspection-and-peak-intervals) · [Mathematical enclosure proof](../research/proofs/peak-enclosure.md)

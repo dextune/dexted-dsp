@@ -5,13 +5,13 @@
 
 ## 1. Decide whether the model fits
 
-Use the library for a **fixed, real, normalized biquad** or a serial chain of 1–64 such sections (`--engine auto` uses `cascade/v1` for 1–32 sections and `cascade-partitioned/v1` for 33–64 sections, and `check_mask` verifies piecewise Hz frequency masks). A deployment check answers whether the supplied denominator is strictly stable and the ideal linear frequency response stays within chosen limits. It does not automatically inspect FLAMO/PyTorch graphs, parse FAUST/VST/ONNX, or silently alter coefficients.
+Use the library for a **fixed, real, normalized biquad** or a serial chain of 1–64 such sections (`--engine auto` uses `cascade/v1` for 1–32 sections and `cascade-partitioned/v1` for 33–64 sections, and `check_mask` verifies piecewise Hz frequency masks). A transfer check establishes strict denominator stability and tests the ideal linear response against the chosen limits. [Scalar Q15/Q31 deployment](../reference/cmsis-deployment.md) adds arithmetic bounds for the specified kernel and input range. It does not automatically inspect FLAMO/PyTorch graphs, parse FAUST/VST/ONNX, or silently alter coefficients.
 
 Always export the **final deployed coefficients**, including normalization and float32 conversion choices. Test offline, before playback or deployment. No command in this guide plays sound or controls hardware.
 
 ## 2. Installation choices
 
-Run every command from the extracted `dexted-dsp/` root, not from `docs/`.
+Run these commands from the repository root. Choose one installation method per environment. The 0.7.0 release candidate is available from this checkout.
 
 ### Linux / macOS
 
@@ -31,19 +31,38 @@ python -m pip install .
 python -m dexted_dsp --version
 ```
 
-Expected version: `0.4.0`. Activation is optional: invoke `.venv/bin/python` on POSIX or `.venv\Scripts\python.exe` on Windows directly. This avoids modifying PowerShell execution policy. Core support is declared for Python >=3.10.
+The version command should print `0.7.0`. Activation is optional. Invoke
+`.venv/bin/python` on POSIX or `.venv\Scripts\python.exe` on Windows.
 
-### Offline wheel / editable development
+### Install from a local wheel
+
+On the build machine, run the following with Python 3.10 or later.
 
 ```bash
-python -m pip install build
-python -m build --outdir dist .
-python -m pip install --no-deps dist/dexted_dsp-0.4.0-py3-none-any.whl
-# Alternative for source edits; build backend may need downloading:
-python -m pip install -e .
+python -m pip wheel --no-deps --wheel-dir dist .
 ```
 
-Choose **one** installation mode in an environment. Do not assume `pip install dexted-dsp` from an index refers to this unpublished project. The wheel contains the Python runtime, not a compiled native library. The self-contained Python source distribution includes the package, typing marker, build backend, metadata, license and notice. Use the full repository checkout or a Git source archive for the following examples, native build, tests and benchmark evidence. Packaging behavior follows the PyPA model [PYPA].
+Copy the wheel to the target machine's `dist` directory. In a fresh environment,
+install it without contacting a package index and confirm the installed version.
+
+```bash
+python -m pip install --no-index --no-deps dist/dexted_dsp-0.7.0-py3-none-any.whl
+python -m dexted_dsp --version
+```
+
+Use `python -m pip install -e .` for editable development and
+`python -m pip install ".[camilladsp]"` for CamillaDSP YAML support.
+The wheel contains the Python runtime. Keep a full checkout for native builds,
+firmware examples, test fixtures and benchmarks. See [package checks](TESTING.md#7-test-the-distributable-rather-than-an-editable-checkout) and [PyPA][PYPA].
+
+### Choose a first workflow
+
+| Goal | Where to start | What to check |
+| --- | --- | --- |
+| Find a narrow peak | `dexted-dsp demo hidden-peak` | Why a sampled grid can miss a gain violation |
+| Build a Q15 or Q31 header | [Scalar deployment](../reference/cli.md#deploy-scalar-q31-and-check-quality) | Independent policy, coefficient digest and verified header |
+| Evaluate audio quality | [Stereo example](../../examples/cmsis-realtime/cmsis-realtime.md) | Response error, SNR and silent-tail limits |
+| Estimate processing cost | [Cortex-M tests](TESTING.md#scalar-cmsis-dsp-qualification) | Sample and state parity, then board-specific callback timing |
 
 ## 3. Input meaning: the most important contract
 
@@ -122,7 +141,14 @@ The exact cascade transfer here is 0.75. Joint certification preserves frequency
 
 Cascade statuses are `certified`, `denominator_not_schur`, `condition_failed`, and `unknown`. `condition_failed` has an exact nonpositive strict-gap witness. `unknown` means the resource budget did not produce a proof; it does not mean stable, unstable, or acceptable. Individual unstable sections are rejected even if poles appear algebraically canceled by other sections.
 
-The default v1 gate independently verifies approvals for 1–32 sections. Python's cascade producer can analyze up to 64 sections. If it finds a positive claim above 32, `check_sos` returns `resource_limited` with no verified proof and the CLI returns exit 3. For 33–64 section cascades (such as multi-way crossovers and room correction), pass `--engine partitioned` (`check_partitioned_sos`), which uses per-section quadratic Bernstein enclosures over a shared dyadic cover (`dexted-dsp/cascade-partitioned/v1`) and independently verifies up to 64 sections. A definite mathematical failure detected by any producer still returns exit 1. The optional hybrid engine has separate algebraic work limits.
+Use `check_filter` or the default CLI `check --engine auto` for cascades. The engine selects the proof format by section count.
+
+| Sections | Default verifier | Explicit selection |
+| --- | --- | --- |
+| 1–32 | `dexted-dsp/cascade/v1` for cascades | `check_sos` or `--engine legacy` |
+| 33–64 | `dexted-dsp/cascade-partitioned/v1` | `check_partitioned_sos` or `--engine partitioned` |
+
+The legacy producer can generate a positive claim above 32 sections, but the legacy verifier cannot approve it. In that case `check_sos` reports `execution_status="resource_limited"` with `verified=False`, and `--engine legacy` returns exit 3. The partitioned verifier uses per-section quadratic bounds over a shared dyadic cover. The optional hybrid engine has separate algebraic work limits.
 
 Default budgets are `max_depth=48` and `max_nodes=20000`, with maxima of 128 and 100,000. Increasing these budgets cannot change the v1 consumer's 32-section limit.
 
@@ -144,7 +170,7 @@ python -m dexted_dsp check dev/examples/safe.json --output certificate.json
 python -m dexted_dsp verify dev/examples/safe.json certificate.json
 ```
 
-The check prints full JSON; verification prints `{"verified": true}`. The input path cannot be overwritten by `--output`. Create the parent output directory yourself. JSON objects must be at most 1 MiB. No input file is executed or sent to a service.
+The check prints full JSON; verification prints `{"verified": true}`. The input path cannot be overwritten by `--output`. Create the parent output directory yourself. The [file limits](../reference/cli.md#file-limits) are 128 KiB for a filter request and 4 MiB for a proof. No input file is executed or sent to a service.
 
 Run negative cases separately from a shell that stops on nonzero exit codes:
 
@@ -213,6 +239,9 @@ Use your real exported coefficients in place of the example. Configure CI to sto
 | Saved proof no longer verifies | Check coefficient order, normalization, rounding, section order and identical threshold |
 | C++20 compiler flags | Ensure C++20 is enabled and `-ffast-math` / `/fp:fast` is disabled |
 | Native wrapper rejects coefficients | Explicitly convert the export to float32 before certification |
+| A 33–64 section filter fails with exit 3 in legacy mode | Use the default `--engine auto` and verify the resulting partitioned proof |
+| Header file exists after a failed export | Check the exit status. A refused export preserves any previous header. [Verify the expected digest and header](../reference/cli.md#deploy-scalar-q31-and-check-quality) before compilation. |
+| `quality_passed` is null | Supply an explicit response, SNR or silence threshold to `measure-quality` |
 | Headless plotting error | Use `MPLBACKEND=Agg`; set `MPLCONFIGDIR` to a writable directory |
 | Benchmark numbers differ | Confirm versions, fixtures, CPU load, flags and thread settings; never replace correctness evidence with faster timings |
 

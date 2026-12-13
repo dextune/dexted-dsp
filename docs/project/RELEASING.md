@@ -11,14 +11,16 @@ Maintain the canonical English README, strict input contract, fail-closed `unkno
 
 ## 2. Local release gate
 
-From the extracted source root, in a suitable environment:
+Run from a full Git checkout with CMake and a C++20 compiler. Use Python 3.12 or 3.13 for the [pinned benchmark environment](../guides/TESTING.md#5-audit-saved-benchmark-evidence-without-timing-anything).
 
 ```bash
-python -m pip install '.[dev,bench,audit]'
+python -m pip install '.[dev,bench,audit,camilladsp]'
 python -m unittest discover -s dev/tests -v
 python dev/tools/documentation/documentation_smoke.py
+python dev/tools/documentation/check_repository_layout.py
 python dev/tools/documentation/check_documentation.py
 python dev/tools/documentation/check_links.py
+python dev/tools/validation/sympy_oracle_audit.py --count 64 --split holdout --check-reference validation/oracle/reference_holdout_64.json
 python dev/tools/validation/multidomain_sympy_audit.py
 python -m pip install -r benchmarks/biquad/requirements-bench-tested.txt
 python dev/tools/benchmark/restore_fixtures.py
@@ -26,10 +28,18 @@ python dev/tools/benchmark/audit_benchmark.py --recheck-fixtures
 cmake -S src/cpp -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
+git diff --check
 ```
 
+Compare new results with the [0.7.0 qualification records](#070-practical-qualification). Preserve all refusals, inconclusive verdicts and regressions. Record the exact source and build settings for a new run. Leave archived hashes and results unchanged.
 
-Review the raw logs and [the 0.07 candidate validation report](../../validation/runs/deployment/20261203-190647-verified-deployment-handoff/README.md). Passing tests is a release check, not an independent proof audit. Benchmark runs need not become faster. If runtime code changes, create a new measured revision rather than rewriting archived hashes or selecting favorable runs.
+### 0.7.0 practical qualification
+
+1. Review [host approvals, quality and export latency](../../validation/runs/release/20261213-120939-practical-070/README.md) for the selected presets. Record the policy and independently reviewed coefficient digest. Review application quality thresholds separately.
+2. Follow the [test guide](../guides/TESTING.md#scalar-cmsis-dsp-qualification) to reproduce the [firmware checks](../../validation/runs/release/20261213-124000-cortex-m-070/README.md) and [fixed Q31 comparison and SIMD audit](../../validation/runs/release/20261213-130044-cortex-m-q31-070/README.md). Record QEMU parity and optional FVP model timings separately.
+3. For a hardware deadline claim, attach [physical measurements](../../examples/cmsis-realtime/cmsis-realtime.md#physical-cortex-m-port) for the actual callback and board configuration. The current reports cover the host and simulation only.
+
+The [0.5.1 Linux checkpoint](../../validation/runs/release/20261208-085404-cmsis-scalar-051/README.md) and [0.07 validation report](../../validation/runs/deployment/20261203-190647-verified-deployment-handoff/README.md) apply only to their recorded sources and artifacts.
 
 ## 3. Contribute to the existing repository
 
@@ -49,24 +59,18 @@ git push -u origin HEAD
 
 Run the release checks above before committing. Push a topic branch, review the GitHub diff and recorded VM validation results, then merge through your normal review process. Do not force-push the main branch. Build outputs in `dist/` are local artifacts, not source files to commit.
 
-## 0.7.0 practical qualification
-
-Reproduce the [host checkpoint](../../validation/runs/release/20261213-120939-practical-070/README.md) and the [stereo workflow](../../examples/cmsis-realtime/cmsis-realtime.md). Run the [fixed Q31 comparison and SIMD audit](../../validation/runs/release/20261213-130044-cortex-m-q31-070/README.md) when changing Cortex-M build flags or kernels. Review the selected coefficient digest and the application quality thresholds separately. Record physical measurements before claiming any MCU deadline.
-
-## 0.5.1 scalar release evidence
-
-The [verified Linux checkpoint](../../validation/runs/release/20261208-085404-cmsis-scalar-051/README.md) records the exact source SHA, tested package SHA-256 values, and the complete scalar release run. The build and package validation apply to the source commit identified in that checkpoint.
-
 ## 4. Build and check the real distribution
 
-The current project and CLI version is `0.7.0` (standard Semantic Versioning, so `dexted_dsp.__version__` and installed wheel metadata both report `0.7.0`). Follow the [versioning rules](../../AGENTS.md#versioning-and-releases) when preparing a release.
+The current project and CLI version is `0.7.0` (standard Semantic Versioning, so `dexted_dsp.__version__` and installed wheel metadata both report `0.7.0`). Follow the [versioning rules](../../AGENTS.md#versioning-and-releases) when preparing a release. Check the [README badge](assets/badges/version.svg) against the wheel version after regenerating the documentation assets.
 
 ```bash
 python -m build --outdir dist .
 python -m twine check --strict dist/*.whl dist/*.tar.gz
 python -m venv .wheel-test
-# POSIX; Windows: .wheel-test\Scripts\python.exe
+# On Windows use .wheel-test\Scripts\python.exe and clear PYTHONPATH.
+unset PYTHONPATH
 .wheel-test/bin/python -m pip install --no-index --no-deps dist/dexted_dsp-0.7.0-py3-none-any.whl
+.wheel-test/bin/python -m dexted_dsp --version
 .wheel-test/bin/python -m unittest discover -s dev/tests -v
 .wheel-test/bin/python dev/tools/documentation/documentation_smoke.py
 ```

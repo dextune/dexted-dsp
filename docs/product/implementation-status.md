@@ -2,6 +2,18 @@
 
 Current engineering work is tracked in the [2026-12-08 production DSP plan set](../plan/20261208-production-dsp-roadmap/README.md) (indexed in [docs/plan/README.md](../plan/README.md)). Historical `0.07` checkpoint records remain in the [research ledger](../plan/20261203-mathematics-first-research-program/MATHEMATICS_FIRST_RESEARCH_PROGRAM.json) and [research program](../plan/20261203-mathematics-first-research-program/MATHEMATICS_FIRST_RESEARCH_PROGRAM.md). The earlier assessments below provide historical context.
 
+## 0.7.0 release candidate
+
+The December 13, 2026 runs cover three different questions.
+
+| Question | Observed result | Scope |
+| --- | --- | --- |
+| Which presets passed the scalar checks? | Q31 approvals increased from 3 to 11 of 11 fixed-order application presets. Q15 had 4 refusals and 7 undecided cases. | [Host qualification](../../validation/runs/release/20261213-120939-practical-070/README.md) under the recorded policies. The separate Q31 application reference was unresolved. |
+| Does the compiled firmware preserve state? | The scalar builds matched the reference outputs and states on M4, M7 and M55 in QEMU. | [Firmware runs](../../validation/runs/release/20261213-124000-cortex-m-070/README.md) cover the tested inputs and linked binaries. |
+| How much time does the stereo filter use? | At the M55 model's 100 MHz setting, the 48-stage filter's p95 fell from 1,757.33 to 963.20 µs with compiler tuning and the fixed Q31 adapter. | [Stereo comparison](../../validation/runs/release/20261213-130044-cortex-m-q31-070/README.md) with 64 frames at 48 kHz. Physical callback timing is unmeasured. |
+
+The intrinsic Helium Q31 kernel changed 45,006 output samples on the 48-stage run. Keep it outside the scalar approval. The [testing guide](../guides/TESTING.md#scalar-cmsis-dsp-qualification) explains how to reproduce this result. Public packaging and independent validation remain open.
+
 ## 2026-12-01 Python v1 SOS consumer
 
 The default Python v1 checker reuses exact Bernstein work for bounded dyadic covers. The existing Fraction verifier remains the fallback. The producer, proof schema and native ABI are unchanged. Installed-package verification and matched VM benchmarks (archived path `../../validation/runs/performance/20261201-090959-integrated-sos-verifier/README.md`) apply only to the documented configuration and workload; the research-alpha and external validation restrictions below still apply.
