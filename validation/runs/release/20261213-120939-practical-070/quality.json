@@ -1,0 +1,579 @@
+{
+  "schema": "dexted-dsp/cmsis-practical/v1",
+  "mode": "quality",
+  "version": "0.7.0",
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "source_sha256": "c7882b0e8971974dd03b9de1afd9c39d6542d6d93eb22134361aa045a69b422d",
+  "cases": [
+    {
+      "id": "Apple AirPods Max",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "341d627de3df019a1dcb705a4421a03e7e90827dc425b6fa76bd59bb54d85164",
+      "response_db": 2.7639030186321634e-05,
+      "snr_db": 79.86981589035516,
+      "snr_ac_db": 104.13614129195082,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -278.0,
+        "peak_lsb": 278,
+        "rms_dbfs": -137.75770139330683,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Apple AirPods Max",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "848af1d09d948e766d172b894de8ce5b8763f8317805c0afbad527f9bcb3eb7d",
+      "response_db": 2.763903018809799e-05,
+      "snr_db": 80.17402222734265,
+      "snr_ac_db": 104.07531753944738,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -2516.333166666667,
+        "peak_lsb": 2521,
+        "rms_dbfs": -118.62323165599628,
+        "nonzero_state_period": 36
+      }
+    },
+    {
+      "id": "Audeze MM-100",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "f5b7674b68fe246a1f007bbf55acb980c73ea95c10924b439599384adcf4a578",
+      "response_db": 5.2453144953834574e-05,
+      "snr_db": 89.46960509088743,
+      "snr_ac_db": 108.63855940802443,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -7918.0,
+        "peak_lsb": 7918,
+        "rms_dbfs": -108.66628736334462,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Audeze MM-100",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "41cc51ec30456e11f093f9af9ea104910c33c0a78a55233f3d6284d03f4da680",
+      "response_db": 5.245314495283537e-05,
+      "snr_db": 89.5446149998962,
+      "snr_ac_db": 108.4198786219185,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -7778.0,
+        "peak_lsb": 7778,
+        "rms_dbfs": -108.82123853543952,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Bose QuietComfort 45",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "3be4e77cd4216c2f47db52553c5e631eca69c92032a56605bd47270cb408b95f",
+      "response_db": 1.7956107711825098e-05,
+      "snr_db": 82.42643930389421,
+      "snr_ac_db": 107.08999539794485,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -19337.0,
+        "peak_lsb": 19337,
+        "rms_dbfs": -100.91081536709797,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Bose QuietComfort 45",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "62fdeebfb3042b9be72d8807000510063d87d3df5d962c271f9ac949aa64ffa9",
+      "response_db": 1.795610771004874e-05,
+      "snr_db": 82.84738198746018,
+      "snr_ac_db": 107.3044606868921,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -13465.0,
+        "peak_lsb": 13465,
+        "rms_dbfs": -104.05447015671776,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "HIFIMAN Arya Organic",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "1af74a46a2f2111d6d97c80c868e4ddcff7956bf868529d3c50e821442b7a361",
+      "response_db": 1.2950540271949862e-05,
+      "snr_db": 83.786346720304,
+      "snr_ac_db": 109.26247138096598,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -14061.0,
+        "peak_lsb": 14061,
+        "rms_dbfs": -103.6782731468709,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "HIFIMAN Arya Organic",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "39cd0bed708af6fd712529b58ceff20891ed19ce85fc7feb7ee83415b52b257a",
+      "response_db": 1.2950540271949862e-05,
+      "snr_db": 83.7647381653295,
+      "snr_ac_db": 109.49331587270548,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -10755.695833333333,
+        "peak_lsb": 11258,
+        "rms_dbfs": -106.00222752693823,
+        "nonzero_state_period": null
+      }
+    },
+    {
+      "id": "Truthear Hexa",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "dc8620d47ecee7e675277fcb730437f5024cb455cb7bc6a276efe124ccb04342",
+      "response_db": 1.2438455241348123e-05,
+      "snr_db": 82.16620447723943,
+      "snr_ac_db": 107.44208855824075,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -22319.0,
+        "peak_lsb": 22320,
+        "rms_dbfs": -99.66510266202468,
+        "nonzero_state_period": 6
+      }
+    },
+    {
+      "id": "Truthear Hexa",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "ef52ee8ec3ffeb2d3c169408659f26a2dcf1d03d319d5bf12c7b545f8c6819b7",
+      "response_db": 1.243845523735132e-05,
+      "snr_db": 82.22695235969034,
+      "snr_ac_db": 107.47736889781606,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -20159.0,
+        "peak_lsb": 20160,
+        "rms_dbfs": -100.54921760746043,
+        "nonzero_state_period": 6
+      }
+    },
+    {
+      "id": "Sony IER-M7",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "1a5022a69263f3e3d9fc58f77590302937537d47054a87e6daaee8f193fcbb69",
+      "response_db": 6.671213627384986e-05,
+      "snr_db": 61.90851039020284,
+      "snr_ac_db": 81.2434075713867,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -146049.0,
+        "peak_lsb": 146049,
+        "rms_dbfs": -83.34862555770823,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Sony IER-M7",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "8b937e8b3553c6c53a8ef1b2fc1324f4dbc49f81f5791354f0caf3f3e02a97a0",
+      "response_db": 6.671213627740258e-05,
+      "snr_db": 61.965722051185054,
+      "snr_ac_db": 81.56433631694526,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -146016.0,
+        "peak_lsb": 146016,
+        "rms_dbfs": -83.350588369817,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Simgot Audio EW100P",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "5b9a114e8972963d0412b944fc1f421dad2dabb62a4fef95d761a8285e26c2c2",
+      "response_db": 1.863463875206861e-06,
+      "snr_db": 89.70121906501402,
+      "snr_ac_db": 116.0504349359147,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -406.0,
+        "peak_lsb": 406,
+        "rms_dbfs": -134.46807664012448,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Simgot Audio EW100P",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "596c039307eb5d411835e280fe91c19daa3fb5cfcdec1415b907ac4fb7d19db1",
+      "response_db": 1.8634638765391287e-06,
+      "snr_db": 90.1577862222077,
+      "snr_ac_db": 116.12009023993846,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -359.0,
+        "peak_lsb": 359,
+        "rms_dbfs": -135.53670834010197,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Bose QuietComfort 20",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "ba8d3fa364498aecc4679c58a9d46ad30453c3fb6cfcd8087093802b691c9354",
+      "response_db": 1.1785768198713242e-05,
+      "snr_db": 68.95148634028872,
+      "snr_ac_db": 92.71216820838237,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -44462.0,
+        "peak_lsb": 44462,
+        "rms_dbfs": -93.67881742491815,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Bose QuietComfort 20",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "f8b8131408d59c4edc51410606e64fe975839b30f4a9eb477a4c7f45be4f82de",
+      "response_db": 1.1785768196936885e-05,
+      "snr_db": 68.96137760412057,
+      "snr_ac_db": 92.54917884804058,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -43123.0,
+        "peak_lsb": 43123,
+        "rms_dbfs": -93.94441798325013,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "7Hz Timeless",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "e9d6f1b0db0dc970af4dfdf8c9b737e125cb8a2475f10ea479d695df9546e9f3",
+      "response_db": 1.9221053920048803e-05,
+      "snr_db": 71.14348837870946,
+      "snr_ac_db": 94.24458248712769,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -67392.0,
+        "peak_lsb": 67392,
+        "rms_dbfs": -90.06643040828087,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "7Hz Timeless",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "e48f7ba943c31f900372776fa29607dbce5f76c504435fa4d3911486370a0e56",
+      "response_db": 1.9221053923601517e-05,
+      "snr_db": 71.24957072107244,
+      "snr_ac_db": 94.27987640774373,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -69755.5,
+        "peak_lsb": 69759,
+        "rms_dbfs": -89.76702818621162,
+        "nonzero_state_period": 16
+      }
+    },
+    {
+      "id": "Etymotic ER2XR",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "00755713d28bb1781b9d20625d3b90104d2d15dd92ebf9d77d501b673026b4fc",
+      "response_db": 2.110565355728511e-05,
+      "snr_db": 79.8491245564094,
+      "snr_ac_db": 105.42574251147897,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -11803.0,
+        "peak_lsb": 11803,
+        "rms_dbfs": -105.19874916918482,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Etymotic ER2XR",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "7fb471ec5b25404ade93ba1f1eec7789f94169cca3113ab921ac0c7f319dc442",
+      "response_db": 2.1105653554620574e-05,
+      "snr_db": 80.09989028519657,
+      "snr_ac_db": 105.5140042087065,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -20592.0,
+        "peak_lsb": 20592,
+        "rms_dbfs": -100.36462672046211,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Moondrop Aria",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "fdc86190c1cc35fa8cdec69a810e22c9377c0c1c2252742cb684cac7098e2910",
+      "response_db": 9.729262083046919e-05,
+      "snr_db": 68.90186967107658,
+      "snr_ac_db": 91.51427929410428,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -27454.0,
+        "peak_lsb": 27454,
+        "rms_dbfs": -97.86648472474789,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Moondrop Aria",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "3a03d9889e7c4fcf98eb2d6e232342ddda782f6cc433bcc7b8ec1e70968d0e3a",
+      "response_db": 9.729262082691648e-05,
+      "snr_db": 68.98939568203203,
+      "snr_ac_db": 91.41900289497411,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -26705.0,
+        "peak_lsb": 26705,
+        "rms_dbfs": -98.10674566556521,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Samsung Galaxy Buds2 Pro",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "0bc0e9218b17465845bf6aceb5d8a866b94e34045dad1f336f4d10282011d359",
+      "response_db": 1.470139634385248e-05,
+      "snr_db": 82.82271168136413,
+      "snr_ac_db": 107.73146353916897,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -1040.0,
+        "peak_lsb": 1040,
+        "rms_dbfs": -126.29793052569272,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Samsung Galaxy Buds2 Pro",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "f227c3045dcc88635714cbf500917ac7d70c802ddb563d8424082ce638d73d94",
+      "response_db": 1.4701396348293372e-05,
+      "snr_db": 83.00509246114002,
+      "snr_ac_db": 107.76830253026316,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -1786.5,
+        "peak_lsb": 1788,
+        "rms_dbfs": -121.5985351999623,
+        "nonzero_state_period": 8
+      }
+    },
+    {
+      "id": "Tin HiFi T2",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "a8245f7b6c3eeabe8c5130fc071587d8c77f87990245855c8901d3bb5fc927c3",
+      "response_db": 9.47821081134781e-06,
+      "snr_db": 71.98398011387074,
+      "snr_ac_db": 93.06578526605485,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -8795.0,
+        "peak_lsb": 8795,
+        "rms_dbfs": -107.75388043579873,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Tin HiFi T2",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "6b095f5a78cf46dcc99bf21a7f63b20696ae3fe54d1412db5f69e7508b57c05a",
+      "response_db": 9.47821081040412e-06,
+      "snr_db": 71.96135257504784,
+      "snr_ac_db": 92.54073082126753,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -367.0,
+        "peak_lsb": 367,
+        "rms_dbfs": -135.34527602662655,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "AKG K371",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "be066f7ed5a335f83d5e68c48c035d2d0739c6f549a09c3af3da69bb25663262",
+      "response_db": 0.00011966887160319573,
+      "snr_db": 79.62504028280995,
+      "snr_ac_db": 99.53516270844999,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -6539.0,
+        "peak_lsb": 6539,
+        "rms_dbfs": -110.32837056441306,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "AKG K371",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "d98f55220ce7de89a3156e6aa93e4c4b46dc02821efcc20ce37ecc5ad10fd2e1",
+      "response_db": 0.00011966887160497208,
+      "snr_db": 80.2050233904792,
+      "snr_ac_db": 99.63084953402918,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -3114.815,
+        "peak_lsb": 3137,
+        "rms_dbfs": -116.76991043645174,
+        "nonzero_state_period": null
+      }
+    },
+    {
+      "id": "Audio-Technica ATH-M50x",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "acbb30a8192213025efb24c042172ad87719e53062ebd732c408bc3cdab68dbb",
+      "response_db": 4.709293948756965e-05,
+      "snr_db": 73.98980104272441,
+      "snr_ac_db": 98.12604310768558,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -29572.0,
+        "peak_lsb": 29572,
+        "rms_dbfs": -97.22098336115874,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Audio-Technica ATH-M50x",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "d9d208fe68f992fa6c07395c68e3e0e54a4f64db414746c0084f5644a8f3daf2",
+      "response_db": 4.7092939486237384e-05,
+      "snr_db": 74.14416390334264,
+      "snr_ac_db": 97.802336735044,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -36079.0,
+        "peak_lsb": 36079,
+        "rms_dbfs": -95.4935074773415,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Meze 99 Classics",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "34026f57ff8ba245d1b0806bf2a060e3dc729da47ade846737bcbdfce93ac0a1",
+      "response_db": 8.54994494403627e-06,
+      "snr_db": 88.00611196645427,
+      "snr_ac_db": 115.15723013613413,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -5538.0,
+        "peak_lsb": 5538,
+        "rms_dbfs": -111.77153828347724,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Meze 99 Classics",
+      "order": "radius",
+      "decision": "bound_inconclusive",
+      "coefficients_sha256": "d338d7282b61039a9218d58dd6a517f769f9379c12c45978fe7f43f5fceb8007"
+    },
+    {
+      "id": "Sennheiser HD 600",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "0b1199743b533aacc8287cc393a7ab568ed50fff125508a639a498144b2d6eb9",
+      "response_db": 1.4093961077668582e-05,
+      "snr_db": 84.59116764775698,
+      "snr_ac_db": 109.58018854096284,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -11511.0,
+        "peak_lsb": 11511,
+        "rms_dbfs": -105.41633623330875,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Sennheiser HD 600",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "cfd38e552bcb2bfc9cffcb907be8e305b48530cf2c2c7369ab859ee01a01f8ce",
+      "response_db": 1.4093961071860728e-05,
+      "snr_db": 84.53515532371803,
+      "snr_ac_db": 109.95302670208751,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -4176.403,
+        "peak_lsb": 4269,
+        "rms_dbfs": -114.22183736250543,
+        "nonzero_state_period": null
+      }
+    },
+    {
+      "id": "Shure SRH440",
+      "order": "input",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "9da3c07cfbf399adfb1017eed85a44da4c5cda644ebf045f0fbf59b1ef1934d9",
+      "response_db": 3.353391441418552e-05,
+      "snr_db": 78.10279317618745,
+      "snr_ac_db": 102.14176651045535,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -10081.0,
+        "peak_lsb": 10081,
+        "rms_dbfs": -106.56852501681762,
+        "nonzero_state_period": 1
+      }
+    },
+    {
+      "id": "Shure SRH440",
+      "order": "radius",
+      "decision": "deployment_approved",
+      "coefficients_sha256": "c07db05f39fa21ec165dfd08e1e483a694c46ad53b90c50d28394e98911806c7",
+      "response_db": 3.353391441196507e-05,
+      "snr_db": 78.081378649666,
+      "snr_ac_db": 101.55319203716546,
+      "silence": {
+        "samples": 12000,
+        "dc_lsb": -10303.0,
+        "peak_lsb": 10303,
+        "rms_dbfs": -106.37932331515279,
+        "nonzero_state_period": 1
+      }
+    }
+  ],
+  "extra_sha256": "21ef0919914410c0ca9aea5e88a38c24eab57f2ee32bacc60372d5fadf8542f1",
+  "samples_per_phase": 48000,
+  "grid_points": 8192
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "dexted-dsp/host-stereo-runs/v1",
+  "runs": [
+    {
+      "blocks": 1024,
+      "samples_checked": 131072,
+      "channel_states_checked": 2048,
+      "frames": 64,
+      "channels": 2,
+      "stages_per_channel": 10,
+      "rate_hz": 48000,
+      "deadline_us": 1333.3333333333333,
+      "missed_blocks": 2,
+      "mean_us": 23.0117119140625,
+      "p50_us": 2.9035,
+      "p95_us": 3.503,
+      "max_us": 11481.681,
+      "mean_budget_fraction": 0.017258783935546876,
+      "static_bytes": {
+        "filter_instances_including_state": 384,
+        "io": 1024,
+        "audio_total": 1408,
+        "meter": 4120,
+        "const_coefficients": 200
+      },
+      "schema": "dexted-dsp/cmsis-realtime/v1",
+      "mode": "host_monotonic_ns",
+      "physical_board": null,
+      "cpu_cycles": null,
+      "platform": "Linux x86_64",
+      "flags": [
+        "-O3",
+        "-std=c11",
+        "-D__GNUC_PYTHON__"
+      ],
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "coefficients_sha256": "36646e2329302175251e68339c95f5d7881c851749e07085e8e83c631d473dc0",
+      "cmsis_dsp": "d5717e454fec0337bef114a21f1d2d01d74f2701",
+      "kernel_sha256": "99830b5c6dfb9fad28b64e406ceca26a5cc2e475691902b5ee9860bf0388dc9b"
+    },
+    {
+      "blocks": 1024,
+      "samples_checked": 131072,
+      "channel_states_checked": 2048,
+      "frames": 64,
+      "channels": 2,
+      "stages_per_channel": 10,
+      "rate_hz": 48000,
+      "deadline_us": 1333.3333333333333,
+      "missed_blocks": 0,
+      "mean_us": 3.4710498046875,
+      "p50_us": 3.052,
+      "p95_us": 4.305,
+      "max_us": 27.71,
+      "mean_budget_fraction": 0.002603287353515625,
+      "static_bytes": {
+        "filter_instances_including_state": 384,
+        "io": 1024,
+        "audio_total": 1408,
+        "meter": 4120,
+        "const_coefficients": 200
+      },
+      "schema": "dexted-dsp/cmsis-realtime/v1",
+      "mode": "host_monotonic_ns",
+      "physical_board": null,
+      "cpu_cycles": null,
+      "platform": "Linux x86_64",
+      "flags": [
+        "-O3",
+        "-std=c11",
+        "-D__GNUC_PYTHON__"
+      ],
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "coefficients_sha256": "36646e2329302175251e68339c95f5d7881c851749e07085e8e83c631d473dc0",
+      "cmsis_dsp": "d5717e454fec0337bef114a21f1d2d01d74f2701",
+      "kernel_sha256": "99830b5c6dfb9fad28b64e406ceca26a5cc2e475691902b5ee9860bf0388dc9b"
+    },
+    {
+      "blocks": 1024,
+      "samples_checked": 131072,
+      "channel_states_checked": 2048,
+      "frames": 64,
+      "channels": 2,
+      "stages_per_channel": 10,
+      "rate_hz": 48000,
+      "deadline_us": 1333.3333333333333,
+      "missed_blocks": 0,
+      "mean_us": 2.4789248046875,
+      "p50_us": 2.382,
+      "p95_us": 2.414,
+      "max_us": 22.033,
+      "mean_budget_fraction": 0.001859193603515625,
+      "static_bytes": {
+        "filter_instances_including_state": 384,
+        "io": 1024,
+        "audio_total": 1408,
+        "meter": 4120,
+        "const_coefficients": 200
+      },
+      "schema": "dexted-dsp/cmsis-realtime/v1",
+      "mode": "host_monotonic_ns",
+      "physical_board": null,
+      "cpu_cycles": null,
+      "platform": "Linux x86_64",
+      "flags": [
+        "-O3",
+        "-std=c11",
+        "-D__GNUC_PYTHON__"
+      ],
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "coefficients_sha256": "36646e2329302175251e68339c95f5d7881c851749e07085e8e83c631d473dc0",
+      "cmsis_dsp": "d5717e454fec0337bef114a21f1d2d01d74f2701",
+      "kernel_sha256": "99830b5c6dfb9fad28b64e406ceca26a5cc2e475691902b5ee9860bf0388dc9b"
+    }
+  ]
+}

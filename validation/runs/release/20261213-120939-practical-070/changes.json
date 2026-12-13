@@ -1,0 +1,73 @@
+{
+  "base": "f3effe72bc9ecb87a8eb76d47afb8eae1ab568ec",
+  "matched": 87,
+  "approvals_lost": 0,
+  "changes": [
+    {
+      "id": "FiiO FT1",
+      "format": "q31",
+      "before": "undecided",
+      "after": "approved"
+    },
+    {
+      "id": "Focal Bathys",
+      "format": "q31",
+      "before": "undecided",
+      "after": "approved"
+    },
+    {
+      "id": "Focal Clear",
+      "format": "q31",
+      "before": "undecided",
+      "after": "approved"
+    },
+    {
+      "id": "Apple AirPods Max",
+      "format": "q31",
+      "before": "undecided",
+      "after": "approved"
+    },
+    {
+      "id": "Audeze MM-100",
+      "format": "q31",
+      "before": "undecided",
+      "after": "approved"
+    },
+    {
+      "id": "Bose QuietComfort 20",
+      "format": "q31",
+      "before": "undecided",
+      "after": "approved"
+    },
+    {
+      "id": "Bose QuietComfort 45",
+      "format": "q31",
+      "before": "undecided",
+      "after": "approved"
+    },
+    {
+      "id": "HIFIMAN Arya Organic",
+      "format": "q31",
+      "before": "undecided",
+      "after": "approved"
+    },
+    {
+      "id": "48 kHz low-frequency room EQ",
+      "format": "q31",
+      "before": "undecided",
+      "after": "approved"
+    },
+    {
+      "id": "48-section REW room EQ",
+      "format": "q31",
+      "before": "undecided",
+      "after": "approved"
+    },
+    {
+      "id": "96 kHz sub-bass REW",
+      "format": "q31",
+      "before": "undecided",
+      "after": "approved"
+    }
+  ]
+}

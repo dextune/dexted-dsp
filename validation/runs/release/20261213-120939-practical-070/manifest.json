@@ -1,0 +1,21 @@
+{
+  "schema": "dexted-dsp/practical-checkpoint/v1",
+  "source_commit": "c8188d7d7fe9003462c0370eda619982f48a69dc",
+  "source_tree": "30cf76263c185cd3aa2f19b1c64a3dc5fa3f2485",
+  "tested_version": "0.7.0",
+  "status": "host_checked",
+  "physical_board": null,
+  "emulator": null,
+  "artifact_sha256": {
+    "README.md": "50887a7db1aa73354d1ac44be0b1e121dad80dd20446b611ddce7f304ad4fe1e",
+    "baseline.json": "0044157493e22751f1a5053007b604db6aa8e629503d4acbb10d2dfcc9ed602b",
+    "changes.json": "de747963daafd4d7f2700c0551ec18cdf6ad8ddba4c6985353955a1b86c417d9",
+    "example-quality.json": "391c5a23c063ee196bb79eb2ccfa7d7871ef88c879e0e2bc70c9f7c4bef9996f",
+    "latency.json": "754f9e3b18148ae1e4ff860733a9d9256c075f5e04a551145128950cabb2b114",
+    "official.json": "d121754e09c2197234f605acb39a91911d6d6f706baa37c1c2702120a2b83d27",
+    "qualification.json": "f688c04e4c204b6b764db65e9c7b6bfe88cf5ac1e6db0d0dd8e052de4f1e76a2",
+    "quality.json": "9131beea214c96fe1db04325e2b751bd915494f908311bbaf1460b9df442c509",
+    "stereo.json": "7efaa5c2032569873a54795681244fefc2e164867265601ad0732e260b83f85f",
+    "synthetic.json": "2218c1c74e00df0a6db18e3d0079486533719867d7465716dcba42bbfcb83c9e"
+  }
+}

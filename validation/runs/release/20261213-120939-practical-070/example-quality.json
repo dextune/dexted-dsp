@@ -1,0 +1,49 @@
+{
+  "schema": "dexted-dsp/cmsis-quality/v1",
+  "coefficients_sha256": "36646e2329302175251e68339c95f5d7881c851749e07085e8e83c631d473dc0",
+  "sample_rate_hz": 48000.0,
+  "format": "q31",
+  "tones_hz": [
+    64,
+    251,
+    997,
+    5003
+  ],
+  "tone_amplitude_fs": 0.06,
+  "samples_per_phase": 48000,
+  "response": {
+    "points": 8192,
+    "band_hz": [
+      20.0,
+      20000.0
+    ],
+    "unmatched_nulls": 0,
+    "max_error_db": 0.00033426043330120336,
+    "worst_hz": 20.0
+  },
+  "snr": {
+    "db": 72.91679887824246,
+    "zero_signal": false,
+    "zero_error": false
+  },
+  "snr_ac": {
+    "db": 95.60348469172679,
+    "zero_signal": false,
+    "zero_error": false
+  },
+  "active_bias_lsb": -21530.93050112532,
+  "silence": {
+    "samples": 12000,
+    "dc_lsb": -42087.0,
+    "peak_lsb": 42087,
+    "rms_dbfs": -94.15563791283047,
+    "nonzero_state_period": 1
+  },
+  "thresholds": {
+    "max_response_error_db": 0.1,
+    "min_snr_db": null,
+    "max_silence_dbfs": null
+  },
+  "failed_metrics": [],
+  "quality_passed": true
+}
