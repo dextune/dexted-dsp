@@ -1,5 +1,7 @@
 # Validation evidence
 
+[0.7.0 fixed Q31 and SIMD](runs/release/20261213-130044-cortex-m-q31-070/README.md) compares three scalar builds and vector input checks, and records the upstream Q31 Helium counterexamples.
+
 [0.7.0 Cortex-M simulation](runs/release/20261213-124000-cortex-m-070/README.md) records scalar firmware replay on QEMU and Corstone-300, including stereo output, state and model timing for two filter lengths.
 
 [0.7.0 host qualification](runs/release/20261213-120939-practical-070/README.md) records deployment coverage, verification latency and host stereo measurements.

@@ -51,7 +51,7 @@ Run the release checks above before committing. Push a topic branch, review the 
 
 ## 0.7.0 practical qualification
 
-Reproduce the [host checkpoint](../../validation/runs/release/20261213-120939-practical-070/README.md) and the [stereo workflow](../../examples/cmsis-realtime/cmsis-realtime.md). Review the selected coefficient digest and the application quality thresholds separately. Record physical measurements before claiming any MCU deadline.
+Reproduce the [host checkpoint](../../validation/runs/release/20261213-120939-practical-070/README.md) and the [stereo workflow](../../examples/cmsis-realtime/cmsis-realtime.md). Run the [fixed Q31 comparison and SIMD audit](../../validation/runs/release/20261213-130044-cortex-m-q31-070/README.md) when changing Cortex-M build flags or kernels. Review the selected coefficient digest and the application quality thresholds separately. Record physical measurements before claiming any MCU deadline.
 
 ## 0.5.1 scalar release evidence
 

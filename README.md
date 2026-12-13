@@ -14,7 +14,8 @@
   </p>
 
   <p>
-    <a href="validation/runs/release/20261213-120939-practical-070/README.md"><strong>0.7.0 validation</strong></a>
+    <a href="validation/runs/release/20261213-120939-practical-070/README.md"><strong>0.7.0 host results</strong></a>
+    <a href="validation/runs/release/20261213-130044-cortex-m-q31-070/README.md"><strong>Cortex-M results</strong></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/pyproject.toml"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/version.svg" alt="Version 0.7.0"></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/pyproject.toml"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/python.svg" alt="Python 3.10+ (0 deps)"></a>
     <a href="https://github.com/dextune/dexted-dsp/blob/main/src/cpp/CMakeLists.txt"><img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/badges/cpp.svg" alt="C++20 (0 deps)"></a>
@@ -23,6 +24,7 @@
   </p>
 
   <p>
+    <a href="#stereo-q31-on-cortex-m"><strong>Stereo Q31</strong></a> &nbsp;·&nbsp;
     <a href="#see-and-hear-the-difference"><strong>Demo &amp; Audio</strong></a> &nbsp;·&nbsp;
     <a href="#impact-at-a-glance"><strong>Impact</strong></a> &nbsp;·&nbsp;
     <a href="#30-second-quickstart"><strong>Quickstart</strong></a> &nbsp;·&nbsp;
@@ -45,13 +47,24 @@
 
 ## Dexted DSP 0.7.0 release candidate
 
-The [host validation record](validation/runs/release/20261213-120939-practical-070/README.md) covers 87 deployment cases and 1,000 synthetic checks. On the same 11 application presets, Q31 approval rose from **3 to 11**. Q15 retained 4 refusals and 7 inconclusive results. The secondary reference remained inconclusive on all 11 Q31 presets.
+Export a scalar Q15 or Q31 filter, verify its deployment bundle against an independent policy, and measure the selected coefficients. The [host run](validation/runs/release/20261213-120939-practical-070/README.md) covered 87 deployments and 1,000 synthetic cases. On the same 11 application presets, Q31 approvals rose from 3 to 11. The secondary reference remained inconclusive on all 11. Q15 had four refusals and seven inconclusive results.
 
-The 48-stage REW filter passed export and detached verification in **3.18 s at p95** across 30 host trials. [Run the stereo Q31 example](examples/cmsis-realtime/cmsis-realtime.md) to measure response error, SNR, residual signal, block latency and deadline misses. Physical Cortex-M timing remains open.
+### Stereo Q31 on Cortex-M
+
+The [48-stage room EQ](examples/cmsis-realtime/cmsis-realtime.md#run-the-48-stage-room-filter) uses the same verified header and scalar CMSIS-DSP kernel throughout. The optional [fixed Q31 adapter](examples/cmsis-realtime/fixed_q31.h) exposes the selected shift and stage count to the compiler. All 131,072 outputs and 2,048 channel states per run matched the integer reference on QEMU M4, M7 and M55 and on the M55 FVP.
+
+| 48 stages, stereo | Baseline p95 | Compiler flags only | Fixed adapter p95 | Late blocks, baseline → fixed |
+| --- | ---: | ---: | ---: | ---: |
+| M55 model at 100 MHz | 1.757 ms | 1.270 ms | **0.963 ms** | 1,024 → 0 |
+| M55 model at 160 MHz | 1.098 ms | 0.794 ms | **0.602 ms** | 0 → 0 |
+
+At 48 kHz, each 64-frame block has 1.333 ms. The 100 MHz model used **45.2% less time** at p95 with the adapter and compiler flags. These simulated intervals exclude audio I/O, DMA and interrupts. Physical board timing remains open. Host export and detached verification took 3.18 s at p95 across 30 trials, outside the audio callback.
+
+**Kernel selection matters.** The upstream Q31 Helium filter diverged from scalar arithmetic on the room filter and a rounding boundary. Keep the scalar recurrence for verified deployments. The [comparison and reproduction steps](validation/runs/release/20261213-130044-cortex-m-q31-070/README.md) cover the compiler flags, Q15 DSP and Helium tests, and the optional vector input check.
 
 ## See and Hear the Difference
 
-Sampled `freqz` grids can miss narrow resonances between FFT bins. This archived **0.4.0** demo shows bit-true Q15 output from a 3-stage 48 kHz EQ before and after `pair_and_scale_sos`.
+Sampled `freqz` grids can miss narrow resonances between FFT bins. The media below was recorded with `0.4.0`. The current [0.7.0 examples](#impact-at-a-glance) use separate inputs and sample counts.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/dextune/dexted-dsp/main/docs/project/assets/before-after-audio-visual.png" alt="Real Q15 EQ waveform and FFT harmonic distortion before vs after Dexted DSP scaling" width="880">
@@ -59,7 +72,7 @@ Sampled `freqz` grids can miss narrow resonances between FFT bins. This archived
 
 <br>
 
-| Demo (48 kHz Real Filter Output) | Before (Conventional) | After (Dexted DSP `0.4.0`) | Audio / Video Files |
+| Demo (48 kHz Real Filter Output) | Before (Conventional) | After (recorded with `0.4.0`) | Audio / Video Files |
 | :--- | :--- | :--- | :--- |
 | **Q15 3-Stage EQ Scaling** | `1.9 dB` SNR · severe Stage-1 crunch | **`34.9 dB` SNR (`+32.9 dB`)** · `0` clips | [Before WAV](docs/project/assets/audio/q15_before_clipped.wav) · [After WAV](docs/project/assets/audio/q15_after_dexted_clean.wav) · [A/B Video + Audio (MP4)](docs/project/assets/dexted-audio-demo.mp4) |
 | **Off-Grid 6011.7 Hz Resonance** | 1024-pt FFT false pass → `26,705` clips | Exact `+1.94 dB` caught → **`0` clips** | [Before WAV](docs/project/assets/audio/resonance_before_clipped.wav) · [After WAV](docs/project/assets/audio/resonance_after_dexted_clean.wav) |
@@ -68,15 +81,15 @@ Sampled `freqz` grids can miss narrow resonances between FFT bins. This archived
 
 ## Impact at a Glance
 
-These archived `0.4.0` measurements describe the specific demo fixtures. Run `python examples/performance-showcase/run_all.py` to reproduce the examples.
+Run `python examples/performance-showcase/run_all.py` with the installed `0.7.0` checkout. These [five examples](examples/performance-showcase/performance-showcase.md) exercise different failure modes. The noise figures come from sample simulations.
 
-| DSP Failure Mode | Before (Conventional) | After (Dexted DSP `0.4.0`) | Result |
-| :--- | :--- | :--- | :--- |
-| **Arm CMSIS-DSP Q31 overflow** | Stage 1 saturation (`15.7 dB` SNR) | `pair_and_scale_sos` + official `arm_biquad_cascade_df1_q31` | **`+91.7 dB` SNR (`107.4 dB`)** |
-| **Q15 internal overflow** | Stage 1 `+18.5 dB` → `1.65 dB` SNR | `pair_and_scale_sos` + WCPG register proof | **`+33.1 dB` Q15 SNR (`0` clips)** |
-| **Off-grid high-Q peak** | 1024-pt FFT false pass (`-3.3 dB`) → clipping | Exact `+1.94 dB` peak caught in `2 ms` | **0 clipped samples** |
-| **Fixed-point noise floor** | Official Arm Q15 (`-37.9 dBFS` AC) | Official Arm Q31 (`-135.5 dBFS` AC, Parseval $L_2$) | **`-97.6 dB` noise floor** |
-| **Embedded firmware gate** | Unverified C array + silent Q15 instability | WCPG-gated `export-cmsis` + SHA-256 `.h` | **Upstream kernel replay** |
+| Test | Starting point | 0.7.0 result |
+| --- | --- | --- |
+| Off-grid resonance | 1,024-bin grid reports −3.31 dB | +1.94 dB peak detected, clips fall from 3,291 to 0 in 16,384 samples |
+| Q15 stage scaling | 1.65 dB SNR, 340 internal clips | 34.71 dB SNR, 0 internal clips |
+| Fixed-point noise | Q15 at −40.93 dBFS | Q31 at −139.01 dBFS |
+| −52 dB stopband mask | Sixth order misses at −51.73 dB | Eighth order passes at −55.09 dB |
+| High-order proof and firmware export | 48-section room response and a separate 96 kHz export | Room response verified, unstable Q15 export blocked, F32 header generated |
 
 > [!IMPORTANT]
 > **Proof replay:** Transfer certificates have a separate consumer. The scalar DF1 producer selects a witness and the canonical bundle consumer recomputes the same exact bound obligations against trusted policy. A budget-limited check withholds approval.
@@ -133,7 +146,7 @@ work=$(mktemp -d)
 expected=$(cat "$example/expected-coefficients.sha256")
 
 dexted-dsp export-cmsis "$example/preset.json" --policy "$example/policy.json" \
-  --manifest "$work/release.json"
+  --expected-coefficients-sha256 "$expected" --manifest "$work/release.json"
 dexted-dsp verify-deployment "$work/release.json" --policy "$example/policy.json" \
   --expected-coefficients-sha256 "$expected" --output "$work/release.h"
 ```
@@ -205,7 +218,7 @@ ctest --test-dir build -C Release --output-on-failure   # 8/8 native suites (f32
 - **Historical upstream `ARM-software/CMSIS-DSP v1.16.2` C-kernel comparison (transfer-only noise fixtures):** All 5 exported header formats (`df1_q15`, `df1_q31`, `df1_f32`, `df2T_f32`, `df2T_f64`) compiled and linked directly against official Arm C kernels (`+91.7 dB` Q31 SNR boost, `48.2 dB` Q15 AC SNR with documented Arm `-0.5 LSB` truncation DC bias, `0` clips on WCPG-certified Q15, `2.05e-12` max error on `df2T_f64`).
 - **1,024-filter public-standard corpus** (W3C Audio EQ, Butterworth, Linkwitz-Riley, ITU-R BS.1770, IEC 60098 RIAA, AutoEq): **`0` false approvals**, **`0` Rational-SOS disagreements**.
 - **64-case SymPy holdout oracle &amp; 520-filter Sturm audit:** **`100%` exact agreement** (`0` false approvals).
-- **Scalar deployment scope:** Q15/Q31 fixed-point export defaults to the pinned scalar DF1 contract for bounded input and zero initial state. The [release closeout](docs/plan/20261208-scalar-release-closeout/README.md) records preset coverage, inconclusive results, and measured latency. QEMU measures functional parity for the reference build.
+- **Scalar deployment scope:** Q15/Q31 fixed-point export defaults to the pinned scalar DF1 contract for bounded input and zero initial state. See [0.7.0 deployment results](validation/runs/release/20261213-120939-practical-070/README.md) and [firmware comparisons](validation/runs/release/20261213-130044-cortex-m-q31-070/README.md). The deployment approval is specific to the arithmetic profile.
 
 </details>
 

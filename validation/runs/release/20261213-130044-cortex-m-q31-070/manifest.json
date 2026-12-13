@@ -1,0 +1,31 @@
+{
+  "schema": "dexted-dsp/cortex-m-comparison/v1",
+  "tested_version": "0.7.0",
+  "base_commit": "2cfbedc62124381593a83f0f40dff42862fdeeac",
+  "physical_board": null,
+  "scope": "scalar verification and differential SIMD experiments",
+  "source_sha256": {
+    "dev/tools/validation/verify_cortex_m_cmsis.py": "1345ad18cea49cc4a25990f5d06f02def7141f24ba945b9362b0c1d1c1fe8c4a",
+    "dev/tools/validation/verify_cortex_m_stereo.py": "9efd8358a65a1c7ac30ade01cee555cf802447d73fd2e64e8ad986bc77eb3283",
+    "dev/tools/validation/verify_cortex_m_simd.py": "c0d876a9224a63df5fe660d128cfa37ab073fc208781ecd8ef86ffb5b830f376",
+    "dev/tools/validation/cortex_m_stereo.c": "21d85924c3f0f139d6bcd4c40667475420a2c8b1ad89cbf0634296b9886beaa9",
+    "dev/tools/validation/cortex_m_simd.c": "0d5fba643b21a890b93d3f97e32194828ffdd078eec034809076fb38c084fdac",
+    "dev/tools/validation/measure_cmsis_realtime.py": "e49120508e16325f6d76dbff162b450a98e75dbe5aa29dcd7b4bcc4d54588b2b",
+    "examples/cmsis-realtime/host.c": "0f1468fcbf3f51d20c98c79f891ac3c0e185001f867183faf47e25ddb0efb2d4",
+    "examples/cmsis-realtime/board.h": "3b97cbe6994af1cc0928a52981000747873c2c84326529db9396a69b5b87767c",
+    "examples/cmsis-realtime/fixed_q31.h": "c2b2ccdddb843ed807811e03bb63dd7b88f9aca613e73218b7cfe2f30f8be758",
+    "examples/cmsis-realtime/meter.h": "ac91d0383a69fe4c71f5c3869b7d6094980a669f399e2bb68e230e5fa8c474f8",
+    "examples/cmsis-realtime/policy.json": "3192bc186994ca98babb9cab825c0711f6b7b5f028e3d0295d980fee84bfc88f",
+    "examples/cmsis-realtime/room-policy.json": "0f2a4ef1c22532e82dfd114d794b49fd251c78ee70c9fff4ccd7711d7f309841",
+    "examples/cmsis-realtime/preset.txt": "edeeedc4dc8acd5dac8c26f451a1bb2f5200ad47603052120f142c66bac16ee3",
+    "examples/high-order-room-eq/room_crossover_48_rew.txt": "0529645585ba5af8ebdc3856d02d83770a5d213a3745dc756b7aaefc65eba5e6",
+    "dev/tests/integration/test_cmsis_stereo_capture.py": "476c089154eceb7890bef2fd418b803c0c6f782deb5f825b403293ee893a2d93"
+  },
+  "artifact_sha256": {
+    "README.md": "5fe158ffeeed9592108265006cd95cb828e7a67fc5cb96af389e56de98d15d85",
+    "host-pilot.json": "f38d618e098fa0767b9f6564d4cde479dd39b7baa55e2ccdc703271fe2c6d7d4",
+    "host.json": "ea6486822e06a35beb5706b32505219fd6a50599a5822a0b9239b01b28808d92",
+    "simd.json": "5d84b1848ebf33735ee892a831009587a104687e33adda0f6d6465af37c44faa",
+    "stereo.json": "91c6ddaf3b35c9f0db8ef2e4dba34ccfcbf3f19bbb33d9997df37e6804204192"
+  }
+}

@@ -10,6 +10,7 @@ This candidate consolidates the deployment, performance and quality milestones i
 - Add `measure_cmsis_quality` and `measure-quality` for sampled response error, SNR with and without DC, silent-tail RMS and repeated internal states. Quality limits are optional and independent of the deployment proof.
 - Add hash-pinned practical benchmarks, a ten-band stereo example, an upstream C kernel host test and a board timer interface. Physical board timing is still pending.
 - Fix freestanding linkage of long reference arrays in the Cortex-M test harness. Add [stereo firmware replay](../../validation/runs/release/20261213-124000-cortex-m-070/README.md) on QEMU and optional model timing on Corstone-300.
+- Add an optional fixed Q31 adapter for verified ten-stage and 48-stage stereo filters. Compare compiler options, vector input validation and upstream DSP/MVE kernels. Keep the scalar deployment profiles and wire format unchanged.
 
 ## 0.5.1 · 2026-12-08
 

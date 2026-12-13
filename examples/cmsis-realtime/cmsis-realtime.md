@@ -25,6 +25,51 @@ The response threshold is an example acceptance criterion. Review the full
 report before setting SNR or silence limits. The digest binds the represented
 taps and shift. Keep the source reference and policy under independent control.
 
+## Run the 48-stage room filter
+
+Select the supplied 48 kHz REW room crossover with a 0.5 FS cap. The policy
+allows shift selection. The digest pins the reviewed order, coefficients and
+postShift 1. Keep the two examples in separate build directories.
+
+```bash
+fixture=examples/cmsis-realtime
+room=examples/high-order-room-eq/room_crossover_48_rew.txt
+digest=6eb1d21497f1affc21075b11a94c2d215ad434e563df8a6a29f4692405d335b1
+mkdir -p build/room
+dexted-dsp export-cmsis "$room" --policy "$fixture/room-policy.json" \
+  --expected-coefficients-sha256 "$digest" --manifest build/room/room.json
+dexted-dsp verify-deployment build/room/room.json --policy "$fixture/room-policy.json" \
+  --expected-coefficients-sha256 "$digest" --output build/room/selected.h
+```
+
+## Optimize scalar Q31
+
+The optional [C11 adapter](fixed_q31.h) works with an approved scalar Q31
+header called `selected.h` using the default `dexted_eq` symbol. Use
+`dexted_eq_reset` once on each channel and replace the call to
+`dexted_eq_process` with `dexted_eq_process_fixed`. The adapter builds the
+CMSIS instance from verified constants on each call. The state stays in
+the caller's object across blocks. Invalid input leaves output and state
+unchanged. Buffers may be identical or disjoint.
+
+For the [board runner](board.h), put the selected directory on the include
+path and define `DEXTED_EQ_FIXED_Q31`. Also define `DEXTED_EQ_ROOM_48`
+when using the room filter. Compile the application and pinned Q31 kernel
+with GCC `-O3 -flto -funroll-loops` and link through GCC with the same
+options. Keep `ARM_MATH_LOOPUNROLL` disabled. The compiler can unroll
+the approved scalar loop while the CMSIS macro selects a different source
+path. The measured Cortex-M builds also used
+`-U__ARM_FEATURE_DSP` and `-U__ARM_FEATURE_MVE`. Keep kernel flags local to these translation units.
+
+For an M55 experiment, enable integer MVE access at startup and compile both
+units with `-mfloat-abi=softfp -DARM_MATH_AUTOVECTORIZE` in place of the
+two feature undefines, using a compatible ABI throughout. Define
+`DEXTED_EQ_MVE_CHECK` alongside `DEXTED_EQ_FIXED_Q31`. This vectorizes
+the input check only. The upstream MVE Q31 filter has a different rounding
+path. See the [scalar and SIMD comparison](../../validation/runs/release/20261213-130044-cortex-m-q31-070/README.md)
+before selecting a kernel. The fixed scalar adapter is the recommended
+starting point for these two Cortex-M experiments.
+
 ## POSIX host
 
 Use a clean checkout of upstream CMSIS-DSP at commit
@@ -33,9 +78,15 @@ Use a clean checkout of upstream CMSIS-DSP at commit
 ```bash
 python dev/tools/validation/measure_cmsis_realtime.py --cmsis-dir "$CMSIS_DSP" \
   --output build/realtime/host.json
+python dev/tools/validation/measure_cmsis_realtime.py --cmsis-dir "$CMSIS_DSP" \
+  --room --fixed --output build/room/host-fixed.json
 ```
 
-The harness compares all 131,072 output samples and the full channel state
+Create the output directories first. Omit `--room` to select the ten-stage
+EQ and omit `--fixed` for the original wrapper. Replace `--fixed` with
+`--compare` for 12 rounds that rotate through all six orderings of the
+baseline, compiler-only and fixed-adapter builds twice. Each build has one
+warm-up run. The harness compares all 131,072 outputs and the full channel state
 after each of 1,024 stereo blocks with the Python integer interpreter.
 It separately tests timer wrap, stopped timers and the exact deadline.
 The timed region contains both input scans and both scalar DF1 kernel calls.
@@ -45,7 +96,7 @@ preemption inside the interval. It cannot predict a particular MCU's cycles.
 
 ## Replay without a board
 
-Follow the [Cortex-M simulation steps](../../validation/runs/release/20261213-124000-cortex-m-070/README.md)
+Follow the [Cortex-M simulation steps](../../validation/runs/release/20261213-130044-cortex-m-q31-070/README.md)
 to cross-build the ten-stage EQ and a 48-stage room filter. QEMU checks
 every sample and state on three cores. An optional Corstone-300 run reuses
 the M55 firmware and records simulated SysTick intervals. Use the physical

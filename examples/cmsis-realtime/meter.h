@@ -4,11 +4,26 @@
 #define DEXTED_REALTIME_METER_H
 #include <stdint.h>
 #include <selected.h>
+#if defined(DEXTED_EQ_MVE_CHECK) && !defined(DEXTED_EQ_FIXED_Q31)
+#error "The MVE input check requires DEXTED_EQ_FIXED_Q31"
+#endif
+#ifdef DEXTED_EQ_FIXED_Q31
+#include "fixed_q31.h"
+#define DEXTED_STEREO_PROCESS dexted_eq_process_fixed
+#else
+#define DEXTED_STEREO_PROCESS dexted_eq_process
+#endif
 
 enum { frames = 64, channels = 2, sample_rate = 48000, blocks = 1024 };
-_Static_assert(DEXTED_EQ_NUM_STAGES == 10 && DEXTED_EQ_DEPLOYMENT_APPROVED, "wrong filter");
-_Static_assert(sizeof(dexted_eq_coeffs[0]) == 4 && DEXTED_EQ_INPUT_MAX == 536870912,
-               "the fixture requires Q31 and a 1/4 FS cap");
+_Static_assert(DEXTED_EQ_DEPLOYMENT_APPROVED && DEXTED_EQ_POST_SHIFT == 1 &&
+               sizeof(dexted_eq_coeffs[0]) == 4, "expected an approved Q31 filter with postShift 1");
+#ifdef DEXTED_EQ_ROOM_48
+_Static_assert(DEXTED_EQ_NUM_STAGES == 48 && DEXTED_EQ_INPUT_MAX == 1073741824,
+               "the room fixture requires 48 stages and a 1/2 FS cap");
+#else
+_Static_assert(DEXTED_EQ_NUM_STAGES == 10 && DEXTED_EQ_INPUT_MAX == 536870912,
+               "the EQ fixture requires ten stages and a 1/4 FS cap");
+#endif
 
 typedef struct {
     dexted_eq_deployment eq[channels];
@@ -44,7 +59,7 @@ static inline int stereo_step(stereo_audio *audio, stereo_meter *meter,
     if (!now || !tick_hz || meter->count >= blocks) return 0;
     const uint32_t start = now();
     for (unsigned ch = 0; ch < channels; ch++) {
-        if (!dexted_eq_process(&audio->eq[ch], audio->input[ch], audio->output[ch], frames))
+        if (!DEXTED_STEREO_PROCESS(&audio->eq[ch], audio->input[ch], audio->output[ch], frames))
             return 0;
     }
     const uint32_t elapsed = now() - start;

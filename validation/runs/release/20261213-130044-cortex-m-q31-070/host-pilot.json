@@ -1,0 +1,330 @@
+{
+  "schema": "dexted-dsp/host-room-comparison/v1",
+  "clock": "CLOCK_MONOTONIC",
+  "platform": "Linux x86-64",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-O3",
+    "-std=c11",
+    "-D__GNUC_PYTHON__",
+    "-DDEXTED_EQ_ROOM_48"
+  ],
+  "extensions": {
+    "baseline": [],
+    "compiler": [
+      "-flto",
+      "-funroll-loops"
+    ],
+    "fixed": [
+      "-flto",
+      "-funroll-loops",
+      "-DDEXTED_EQ_FIXED_Q31"
+    ]
+  },
+  "header_sha256": "bfa1a749233131b3a8383c52da551fc77d1dbe90cc369522619a2a751a42b7c7",
+  "scalar_trace_sha256": "2743f56bb66d23981cb1ede93bf3765a4e85139cb8d4d3d50c32def863f2cad4",
+  "stages": 48,
+  "channels": 2,
+  "frames": 64,
+  "sample_rate": 48000,
+  "blocks_per_trial": 1024,
+  "warmups_per_variant": 1,
+  "rounds": [
+    [
+      {
+        "variant": "baseline",
+        "p50_ns": 12967.5,
+        "p95_ns": 13851,
+        "max_ns": 6124248,
+        "misses": 11
+      },
+      {
+        "variant": "compiler",
+        "p50_ns": 12637.5,
+        "p95_ns": 26382,
+        "max_ns": 5021104,
+        "misses": 16
+      },
+      {
+        "variant": "fixed",
+        "p50_ns": 12330.5,
+        "p95_ns": 13065,
+        "max_ns": 4403184,
+        "misses": 12
+      }
+    ],
+    [
+      {
+        "variant": "baseline",
+        "p50_ns": 11256.0,
+        "p95_ns": 13545,
+        "max_ns": 2936345,
+        "misses": 5
+      },
+      {
+        "variant": "fixed",
+        "p50_ns": 12367.0,
+        "p95_ns": 25041,
+        "max_ns": 4242178,
+        "misses": 13
+      },
+      {
+        "variant": "compiler",
+        "p50_ns": 11019.0,
+        "p95_ns": 23193,
+        "max_ns": 5311751,
+        "misses": 6
+      }
+    ],
+    [
+      {
+        "variant": "compiler",
+        "p50_ns": 11018.5,
+        "p95_ns": 12425,
+        "max_ns": 7082500,
+        "misses": 7
+      },
+      {
+        "variant": "baseline",
+        "p50_ns": 13778.0,
+        "p95_ns": 14826,
+        "max_ns": 9079535,
+        "misses": 10
+      },
+      {
+        "variant": "fixed",
+        "p50_ns": 10733.0,
+        "p95_ns": 12340,
+        "max_ns": 8422549,
+        "misses": 8
+      }
+    ],
+    [
+      {
+        "variant": "compiler",
+        "p50_ns": 12666.5,
+        "p95_ns": 27229,
+        "max_ns": 10489940,
+        "misses": 15
+      },
+      {
+        "variant": "fixed",
+        "p50_ns": 12374.5,
+        "p95_ns": 13288,
+        "max_ns": 4009137,
+        "misses": 12
+      },
+      {
+        "variant": "baseline",
+        "p50_ns": 11199.0,
+        "p95_ns": 11539,
+        "max_ns": 8663731,
+        "misses": 4
+      }
+    ],
+    [
+      {
+        "variant": "fixed",
+        "p50_ns": 12426.0,
+        "p95_ns": 257233,
+        "max_ns": 4700002,
+        "misses": 22
+      },
+      {
+        "variant": "baseline",
+        "p50_ns": 13009.0,
+        "p95_ns": 36218,
+        "max_ns": 4719370,
+        "misses": 20
+      },
+      {
+        "variant": "compiler",
+        "p50_ns": 11015.0,
+        "p95_ns": 12944,
+        "max_ns": 7435253,
+        "misses": 7
+      }
+    ],
+    [
+      {
+        "variant": "fixed",
+        "p50_ns": 12329.5,
+        "p95_ns": 13295,
+        "max_ns": 5905724,
+        "misses": 12
+      },
+      {
+        "variant": "compiler",
+        "p50_ns": 11027.0,
+        "p95_ns": 12649,
+        "max_ns": 6949562,
+        "misses": 9
+      },
+      {
+        "variant": "baseline",
+        "p50_ns": 12981.0,
+        "p95_ns": 26340,
+        "max_ns": 6697458,
+        "misses": 16
+      }
+    ],
+    [
+      {
+        "variant": "baseline",
+        "p50_ns": 13009.5,
+        "p95_ns": 32558,
+        "max_ns": 6824083,
+        "misses": 16
+      },
+      {
+        "variant": "compiler",
+        "p50_ns": 12638.5,
+        "p95_ns": 17193,
+        "max_ns": 7470889,
+        "misses": 12
+      },
+      {
+        "variant": "fixed",
+        "p50_ns": 10756.0,
+        "p95_ns": 12956,
+        "max_ns": 3602487,
+        "misses": 6
+      }
+    ],
+    [
+      {
+        "variant": "baseline",
+        "p50_ns": 11252.0,
+        "p95_ns": 13645,
+        "max_ns": 4503384,
+        "misses": 12
+      },
+      {
+        "variant": "fixed",
+        "p50_ns": 12353.5,
+        "p95_ns": 28410,
+        "max_ns": 3837699,
+        "misses": 15
+      },
+      {
+        "variant": "compiler",
+        "p50_ns": 12652.0,
+        "p95_ns": 22668,
+        "max_ns": 4426587,
+        "misses": 13
+      }
+    ],
+    [
+      {
+        "variant": "compiler",
+        "p50_ns": 12649.0,
+        "p95_ns": 25829,
+        "max_ns": 3849803,
+        "misses": 11
+      },
+      {
+        "variant": "baseline",
+        "p50_ns": 11277.0,
+        "p95_ns": 13729,
+        "max_ns": 4778854,
+        "misses": 8
+      },
+      {
+        "variant": "fixed",
+        "p50_ns": 12438.0,
+        "p95_ns": 26224,
+        "max_ns": 10537503,
+        "misses": 17
+      }
+    ],
+    [
+      {
+        "variant": "compiler",
+        "p50_ns": 12686.5,
+        "p95_ns": 25832,
+        "max_ns": 4322063,
+        "misses": 11
+      },
+      {
+        "variant": "fixed",
+        "p50_ns": 12368.0,
+        "p95_ns": 16298,
+        "max_ns": 5967407,
+        "misses": 12
+      },
+      {
+        "variant": "baseline",
+        "p50_ns": 12995.0,
+        "p95_ns": 23400,
+        "max_ns": 4845450,
+        "misses": 13
+      }
+    ],
+    [
+      {
+        "variant": "fixed",
+        "p50_ns": 12402.0,
+        "p95_ns": 28846,
+        "max_ns": 7685410,
+        "misses": 11
+      },
+      {
+        "variant": "baseline",
+        "p50_ns": 13010.5,
+        "p95_ns": 26274,
+        "max_ns": 4214697,
+        "misses": 15
+      },
+      {
+        "variant": "compiler",
+        "p50_ns": 12662.5,
+        "p95_ns": 26322,
+        "max_ns": 7541735,
+        "misses": 14
+      }
+    ],
+    [
+      {
+        "variant": "fixed",
+        "p50_ns": 12378.0,
+        "p95_ns": 13614,
+        "max_ns": 9157751,
+        "misses": 14
+      },
+      {
+        "variant": "compiler",
+        "p50_ns": 12657.5,
+        "p95_ns": 32455,
+        "max_ns": 3785309,
+        "misses": 13
+      },
+      {
+        "variant": "baseline",
+        "p50_ns": 11273.5,
+        "p95_ns": 13839,
+        "max_ns": 6857506,
+        "misses": 9
+      }
+    ]
+  ],
+  "summary": {
+    "baseline": {
+      "median_p50_ns": 12974.25,
+      "median_p95_ns": 14338.5,
+      "missed_blocks_total": 139,
+      "max_ns": 9079535
+    },
+    "compiler": {
+      "median_p50_ns": 12643.75,
+      "median_p95_ns": 24511.0,
+      "missed_blocks_total": 134,
+      "max_ns": 10489940
+    },
+    "fixed": {
+      "median_p50_ns": 12367.5,
+      "median_p95_ns": 14956.0,
+      "missed_blocks_total": 154,
+      "max_ns": 10537503
+    }
+  }
+}

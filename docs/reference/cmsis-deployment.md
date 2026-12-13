@@ -2,6 +2,21 @@
 
 Dexted DSP applies hardware-safe verification by default for Q15 and Q31 Direct Form I exports. The two supported profiles pin the scalar, non-unrolled upstream CMSIS-DSP v1.16.2 kernels at commit `d5717e454fec0337bef114a21f1d2d01d74f2701`. They use 64-bit sequential MACs and arithmetic right shift. Q15 uses a padded six-tap storage row and a signed 32-bit conversion before saturation. Q31 uses five stored taps and narrows the shifted accumulator to signed 32 bits. The output must fit the register in both profiles. The Q15/Q31 allowed `postShift` ranges are 0–15 and 0–30 respectively.
 
+### Fixed Q31 and vector kernels
+
+The [0.7.0 board example](../../examples/cmsis-realtime/cmsis-realtime.md#optimize-scalar-q31)
+uses the same approved Q31 taps, postShift and persistent state while exposing
+the immutable parameters to the compiler. Compiler loop unrolling is distinct
+from selecting the `ARM_MATH_LOOPUNROLL` implementation in CMSIS-DSP.
+
+Check the kernel translation unit as well as the caller. A scalar certificate
+does not cover the intrinsic MVE implementation. For the single-tap test with
+raw `b0 = 536870913`, input `-4`, postShift 0 and zero history, the scalar
+output is `-2`. The upstream MVE implementation produced `-1`. The
+[firmware audit](../../validation/runs/release/20261213-130044-cortex-m-q31-070/README.md) records the instruction
+checks and per-block differences. The optional vector input check keeps
+the scalar recurrence.
+
 ## Policy, export, and replay
 
 Create the policy from the downstream firmware's requirements. Keep and supply that policy independently when checking a candidate generation.

@@ -1,0 +1,580 @@
+{
+  "schema": "dexted-dsp/cortex-m-stereo/v2",
+  "cmsis_dsp": "d5717e454fec0337bef114a21f1d2d01d74f2701",
+  "cmsis_core": "b0bbb0423b278ca632cfe1474eb227961d835fd2",
+  "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "blocks": 1024,
+  "sample_rate": 48000,
+  "frames": 64,
+  "channels": 2,
+  "deadline_us": 1333.3333333333333,
+  "scope": "functional parity and optional model ticks only",
+  "physical_board": null,
+  "kernel": "cmsis-v1.16.2-df1-q31-scalar",
+  "adapter_sha256": "c2b2ccdddb843ed807811e03bb63dd7b88f9aca613e73218b7cfe2f30f8be758",
+  "fvp": "Fast Models [11.15.24 (Aug 17 2021)]",
+  "fvp_options": [
+    "-Q",
+    "10",
+    "-M",
+    "1",
+    "-C",
+    "cpu0.min_sync_level=2",
+    "-C",
+    "cpu0.semihosting-enable=1",
+    "-C",
+    "mps3_board.visualisation.disable-visualisation=1",
+    "-C",
+    "mps3_board.visualisation.rate_limit-enable=0",
+    "-C",
+    "mps3_board.telnetterminal0.start_telnet=0",
+    "-C",
+    "mps3_board.telnetterminal1.start_telnet=0",
+    "-C",
+    "mps3_board.telnetterminal2.start_telnet=0",
+    "-C",
+    "mps3_board.telnetterminal5.start_telnet=0"
+  ],
+  "cases": [
+    {
+      "stages": 10,
+      "coefficients_sha256": "36646e2329302175251e68339c95f5d7881c851749e07085e8e83c631d473dc0",
+      "input_cap": "1/4",
+      "header_sha256": "9bb857a163093705bc0a968902233cfd660595382dad198aebc60391ffadae5a",
+      "output_and_state_sha256": "699fe53455fb0c8e08c1762fb22bdd6b6e07c5e05fb89c501e6292e3a3a67229",
+      "targets": [
+        {
+          "cpu": "cortex-m4",
+          "board": "mps2-an386",
+          "elf_sha256": "e0248268a3ef321517942c8aac8b5426af453e7eb2a52d5a510d3dacdafe4020",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "baseline",
+          "options": [
+            "-O2",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ]
+        },
+        {
+          "cpu": "cortex-m4",
+          "board": "mps2-an386",
+          "elf_sha256": "14c76ee76a6cfbccafddc43ce7edc0f89f5a24b73d7509d63b5d0b8921a9ccef",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "compiler",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ]
+        },
+        {
+          "cpu": "cortex-m4",
+          "board": "mps2-an386",
+          "elf_sha256": "e4c6702d8b869e75045fed472b82688904a59ea1ee2e3b7653440c3fe59794bc",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "fixed",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE",
+            "-DDEXTED_EQ_FIXED_Q31"
+          ]
+        },
+        {
+          "cpu": "cortex-m7",
+          "board": "mps2-an500",
+          "elf_sha256": "87ae714d8fe7e9765b9d7d4d0f169616793884dae299bddc3df50c14c68eb417",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "baseline",
+          "options": [
+            "-O2",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ]
+        },
+        {
+          "cpu": "cortex-m7",
+          "board": "mps2-an500",
+          "elf_sha256": "a52409983dbc22d633456a9ac22500de44c09971323897de4e66c266f9921a2d",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "compiler",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ]
+        },
+        {
+          "cpu": "cortex-m7",
+          "board": "mps2-an500",
+          "elf_sha256": "b9f558aea667488aa82014000d329761444202c8ee89f39dbffdd733fd88cd8a",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "fixed",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE",
+            "-DDEXTED_EQ_FIXED_Q31"
+          ]
+        },
+        {
+          "cpu": "cortex-m55",
+          "board": "mps3-an547",
+          "elf_sha256": "7b427560db50956e717752574196621df9341c21e39d4311858dfbac4f46052c",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "baseline",
+          "options": [
+            "-O2",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ],
+          "fvp": [
+            {
+              "parity": "passed",
+              "core_hz": 100000000,
+              "histogram_ticks": {
+                "37549": 171,
+                "37555": 170,
+                "37561": 171,
+                "37562": 341,
+                "37564": 171
+              },
+              "p50_us": 375.615,
+              "p95_us": 375.64,
+              "max_us": 375.64,
+              "missed_blocks": 0
+            },
+            {
+              "parity": "passed",
+              "core_hz": 160000000,
+              "histogram_ticks": {
+                "37550": 1,
+                "37552": 513,
+                "37553": 510
+              },
+              "p50_us": 234.7,
+              "p95_us": 234.70625,
+              "max_us": 234.70625,
+              "missed_blocks": 0
+            }
+          ]
+        },
+        {
+          "cpu": "cortex-m55",
+          "board": "mps3-an547",
+          "elf_sha256": "20d29873c2d0fb0ee05a1f6406db2304009595abe98f57869fc45587613d579a",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "compiler",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ],
+          "fvp": [
+            {
+              "parity": "passed",
+              "core_hz": 100000000,
+              "histogram_ticks": {
+                "27260": 170,
+                "27262": 341,
+                "27267": 171,
+                "27268": 171,
+                "27271": 171
+              },
+              "p50_us": 272.67,
+              "p95_us": 272.71,
+              "max_us": 272.71,
+              "missed_blocks": 0
+            },
+            {
+              "parity": "passed",
+              "core_hz": 160000000,
+              "histogram_ticks": {
+                "27263": 615,
+                "27265": 409
+              },
+              "p50_us": 170.39375,
+              "p95_us": 170.40625,
+              "max_us": 170.40625,
+              "missed_blocks": 0
+            }
+          ]
+        },
+        {
+          "cpu": "cortex-m55",
+          "board": "mps3-an547",
+          "elf_sha256": "a6d90bea64ab27b8f2d085e4724abb7a0b0b8e58cdafe3cc8bd3b7d981bc1358",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "fixed",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE",
+            "-DDEXTED_EQ_FIXED_Q31"
+          ],
+          "fvp": [
+            {
+              "parity": "passed",
+              "core_hz": 100000000,
+              "histogram_ticks": {
+                "21207": 256,
+                "21210": 512,
+                "21211": 256
+              },
+              "p50_us": 212.1,
+              "p95_us": 212.11,
+              "max_us": 212.11,
+              "missed_blocks": 0
+            },
+            {
+              "parity": "passed",
+              "core_hz": 160000000,
+              "histogram_ticks": {
+                "21203": 1024
+              },
+              "p50_us": 132.51875,
+              "p95_us": 132.51875,
+              "max_us": 132.51875,
+              "missed_blocks": 0
+            }
+          ]
+        },
+        {
+          "cpu": "cortex-m55",
+          "board": "mps3-an547",
+          "elf_sha256": "81452dc0b50da117c5e16eca5dcdfddde604e448a79375c3233988a2d3a33112",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "mve-check",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-mfloat-abi=softfp",
+            "-DARM_MATH_AUTOVECTORIZE",
+            "-DDEXTED_EQ_FIXED_Q31",
+            "-DDEXTED_EQ_MVE_CHECK"
+          ],
+          "fvp": [
+            {
+              "parity": "passed",
+              "core_hz": 100000000,
+              "histogram_ticks": {
+                "1141839": 1,
+                "1141840": 1023
+              },
+              "timing_status": "excluded: MVE model timing is clock-dependent"
+            },
+            {
+              "parity": "passed",
+              "core_hz": 160000000,
+              "histogram_ticks": {
+                "721839": 1024
+              },
+              "timing_status": "excluded: MVE model timing is clock-dependent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stages": 48,
+      "coefficients_sha256": "6eb1d21497f1affc21075b11a94c2d215ad434e563df8a6a29f4692405d335b1",
+      "input_cap": "1/2",
+      "header_sha256": "bfa1a749233131b3a8383c52da551fc77d1dbe90cc369522619a2a751a42b7c7",
+      "output_and_state_sha256": "2743f56bb66d23981cb1ede93bf3765a4e85139cb8d4d3d50c32def863f2cad4",
+      "targets": [
+        {
+          "cpu": "cortex-m4",
+          "board": "mps2-an386",
+          "elf_sha256": "b82f2caa40309c24696285486f6a9628b9163cd60377a7191a96736c3b617a68",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "baseline",
+          "options": [
+            "-O2",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ]
+        },
+        {
+          "cpu": "cortex-m4",
+          "board": "mps2-an386",
+          "elf_sha256": "231b4e14650ac13d9aa5e9f3da58c00ed622d1770db2b4c64d5eba477f09a466",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "compiler",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ]
+        },
+        {
+          "cpu": "cortex-m4",
+          "board": "mps2-an386",
+          "elf_sha256": "1c1cab763b346e2d5ca465eea2f4acdfb1b9c312f3ec66689c0d8c5ded9db21b",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "fixed",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE",
+            "-DDEXTED_EQ_FIXED_Q31"
+          ]
+        },
+        {
+          "cpu": "cortex-m7",
+          "board": "mps2-an500",
+          "elf_sha256": "f931c8bc2b1091e9a04a4322b1755a12f5c2a81522f5c6291a2535f3a85e1917",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "baseline",
+          "options": [
+            "-O2",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ]
+        },
+        {
+          "cpu": "cortex-m7",
+          "board": "mps2-an500",
+          "elf_sha256": "69e4aaa2041fb9df2839ec92e8a219017eb44c1f644a74d707d4fb44cbcfcd23",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "compiler",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ]
+        },
+        {
+          "cpu": "cortex-m7",
+          "board": "mps2-an500",
+          "elf_sha256": "f5f5bc0acbfeb86e82bfa190126a1f519247173912c342f2a0c8a38dfedc86b7",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "fixed",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE",
+            "-DDEXTED_EQ_FIXED_Q31"
+          ]
+        },
+        {
+          "cpu": "cortex-m55",
+          "board": "mps3-an547",
+          "elf_sha256": "37e3448ba3a4cfa16ac9deca45f06a073b5957258613b788f5be8190a7f4357d",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "baseline",
+          "options": [
+            "-O2",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ],
+          "fvp": [
+            {
+              "parity": "passed",
+              "core_hz": 100000000,
+              "histogram_ticks": {
+                "175733": 1023,
+                "175734": 1
+              },
+              "p50_us": 1757.33,
+              "p95_us": 1757.33,
+              "max_us": 1757.34,
+              "missed_blocks": 1024
+            },
+            {
+              "parity": "passed",
+              "core_hz": 160000000,
+              "histogram_ticks": {
+                "175725": 1023,
+                "175728": 1
+              },
+              "p50_us": 1098.28125,
+              "p95_us": 1098.28125,
+              "max_us": 1098.3,
+              "missed_blocks": 0
+            }
+          ]
+        },
+        {
+          "cpu": "cortex-m55",
+          "board": "mps3-an547",
+          "elf_sha256": "abec5ee43e68efb317e01bd5677be65dc5841232c2ab0836b524934b18c2f6a7",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "compiler",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE"
+          ],
+          "fvp": [
+            {
+              "parity": "passed",
+              "core_hz": 100000000,
+              "histogram_ticks": {
+                "127020": 341,
+                "127026": 1,
+                "127027": 341,
+                "127028": 341
+              },
+              "p50_us": 1270.27,
+              "p95_us": 1270.28,
+              "max_us": 1270.28,
+              "missed_blocks": 0
+            },
+            {
+              "parity": "passed",
+              "core_hz": 160000000,
+              "histogram_ticks": {
+                "127021": 341,
+                "127022": 341,
+                "127025": 342
+              },
+              "p50_us": 793.8875,
+              "p95_us": 793.90625,
+              "max_us": 793.90625,
+              "missed_blocks": 0
+            }
+          ]
+        },
+        {
+          "cpu": "cortex-m55",
+          "board": "mps3-an547",
+          "elf_sha256": "0be7e3112c72bbc3152d98483551c71cca04ed926ab1071a27f03f4533b9dc8b",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "fixed",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-U__ARM_FEATURE_DSP",
+            "-U__ARM_FEATURE_MVE",
+            "-DDEXTED_EQ_FIXED_Q31"
+          ],
+          "fvp": [
+            {
+              "parity": "passed",
+              "core_hz": 100000000,
+              "histogram_ticks": {
+                "96317": 256,
+                "96320": 768
+              },
+              "p50_us": 963.2,
+              "p95_us": 963.2,
+              "max_us": 963.2,
+              "missed_blocks": 0
+            },
+            {
+              "parity": "passed",
+              "core_hz": 160000000,
+              "histogram_ticks": {
+                "96320": 1024
+              },
+              "p50_us": 602.0,
+              "p95_us": 602.0,
+              "max_us": 602.0,
+              "missed_blocks": 0
+            }
+          ]
+        },
+        {
+          "cpu": "cortex-m55",
+          "board": "mps3-an547",
+          "elf_sha256": "2b8092745c9618e22e180822655732b2037787926a2300e492e70507086488a7",
+          "qemu": {
+            "parity": "passed"
+          },
+          "variant": "mve-check",
+          "options": [
+            "-O3",
+            "-flto",
+            "-funroll-loops",
+            "-mfloat-abi=softfp",
+            "-DARM_MATH_AUTOVECTORIZE",
+            "-DDEXTED_EQ_FIXED_Q31",
+            "-DDEXTED_EQ_MVE_CHECK"
+          ],
+          "fvp": [
+            {
+              "parity": "passed",
+              "core_hz": 100000000,
+              "histogram_ticks": {
+                "2764028": 512,
+                "2764029": 512
+              },
+              "timing_status": "excluded: MVE model timing is clock-dependent"
+            },
+            {
+              "parity": "passed",
+              "core_hz": 160000000,
+              "histogram_ticks": {
+                "1766528": 1024
+              },
+              "timing_status": "excluded: MVE model timing is clock-dependent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

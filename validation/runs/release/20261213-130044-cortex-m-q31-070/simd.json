@@ -1,0 +1,372 @@
+{
+  "schema": "dexted-dsp/cortex-m-simd-audit/v1",
+  "cmsis_dsp": "d5717e454fec0337bef114a21f1d2d01d74f2701",
+  "cmsis_core": "b0bbb0423b278ca632cfe1474eb227961d835fd2",
+  "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "frames": 64,
+  "sample_rate": 48000,
+  "channels": 2,
+  "flags": [
+    "-mthumb",
+    "-O3",
+    "-fno-tree-loop-distribute-patterns",
+    "-fno-strict-aliasing",
+    "-fwrapv",
+    "-nostdlib",
+    "-ffunction-sections",
+    "-fdata-sections"
+  ],
+  "physical_board": null,
+  "scope": "differential evidence only",
+  "deployment_approved": false,
+  "cases": [
+    {
+      "name": "endpoints",
+      "fmt": "q15",
+      "stages": 1,
+      "blocks": 16,
+      "post_shift": 0,
+      "scalar_coefficients_sha256": "290c4fab1ac5a224764a0c908889ee16833fa54c083a2f22b0873aef10cd56dd",
+      "scalar_trace_sha256": "aa4ce579a48704d6f2fca4fcbd57d3fdf0c8098da7ee3818e088e9969f5fddda",
+      "targets": [
+        {
+          "board": "mps2-an386",
+          "cpu": "cortex-m4",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "2f565d72330e701c76bcb1c800ae4d654aee582f485dc4c463da1630baa33768",
+          "trace_sha256": "aa4ce579a48704d6f2fca4fcbd57d3fdf0c8098da7ee3818e088e9969f5fddda",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null
+        },
+        {
+          "board": "mps2-an500",
+          "cpu": "cortex-m7",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "5e7a3003a7b51a2b5a33a5e2f00c9ad96be0068395a1b1d9b48fdb04018a97d9",
+          "trace_sha256": "aa4ce579a48704d6f2fca4fcbd57d3fdf0c8098da7ee3818e088e9969f5fddda",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null
+        },
+        {
+          "board": "mps3-an547",
+          "cpu": "cortex-m55",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "66f0a2bf519a65c8e23ade45e6a4289e4d7c044b57bef853dba7d9d07e261b5c",
+          "trace_sha256": "aa4ce579a48704d6f2fca4fcbd57d3fdf0c8098da7ee3818e088e9969f5fddda",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null,
+          "fvp_matches_qemu": true
+        },
+        {
+          "board": "mps3-an547",
+          "cpu": "cortex-m55",
+          "mode": "mve",
+          "instruction": "vmlalv.s16",
+          "elf_sha256": "0372ed147405d0dff7cbc339981e9913925f6385101f25cfe65954195d74093a",
+          "trace_sha256": "aa4ce579a48704d6f2fca4fcbd57d3fdf0c8098da7ee3818e088e9969f5fddda",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null,
+          "fvp_matches_qemu": true
+        }
+      ]
+    },
+    {
+      "name": "feedback_int_min",
+      "fmt": "q15",
+      "stages": 1,
+      "blocks": 16,
+      "post_shift": 0,
+      "scalar_coefficients_sha256": "235ce2f76ca10e70bb0f5d97764dad93d383b213d16fd3a6e4e7bb0428967985",
+      "scalar_trace_sha256": "7b7c430acce9b9afb8692b6062999d602a978bad63275d3ea57a49f7d6759ed0",
+      "targets": [
+        {
+          "board": "mps2-an386",
+          "cpu": "cortex-m4",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "5bc27eb754954ae88663c4cde8dae271a818647ed5d03d186caef556b49457ca",
+          "trace_sha256": "7b7c430acce9b9afb8692b6062999d602a978bad63275d3ea57a49f7d6759ed0",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null
+        },
+        {
+          "board": "mps2-an500",
+          "cpu": "cortex-m7",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "7a8f996f08a2d4b50f6ae725358a4d3d20f88be3ade87eac5515a3e28aff8576",
+          "trace_sha256": "7b7c430acce9b9afb8692b6062999d602a978bad63275d3ea57a49f7d6759ed0",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null
+        },
+        {
+          "board": "mps3-an547",
+          "cpu": "cortex-m55",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "1c7e47a0be250e8aa103233accfcabee9eba6323e20f64ce9ceeaf9aa03a0a8f",
+          "trace_sha256": "7b7c430acce9b9afb8692b6062999d602a978bad63275d3ea57a49f7d6759ed0",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null,
+          "fvp_matches_qemu": true
+        },
+        {
+          "board": "mps3-an547",
+          "cpu": "cortex-m55",
+          "mode": "mve",
+          "instruction": "vmlalv.s16",
+          "elf_sha256": "3c811e615df323ccf6ec88c797e8ac4849e6018bc8135039f182b1cd8e15194b",
+          "trace_sha256": "7b7c430acce9b9afb8692b6062999d602a978bad63275d3ea57a49f7d6759ed0",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null,
+          "fvp_matches_qemu": true
+        }
+      ]
+    },
+    {
+      "name": "cascade",
+      "fmt": "q15",
+      "stages": 3,
+      "blocks": 16,
+      "post_shift": 0,
+      "scalar_coefficients_sha256": "f88585ba59dd2bba27133891db2aa8ef2abec8b34a5cb98cec79de1401b4f367",
+      "scalar_trace_sha256": "a3a9c6565874c6dadb90a3176454071e871f568c3586901511407f73a89f88c5",
+      "targets": [
+        {
+          "board": "mps2-an386",
+          "cpu": "cortex-m4",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "e11c18744cfa0828c36d1d29d06b384f1f1a9b6b52ce80b4632fad9820523118",
+          "trace_sha256": "a3a9c6565874c6dadb90a3176454071e871f568c3586901511407f73a89f88c5",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null
+        },
+        {
+          "board": "mps2-an500",
+          "cpu": "cortex-m7",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "dda83158d4e66ce3cc0611135b659ad4d9dab3abd2105400863f9126dd61a2bf",
+          "trace_sha256": "a3a9c6565874c6dadb90a3176454071e871f568c3586901511407f73a89f88c5",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null
+        },
+        {
+          "board": "mps3-an547",
+          "cpu": "cortex-m55",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "8893364cf2fca79dc2e1721e9ff3809a65ae3810f938f00e89e0072894d3135a",
+          "trace_sha256": "a3a9c6565874c6dadb90a3176454071e871f568c3586901511407f73a89f88c5",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null,
+          "fvp_matches_qemu": true
+        },
+        {
+          "board": "mps3-an547",
+          "cpu": "cortex-m55",
+          "mode": "mve",
+          "instruction": "vmlalv.s16",
+          "elf_sha256": "53717f229c69270c5af970a9405e986f800030fd1457032b21fd0581aa30ca86",
+          "trace_sha256": "a3a9c6565874c6dadb90a3176454071e871f568c3586901511407f73a89f88c5",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null,
+          "fvp_matches_qemu": true
+        }
+      ]
+    },
+    {
+      "name": "large_shift",
+      "fmt": "q15",
+      "stages": 1,
+      "blocks": 16,
+      "post_shift": 15,
+      "scalar_coefficients_sha256": "75f6cdd4abc04396c8b06b8b90cafe7e9b863973fc32a1f3323a1ba79fe3a691",
+      "scalar_trace_sha256": "454dcdc84d639f6202f4060ac2ac602df4f5b1ac21fe868c8ec3b34db91af7ff",
+      "targets": [
+        {
+          "board": "mps2-an386",
+          "cpu": "cortex-m4",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "d1f290371cbd80a7e5f08861b51c66f628ec1b6f3b29c43069cc65d003416e3c",
+          "trace_sha256": "454dcdc84d639f6202f4060ac2ac602df4f5b1ac21fe868c8ec3b34db91af7ff",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null
+        },
+        {
+          "board": "mps2-an500",
+          "cpu": "cortex-m7",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "d46bfacebecd6a0564b45f0c74eb0da44a605e55ae6126fa87a8ec44285a43ca",
+          "trace_sha256": "454dcdc84d639f6202f4060ac2ac602df4f5b1ac21fe868c8ec3b34db91af7ff",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null
+        },
+        {
+          "board": "mps3-an547",
+          "cpu": "cortex-m55",
+          "mode": "dsp",
+          "instruction": "smlald",
+          "elf_sha256": "1340059859829c8a326a261dd2d10a22b5829d1d0bbc31fccd1dd40ca9fe0b63",
+          "trace_sha256": "454dcdc84d639f6202f4060ac2ac602df4f5b1ac21fe868c8ec3b34db91af7ff",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null,
+          "fvp_matches_qemu": true
+        },
+        {
+          "board": "mps3-an547",
+          "cpu": "cortex-m55",
+          "mode": "mve",
+          "instruction": "vmlalv.s16",
+          "elf_sha256": "e33c291ba3133964220be6905c2de899d54bed0f574f7820c439d0cb88d7a476",
+          "trace_sha256": "454dcdc84d639f6202f4060ac2ac602df4f5b1ac21fe868c8ec3b34db91af7ff",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null,
+          "fvp_matches_qemu": true
+        }
+      ]
+    },
+    {
+      "name": "boundary",
+      "fmt": "q31",
+      "stages": 1,
+      "blocks": 16,
+      "post_shift": 0,
+      "scalar_coefficients_sha256": "fc35af495557b449d7a238f4efe7d330a9594d2f96a7cf62de182276ddcb5858",
+      "scalar_trace_sha256": "7c20f755f7ed5ddaf521a554f0278afaaa8f03a3a43ca1d060202cdb130dc0f6",
+      "targets": [
+        {
+          "board": "mps3-an547",
+          "cpu": "cortex-m55",
+          "mode": "mve",
+          "instruction": "vrmlalvh.s32",
+          "elf_sha256": "15bbbe420435ad561c30d0c67cfeff6a1f594ebe9caba6725bb86f0309d56cfa",
+          "trace_sha256": "5e68bd4ced4baf01ffb7430902ccdc44fa1f74703d9a289ae92115793d0acdd4",
+          "sample_differences": 2,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 1,
+          "first_difference": {
+            "block": 0,
+            "channel": 0,
+            "kind": "output",
+            "offset": 0,
+            "scalar": -2,
+            "candidate": -1
+          },
+          "fvp_matches_qemu": true
+        }
+      ]
+    },
+    {
+      "name": "preset",
+      "fmt": "q31",
+      "stages": 10,
+      "blocks": 1024,
+      "post_shift": 1,
+      "scalar_coefficients_sha256": "36646e2329302175251e68339c95f5d7881c851749e07085e8e83c631d473dc0",
+      "scalar_trace_sha256": "699fe53455fb0c8e08c1762fb22bdd6b6e07c5e05fb89c501e6292e3a3a67229",
+      "targets": [
+        {
+          "board": "mps3-an547",
+          "cpu": "cortex-m55",
+          "mode": "mve",
+          "instruction": "vrmlalvh.s32",
+          "elf_sha256": "5a407791945904495db60c530344fa4d85b286e981ada873223fe6609b0fd04f",
+          "trace_sha256": "699fe53455fb0c8e08c1762fb22bdd6b6e07c5e05fb89c501e6292e3a3a67229",
+          "sample_differences": 0,
+          "state_word_differences": 0,
+          "peak_sample_delta_lsb": 0,
+          "first_difference": null,
+          "fvp_matches_qemu": true
+        }
+      ]
+    },
+    {
+      "name": "room_crossover_48_rew",
+      "fmt": "q31",
+      "stages": 48,
+      "blocks": 1024,
+      "post_shift": 1,
+      "scalar_coefficients_sha256": "6eb1d21497f1affc21075b11a94c2d215ad434e563df8a6a29f4692405d335b1",
+      "scalar_trace_sha256": "2743f56bb66d23981cb1ede93bf3765a4e85139cb8d4d3d50c32def863f2cad4",
+      "targets": [
+        {
+          "board": "mps3-an547",
+          "cpu": "cortex-m55",
+          "mode": "mve",
+          "instruction": "vrmlalvh.s32",
+          "elf_sha256": "d541bee933dfea495dc3b9552261644c39e3c8b6ec00d0b4f639c157f9fcd8f1",
+          "trace_sha256": "140fed3031436c76ec9ac4b07cc8c93e301a475f550cb8427989167536c6fab2",
+          "sample_differences": 45006,
+          "state_word_differences": 68325,
+          "peak_sample_delta_lsb": 919,
+          "first_difference": {
+            "block": 389,
+            "channel": 0,
+            "kind": "output",
+            "offset": 26,
+            "scalar": -101586098,
+            "candidate": -101586097
+          },
+          "fvp_matches_qemu": true
+        }
+      ]
+    }
+  ],
+  "fvp": "Fast Models [11.15.24 (Aug 17 2021)]",
+  "fvp_options": [
+    "-C",
+    "cpu0.semihosting-enable=1",
+    "-C",
+    "mps3_board.visualisation.disable-visualisation=1",
+    "-C",
+    "mps3_board.visualisation.rate_limit-enable=0",
+    "-C",
+    "mps3_board.telnetterminal0.start_telnet=0",
+    "-C",
+    "mps3_board.telnetterminal1.start_telnet=0",
+    "-C",
+    "mps3_board.telnetterminal2.start_telnet=0",
+    "-C",
+    "mps3_board.telnetterminal5.start_telnet=0"
+  ]
+}
