@@ -1,0 +1,123 @@
+{
+  "schema": "dexted-dsp/cortex-m-matrix-summary/v1",
+  "cmsis_core": "b0bbb0423b278ca632cfe1474eb227961d835fd2",
+  "cmsis_dsp": "d5717e454fec0337bef114a21f1d2d01d74f2701",
+  "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+  "emulator": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "mode": "emulated_arm_scalar",
+  "tests": {
+    "dexted_eq": {
+      "bundle_sha256": "3ed8806e270ba871c39ae079a8d37333c7f8b73bef1eafa3c8faf9e41aa16020",
+      "coefficients_sha256": "36646e2329302175251e68339c95f5d7881c851749e07085e8e83c631d473dc0",
+      "header_sha256": "9bb857a163093705bc0a968902233cfd660595382dad198aebc60391ffadae5a"
+    },
+    "q15_cascade": {
+      "bundle_sha256": "c9627c1cf2f936c18038c7329f71fc057cfbcec9b443dab5006846b146d6a845",
+      "coefficients_sha256": "f88585ba59dd2bba27133891db2aa8ef2abec8b34a5cb98cec79de1401b4f367",
+      "header_sha256": "0939d64cd7504342981950938cfbe7f54b574515f0eaa435ac2bb39d3591a750"
+    },
+    "q15_endpoints": {
+      "bundle_sha256": "2a4ff5187da8a9ccdfb5afc65f0985073aac87fe394e533c58fa307e20fe05c0",
+      "coefficients_sha256": "290c4fab1ac5a224764a0c908889ee16833fa54c083a2f22b0873aef10cd56dd",
+      "header_sha256": "224713fdaf6fa2a73d76f2b09f29c100ce4142cdd7c07fa5d8a4d9cf9f0d3c4e"
+    },
+    "q15_feedback_int_min": {
+      "bundle_sha256": "12317b9758f49a3a1cfba373367a1ff80829fbb8158d42aa4c5c0fa4adac0cc4",
+      "coefficients_sha256": "235ce2f76ca10e70bb0f5d97764dad93d383b213d16fd3a6e4e7bb0428967985",
+      "header_sha256": "dc5ab14748b320596a4306c8f3e23db09a609dc4dcf243744ce4eee8cfeaacd6"
+    },
+    "q15_large_shift": {
+      "bundle_sha256": "36b0247c107e11c5b9ddb645e36f2c1425d5ac9870daf15b35116c634cf0647e",
+      "coefficients_sha256": "75f6cdd4abc04396c8b06b8b90cafe7e9b863973fc32a1f3323a1ba79fe3a691",
+      "header_sha256": "0a576fae077198746a98906c883338ef65395c7d928dec1ad61f40bc26b06037"
+    },
+    "q31_cascade": {
+      "bundle_sha256": "7c0e672fb5f66031d11a21a6bc16bce10e0b8742f951a838f07d0a7339dfd09b",
+      "coefficients_sha256": "abc4b68997cac4df5112b45fb1a16fbadeb5b3cd29a7f8a723eae87c0503492c",
+      "header_sha256": "a05c48a3439e295992c14219e35d4322082b9b60a0a8cb2b23ee8a87020e5885"
+    },
+    "q31_endpoints": {
+      "bundle_sha256": "c5ae4e082af55fbb63aa3f03c4221ccab6c839b394f172b3586c55f31a572404",
+      "coefficients_sha256": "fc681d482d224c480c62d3e1d739400d1da9ba5119a758dc77379e32d22a9604",
+      "header_sha256": "184d62fc4cce7d6e2afdb1e87674c1e65be485614d8b3169596a6eb066bdfba2"
+    },
+    "q31_escalation": {
+      "bundle_sha256": "d61dfdf512ea5ec5a8cd93b5a2717d33b3ba91aad85ac2546de2f67766059a25",
+      "coefficients_sha256": "127ba6e4e753916d02579fb36fa41499365f63715ed3094546d09b6f0a03c97d",
+      "header_sha256": "56f912a213db7c53e4179fc81c9238ad54eaa05069824be82d9e289351c99d8b"
+    },
+    "q31_feedback_int_min": {
+      "bundle_sha256": "b095416ca1ceadb3f75a7c72b8b7f1a3797842927cfca88e31bfa6547162b737",
+      "coefficients_sha256": "94ccf9caf449af77ac2436bcdeeb89d4cab9252b6b30edd0432f616664c00e35",
+      "header_sha256": "e3c66cbf620001161241ba5da6aad9cb08155d6ceea1f60aac3efb3e04a6b68a"
+    },
+    "q31_large_shift": {
+      "bundle_sha256": "31275c441000293aee75805e0af671260ca8bd5be51bd014203419458efec515",
+      "coefficients_sha256": "21712dde81912da782d0149d7d1034e831150d29011a3ea974dec80cb2e2ec49",
+      "header_sha256": "4f8a96a444465f82a6820ea7e1854c4619a73eb7fed44733da6343b100c27893"
+    }
+  },
+  "samples_per_fixture": 127,
+  "block_sizes": [
+    1,
+    3,
+    7,
+    31,
+    64,
+    127
+  ],
+  "source_sha256": {
+    "harness.c": "aeeb7d6618737003fbbec4c81fee2678964b10cd20fd1a91bc49d1b66bd80af4",
+    "arm_biquad_cascade_df1_q15.c": "d757b83a705463faed63e1d7f06e960e1c414ab27fd80413d7cb26046d287f75",
+    "arm_biquad_cascade_df1_q31.c": "99830b5c6dfb9fad28b64e406ceca26a5cc2e475691902b5ee9860bf0388dc9b"
+  },
+  "qemu": [
+    {
+      "cpu": "cortex-m4",
+      "board": "mps2-an386",
+      "status": "passed",
+      "linker_sha256": "ce4e441e1e96ac8988f2c98d073d14c17274582249c58194d4277fd7303401ee",
+      "object_sha256": {
+        "mps2-an386-arm_biquad_cascade_df1_q15.o": "ad03d9be9653f558cfa5f2720b1ba848b2fda3588d041d62ae77db9ab494d53f",
+        "mps2-an386-arm_biquad_cascade_df1_q31.o": "3403970872ef00e59c3cd6a8c614276f884f0af364d4a4f15294750426e01a38",
+        "mps2-an386-harness.o": "4e6b6ff4beca6d6e195ba81f4775bbc29409a952639dea82bd1558cc0a3ceb73"
+      },
+      "elf_sha256": "0c62895c25ba974585f64f3a86a0c9b4591ebce7b39c7b4889538f41498774a2",
+      "replay_output": "PASS sample and per-block state parity"
+    },
+    {
+      "cpu": "cortex-m7",
+      "board": "mps2-an500",
+      "status": "passed",
+      "linker_sha256": "ce4e441e1e96ac8988f2c98d073d14c17274582249c58194d4277fd7303401ee",
+      "object_sha256": {
+        "mps2-an500-arm_biquad_cascade_df1_q15.o": "13a8ee4c6c792818772c5fe527bb7147b98d6836369804d5c07306c55cf40a41",
+        "mps2-an500-arm_biquad_cascade_df1_q31.o": "0e1e9147ccb4a266f4a9c09f9c3d3690502ea4856671a95d49995a1d7077aac6",
+        "mps2-an500-harness.o": "39129840997aad2e3808a2160bb4308ec260723ea3feba3cc98079ba1aa0931c"
+      },
+      "elf_sha256": "33544af884c99820837b0b1e01ac5a19734d39cd96b4640b5624f0cbdcc50a4e",
+      "replay_output": "PASS sample and per-block state parity"
+    },
+    {
+      "cpu": "cortex-m55",
+      "board": "mps3-an547",
+      "status": "passed",
+      "linker_sha256": "ce4e441e1e96ac8988f2c98d073d14c17274582249c58194d4277fd7303401ee",
+      "object_sha256": {
+        "mps3-an547-arm_biquad_cascade_df1_q15.o": "e03293f6317842014f632c7dfbb8c8126fe05b341a68b7fb8c3dc8f0663fc8cc",
+        "mps3-an547-arm_biquad_cascade_df1_q31.o": "b9168cb41282d3c84af3b348d6b48a7b787876c3a69d37f215149ac8c9817a67",
+        "mps3-an547-harness.o": "54e356f9e668bf4430505539f7ef9ea9f2fba2c6a81bd409ed1e966194fa1a4a"
+      },
+      "elf_sha256": "e21cdbf0d9496800013b085d07cdcce15da3a2be6210919b6b8254af6b1c50d3",
+      "replay_output": "PASS sample and per-block state parity"
+    }
+  ],
+  "fvp": {
+    "model": "Corstone SSE-300 Ethos-U55",
+    "version": "Fast Models [11.15.24 (Aug 17 2021)]",
+    "cpu": "cortex-m55",
+    "elf_sha256": "e21cdbf0d9496800013b085d07cdcce15da3a2be6210919b6b8254af6b1c50d3",
+    "status": "passed",
+    "replay_output": "PASS sample and per-block state parity"
+  }
+}

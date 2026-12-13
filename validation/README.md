@@ -1,5 +1,9 @@
 # Validation evidence
 
+[0.7.0 Cortex-M simulation](runs/release/20261213-124000-cortex-m-070/README.md) records scalar firmware replay on QEMU and Corstone-300, including stereo output, state and model timing for two filter lengths.
+
+[0.7.0 host qualification](runs/release/20261213-120939-practical-070/README.md) records deployment coverage, verification latency and host stereo measurements.
+
 [0.5.1 scalar release qualification](runs/release/20261208-085404-cmsis-scalar-051/README.md) records the linked Cortex-M build, family holdout, exact source and package identity, and untrimmed certification timing trials.
 
 [0.5.0 scalar CMSIS-DSP qualification](runs/deployment/20261208-073000-cmsis-scalar-release/README.md) records the 1,000-case synthetic pilot, host kernel replay, and Cortex-M4/M7/M55 QEMU sample and state checks.

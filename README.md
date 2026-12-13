@@ -94,7 +94,7 @@ dexted-dsp demo hidden-peak
 
 ### Python — 6-Function Core API (`dexted_dsp`)
 
-**0.7.0 fixed-point deployments** bind the represented coefficients to a trusted policy and optional external coefficient SHA-256. The [deployment guide](docs/reference/cmsis-deployment.md) explains order selection, proof compatibility and separate quality thresholds. [Earlier QEMU evidence](validation/runs/release/20261208-085404-cmsis-scalar-051/README.md) covers the 0.5.1 firmware fixtures.
+**0.7.0 fixed-point deployments** bind the represented coefficients to a trusted policy and optional external coefficient SHA-256. The [deployment guide](docs/reference/cmsis-deployment.md) explains order selection, proof compatibility and separate quality thresholds. The [Cortex-M simulation report](validation/runs/release/20261213-124000-cortex-m-070/README.md) covers Q15/Q31 firmware checks and 10- and 48-stage stereo Q31 replay.
 
 Start with the core embedded &amp; CI front door (`pair_and_scale_sos`, `check_filter`, `check_mask`, `compute_headroom`, `analyze_fixed_point`, `export_cmsis_c_header`). Specialized verifiers (`check_phase_delay`, `check_wcpg`, `check_fdn`, `check_tv_svf_box`, `check_rational_sos`) live cleanly under `dexted_dsp.advanced`:
 

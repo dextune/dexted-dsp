@@ -1,0 +1,18 @@
+{
+  "schema": "dexted-dsp/cortex-m-qualification/v1",
+  "base_commit": "88995e47ec96e41314af52e1a3e555adc0ac7ae6",
+  "tested_version": "0.7.0",
+  "status": "simulated",
+  "physical_board": null,
+  "source_sha256": {
+    "dev/tools/validation/cortex_m_stereo.c": "7e59fe067070f0b67c65a6be75bbefad9295205a74ec8fc5d979b0b373d8832f",
+    "dev/tools/validation/verify_cortex_m_stereo.py": "358ba454f6392effbb80caf9d69ceb07ece412f889cdcff9f35aab5cfbc8d2b4",
+    "dev/tools/validation/verify_cortex_m_cmsis.py": "1345ad18cea49cc4a25990f5d06f02def7141f24ba945b9362b0c1d1c1fe8c4a",
+    "dev/tools/validation/measure_cmsis_realtime.py": "f63a0eb733a78d414835cd69f43f3610260366e8b3b874ac53f33241ac102a81"
+  },
+  "artifact_sha256": {
+    "README.md": "40337c17d0b3aad4cd4c9b87ae73d176dfe53e10d07ed0a132cadbe8271b6e80",
+    "firmware.json": "c6844f383c513e4c9ca57e51c7645bde4497b6a41fb0bee711173258b95cdd27",
+    "stereo.json": "83dda9a57417c1b63adb88b120d55066e2bf1593cb6095da53b42f5f74f6d2a9"
+  }
+}

@@ -43,6 +43,14 @@ It excludes generation, logging, audio drivers, scheduling between calls and
 state comparison. It records elapsed monotonic wall time including any
 preemption inside the interval. It cannot predict a particular MCU's cycles.
 
+## Replay without a board
+
+Follow the [Cortex-M simulation steps](../../validation/runs/release/20261213-124000-cortex-m-070/README.md)
+to cross-build the ten-stage EQ and a 48-stage room filter. QEMU checks
+every sample and state on three cores. An optional Corstone-300 run reuses
+the M55 firmware and records simulated SysTick intervals. Use the physical
+port below for hardware deadlines.
+
 ## Physical Cortex-M port
 
 Build [board.h](board.h) with [meter.h](meter.h), the selected header on

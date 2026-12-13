@@ -130,6 +130,8 @@ def _fixture_c(folder, fmt, case, section_rows, cap, shift, *, external=None):
         f'    {name}_deployment filter;',
         f'    {fmt}_t output[{len(sequence)}];',
     ]
+    # Keep expected vectors in read-only storage. Copying long state arrays
+    # onto the stack can introduce a libc memcpy call in this freestanding ELF.
     for size in BLOCK_SIZES:
         states = None
         lines.append(f'    {name}_reset(&filter);')
@@ -142,7 +144,7 @@ def _fixture_c(folder, fmt, case, section_rows, cap, shift, *, external=None):
             flat = tuple(value for stage in states for value in stage)
             lines.extend([
                 f'    if (!{name}_process(&filter, {name}_input + {offset}, output + {offset}, {len(block)})) return 0;',
-                f'    {{ const {fmt}_t state[] = {{ {_values(flat)} }};',
+                f'    {{ static const {fmt}_t state[] = {{ {_values(flat)} }};',
                 f'      for (uint32_t j = 0; j < {stem}_STATE_LEN; ++j) if (filter.state[j] != state[j]) return 0; }}',
             ])
         lines.append(f'    for (uint32_t j = 0; j < {len(sequence)}; ++j) if (output[j] != {name}_expected[j]) return 0;')
@@ -150,7 +152,7 @@ def _fixture_c(folder, fmt, case, section_rows, cap, shift, *, external=None):
         lines.extend([
             f'    const {fmt}_t rejected[] = {{ 0, {high + 1} }};',
             f'    {fmt}_t untouched[] = {{ 13, 17 }};',
-            f'    const {fmt}_t previous[] = {{ {_values(value for st in expected.states for value in st)} }};',
+            f'    static const {fmt}_t previous[] = {{ {_values(value for st in expected.states for value in st)} }};',
             f'    if ({name}_process(&filter, rejected, untouched, 2)) return 0;',
             '    if (untouched[0] != 13 || untouched[1] != 17) return 0;',
             f'    for (uint32_t j = 0; j < {stem}_STATE_LEN; ++j) if (filter.state[j] != previous[j]) return 0;',
